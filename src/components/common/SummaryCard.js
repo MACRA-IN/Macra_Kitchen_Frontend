@@ -103,13 +103,17 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 200,
     justifyContent: "space-between",
+    cursor: "pointer",
   },
   cardHovered: {
-    borderColor: COLORS.borderStrong,
-    backgroundColor: "#FDFEFE",
+    borderColor: "#93C5FD",
+    backgroundColor: "#FFFFFF",
+    transform: [{ translateY: -3 }],
+    ...SHADOWS.md,
   },
   cardPressed: {
     backgroundColor: COLORS.surfaceHover,
+    transform: [{ translateY: -1 }],
   },
   topRow: {
     flexDirection: "row",

@@ -69,6 +69,8 @@ export default function Button({
       styles.base,
       styles[size] || styles.md,
       { backgroundColor: bg, borderColor: border },
+      hovered && !disabled && styles.btnHovered,
+      pressed && !disabled && styles.btnPressed,
       style,
     ];
   };
@@ -140,6 +142,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
+    cursor: "pointer",
+  },
+  btnHovered: {
+    transform: [{ translateY: -1 }],
+  },
+  btnPressed: {
+    transform: [{ scale: 0.98 }],
   },
   sm: {
     paddingHorizontal: 10,

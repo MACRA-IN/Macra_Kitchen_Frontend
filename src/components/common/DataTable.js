@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, StyleSheet, useWindowDimensions } from "react-native";
+import { View, Text, StyleSheet, Pressable, useWindowDimensions } from "react-native";
 import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
 import EmptyState from "./EmptyState";
@@ -67,11 +67,12 @@ export default function DataTable({
       {data.map((item, rowIdx) => {
         const isEven = rowIdx % 2 === 0;
         return (
-          <View
+          <Pressable
             key={keyExtractor(item, rowIdx)}
-            style={[
+            style={({ hovered }) => [
               styles.tableRow,
               isEven ? styles.rowEven : styles.rowOdd,
+              hovered && styles.rowHovered,
               rowIdx === data.length - 1 && styles.lastRow,
             ]}
           >
@@ -92,7 +93,7 @@ export default function DataTable({
                 )}
               </View>
             ))}
-          </View>
+          </Pressable>
         );
       })}
     </View>
@@ -139,6 +140,9 @@ const styles = StyleSheet.create({
   },
   rowOdd: {
     backgroundColor: "#FBFDFB",
+  },
+  rowHovered: {
+    backgroundColor: "#F1F5F9",
   },
   lastRow: {
     borderBottomWidth: 0,

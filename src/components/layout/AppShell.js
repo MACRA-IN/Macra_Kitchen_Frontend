@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   View,
   StyleSheet,
   SafeAreaView,
   StatusBar,
   useWindowDimensions,
+  Animated,
+  Platform,
 } from "react-native";
 import { COLORS } from "../../theme/colors";
 import Sidebar from "./Sidebar";
@@ -21,6 +23,7 @@ import PurchasingScreen from "../../screens/PurchasingScreen";
 import PlaceholderScreen from "../../screens/PlaceholderScreen";
 import { getNavigationModules } from "../../services/dashboardService";
 import { fetchStores } from "../../services/stores.service";
+import { injectGlobalWebStyles } from "../../theme/injectGlobalStyles";
 
 export default function AppShell() {
   const { width } = useWindowDimensions();
@@ -33,6 +36,33 @@ export default function AppShell() {
   const [quickActionModalOpen, setQuickActionModalOpen] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [stores, setStores] = useState([]);
+
+  // Transition Animations
+  const fadeAnim = useRef(new Animated.Value(1)).current;
+  const slideAnim = useRef(new Animated.Value(0)).current;
+
+  // Initialize global web transitions & landing effects
+  useEffect(() => {
+    injectGlobalWebStyles();
+  }, []);
+
+  // Smooth screen transition on active module change
+  useEffect(() => {
+    fadeAnim.setValue(0);
+    slideAnim.setValue(8);
+    Animated.parallel([
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 220,
+        useNativeDriver: Platform.OS !== "web",
+      }),
+      Animated.timing(slideAnim, {
+        toValue: 0,
+        duration: 220,
+        useNativeDriver: Platform.OS !== "web",
+      }),
+    ]).start();
+  }, [activeModuleId]);
 
   // Load stores for header filter options
   useEffect(() => {
@@ -101,7 +131,7 @@ export default function AppShell() {
             stores={stores}
           />
 
-          <View style={styles.screenWrapper}>
+          <Animated.View style={[styles.screenWrapper, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
             {activeModuleId === "dashboard" ? (
               <DashboardScreen
                 selectedStore={selectedStore}
@@ -157,7 +187,7 @@ export default function AppShell() {
                 onBackToDashboard={() => setActiveModuleId("dashboard")}
               />
             )}
-          </View>
+          </Animated.View>
         </View>
       </View>
     </SafeAreaView>

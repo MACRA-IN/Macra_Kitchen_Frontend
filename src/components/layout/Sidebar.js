@@ -254,9 +254,11 @@ const styles = StyleSheet.create({
   },
   navItemHovered: {
     backgroundColor: COLORS.surfaceHover,
+    transform: [{ translateX: 4 }],
   },
   navItemPressed: {
     backgroundColor: COLORS.surfaceActive,
+    transform: [{ translateX: 2 }],
   },
   navItemLeft: {
     flexDirection: "row",

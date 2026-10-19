@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import {
   Modal as RNModal,
   View,
   Text,
   StyleSheet,
   Pressable,
+  Animated,
+  Platform,
 } from "react-native";
 import { COLORS, SHADOWS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
@@ -22,6 +24,29 @@ export default function Modal({
   secondaryActionTitle = "Cancel",
   maxWidth = 480,
 }) {
+  const scaleAnim = useRef(new Animated.Value(0.94)).current;
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (visible) {
+      scaleAnim.setValue(0.94);
+      fadeAnim.setValue(0);
+      Animated.parallel([
+        Animated.timing(fadeAnim, {
+          toValue: 1,
+          duration: 180,
+          useNativeDriver: Platform.OS !== "web",
+        }),
+        Animated.spring(scaleAnim, {
+          toValue: 1,
+          friction: 8,
+          tension: 90,
+          useNativeDriver: Platform.OS !== "web",
+        }),
+      ]).start();
+    }
+  }, [visible]);
+
   if (!visible) return null;
 
   return (
@@ -33,7 +58,13 @@ export default function Modal({
     >
       <View style={styles.overlay}>
         <Pressable style={styles.backdrop} onPress={onClose} />
-        <View style={[styles.dialog, SHADOWS.lg, { maxWidth }]}>
+        <Animated.View
+          style={[
+            styles.dialog,
+            SHADOWS.lg,
+            { maxWidth, opacity: fadeAnim, transform: [{ scale: scaleAnim }] },
+          ]}
+        >
           <View style={styles.header}>
             <View style={styles.titleArea}>
               <Text style={styles.title}>{title}</Text>
@@ -71,7 +102,7 @@ export default function Modal({
               />
             ) : null}
           </View>
-        </View>
+        </Animated.View>
       </View>
     </RNModal>
   );
@@ -81,6 +112,7 @@ const styles = StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: "rgba(15, 23, 42, 0.45)",
+    backdropFilter: "blur(6px)",
     alignItems: "center",
     justifyContent: "center",
     padding: 16,
