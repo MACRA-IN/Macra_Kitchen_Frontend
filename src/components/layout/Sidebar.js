@@ -11,6 +11,7 @@ import { TYPOGRAPHY } from "../../theme/typography";
 import Icon from "../common/Icon";
 import Badge from "../common/Badge";
 import { getNavigationModules } from "../../services/dashboardService";
+import { getActiveStaffProfile } from "../../services/auth.service";
 
 export default function Sidebar({
   activeModuleId = "dashboard",
@@ -120,15 +121,41 @@ export default function Sidebar({
       </ScrollView>
 
       {/* User profile / session footer */}
-      <View style={styles.footer}>
-        <View style={styles.userAvatar}>
-          <Text style={styles.avatarLetter}>VS</Text>
-        </View>
-        <View style={styles.userInfo}>
-          <Text style={styles.userName}>Vikram Sen</Text>
-          <Text style={styles.userRole}>Kitchen Ops Manager</Text>
-        </View>
-      </View>
+      {(() => {
+        const staff = getActiveStaffProfile();
+        const displayName = staff?.name || "Kitchen Operations";
+        const displayRole =
+          staff?.role === "MANAGER"
+            ? "Kitchen Manager"
+            : staff?.role === "CHEF"
+            ? "Head Chef"
+            : staff?.role === "KITCHEN_STAFF"
+            ? "Kitchen Staff"
+            : "Authorized Staff";
+        const initials = displayName
+          .split(" ")
+          .map((n) => n[0])
+          .join("")
+          .slice(0, 2)
+          .toUpperCase() || "MK";
+
+        return (
+          <Pressable
+            style={styles.footer}
+            onPress={() => onSelectModule && onSelectModule("staff")}
+            accessibilityRole="button"
+            accessibilityLabel="Staff profile and settings"
+          >
+            <View style={styles.userAvatar}>
+              <Text style={styles.avatarLetter}>{initials}</Text>
+            </View>
+            <View style={styles.userInfo}>
+              <Text style={styles.userName} numberOfLines={1}>{displayName}</Text>
+              <Text style={styles.userRole} numberOfLines={1}>{displayRole}</Text>
+            </View>
+          </Pressable>
+        );
+      })()}
     </View>
   );
 }

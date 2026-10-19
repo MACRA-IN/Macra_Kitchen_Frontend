@@ -17,7 +17,7 @@ function getStoredToken() {
   return authToken;
 }
 
-function setStoredToken(token, staff) {
+export function setAuthSession(token, staff) {
   authToken = token;
   currentStaff = staff;
   if (typeof window !== "undefined" && window.localStorage) {
@@ -31,6 +31,10 @@ function setStoredToken(token, staff) {
       window.localStorage.removeItem("macra_kitchen_staff");
     }
   }
+}
+
+export function clearAuthSession() {
+  setAuthSession(null, null);
 }
 
 /**
@@ -67,7 +71,7 @@ export async function ensureAuthenticated() {
         );
       }
 
-      setStoredToken(json.data.token, json.data.staff);
+      setAuthSession(json.data.token, json.data.staff);
       return json.data.token;
     } catch (err) {
       console.warn("Kitchen authentication failed:", err.message);
@@ -119,7 +123,7 @@ export async function apiClient(path, options = {}) {
 
     // Handle 401 Unauthorized by attempting a re-authentication once
     if (response.status === 401 && !options._retry && !path.includes("/auth/")) {
-      setStoredToken(null, null);
+      clearAuthSession();
       const newToken = await ensureAuthenticated();
       return apiClient(path, {
         ...options,

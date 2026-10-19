@@ -15,6 +15,9 @@ import StoresScreen from "../../screens/StoresScreen";
 import InventoryScreen from "../../screens/InventoryScreen";
 import StockOperationsScreen from "../../screens/StockOperationsScreen";
 import StockHistoryScreen from "../../screens/StockHistoryScreen";
+import StaffScreen from "../../screens/StaffScreen";
+import SuppliersScreen from "../../screens/SuppliersScreen";
+import PurchasingScreen from "../../screens/PurchasingScreen";
 import PlaceholderScreen from "../../screens/PlaceholderScreen";
 import { getNavigationModules } from "../../services/dashboardService";
 import { fetchStores } from "../../services/stores.service";
@@ -128,6 +131,22 @@ export default function AppShell() {
               />
             ) : activeModuleId === "stock-history" ? (
               <StockHistoryScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={setActiveModuleId}
+              />
+            ) : activeModuleId === "staff" ? (
+              <StaffScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={setActiveModuleId}
+              />
+            ) : activeModuleId === "suppliers" ? (
+              <SuppliersScreen
+                onNavigateModule={setActiveModuleId}
+              />
+            ) : activeModuleId === "purchasing" ? (
+              <PurchasingScreen
                 selectedStore={selectedStore}
                 onSelectStore={setSelectedStore}
                 onNavigateModule={setActiveModuleId}
