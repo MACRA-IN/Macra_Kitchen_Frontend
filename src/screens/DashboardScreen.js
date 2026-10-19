@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   View,
   Text,
@@ -6,6 +6,7 @@ import {
   ScrollView,
   useWindowDimensions,
   Pressable,
+  ActivityIndicator,
 } from "react-native";
 import { COLORS, SHADOWS } from "../theme/colors";
 import { TYPOGRAPHY } from "../theme/typography";
@@ -17,14 +18,9 @@ import Button from "../components/common/Button";
 import HealthMeter from "../components/common/HealthMeter";
 import DataTable from "../components/common/DataTable";
 import Icon from "../components/common/Icon";
-import Modal from "../components/common/Modal";
+import LoadingState from "../components/common/LoadingState";
 import {
-  getDashboardMetrics,
-  getKitchenHealthSummaries,
-  getRecentMovements,
-  getLowStockWatchlist,
-  getExpiringBatches,
-  getKitchenIssues,
+  loadDashboardData,
   getQuickActions,
 } from "../services/dashboardService";
 
@@ -41,27 +37,65 @@ export default function DashboardScreen({
   const isTablet = width >= 680 && width < 1024;
   const isMobile = width < 680;
 
-  // Active quick action in modal
-  const [activeActionId, setActiveActionId] = useState("receive-po");
-  const [feedbackToast, setFeedbackToast] = useState(null);
+  // Live state
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Load data based on selected store filter
-  const metrics = getDashboardMetrics(selectedStore);
-  const kitchens = getKitchenHealthSummaries(selectedStore);
-  const movements = getRecentMovements(selectedStore, 6);
-  const lowStockItems = getLowStockWatchlist(selectedStore);
-  const expiringBatches = getExpiringBatches(selectedStore);
-  const kitchenIssues = getKitchenIssues(selectedStore);
   const quickActions = getQuickActions();
 
-  // Show a temporary feedback notification
-  const handleTriggerAction = (actionTitle) => {
-    setFeedbackToast(`Action initiated: "${actionTitle}" recorded for demo.`);
-    if (onCloseQuickActionModal) onCloseQuickActionModal();
-    setTimeout(() => {
-      setFeedbackToast(null);
-    }, 4000);
-  };
+  const fetchLiveDashboard = useCallback(async () => {
+    try {
+      setError(null);
+      const res = await loadDashboardData(selectedStore);
+      setData(res);
+    } catch (err) {
+      setError(err.message || "Failed to load dashboard data from backend API");
+    } finally {
+      setLoading(false);
+    }
+  }, [selectedStore]);
+
+  useEffect(() => {
+    fetchLiveDashboard();
+  }, [fetchLiveDashboard]);
+
+  // Triggered when parent requests refresh
+  useEffect(() => {
+    if (isRefreshing) {
+      fetchLiveDashboard();
+    }
+  }, [isRefreshing, fetchLiveDashboard]);
+
+  if (loading && !data) {
+    return <LoadingState message="Connecting to Macra Kitchen backend API..." />;
+  }
+
+  if (error && !data) {
+    return (
+      <View style={styles.errorContainer}>
+        <Icon name="alert-triangle" size={40} color={COLORS.critical} />
+        <Text style={styles.errorTitle}>Dashboard API Connection Failed</Text>
+        <Text style={styles.errorMessage}>{error}</Text>
+        <Button
+          title="Retry Connection"
+          variant="primary"
+          size="md"
+          onPress={fetchLiveDashboard}
+          style={styles.retryBtn}
+        />
+      </View>
+    );
+  }
+
+  const {
+    metrics,
+    kitchenSummaries = [],
+    recentMovements = [],
+    lowStockWatchlist = [],
+    openIssues = [],
+    lastUpdated,
+  } = data || {};
 
   return (
     <ScrollView
@@ -69,18 +103,7 @@ export default function DashboardScreen({
       contentContainerStyle={styles.contentContainer}
       showsVerticalScrollIndicator={true}
     >
-      {/* Toast Notification */}
-      {feedbackToast ? (
-        <View style={styles.toast}>
-          <Icon name="check-circle" size={15} color={COLORS.success} />
-          <Text style={styles.toastText}>{feedbackToast}</Text>
-          <Pressable onPress={() => setFeedbackToast(null)}>
-            <Icon name="close" size={13} color={COLORS.textSecondary} />
-          </Pressable>
-        </View>
-      ) : null}
-
-      {/* Compact Enterprise Overview Hero Section */}
+      {/* Enterprise Overview Hero Section */}
       <View style={[styles.heroCard, SHADOWS.sm]}>
         <View style={styles.heroTextGroup}>
           <View style={styles.heroTagRow}>
@@ -89,19 +112,22 @@ export default function DashboardScreen({
             <Text style={styles.heroDivider}>·</Text>
             <Text style={styles.heroLocation}>
               {selectedStore === "ALL"
-                ? "All 4 Cloud Kitchens"
-                : `Store: ${selectedStore}`}
+                ? `All Kitchens (${kitchenSummaries.length} Dark Stores)`
+                : `Filtered Store #${selectedStore}`}
             </Text>
           </View>
           <Text style={styles.heroTitle}>Inventory & Production Dashboard</Text>
           <Text style={styles.heroSubtitle}>
-            Real-time stock balances, reorder threshold alerts, batch expiries,
-            and operational health across dark store kitchens.
+            Live metrics aggregated from PostgreSQL through the Macra Kitchen API. Real-time balances, threshold alerts, and operations ledgers.
           </Text>
         </View>
 
-        <View style={styles.demoBadge}>
-          <Text style={styles.demoBadgeText}>Demo Environment</Text>
+        <View style={styles.liveSyncBadge}>
+          <View style={styles.liveDot} />
+          <Text style={styles.liveSyncText}>Database Connected</Text>
+          {lastUpdated ? (
+            <Text style={styles.syncTime}>· {lastUpdated}</Text>
+          ) : null}
         </View>
       </View>
 
@@ -121,40 +147,38 @@ export default function DashboardScreen({
       >
         <SummaryCard
           label="Total Ingredients"
-          value={metrics.totalIngredients.value}
-          detail={metrics.totalIngredients.detail}
-          badgeText={metrics.totalIngredients.badge}
+          value={metrics?.totalIngredients?.value ?? 0}
+          detail={metrics?.totalIngredients?.detail ?? "No items"}
+          badgeText={metrics?.totalIngredients?.badge ?? "Catalog"}
           icon="archive"
           urgency="default"
           onPress={() => onNavigateModule && onNavigateModule("inventory")}
         />
         <SummaryCard
           label="Low Stock Items"
-          value={metrics.lowStockItems.value}
-          detail={metrics.lowStockItems.detail}
-          badgeText={metrics.lowStockItems.badge}
+          value={metrics?.lowStockItems?.value ?? 0}
+          detail={metrics?.lowStockItems?.detail ?? "All levels healthy"}
+          badgeText={metrics?.lowStockItems?.badge ?? "Normal"}
           icon="alert-triangle"
-          urgency="warning"
+          urgency={metrics?.lowStockItems?.urgency ?? "default"}
           onPress={() => onNavigateModule && onNavigateModule("inventory")}
         />
         <SummaryCard
           label="Expiring Soon"
-          value={metrics.expiringSoon.value}
-          detail={metrics.expiringSoon.detail}
-          badgeText={metrics.expiringSoon.badge}
+          value={metrics?.expiringSoon?.value ?? 0}
+          detail={metrics?.expiringSoon?.detail ?? "No expiring batches"}
+          badgeText={metrics?.expiringSoon?.badge ?? "Clean"}
           icon="clock"
-          urgency="danger"
-          onPress={() =>
-            onNavigateModule && onNavigateModule("stock-operations")
-          }
+          urgency={metrics?.expiringSoon?.urgency ?? "default"}
+          onPress={() => onNavigateModule && onNavigateModule("stock-history")}
         />
         <SummaryCard
           label="Open Issues"
-          value={metrics.openIssues.value}
-          detail={metrics.openIssues.detail}
-          badgeText={metrics.openIssues.badge}
+          value={metrics?.openIssues?.value ?? 0}
+          detail={metrics?.openIssues?.detail ?? "No pending bottlenecks"}
+          badgeText={metrics?.openIssues?.badge ?? "Clean"}
           icon="issues"
-          urgency="danger"
+          urgency={metrics?.openIssues?.urgency ?? "default"}
           onPress={() => onNavigateModule && onNavigateModule("kitchen-issues")}
         />
       </View>
@@ -162,7 +186,7 @@ export default function DashboardScreen({
       {/* Quick-Action Links Bar */}
       <SectionHeading
         title="Quick Operational Actions"
-        subtitle="Commonly performed inventory, prep, and compliance floor operations"
+        subtitle="Direct pathways to ledger mutations and inventory workflows"
       />
 
       <View style={styles.quickActionsGrid}>
@@ -170,8 +194,8 @@ export default function DashboardScreen({
           <Pressable
             key={action.id}
             onPress={() => {
-              setActiveActionId(action.id);
-              handleTriggerAction(action.label);
+              if (onCloseQuickActionModal) onCloseQuickActionModal();
+              if (onNavigateModule) onNavigateModule(action.moduleId);
             }}
             style={({ hovered, pressed }) => [
               styles.quickActionCard,
@@ -212,7 +236,7 @@ export default function DashboardScreen({
       {/* Kitchen Stock-Health Summaries */}
       <SectionHeading
         title="Kitchen Stock-Health Summaries"
-        subtitle="Capacity, stock balance, and supervisor coverage by dark store"
+        subtitle="Dark store locations, inventory coverage, and open bottleneck counts"
         rightComponent={
           selectedStore !== "ALL" ? (
             <Button
@@ -221,97 +245,132 @@ export default function DashboardScreen({
               size="sm"
               onPress={() => onSelectStore("ALL")}
             />
-          ) : null
+          ) : (
+            <Button
+              title="Manage Stores"
+              variant="ghost"
+              size="sm"
+              onPress={() => onNavigateModule && onNavigateModule("kitchens")}
+            />
+          )
         }
       />
 
-      <View
-        style={[
-          styles.kitchensGrid,
-          isDesktop && styles.kitchensGridDesktop,
-          isTablet && styles.kitchensGridTablet,
-        ]}
-      >
-        {kitchens.map((kitchen) => {
-          const isSelected = selectedStore === kitchen.storeCode;
-          const isOperational = kitchen.status === "OPERATIONAL";
+      {kitchenSummaries.length === 0 ? (
+        <Card style={styles.emptyCard}>
+          <Text style={styles.emptyCardTitle}>No dark stores registered</Text>
+          <Text style={styles.emptyCardSubtitle}>
+            Create your first store in the Stores &amp; Kitchens module.
+          </Text>
+          <Button
+            title="+ Add Dark Store"
+            variant="primary"
+            size="sm"
+            onPress={() => onNavigateModule && onNavigateModule("kitchens")}
+            style={{ marginTop: 12 }}
+          />
+        </Card>
+      ) : (
+        <View
+          style={[
+            styles.kitchensGrid,
+            isDesktop && styles.kitchensGridDesktop,
+            isTablet && styles.kitchensGridTablet,
+          ]}
+        >
+          {kitchenSummaries.map((kitchen) => {
+            const isSelected =
+              String(selectedStore) === String(kitchen.id) ||
+              selectedStore === kitchen.storeCode;
 
-          return (
-            <Card
-              key={kitchen.storeCode}
-              style={[
-                styles.kitchenCard,
-                isSelected && styles.kitchenCardSelected,
-              ]}
-              headerStyle={styles.kitchenCardHeader}
-              title={kitchen.storeName}
-              subtitle={kitchen.address}
-              rightAction={
-                <Badge
-                  variant={isOperational ? "success" : "warning"}
-                  size="sm"
-                >
-                  {isOperational ? "Operational" : "Attention"}
-                </Badge>
-              }
-            >
-              {/* Health Meter */}
-              <HealthMeter
-                percentage={kitchen.healthScore}
-                label="Stock Health Level"
-                style={styles.healthMeter}
-              />
-
-              {/* Kitchen Operational Details */}
-              <View style={styles.kitchenMetaGrid}>
-                <View style={styles.kitchenMetaItem}>
-                  <Text style={styles.kitchenMetaLabel}>Store Code</Text>
-                  <Text style={styles.kitchenMetaVal}>{kitchen.storeCode}</Text>
-                </View>
-                <View style={styles.kitchenMetaItem}>
-                  <Text style={styles.kitchenMetaLabel}>Manager</Text>
-                  <Text style={styles.kitchenMetaVal}>
-                    {kitchen.managerName}
-                  </Text>
-                </View>
-                <View style={styles.kitchenMetaItem}>
-                  <Text style={styles.kitchenMetaLabel}>Staff on Duty</Text>
-                  <Text style={styles.kitchenMetaVal}>
-                    {kitchen.staffCount} Staff
-                  </Text>
-                </View>
-                <View style={styles.kitchenMetaItem}>
-                  <Text style={styles.kitchenMetaLabel}>Open Issues</Text>
-                  <Text
-                    style={[
-                      styles.kitchenMetaVal,
-                      kitchen.openIssuesCount > 0
-                        ? { color: COLORS.critical, fontWeight: "600" }
-                        : { color: COLORS.successText },
-                    ]}
+            return (
+              <Card
+                key={kitchen.id}
+                style={[
+                  styles.kitchenCard,
+                  isSelected && styles.kitchenCardSelected,
+                ]}
+                headerStyle={styles.kitchenCardHeader}
+                title={kitchen.storeName}
+                subtitle={kitchen.address}
+                rightAction={
+                  <Badge
+                    variant={kitchen.isActive ? "success" : "neutral"}
+                    size="sm"
                   >
-                    {kitchen.openIssuesCount > 0
-                      ? `${kitchen.openIssuesCount} Pending`
-                      : "0 Clean"}
-                  </Text>
-                </View>
-              </View>
+                    {kitchen.isActive ? "Operational" : "Inactive"}
+                  </Badge>
+                }
+              >
+                {/* Health Meter */}
+                {kitchen.healthScore !== null ? (
+                  <HealthMeter
+                    percentage={kitchen.healthScore}
+                    label="Stock Health Level"
+                    style={styles.healthMeter}
+                  />
+                ) : (
+                  <View style={styles.unstockedNotice}>
+                    <Text style={styles.unstockedText}>
+                      No inventory balances tracked yet for this location.
+                    </Text>
+                  </View>
+                )}
 
-              <View style={styles.kitchenCardActions}>
-                <Button
-                  title={isSelected ? "Active Filter" : "Filter This Store"}
-                  variant={isSelected ? "primary" : "secondary"}
-                  size="sm"
-                  onPress={() =>
-                    onSelectStore(isSelected ? "ALL" : kitchen.storeCode)
-                  }
-                  style={styles.kitchenActionBtn}
-                />
-              </View>
-            </Card>
-          );
-        })}
-      </View>
+                {/* Kitchen Operational Details */}
+                <View style={styles.kitchenMetaGrid}>
+                  <View style={styles.kitchenMetaItem}>
+                    <Text style={styles.kitchenMetaLabel}>Store Code</Text>
+                    <Text style={styles.kitchenMetaVal}>{kitchen.storeCode}</Text>
+                  </View>
+                  <View style={styles.kitchenMetaItem}>
+                    <Text style={styles.kitchenMetaLabel}>Tracked SKUs</Text>
+                    <Text style={styles.kitchenMetaVal}>
+                      {kitchen.inventoryCount} Items
+                    </Text>
+                  </View>
+                  <View style={styles.kitchenMetaItem}>
+                    <Text style={styles.kitchenMetaLabel}>Open Issues</Text>
+                    <Text
+                      style={[
+                        styles.kitchenMetaVal,
+                        kitchen.openIssuesCount > 0
+                          ? { color: COLORS.critical, fontWeight: "600" }
+                          : { color: COLORS.successText },
+                      ]}
+                    >
+                      {kitchen.openIssuesCount > 0
+                        ? `${kitchen.openIssuesCount} Pending`
+                        : "0 Clean"}
+                    </Text>
+                  </View>
+                </View>
+
+                <View style={styles.kitchenCardActions}>
+                  <Button
+                    title={isSelected ? "Active Filter" : "Filter This Store"}
+                    variant={isSelected ? "primary" : "secondary"}
+                    size="sm"
+                    onPress={() =>
+                      onSelectStore(isSelected ? "ALL" : String(kitchen.id))
+                    }
+                    style={styles.kitchenActionBtn}
+                  />
+                  <Button
+                    title="Open Inventory"
+                    variant="ghost"
+                    size="sm"
+                    onPress={() => {
+                      onSelectStore(String(kitchen.id));
+                      if (onNavigateModule) onNavigateModule("inventory");
+                    }}
+                  />
+                </View>
+              </Card>
+            );
+          })}
+        </View>
+      )}
 
       {/* Two Column Layout: Watchlists and Activity */}
       <View
@@ -320,15 +379,17 @@ export default function DashboardScreen({
           isDesktop && styles.twoColDesktop,
         ]}
       >
-        {/* Column 1: Low Stock & Expiring Batches Watchlists */}
+        {/* Column 1: Low Stock Watchlist */}
         <View style={styles.columnArea}>
-          {/* Low Stock Watchlist */}
           <Card
             title="Low Stock Watchlist"
-            subtitle="Inventory items below minimum reorder point"
+            subtitle="Inventory items below or at minimum reorder threshold"
             rightAction={
-              <Badge variant="warning" size="sm">
-                {lowStockItems.length} Urgent
+              <Badge
+                variant={lowStockWatchlist.length > 0 ? "warning" : "success"}
+                size="sm"
+              >
+                {lowStockWatchlist.length} Items
               </Badge>
             }
           >
@@ -340,9 +401,11 @@ export default function DashboardScreen({
                   flex: 2,
                   render: (item) => (
                     <View>
-                      <Text style={styles.tableItemName}>{item.itemName}</Text>
+                      <Text style={styles.tableItemName}>
+                        {item.item?.itemName || `Item #${item.itemId}`}
+                      </Text>
                       <Text style={styles.tableItemSub}>
-                        {item.category} · {item.storeName}
+                        {item.item?.category || "General"} · {item.storeName}
                       </Text>
                     </View>
                   ),
@@ -353,7 +416,7 @@ export default function DashboardScreen({
                   flex: 1,
                   render: (item) => (
                     <Text style={styles.tableQtyVal}>
-                      {item.quantityOnHand} {item.stockUnit}
+                      {item.quantityOnHand} {item.item?.stockUnit || "units"}
                     </Text>
                   ),
                 },
@@ -363,140 +426,58 @@ export default function DashboardScreen({
                   flex: 1,
                   render: (item) => (
                     <Text style={styles.tableReorderVal}>
-                      {item.reorderLevel} {item.stockUnit}
+                      {item.reorderLevel} {item.item?.stockUnit || "units"}
                     </Text>
                   ),
                 },
                 {
                   title: "Status",
-                  dataIndex: "status",
+                  dataIndex: "id",
                   flex: 1,
                   align: "right",
-                  render: (item) => (
-                    <Badge
-                      variant={
-                        item.status === "CRITICAL" ? "danger" : "warning"
-                      }
-                      size="sm"
-                    >
-                      {item.status === "CRITICAL" ? "Critical" : "Low Stock"}
-                    </Badge>
-                  ),
+                  render: (item) => {
+                    const isZero = Number(item.quantityOnHand) === 0;
+                    return (
+                      <Badge variant={isZero ? "danger" : "warning"} size="sm">
+                        {isZero ? "Out of Stock" : "Low Stock"}
+                      </Badge>
+                    );
+                  },
                 },
               ]}
-              data={lowStockItems}
+              data={lowStockWatchlist}
               emptyTitle="No low stock items"
-              emptySubtitle="All ingredient levels currently satisfy configured safety buffers."
+              emptySubtitle="All tracked inventory levels currently satisfy safety buffers."
               renderMobileCard={(item) => (
                 <View style={styles.mobileCard}>
                   <View style={styles.mobileCardHeader}>
-                    <Text style={styles.mobileCardTitle}>{item.itemName}</Text>
-                    <Badge
-                      variant={
-                        item.status === "CRITICAL" ? "danger" : "warning"
-                      }
-                      size="sm"
-                    >
-                      {item.status}
+                    <Text style={styles.mobileCardTitle}>
+                      {item.item?.itemName || `Item #${item.itemId}`}
+                    </Text>
+                    <Badge variant="warning" size="sm">
+                      Low Stock
                     </Badge>
                   </View>
                   <Text style={styles.mobileCardMeta}>
-                    {item.storeName} · {item.category}
+                    {item.storeName} · {item.item?.category || "General"}
                   </Text>
                   <View style={styles.mobileStatRow}>
                     <Text style={styles.mobileStatLabel}>Balance:</Text>
                     <Text style={styles.mobileStatValue}>
-                      {item.quantityOnHand} {item.stockUnit} (Reorder threshold:{" "}
-                      {item.reorderLevel} {item.stockUnit})
+                      {item.quantityOnHand} (Threshold: {item.reorderLevel})
                     </Text>
                   </View>
-                </View>
-              )}
-            />
-          </Card>
-
-          {/* Expiring Batches Watchlist */}
-          <Card
-            title="Expiring Batches (Within 72h)"
-            subtitle="Batches requiring expedited preparation or quarantine"
-            rightAction={
-              <Badge variant="danger" size="sm">
-                {expiringBatches.length} Batches
-              </Badge>
-            }
-          >
-            <DataTable
-              columns={[
-                {
-                  title: "Batch & Item",
-                  dataIndex: "itemName",
-                  flex: 2,
-                  render: (item) => (
-                    <View>
-                      <Text style={styles.tableItemName}>{item.itemName}</Text>
-                      <Text style={styles.tableItemSub}>
-                        {item.batchCode} · {item.storeName}
-                      </Text>
-                    </View>
-                  ),
-                },
-                {
-                  title: "Remaining",
-                  dataIndex: "quantityRemaining",
-                  flex: 1,
-                  render: (item) => (
-                    <Text style={styles.tableQtyVal}>
-                      {item.quantityRemaining} {item.stockUnit}
-                    </Text>
-                  ),
-                },
-                {
-                  title: "Expires",
-                  dataIndex: "expiryAt",
-                  flex: 1,
-                  align: "right",
-                  render: (item) => (
-                    <Badge
-                      variant={item.hoursLeft < 24 ? "danger" : "warning"}
-                      size="sm"
-                    >
-                      {item.expiryAt}
-                    </Badge>
-                  ),
-                },
-              ]}
-              data={expiringBatches}
-              emptyTitle="No expiring batches"
-              emptySubtitle="No inventory batches expiring within the 72-hour window."
-              renderMobileCard={(item) => (
-                <View style={styles.mobileCard}>
-                  <View style={styles.mobileCardHeader}>
-                    <Text style={styles.mobileCardTitle}>{item.itemName}</Text>
-                    <Badge
-                      variant={item.hoursLeft < 24 ? "danger" : "warning"}
-                      size="sm"
-                    >
-                      {item.expiryAt}
-                    </Badge>
-                  </View>
-                  <Text style={styles.mobileCardMeta}>
-                    {item.batchCode} · {item.storeName}
-                  </Text>
-                  <Text style={styles.mobileStatValue}>
-                    Remaining: {item.quantityRemaining} {item.stockUnit}
-                  </Text>
                 </View>
               )}
             />
           </Card>
         </View>
 
-        {/* Column 2: Recent Movements & Open Issues */}
+        {/* Column 2: Recent Movements */}
         <View style={styles.columnArea}>
-          {/* Recent Inventory Movements */}
           <Card
             title="Recent Stock Movements"
-            subtitle="Receipts, kitchen prep consumption, and audits"
+            subtitle="Live ledger mutations recorded in PostgreSQL"
             rightAction={
               <Button
                 title="View All"
@@ -508,134 +489,108 @@ export default function DashboardScreen({
               />
             }
           >
-            <View style={styles.movementsList}>
-              {movements.map((move, idx) => {
-                const isPositive = move.quantityDelta > 0;
-                const isWastage = move.movementType === "WASTAGE";
+            {recentMovements.length === 0 ? (
+              <View style={styles.emptyMovements}>
+                <Icon name="clock" size={24} color={COLORS.textMuted} />
+                <Text style={styles.emptyMovementsTitle}>
+                  No movements recorded yet
+                </Text>
+                <Text style={styles.emptyMovementsSubtitle}>
+                  Stock transactions executed in Stock Operations will stream here in real time.
+                </Text>
+                <Button
+                  title="Execute Stock Operation"
+                  variant="secondary"
+                  size="sm"
+                  onPress={() =>
+                    onNavigateModule && onNavigateModule("stock-operations")
+                  }
+                  style={{ marginTop: 10 }}
+                />
+              </View>
+            ) : (
+              <View style={styles.movementsList}>
+                {recentMovements.map((move, idx) => {
+                  const deltaNum = Number(move.quantityDelta);
+                  const isPositive = deltaNum > 0;
+                  const isWastage = move.movementType === "WASTAGE";
 
-                let deltaColor = COLORS.textPrimary;
-                let deltaBg = COLORS.surfaceSubtle;
-                let prefix = "";
+                  let deltaColor = COLORS.textPrimary;
+                  let deltaBg = COLORS.surfaceSubtle;
+                  let prefix = "";
 
-                if (isPositive) {
-                  deltaColor = COLORS.successText;
-                  deltaBg = COLORS.successBg;
-                  prefix = "+";
-                } else if (isWastage) {
-                  deltaColor = COLORS.dangerText;
-                  deltaBg = COLORS.dangerBg;
-                } else {
-                  deltaColor = COLORS.textSecondary;
-                }
+                  if (isPositive) {
+                    deltaColor = COLORS.successText;
+                    deltaBg = COLORS.successBg;
+                    prefix = "+";
+                  } else if (isWastage) {
+                    deltaColor = COLORS.dangerText;
+                    deltaBg = COLORS.dangerBg;
+                  } else {
+                    deltaColor = COLORS.textSecondary;
+                  }
 
-                return (
-                  <View key={move.movementCode || idx}>
-                    <View style={styles.movementRow}>
-                      <View
-                        style={[
-                          styles.movementTypeDot,
-                          {
-                            backgroundColor: isPositive
-                              ? COLORS.success
-                              : isWastage
-                              ? COLORS.critical
-                              : COLORS.primary,
-                          },
-                        ]}
-                      />
-                      <View style={styles.movementInfo}>
-                        <View style={styles.movementTitleRow}>
-                          <Text style={styles.movementItemName}>
-                            {move.itemName}
-                          </Text>
-                          <View
-                            style={[
-                              styles.qtyDeltaBadge,
-                              { backgroundColor: deltaBg },
-                            ]}
-                          >
-                            <Text
+                  return (
+                    <View key={move.movementCode || idx}>
+                      <View style={styles.movementRow}>
+                        <View
+                          style={[
+                            styles.movementTypeDot,
+                            {
+                              backgroundColor: isPositive
+                                ? COLORS.success
+                                : isWastage
+                                ? COLORS.critical
+                                : COLORS.primary,
+                            },
+                          ]}
+                        />
+                        <View style={styles.movementInfo}>
+                          <View style={styles.movementTitleRow}>
+                            <Text style={styles.movementItemName}>
+                              {move.itemName}
+                            </Text>
+                            <View
                               style={[
-                                styles.qtyDeltaText,
-                                { color: deltaColor },
+                                styles.qtyDeltaBadge,
+                                { backgroundColor: deltaBg },
                               ]}
                             >
-                              {prefix}
-                              {move.quantityDelta} {move.stockUnit}
-                            </Text>
+                              <Text
+                                style={[
+                                  styles.qtyDeltaText,
+                                  { color: deltaColor },
+                                ]}
+                              >
+                                {prefix}
+                                {deltaNum} {move.stockUnit}
+                              </Text>
+                            </View>
                           </View>
-                        </View>
-                        <Text style={styles.movementMeta}>
-                          {move.movementType} · {move.storeName} ·{" "}
-                          {move.staffName}
-                        </Text>
-                        {move.reason ? (
-                          <Text style={styles.movementReason}>
-                            Reason: {move.reason}
+                          <Text style={styles.movementMeta}>
+                            {move.movementType} · {move.storeName}
                           </Text>
-                        ) : null}
+                          {move.reason ? (
+                            <Text style={styles.movementReason}>
+                              Reason: {move.reason}
+                            </Text>
+                          ) : null}
+                        </View>
+                        <Text style={styles.movementTimeAgo}>
+                          {new Date(move.createdAt).toLocaleTimeString([], {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
+                        </Text>
                       </View>
-                      <Text style={styles.movementTimeAgo}>
-                        {move.timeAgo}
-                      </Text>
+                      {idx < recentMovements.length - 1 ? (
+                        <View style={styles.movementDivider} />
+                      ) : null}
                     </View>
-                    {idx < movements.length - 1 ? (
-                      <View style={styles.movementDivider} />
-                    ) : null}
-                  </View>
-                );
-              })}
-            </View>
-          </Card>
-
-          {/* Open Kitchen Issues */}
-          <Card
-            title="Open Kitchen Issues"
-            subtitle="Reported shortages, temperature deviations, and faults"
-            rightAction={
-              <Badge variant="danger" size="sm">
-                {kitchenIssues.length} Open
-              </Badge>
-            }
-          >
-            <View style={styles.issuesList}>
-              {kitchenIssues.map((issue, idx) => (
-                <View key={issue.issueCode || idx} style={styles.issueItem}>
-                  <View style={styles.issueTopRow}>
-                    <Badge
-                      variant={
-                        issue.issueType === "SHORTAGE"
-                          ? "warning"
-                          : issue.issueType === "EQUIPMENT"
-                          ? "danger"
-                          : "info"
-                      }
-                      size="sm"
-                    >
-                      {issue.issueType}
-                    </Badge>
-                    <Text style={styles.issueCode}>{issue.issueCode}</Text>
-                    <Text style={styles.issueTime}>{issue.reportedAt}</Text>
-                  </View>
-
-                  <Text style={styles.issueDesc}>{issue.description}</Text>
-
-                  <View style={styles.issueFooter}>
-                    <Text style={styles.issueMeta}>
-                      {issue.storeName} · By {issue.reportedByName}
-                    </Text>
-                    <Button
-                      title="Inspect"
-                      variant="ghost"
-                      size="sm"
-                      onPress={() =>
-                        onNavigateModule && onNavigateModule("kitchen-issues")
-                      }
-                    />
-                  </View>
-                </View>
-              ))}
-            </View>
+                  );
+                })}
+              </View>
+            )}
           </Card>
         </View>
       </View>
@@ -643,73 +598,9 @@ export default function DashboardScreen({
       {/* Footer Info */}
       <View style={styles.footerNote}>
         <Text style={styles.footerText}>
-          Macra Kitchen Inventory & Operations System · Enterprise SaaS
-          Architecture · Mock Data Mode
+          Macra Kitchen Inventory Management System · Production Backend Connected · Neon PostgreSQL
         </Text>
       </View>
-
-      {/* Quick Action Interactive Modal */}
-      <Modal
-        visible={quickActionModalVisible}
-        onClose={onCloseQuickActionModal}
-        title="Execute Quick Kitchen Action"
-        subtitle="Record operational inventory events with immediate ledger update"
-        primaryActionTitle="Submit Action"
-        onPrimaryAction={() =>
-          handleTriggerAction(
-            quickActions.find((a) => a.id === activeActionId)?.label || "Action"
-          )
-        }
-      >
-        <View style={styles.modalForm}>
-          <Text style={styles.modalLabel}>Action Type:</Text>
-          <View style={styles.actionSelectRow}>
-            {quickActions.map((act) => {
-              const isSelected = activeActionId === act.id;
-              return (
-                <Pressable
-                  key={act.id}
-                  onPress={() => setActiveActionId(act.id)}
-                  style={[
-                    styles.modalActionPill,
-                    isSelected && styles.modalActionPillSelected,
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.modalActionPillText,
-                      isSelected && styles.modalActionPillTextSelected,
-                    ]}
-                  >
-                    {act.label}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-
-          <Text style={styles.modalLabel}>Target Kitchen / Dark Store:</Text>
-          <View style={styles.modalStoreBox}>
-            <Text style={styles.modalStoreText}>
-              {selectedStore === "ALL"
-                ? "Macra Jubilee Hills (Default)"
-                : selectedStore}
-            </Text>
-          </View>
-
-          <Text style={styles.modalLabel}>Staff Verification:</Text>
-          <View style={styles.modalStoreBox}>
-            <Text style={styles.modalStoreText}>
-              Vikram Sen (Manager / KS000001)
-            </Text>
-          </View>
-
-          <Text style={styles.modalNote}>
-            * Simulating an idempotent stock mutation. No live database writes
-            are made.
-          </Text>
-        </View>
-      </Modal>
     </ScrollView>
   );
 }
@@ -720,106 +611,91 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
   },
   contentContainer: {
-    padding: 20,
-    paddingBottom: 60,
-    maxWidth: 1360,
-    width: "100%",
-    alignSelf: "center",
-  },
-  toast: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: COLORS.surface,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 6,
-    borderWidth: 1,
-    borderColor: COLORS.successBorder,
-    marginBottom: 16,
-    gap: 8,
-    borderLeftWidth: 3,
-    borderLeftColor: COLORS.success,
-  },
-  toastText: {
-    flex: 1,
-    ...TYPOGRAPHY.body,
-    fontWeight: "500",
+    padding: 24,
+    paddingBottom: 48,
   },
   heroCard: {
     backgroundColor: COLORS.surface,
     borderRadius: 8,
-    padding: 18,
-    marginBottom: 16,
     borderWidth: 1,
     borderColor: COLORS.border,
+    padding: 24,
     flexDirection: "row",
-    justifyContent: "space-between",
     alignItems: "center",
+    justifyContent: "space-between",
     flexWrap: "wrap",
-    gap: 12,
+    gap: 16,
+    marginBottom: 24,
   },
   heroTextGroup: {
     flex: 1,
-    minWidth: 260,
+    minWidth: 280,
   },
   heroTagRow: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 4,
+    gap: 6,
+    marginBottom: 6,
   },
   heroAccentDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
     backgroundColor: COLORS.primary,
-    marginRight: 6,
   },
   heroEyebrow: {
-    fontFamily: TYPOGRAPHY.fontFamily,
+    ...TYPOGRAPHY.labelSmall,
     color: COLORS.primary,
-    fontSize: 11,
-    fontWeight: "600",
-    letterSpacing: 0.8,
+    letterSpacing: 0.5,
   },
   heroDivider: {
-    color: COLORS.borderStrong,
-    marginHorizontal: 6,
+    color: COLORS.textMuted,
   },
   heroLocation: {
-    fontFamily: TYPOGRAPHY.fontFamily,
+    ...TYPOGRAPHY.labelSmall,
     color: COLORS.textSecondary,
-    fontSize: 12,
-    fontWeight: "500",
   },
   heroTitle: {
-    ...TYPOGRAPHY.pageTitle,
-    fontSize: 18,
-    lineHeight: 24,
-    marginBottom: 3,
+    ...TYPOGRAPHY.h2,
+    color: COLORS.textPrimary,
+    marginBottom: 6,
   },
   heroSubtitle: {
-    ...TYPOGRAPHY.bodySecondary,
+    ...TYPOGRAPHY.bodySmall,
+    color: COLORS.textSecondary,
     maxWidth: 680,
   },
-  demoBadge: {
-    backgroundColor: COLORS.surfaceSubtle,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 4,
+  liveSyncBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 6,
+    backgroundColor: COLORS.successBg,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.success,
   },
-  demoBadgeText: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    color: COLORS.textSecondary,
-    fontSize: 11,
-    fontWeight: "500",
+  liveDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 3.5,
+    backgroundColor: COLORS.success,
+  },
+  liveSyncText: {
+    ...TYPOGRAPHY.captionMedium,
+    color: COLORS.successText,
+    fontWeight: "600",
+  },
+  syncTime: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.successText,
   },
   kpiGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 12,
-    marginBottom: 20,
+    gap: 16,
+    marginBottom: 24,
   },
   kpiGridDesktop: {
     flexDirection: "row",
@@ -833,27 +709,28 @@ const styles = StyleSheet.create({
   quickActionsGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 10,
-    marginBottom: 20,
+    gap: 12,
+    marginBottom: 24,
   },
   quickActionCard: {
-    flexDirection: "row",
-    alignItems: "center",
+    flex: 1,
+    minWidth: 220,
     backgroundColor: COLORS.surface,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 8,
     borderWidth: 1,
     borderColor: COLORS.border,
-    flex: 1,
-    minWidth: 190,
+    borderRadius: 6,
+    padding: 12,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    ...SHADOWS.sm,
   },
   quickActionCardHovered: {
     borderColor: COLORS.primaryBorder,
-    backgroundColor: "#FAFBFD",
+    backgroundColor: COLORS.surfaceSubtle,
   },
   quickActionCardPressed: {
-    backgroundColor: COLORS.surfaceHover,
+    backgroundColor: COLORS.primaryLight,
   },
   quickActionIconBox: {
     width: 32,
@@ -861,20 +738,17 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     alignItems: "center",
     justifyContent: "center",
-    marginRight: 10,
   },
   quickActionTextGroup: {
     flex: 1,
   },
   quickActionTitle: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 12,
-    fontWeight: "600",
+    ...TYPOGRAPHY.bodySmall,
     color: COLORS.textPrimary,
+    fontWeight: "600",
   },
   quickActionDesc: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 11,
+    ...TYPOGRAPHY.captionSmall,
     color: COLORS.textSecondary,
     marginTop: 1,
   },
@@ -884,158 +758,122 @@ const styles = StyleSheet.create({
   kitchensGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 12,
-    marginBottom: 20,
+    gap: 16,
+    marginBottom: 24,
   },
   kitchensGridDesktop: {
-    flexDirection: "row",
+    marginHorizontal: 0,
   },
   kitchensGridTablet: {
-    flexDirection: "row",
+    marginHorizontal: 0,
   },
   kitchenCard: {
     flex: 1,
-    minWidth: 260,
-    marginBottom: 0,
+    minWidth: 300,
+    maxWidth: "100%",
   },
   kitchenCardSelected: {
     borderColor: COLORS.primary,
     borderWidth: 1.5,
   },
   kitchenCardHeader: {
-    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.borderSubtle,
+    paddingBottom: 12,
   },
   healthMeter: {
-    marginVertical: 8,
+    marginVertical: 12,
+  },
+  unstockedNotice: {
+    padding: 10,
+    backgroundColor: COLORS.surfaceSubtle,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+    marginVertical: 12,
+  },
+  unstockedText: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.textMuted,
+    fontStyle: "italic",
   },
   kitchenMetaGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    paddingVertical: 8,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.borderSubtle,
-    marginTop: 8,
-    gap: 8,
+    gap: 12,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.borderSubtle,
+    marginBottom: 12,
   },
   kitchenMetaItem: {
-    width: "47%",
+    width: "46%",
   },
   kitchenMetaLabel: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 10,
+    ...TYPOGRAPHY.captionSmall,
     color: COLORS.textMuted,
+    marginBottom: 2,
     textTransform: "uppercase",
-    fontWeight: "600",
   },
   kitchenMetaVal: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 12,
-    fontWeight: "600",
+    ...TYPOGRAPHY.captionMedium,
     color: COLORS.textPrimary,
-    marginTop: 1,
   },
   kitchenCardActions: {
-    marginTop: 10,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.borderSubtle,
-    paddingTop: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
   },
   kitchenActionBtn: {
-    width: "100%",
+    flex: 1,
   },
   twoColContainer: {
     flexDirection: "column",
-    gap: 14,
+    gap: 16,
+    marginBottom: 24,
   },
   twoColDesktop: {
     flexDirection: "row",
-    alignItems: "flex-start",
   },
   columnArea: {
     flex: 1,
-    gap: 14,
+    minWidth: 320,
+    gap: 16,
   },
   tableItemName: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 13,
-    fontWeight: "600",
+    ...TYPOGRAPHY.bodySmall,
     color: COLORS.textPrimary,
+    fontWeight: "600",
   },
   tableItemSub: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 11,
+    ...TYPOGRAPHY.captionSmall,
     color: COLORS.textSecondary,
     marginTop: 1,
   },
   tableQtyVal: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 13,
-    fontWeight: "600",
+    ...TYPOGRAPHY.bodySmall,
     color: COLORS.textPrimary,
-    fontVariant: ["tabular-nums"],
+    fontWeight: "600",
   },
   tableReorderVal: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 12,
+    ...TYPOGRAPHY.bodySmall,
     color: COLORS.textSecondary,
-    fontVariant: ["tabular-nums"],
-  },
-  mobileCard: {
-    backgroundColor: COLORS.surface,
-    padding: 10,
-    borderRadius: 6,
-    borderWidth: 1,
-    borderColor: COLORS.borderSubtle,
-  },
-  mobileCardHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 4,
-  },
-  mobileCardTitle: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 13,
-    fontWeight: "600",
-    color: COLORS.textPrimary,
-  },
-  mobileCardMeta: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 11,
-    color: COLORS.textSecondary,
-    marginBottom: 4,
-  },
-  mobileStatRow: {
-    flexDirection: "row",
-    gap: 4,
-  },
-  mobileStatLabel: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 11,
-    fontWeight: "500",
-    color: COLORS.textSecondary,
-  },
-  mobileStatValue: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 11,
-    color: COLORS.textPrimary,
-    fontWeight: "500",
-    fontVariant: ["tabular-nums"],
   },
   movementsList: {
-    gap: 8,
+    paddingVertical: 4,
   },
   movementRow: {
     flexDirection: "row",
     alignItems: "flex-start",
-    paddingVertical: 2,
+    gap: 10,
+    paddingVertical: 8,
   },
   movementTypeDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
     marginTop: 6,
-    marginRight: 8,
   },
   movementInfo: {
     flex: 1,
@@ -1044,164 +882,139 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: 1,
   },
   movementItemName: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 13,
-    fontWeight: "600",
+    ...TYPOGRAPHY.bodySmall,
     color: COLORS.textPrimary,
+    fontWeight: "600",
   },
   qtyDeltaBadge: {
     paddingHorizontal: 6,
-    paddingVertical: 1,
+    paddingVertical: 2,
     borderRadius: 4,
   },
   qtyDeltaText: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 11,
-    fontWeight: "700",
-    fontVariant: ["tabular-nums"],
+    ...TYPOGRAPHY.captionSmall,
+    fontWeight: "600",
   },
   movementMeta: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 11,
+    ...TYPOGRAPHY.captionSmall,
     color: COLORS.textSecondary,
     marginTop: 1,
   },
   movementReason: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 11,
+    ...TYPOGRAPHY.captionSmall,
     color: COLORS.textMuted,
-    marginTop: 1,
+    fontStyle: "italic",
+    marginTop: 2,
   },
   movementTimeAgo: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 11,
+    ...TYPOGRAPHY.captionSmall,
     color: COLORS.textMuted,
-    marginLeft: 8,
   },
   movementDivider: {
     height: 1,
     backgroundColor: COLORS.borderSubtle,
-    marginVertical: 6,
+    marginVertical: 4,
   },
-  issuesList: {
-    gap: 8,
-  },
-  issueItem: {
-    backgroundColor: COLORS.surfaceSubtle,
-    borderRadius: 6,
-    padding: 10,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  issueTopRow: {
-    flexDirection: "row",
+  emptyMovements: {
+    padding: 24,
     alignItems: "center",
-    gap: 6,
-    marginBottom: 4,
+    justifyContent: "center",
   },
-  issueCode: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 11,
-    fontWeight: "600",
-    color: COLORS.textSecondary,
-  },
-  issueTime: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 11,
-    color: COLORS.textMuted,
-    marginLeft: "auto",
-  },
-  issueDesc: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 12,
+  emptyMovementsTitle: {
+    ...TYPOGRAPHY.bodyMedium,
     color: COLORS.textPrimary,
-    lineHeight: 16,
-    fontWeight: "400",
-  },
-  issueFooter: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    marginTop: 6,
-    paddingTop: 6,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.borderSubtle,
-  },
-  issueMeta: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 11,
-    color: COLORS.textSecondary,
-  },
-  footerNote: {
-    alignItems: "center",
-    marginTop: 28,
-    paddingVertical: 12,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.border,
-  },
-  footerText: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 11,
-    color: COLORS.textMuted,
-  },
-  modalForm: {
-    gap: 8,
-  },
-  modalLabel: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 12,
     fontWeight: "600",
+    marginTop: 8,
+  },
+  emptyMovementsSubtitle: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.textSecondary,
+    textAlign: "center",
+    marginTop: 4,
+    maxWidth: 300,
+  },
+  emptyCard: {
+    padding: 30,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 24,
+  },
+  emptyCardTitle: {
+    ...TYPOGRAPHY.bodyMedium,
+    color: COLORS.textPrimary,
+    fontWeight: "600",
+  },
+  emptyCardSubtitle: {
+    ...TYPOGRAPHY.captionSmall,
     color: COLORS.textSecondary,
     marginTop: 4,
   },
-  actionSelectRow: {
+  mobileCard: {
+    padding: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.borderSubtle,
+  },
+  mobileCardHeader: {
     flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 6,
+    justifyContent: "space-between",
+    alignItems: "center",
   },
-  modalActionPill: {
-    paddingHorizontal: 9,
-    paddingVertical: 5,
-    borderRadius: 4,
-    backgroundColor: COLORS.surface,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  modalActionPillSelected: {
-    backgroundColor: COLORS.primaryLight,
-    borderColor: COLORS.primaryBorder,
-  },
-  modalActionPillText: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 12,
-    fontWeight: "500",
-    color: COLORS.textSecondary,
-  },
-  modalActionPillTextSelected: {
-    color: COLORS.primary,
+  mobileCardTitle: {
+    ...TYPOGRAPHY.bodySmall,
+    color: COLORS.textPrimary,
     fontWeight: "600",
   },
-  modalStoreBox: {
-    padding: 8,
-    borderRadius: 6,
-    backgroundColor: COLORS.surfaceSubtle,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+  mobileCardMeta: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.textSecondary,
+    marginVertical: 2,
   },
-  modalStoreText: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 13,
+  mobileStatRow: {
+    flexDirection: "row",
+    gap: 4,
+  },
+  mobileStatLabel: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.textSecondary,
+  },
+  mobileStatValue: {
+    ...TYPOGRAPHY.captionSmall,
     color: COLORS.textPrimary,
-    fontWeight: "500",
+    fontWeight: "600",
   },
-  modalNote: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 11,
+  footerNote: {
+    paddingTop: 16,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.border,
+    alignItems: "center",
+  },
+  footerText: {
+    ...TYPOGRAPHY.captionSmall,
     color: COLORS.textMuted,
-    marginTop: 8,
-    fontStyle: "italic",
+  },
+  errorContainer: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 40,
+    backgroundColor: COLORS.background,
+  },
+  errorTitle: {
+    ...TYPOGRAPHY.h3,
+    color: COLORS.textPrimary,
+    marginTop: 12,
+    marginBottom: 6,
+  },
+  errorMessage: {
+    ...TYPOGRAPHY.bodyMedium,
+    color: COLORS.textSecondary,
+    textAlign: "center",
+    maxWidth: 500,
+    marginBottom: 20,
+  },
+  retryBtn: {
+    minWidth: 160,
   },
 });

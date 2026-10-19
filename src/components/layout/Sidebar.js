@@ -10,7 +10,7 @@ import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
 import Icon from "../common/Icon";
 import Badge from "../common/Badge";
-import { MOCK_NAVIGATION_MODULES } from "../../data/mockKitchenData";
+import { getNavigationModules } from "../../services/dashboardService";
 
 export default function Sidebar({
   activeModuleId = "dashboard",
@@ -28,7 +28,7 @@ export default function Sidebar({
     { title: "Reports & Analytics", items: [] },
   ];
 
-  MOCK_NAVIGATION_MODULES.forEach((mod) => {
+  getNavigationModules().forEach((mod) => {
     const group = categories.find((c) => c.title === mod.category);
     if (group) {
       group.items.push(mod);

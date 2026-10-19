@@ -10,8 +10,6 @@ import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
 import Icon from "../common/Icon";
 import Button from "../common/Button";
-import { MOCK_STORES } from "../../data/mockKitchenData";
-
 export default function Header({
   activeTitle = "Dashboard",
   selectedStore = "ALL",
@@ -20,12 +18,14 @@ export default function Header({
   onRefresh,
   onOpenQuickAction,
   isMobile = false,
+  stores = [],
 }) {
   const storeFilterOptions = [
-    { label: "All Kitchens (4)", value: "ALL" },
-    ...MOCK_STORES.map((s) => ({
-      label: s.storeName.replace("Macra ", ""),
-      value: s.storeCode,
+    { label: `All Kitchens (${stores.length})`, value: "ALL" },
+    ...stores.map((s) => ({
+      label: s.storeName.replace(/^Macra\s+/i, ""),
+      value: String(s.id),
+      code: s.storeCode,
     })),
   ];
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   StyleSheet,
@@ -11,8 +11,13 @@ import Sidebar from "./Sidebar";
 import Header from "./Header";
 import MobileDrawer from "./MobileDrawer";
 import DashboardScreen from "../../screens/DashboardScreen";
+import StoresScreen from "../../screens/StoresScreen";
+import InventoryScreen from "../../screens/InventoryScreen";
+import StockOperationsScreen from "../../screens/StockOperationsScreen";
+import StockHistoryScreen from "../../screens/StockHistoryScreen";
 import PlaceholderScreen from "../../screens/PlaceholderScreen";
 import { getNavigationModules } from "../../services/dashboardService";
+import { fetchStores } from "../../services/stores.service";
 
 export default function AppShell() {
   const { width } = useWindowDimensions();
@@ -24,6 +29,16 @@ export default function AppShell() {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [quickActionModalOpen, setQuickActionModalOpen] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [stores, setStores] = useState([]);
+
+  // Load stores for header filter options
+  useEffect(() => {
+    fetchStores()
+      .then((data) => {
+        if (Array.isArray(data)) setStores(data);
+      })
+      .catch((err) => console.warn("Failed to load stores for header:", err.message));
+  }, []);
 
   const navigationModules = getNavigationModules();
   const activeModule =
@@ -32,9 +47,14 @@ export default function AppShell() {
 
   const handleRefresh = () => {
     setIsRefreshing(true);
-    setTimeout(() => {
-      setIsRefreshing(false);
-    }, 400);
+    fetchStores()
+      .then((data) => {
+        if (Array.isArray(data)) setStores(data);
+      })
+      .catch(() => {})
+      .finally(() => {
+        setTimeout(() => setIsRefreshing(false), 500);
+      });
   };
 
   return (
@@ -71,8 +91,11 @@ export default function AppShell() {
             onSelectStore={setSelectedStore}
             onOpenMobileMenu={() => setMobileDrawerOpen(true)}
             onRefresh={handleRefresh}
-            onOpenQuickAction={() => setQuickActionModalOpen(true)}
+            onOpenQuickAction={() => {
+              setActiveModuleId("stock-operations");
+            }}
             isMobile={!isDesktop}
+            stores={stores}
           />
 
           <View style={styles.screenWrapper}>
@@ -84,6 +107,30 @@ export default function AppShell() {
                 isRefreshing={isRefreshing}
                 quickActionModalVisible={quickActionModalOpen}
                 onCloseQuickActionModal={() => setQuickActionModalOpen(false)}
+              />
+            ) : activeModuleId === "kitchens" ? (
+              <StoresScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={setActiveModuleId}
+              />
+            ) : activeModuleId === "inventory" ? (
+              <InventoryScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={setActiveModuleId}
+              />
+            ) : activeModuleId === "stock-operations" ? (
+              <StockOperationsScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={setActiveModuleId}
+              />
+            ) : activeModuleId === "stock-history" ? (
+              <StockHistoryScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={setActiveModuleId}
               />
             ) : (
               <PlaceholderScreen
