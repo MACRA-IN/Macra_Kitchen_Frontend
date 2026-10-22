@@ -22,6 +22,8 @@ import SuppliersScreen from "../../screens/SuppliersScreen";
 import PurchasingScreen from "../../screens/PurchasingScreen";
 import RecipesScreen from "../../screens/RecipesScreen";
 import PreparedComponentsScreen from "../../screens/PreparedComponentsScreen";
+import KitchenIssuesScreen from "../../screens/KitchenIssuesScreen";
+import SOPsChecklistsScreen from "../../screens/SOPsChecklistsScreen";
 import PlaceholderScreen from "../../screens/PlaceholderScreen";
 import { getNavigationModules } from "../../services/dashboardService";
 import { fetchStores } from "../../services/stores.service";
@@ -189,6 +191,18 @@ export default function AppShell() {
               />
             ) : activeModuleId === "prepared-components" ? (
               <PreparedComponentsScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={setActiveModuleId}
+              />
+            ) : activeModuleId === "kitchen-issues" ? (
+              <KitchenIssuesScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={setActiveModuleId}
+              />
+            ) : activeModuleId === "sops-checklists" ? (
+              <SOPsChecklistsScreen
                 selectedStore={selectedStore}
                 onSelectStore={setSelectedStore}
                 onNavigateModule={setActiveModuleId}
