@@ -94,7 +94,7 @@ export const NAVIGATION_MODULES = [
     title: "Prepared Components",
     category: "Kitchen Production",
     icon: "layers",
-    implemented: false,
+    implemented: true,
     backendEntity: "PreparedComponent, PreparedBatch & PreparedStockMovement",
     description: "Control pre-prepped sub-recipes, batch use-by tags, and prep yields.",
   },
