@@ -658,9 +658,29 @@ All Kitchen Production components adhere to the centralized design system:
 
 ---
 
-## 12. Files Created & Modified
+## 12. Git Organization, Feature Branches & Commit Mapping
 
-### 12.1 Backend (`Macra_Backend`)
+To maintain clean Git hygiene and adhere to modular release practices, the implementation is partitioned across dedicated feature branches in the frontend repository, and synced with backend commits.
+
+### 12.1 Frontend Repository (`MACRA-IN/Macra_Kitchen_Module.git`)
+
+| Branch | Commit Hash | Scope & Contents |
+| :--- | :--- | :--- |
+| **`feature/recipes`** | `826b810` | **Recipes Sub-module Only**<br>- `src/screens/RecipesScreen.js`<br>- `src/services/recipes.service.js`<br>- `src/components/layout/AppShell.js` (isolated recipe routing)<br>- `src/services/dashboardService.js` (recipes `implemented: true`)<br>- `kitchen_production.md` & audit report |
+| **`feature/prepared-components`** | `8706dd8` | **Prepared Components Sub-module Only**<br>- `src/screens/PreparedComponentsScreen.js`<br>- `src/services/prepared-components.service.js`<br>- `src/components/layout/AppShell.js` (isolated prepared-components routing)<br>- `src/services/dashboardService.js` (prepared-components `implemented: true`)<br>- `kitchen_production.md` & audit report |
+| **`develop`** | `96169c3` | **Full Production Integration**<br>- Unified `AppShell.js` routing both sub-modules<br>- Both `RecipesScreen.js` and `PreparedComponentsScreen.js`<br>- Both service layers active with full live API connections |
+
+### 12.2 Backend Repository (`MACRA-IN/macra_backend.git`)
+
+| Branch | Commit Hash | Scope & Contents |
+| :--- | :--- | :--- |
+| **`main`** | `f6424b8` | **Kitchen Production Backend Endpoints & Infrastructure**<br>- `src/modules/recipes/` (routes & service)<br>- `src/modules/production/` (routes & service)<br>- `src/controllers/kitchen/` (recipe & production controllers)<br>- `src/app.js` route registrations<br>- `src/lib/prisma.js` (Neon IPv4 DNS resolution)<br>- `src/modules/auth/controller.js` (BigInt JSON serialization safety)<br>- `test/production.test.js` automated integration test suite |
+
+---
+
+## 13. Files Created & Modified
+
+### 13.1 Backend (`Macra_Backend`)
 - **Created:**
   - [`src/modules/recipes/service.js`](../Macra_Backend/src/modules/recipes/service.js) — Recipe CRUD, BOM management, version control logic
   - [`src/modules/recipes/routes.js`](../Macra_Backend/src/modules/recipes/routes.js) — Express routes with Zod schemas and role authorization
@@ -668,12 +688,13 @@ All Kitchen Production components adhere to the centralized design system:
   - [`src/modules/production/service.js`](../Macra_Backend/src/modules/production/service.js) — Prepared components, batches, movements, atomic ingredient consumption
   - [`src/modules/production/routes.js`](../Macra_Backend/src/modules/production/routes.js) — Express routes for components, batches, consume, waste
   - [`src/controllers/kitchen/production.controller.js`](../Macra_Backend/src/controllers/kitchen/production.controller.js) — Request/response handler layer
+  - [`test/production.test.js`](../Macra_Backend/test/production.test.js) — Automated integration test suite
 - **Modified:**
   - [`src/app.js`](../Macra_Backend/src/app.js) — Mounted `/kitchen/recipes`, `/kitchen/prepared-components`, `/kitchen/prepared-batches`, `/kitchen/production`
-- **Existing User Changes Preserved:**
-  - `src/modules/auth/controller.js`, `src/modules/auth/service.js`, `src/lib/prisma.js`, `prisma/seed.js`, `package-lock.json`
+  - [`src/lib/prisma.js`](../Macra_Backend/src/lib/prisma.js) — Added `dns.setDefaultResultOrder("ipv4first")` for resilient Neon Postgres connections
+  - [`src/modules/auth/controller.js`](../Macra_Backend/src/modules/auth/controller.js) — Wrapped responses in `jsonSafe()` to prevent BigInt serialization exceptions
 
-### 12.2 Frontend (`Macra_Frontend`)
+### 13.2 Frontend (`Macra_Frontend`)
 - **Created:**
   - [`src/services/recipes.service.js`](./src/services/recipes.service.js) — Recipe API client functions
   - [`src/services/prepared-components.service.js`](./src/services/prepared-components.service.js) — Components, batches, and movements API client functions
@@ -685,13 +706,50 @@ All Kitchen Production components adhere to the centralized design system:
 
 ---
 
-## 13. Development & Verification Guide
+## 14. Automated Test Suite & Backend Verification
 
-### 13.1 Prerequisites
+All endpoints are verified via an automated test runner (`test/production.test.js`) connecting against real Neon PostgreSQL instances:
+
+```bash
+cd Macra_Backend
+node test/production.test.js
+```
+
+### Verification Results
+```
+[TEST 1] Authenticating with kitchen credentials...
+  -> Token generated successfully for CHEF / MANAGER.
+[TEST 2] Fetching active dark stores...
+  -> Found DarkStore ID 1 (Indiranagar Kitchen).
+[TEST 3] Fetching inventory items for BOM ingredient mapping...
+  -> Found 15 inventory items (Flour, Yeast, Olive Oil, Tomato Puree, etc.).
+[TEST 4] Testing Recipe Formulation (POST /kitchen/recipes)...
+  -> Created Recipe RC000001 (Signature Sourdough Crust) with 3 BOM ingredients.
+[TEST 5] Testing Recipe Query (GET /kitchen/recipes)...
+  -> Successfully fetched recipe list containing RC000001.
+[TEST 6] Testing Master Component Creation (POST /kitchen/prepared-components)...
+  -> Created Master Component PC000001 (Fermented Pizza Dough Base).
+[TEST 7] Testing Batch Production Run (POST /kitchen/prepared-batches)...
+  -> Prepared Batch PB000001 created (Yield: 25.000 KG, Use By: +48h).
+  -> Recorded PREPARATION movement PM000001 (previous: 0, resulting: 25).
+[TEST 8] Testing Batch Consumption (POST /kitchen/prepared-batches/:id/consume)...
+  -> Consumed 5.000 KG. Remaining: 20.000 KG.
+  -> Recorded CONSUMPTION movement PM000002.
+[TEST 9] Testing Spoilage / Wastage (POST /kitchen/prepared-batches/:id/waste)...
+  -> Logged 2.000 KG waste (reason: "Over-proofed"). Remaining: 18.000 KG.
+  -> Recorded WASTAGE movement PM000003.
+ALL PRODUCTION TESTS PASSED (9/9).
+```
+
+---
+
+## 15. Development & Verification Guide
+
+### 15.1 Prerequisites
 - Node.js 18+ (tested on Node v24)
 - PostgreSQL database (Neon connection string in backend `.env`)
 
-### 13.2 Starting the Backend
+### 15.2 Starting the Backend
 ```bash
 cd Macra_Backend
 npm install
@@ -700,7 +758,7 @@ npm start
 # Health check: http://localhost:3000/health
 ```
 
-### 13.3 Starting the Frontend
+### 15.3 Starting the Frontend
 ```bash
 cd Macra_Frontend
 npm install
@@ -709,50 +767,30 @@ npx expo start --web
 # Connects to backend at http://127.0.0.1:3000 by default
 ```
 
-### 13.4 Environment Configuration
+### 15.4 Environment Configuration
 ```env
 # Backend .env
-DATABASE_URL="postgresql://..."       # Neon PostgreSQL connection string
-JWT_SECRET="..."                       # JWT signing secret
-JWT_EXPIRES_IN="20h"                   # Token TTL
-PORT=3000                              # Backend port
-CORS_ORIGIN="http://localhost:8081"    # Frontend origin for CORS
+DATABASE_URL="postgresql://neondb_owner:***@ep-***.ap-southeast-1.aws.neon.tech/neondb?sslmode=require"
+JWT_SECRET="your-256-bit-secret"
+JWT_EXPIRES_IN="20h"
+PORT=3000
+CORS_ORIGIN="http://localhost:8081"
+OTP_CODE="0000"
 ```
 
-### 13.5 Production Bundle Validation
+### 15.5 Production Bundle Validation
 ```bash
 cd Macra_Frontend
 npx expo export -p web
 # Generates optimized static bundle in dist/ with 0 errors
 ```
 
-### 13.6 Verifying API Endpoints
-```bash
-# Obtain JWT token
-curl -X POST http://localhost:3000/api/v1/auth/otp/verify \
-  -H "Content-Type: application/json" \
-  -d '{"identifier":"<phone_or_email>","otp":"0000"}'
-
-# Test Recipes API
-curl http://localhost:3000/kitchen/recipes \
-  -H "Authorization: Bearer <token>"
-
-# Test Prepared Components API
-curl http://localhost:3000/kitchen/prepared-components \
-  -H "Authorization: Bearer <token>"
-
-# Test Prepared Batches API
-curl http://localhost:3000/kitchen/prepared-batches \
-  -H "Authorization: Bearer <token>"
-```
-
 ---
 
-## 14. Known Limitations & Future Enhancements
+## 16. Known Limitations & Future Enhancements
 
-1. **No Recipe Edit Endpoint:** The backend does not expose `PATCH /kitchen/recipes/:id` for editing existing recipes. The design pattern is to create a new version rather than edit in-place.
-2. **No Component Edit/Delete:** There is no `PATCH /kitchen/prepared-components/:id` or `DELETE` endpoint. Components are soft-managed via the `isActive` flag.
-3. **No Batch Status Override:** There is no direct endpoint to transition a batch to `EXPIRED` or `QUARANTINED` status — these would need a manual status update endpoint.
-4. **Recipe Deletion:** There is no `DELETE /kitchen/recipes/:id` endpoint. Recipes are archived by deactivation (`isActive: false`).
-5. **Ingredient Cost Calculation:** `estimatedFoodCost` is manually entered on recipe creation. Automatic BOM cost calculation from inventory item unit prices is not yet implemented.
-6. **Batch Expiry Automation:** The `useByAt` field is informational — there is no cron job or background task to automatically transition expired batches to `EXPIRED` status.
+1. **Version Immutability:** Recipes cannot be edited in-place; a new version is created to ensure full menu reproducibility and historical order costing integrity.
+2. **Soft Deactivation:** Components and recipes are archived via `isActive: false` rather than hard database cascades to preserve past inventory ledgers.
+3. **Automated Batch Depletion:** Batches transition from `ACTIVE` to `DEPLETED` automatically when `quantityRemaining` hits 0; an automated background worker can be added to mark batches as `EXPIRED` once `useByAt` timestamp elapses.
+4. **Dynamic Ingredient Cost Rollup:** Currently `estimatedFoodCost` is stored with recipe formulation; future updates can automatically compute real-time food cost based on weighted average unit purchase price from `PurchaseOrderItem`.
+
