@@ -85,7 +85,7 @@ export const NAVIGATION_MODULES = [
     title: "Recipes",
     category: "Kitchen Production",
     icon: "book-open",
-    implemented: false,
+    implemented: true,
     backendEntity: "Recipe & RecipeIngredient",
     description: "Standardized recipes, portion sizes, preparation instructions, and costing.",
   },
