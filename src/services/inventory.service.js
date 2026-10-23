@@ -12,6 +12,8 @@ export async function fetchItems() {
   return apiClient("/kitchen/inventory", { method: "GET" });
 }
 
+export const fetchInventoryItems = fetchItems;
+
 /**
  * Fetch detailed inventory item by ID including batches and store records
  * @param {string|number} id - Item ID

@@ -13,6 +13,7 @@ export default function MobileDrawer({
   onClose,
   activeModuleId,
   onSelectModule,
+  openIssuesCount = 0,
 }) {
   if (!visible) return null;
 
@@ -35,6 +36,7 @@ export default function MobileDrawer({
             activeModuleId={activeModuleId}
             onSelectModule={onSelectModule}
             onCloseMobile={onClose}
+            openIssuesCount={openIssuesCount}
             style={styles.sidebarInner}
           />
         </View>
