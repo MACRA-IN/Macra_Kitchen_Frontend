@@ -30,6 +30,7 @@ import {
 } from "../services/sops.service";
 import { fetchStores } from "../services/stores.service";
 import { fetchStaff } from "../services/staff.service";
+import { getCurrentStaff } from "../services/api-client";
 
 const SOP_CATEGORIES = [
   { label: "All Categories", value: "ALL" },
@@ -103,6 +104,13 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
   });
   const [sopFormError, setSopFormError] = useState(null);
 
+  // Helper to extract storeId whether selectedStore is a string, object, or 'ALL'
+  const getStoreId = (st) => {
+    if (!st || st === "ALL") return null;
+    if (typeof st === "object" && st.id) return String(st.id);
+    return String(st);
+  };
+
   // Load stores & staff metadata
   useEffect(() => {
     async function loadMeta() {
@@ -114,10 +122,9 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
         setStores(storesData);
         setStaffList(staffData);
 
-        if (selectedStore?.id && !scheduleForm.storeId) {
-          setScheduleForm((prev) => ({ ...prev, storeId: String(selectedStore.id) }));
-        } else if (storesData.length > 0 && !scheduleForm.storeId) {
-          setScheduleForm((prev) => ({ ...prev, storeId: String(storesData[0].id) }));
+        const initialStore = getStoreId(selectedStore) || (storesData[0]?.id ? String(storesData[0].id) : "");
+        if (initialStore && !scheduleForm.storeId) {
+          setScheduleForm((prev) => ({ ...prev, storeId: initialStore }));
         }
         if (staffData.length > 0 && !scheduleForm.assignedStaffId) {
           setScheduleForm((prev) => ({ ...prev, assignedStaffId: String(staffData[0].id) }));
@@ -134,7 +141,7 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
     try {
       setTasksLoading(true);
       setTasksError(null);
-      const storeIdParam = selectedStore?.id ? String(selectedStore.id) : null;
+      const storeIdParam = getStoreId(selectedStore);
       const data = await fetchTasks({
         storeId: storeIdParam,
         taskStatus: taskStatusFilter,
@@ -219,9 +226,12 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
     if (!executingTask) return;
     try {
       setSavingResultId(item.id);
+      const currentStaff = getCurrentStaff();
+      const staffId = currentStaff?.id ? String(currentStaff.id) : "1";
+
       const updatedTask = await submitTaskResult(executingTask.id, {
         checklistItemId: item.id,
-        completedByStaffId: "1",
+        completedByStaffId: staffId,
         resultStatus: status,
       });
       setExecutingTask(updatedTask);
@@ -280,13 +290,16 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
     try {
       setSopSubmitting(true);
       setSopFormError(null);
+      const currentStaff = getCurrentStaff();
+      const staffId = currentStaff?.id ? String(currentStaff.id) : "1";
+
       await createSop({
         title: sopForm.title.trim(),
         purpose: sopForm.purpose.trim() || undefined,
         category: sopForm.category,
         responsibleRole: sopForm.responsibleRole,
         instructions: sopForm.instructions.trim(),
-        createdByStaffId: "1",
+        createdByStaffId: staffId,
         checklistItems: validItems,
       });
       setCreateSopModalOpen(false);
