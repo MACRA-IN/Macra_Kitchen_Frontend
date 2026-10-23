@@ -17,6 +17,7 @@ export default function Sidebar({
   activeModuleId = "dashboard",
   onSelectModule,
   onCloseMobile,
+  openIssuesCount = 0,
   style,
 }) {
   // Navigation organized into the 6 enterprise categories
@@ -102,14 +103,10 @@ export default function Sidebar({
                       </Text>
                     </View>
 
-                    {/* Operational Indicator Badges */}
-                    {item.id === "kitchen-issues" ? (
+                    {/* Operational Indicator Badges - Dynamic from live DB */}
+                    {item.id === "kitchen-issues" && openIssuesCount > 0 ? (
                       <Badge variant="danger" size="sm">
-                        4
-                      </Badge>
-                    ) : item.id === "inventory" ? (
-                      <Badge variant="warning" size="sm">
-                        9
+                        {openIssuesCount}
                       </Badge>
                     ) : null}
                   </Pressable>

@@ -27,6 +27,7 @@ import SOPsChecklistsScreen from "../../screens/SOPsChecklistsScreen";
 import PlaceholderScreen from "../../screens/PlaceholderScreen";
 import { getNavigationModules } from "../../services/dashboardService";
 import { fetchStores } from "../../services/stores.service";
+import { fetchIssues } from "../../services/kitchen-issues.service";
 import { injectGlobalWebStyles } from "../../theme/injectGlobalStyles";
 
 export default function AppShell() {
@@ -40,6 +41,7 @@ export default function AppShell() {
   const [quickActionModalOpen, setQuickActionModalOpen] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [stores, setStores] = useState([]);
+  const [openIssuesCount, setOpenIssuesCount] = useState(0);
 
   // Transition Animations
   const fadeAnim = useRef(new Animated.Value(1)).current;
@@ -77,6 +79,15 @@ export default function AppShell() {
       .catch((err) => console.warn("Failed to load stores for header:", err.message));
   }, []);
 
+  // Sync genuine open issues count for sidebar badge
+  useEffect(() => {
+    fetchIssues({ status: "OPEN" })
+      .then((data) => {
+        if (Array.isArray(data)) setOpenIssuesCount(data.length);
+      })
+      .catch(() => {});
+  }, [isRefreshing, activeModuleId]);
+
   const navigationModules = getNavigationModules();
   const activeModule =
     navigationModules.find((m) => m.id === activeModuleId) ||
@@ -84,14 +95,12 @@ export default function AppShell() {
 
   const handleRefresh = () => {
     setIsRefreshing(true);
-    fetchStores()
-      .then((data) => {
-        if (Array.isArray(data)) setStores(data);
-      })
-      .catch(() => {})
-      .finally(() => {
-        setTimeout(() => setIsRefreshing(false), 500);
-      });
+    Promise.all([
+      fetchStores().then((data) => { if (Array.isArray(data)) setStores(data); }).catch(() => {}),
+      fetchIssues({ status: "OPEN" }).then((data) => { if (Array.isArray(data)) setOpenIssuesCount(data.length); }).catch(() => {})
+    ]).finally(() => {
+      setTimeout(() => setIsRefreshing(false), 500);
+    });
   };
 
   return (
@@ -107,6 +116,7 @@ export default function AppShell() {
           <Sidebar
             activeModuleId={activeModuleId}
             onSelectModule={setActiveModuleId}
+            openIssuesCount={openIssuesCount}
           />
         ) : null}
 
@@ -117,6 +127,7 @@ export default function AppShell() {
             onClose={() => setMobileDrawerOpen(false)}
             activeModuleId={activeModuleId}
             onSelectModule={setActiveModuleId}
+            openIssuesCount={openIssuesCount}
           />
         ) : null}
 

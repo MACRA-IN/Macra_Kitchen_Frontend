@@ -21,7 +21,8 @@ import EmptyState from "../components/common/EmptyState";
 import LoadingState from "../components/common/LoadingState";
 import { fetchIssues, reportIssue, updateIssue } from "../services/kitchen-issues.service";
 import { fetchStores } from "../services/stores.service";
-import { fetchInventoryItems } from "../services/inventory.service";
+import { fetchItems as fetchInventoryItems } from "../services/inventory.service";
+import { getCurrentStaff } from "../services/api-client";
 
 const ISSUE_TYPES = [
   { label: "All Types", value: "ALL" },
@@ -76,6 +77,13 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
   const [resolving, setResolving] = useState(false);
   const [resolveError, setResolveError] = useState(null);
 
+  // Helper to extract storeId whether selectedStore is a string, object, or 'ALL'
+  const getStoreId = (st) => {
+    if (!st || st === "ALL") return null;
+    if (typeof st === "object" && st.id) return String(st.id);
+    return String(st);
+  };
+
   // Load stores & items metadata once
   useEffect(() => {
     async function loadMeta() {
@@ -86,10 +94,9 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
         ]);
         setStores(storesList);
         setInventoryItems(itemsList);
-        if (selectedStore?.id && !reportForm.storeId) {
-          setReportForm((prev) => ({ ...prev, storeId: String(selectedStore.id) }));
-        } else if (storesList.length > 0 && !reportForm.storeId) {
-          setReportForm((prev) => ({ ...prev, storeId: String(storesList[0].id) }));
+        const initialStore = getStoreId(selectedStore) || (storesList.length > 0 ? String(storesList[0].id) : "");
+        if (initialStore && !reportForm.storeId) {
+          setReportForm((prev) => ({ ...prev, storeId: initialStore }));
         }
       } catch (e) {
         console.warn("Failed to load metadata:", e);
@@ -103,7 +110,7 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
     try {
       setLoading(true);
       setError(null);
-      const storeIdParam = selectedStore?.id ? String(selectedStore.id) : null;
+      const storeIdParam = getStoreId(selectedStore);
       const data = await fetchIssues({
         status: statusFilter,
         storeId: storeIdParam,
@@ -154,16 +161,20 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
     try {
       setSubmitting(true);
       setFormError(null);
+      const currentStaff = getCurrentStaff();
+      const staffId = currentStaff?.id ? String(currentStaff.id) : "1";
+
       await reportIssue({
         storeId: reportForm.storeId,
         itemId: reportForm.itemId ? reportForm.itemId : undefined,
-        reportedByStaffId: "1", // Authenticated user fallback
+        reportedByStaffId: staffId,
         issueType: reportForm.issueType,
         description: reportForm.description.trim(),
       });
       setReportModalOpen(false);
+      const defaultStore = getStoreId(selectedStore) || (stores[0]?.id ? String(stores[0].id) : "");
       setReportForm({
-        storeId: selectedStore?.id ? String(selectedStore.id) : stores[0]?.id ? String(stores[0].id) : "",
+        storeId: defaultStore,
         itemId: "",
         issueType: "SHORTAGE",
         description: "",
@@ -180,7 +191,7 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
   // Open Details Modal
   const handleOpenDetails = (issue) => {
     setSelectedIssue(issue);
-    setResolutionStatus(issue.resolutionStatus === "RESOLVED" ? "RESOLVED" : "RESOLVED");
+    setResolutionStatus(issue.resolutionStatus || "RESOLVED");
     setResolutionNotes(issue.resolutionNotes || "");
     setResolveError(null);
     setDetailsModalOpen(true);
@@ -192,10 +203,13 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
     try {
       setResolving(true);
       setResolveError(null);
+      const currentStaff = getCurrentStaff();
+      const staffId = currentStaff?.id ? String(currentStaff.id) : "1";
+
       await updateIssue(selectedIssue.id, {
         resolutionStatus,
         resolutionNotes: resolutionNotes.trim() || undefined,
-        resolvedByStaffId: "1",
+        resolvedByStaffId: staffId,
       });
       setDetailsModalOpen(false);
       setSelectedIssue(null);
