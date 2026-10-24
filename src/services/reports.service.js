@@ -26,7 +26,7 @@ function buildQueryString(params = {}) {
 export async function fetchReportsSummary(params = {}) {
   const qs = buildQueryString(params);
   const res = await apiClient(`/kitchen/reports/summary${qs}`);
-  return res?.data || null;
+  return res?.data ?? res ?? null;
 }
 
 /**
@@ -35,7 +35,7 @@ export async function fetchReportsSummary(params = {}) {
 export async function fetchWastageReport(params = {}) {
   const qs = buildQueryString(params);
   const res = await apiClient(`/kitchen/reports/wastage${qs}`);
-  return res?.data || null;
+  return res?.data ?? res ?? null;
 }
 
 /**
@@ -44,7 +44,7 @@ export async function fetchWastageReport(params = {}) {
 export async function fetchFoodCostVariance(params = {}) {
   const qs = buildQueryString(params);
   const res = await apiClient(`/kitchen/reports/variance${qs}`);
-  return res?.data || null;
+  return res?.data ?? res ?? null;
 }
 
 /**
@@ -53,7 +53,7 @@ export async function fetchFoodCostVariance(params = {}) {
 export async function fetchCrossKitchenComparison(params = {}) {
   const qs = buildQueryString(params);
   const res = await apiClient(`/kitchen/reports/cross-kitchen${qs}`);
-  return res?.data || null;
+  return res?.data ?? res ?? null;
 }
 
 /**
@@ -62,7 +62,7 @@ export async function fetchCrossKitchenComparison(params = {}) {
 export async function fetchInventoryMovements(params = {}) {
   const qs = buildQueryString(params);
   const res = await apiClient(`/kitchen/reports/movements${qs}`);
-  return res?.data || null;
+  return res?.data ?? res ?? null;
 }
 
 /**
@@ -71,7 +71,7 @@ export async function fetchInventoryMovements(params = {}) {
 export async function fetchOperationalAlerts(params = {}) {
   const qs = buildQueryString(params);
   const res = await apiClient(`/kitchen/reports/alerts${qs}`);
-  return res?.data || null;
+  return res?.data ?? res ?? null;
 }
 
 /**
