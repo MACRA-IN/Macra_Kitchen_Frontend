@@ -121,7 +121,7 @@ export const NAVIGATION_MODULES = [
     title: "Reports & Alerts",
     category: "Reports & Analytics",
     icon: "file-text",
-    implemented: false,
+    implemented: true,
     backendEntity: "Analytics, Movement Aggregations & Threshold Alerts",
     description: "Food cost variance, wastage reports, and cross-kitchen comparisons.",
   },
