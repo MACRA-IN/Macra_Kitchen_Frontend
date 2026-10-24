@@ -758,11 +758,13 @@ const styles = StyleSheet.create({
   pageTitle: {
     fontSize: 20,
     fontFamily: TYPOGRAPHY.fonts.bold,
+    fontWeight: "700",
     color: COLORS.textPrimary,
   },
   pageSubtitle: {
     fontSize: 12,
     fontFamily: TYPOGRAPHY.fonts.regular,
+    fontWeight: "400",
     color: COLORS.textSecondary,
     marginTop: 2,
   },
@@ -796,11 +798,13 @@ const styles = StyleSheet.create({
   filterChipText: {
     fontSize: 12,
     fontFamily: TYPOGRAPHY.fonts.medium,
+    fontWeight: "500",
     color: COLORS.textSecondary,
   },
   filterChipTextActive: {
     color: COLORS.primary,
     fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontWeight: "600",
   },
   rangeButtonGroup: {
     flexDirection: "row",
@@ -822,11 +826,13 @@ const styles = StyleSheet.create({
   rangeButtonText: {
     fontSize: 12,
     fontFamily: TYPOGRAPHY.fonts.medium,
+    fontWeight: "500",
     color: COLORS.textSecondary,
   },
   rangeButtonTextActive: {
     color: COLORS.primary,
     fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontWeight: "600",
   },
   exportNotice: {
     flexDirection: "row",
@@ -841,6 +847,7 @@ const styles = StyleSheet.create({
   exportNoticeText: {
     fontSize: 13,
     fontFamily: TYPOGRAPHY.fonts.medium,
+    fontWeight: "500",
     color: COLORS.success,
   },
   scrollArea: {
@@ -877,11 +884,13 @@ const styles = StyleSheet.create({
   tabButtonText: {
     fontSize: 14,
     fontFamily: TYPOGRAPHY.fonts.medium,
+    fontWeight: "500",
     color: COLORS.textSecondary,
   },
   tabButtonTextActive: {
     color: COLORS.primary,
     fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontWeight: "600",
   },
   tabSection: {
     gap: 16,
@@ -932,16 +941,19 @@ const styles = StyleSheet.create({
   alertItemTitle: {
     fontSize: 13,
     fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontWeight: "600",
     color: COLORS.textPrimary,
   },
   alertItemMessage: {
     fontSize: 12,
     fontFamily: TYPOGRAPHY.fonts.regular,
+    fontWeight: "400",
     color: COLORS.textSecondary,
   },
   alertItemTime: {
     fontSize: 11,
     fontFamily: TYPOGRAPHY.fonts.regular,
+    fontWeight: "400",
     color: COLORS.textTertiary,
     marginTop: 2,
   },
@@ -959,11 +971,13 @@ const styles = StyleSheet.create({
   categoryBarTitle: {
     fontSize: 13,
     fontFamily: TYPOGRAPHY.fonts.medium,
+    fontWeight: "500",
     color: COLORS.textPrimary,
   },
   categoryBarCost: {
     fontSize: 12,
     fontFamily: TYPOGRAPHY.fonts.regular,
+    fontWeight: "400",
     color: COLORS.textSecondary,
   },
   categoryBarTrack: {
@@ -1002,6 +1016,7 @@ const styles = StyleSheet.create({
   tableCol: {
     fontSize: 13,
     fontFamily: TYPOGRAPHY.fonts.regular,
+    fontWeight: "400",
     color: COLORS.textPrimary,
   },
   colItem: { flex: 2 },
@@ -1013,27 +1028,33 @@ const styles = StyleSheet.create({
   itemNameText: {
     fontSize: 13,
     fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontWeight: "600",
     color: COLORS.textPrimary,
   },
   itemCodeText: {
     fontSize: 11,
     fontFamily: TYPOGRAPHY.fonts.regular,
+    fontWeight: "400",
     color: COLORS.textTertiary,
   },
   boldNum: {
     fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontWeight: "600",
   },
   costNum: {
     fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontWeight: "600",
     color: COLORS.critical,
   },
   costRed: {
     color: COLORS.critical,
     fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontWeight: "600",
   },
   costGreen: {
     color: COLORS.success,
     fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontWeight: "600",
   },
   reasonRow: {
     flexDirection: "row",
@@ -1051,11 +1072,13 @@ const styles = StyleSheet.create({
   reasonText: {
     fontSize: 13,
     fontFamily: TYPOGRAPHY.fonts.medium,
+    fontWeight: "500",
     color: COLORS.textPrimary,
   },
   reasonCostText: {
     fontSize: 13,
     fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontWeight: "600",
     color: COLORS.textPrimary,
   },
   recentMovementRow: {
@@ -1069,17 +1092,20 @@ const styles = StyleSheet.create({
   recentItemName: {
     fontSize: 13,
     fontFamily: TYPOGRAPHY.fonts.medium,
+    fontWeight: "500",
     color: COLORS.textPrimary,
   },
   recentMeta: {
     fontSize: 11,
     fontFamily: TYPOGRAPHY.fonts.regular,
+    fontWeight: "400",
     color: COLORS.textTertiary,
     marginTop: 2,
   },
   recentCost: {
     fontSize: 13,
     fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontWeight: "600",
     color: COLORS.critical,
   },
   benchmarkGrid: {
@@ -1102,11 +1128,13 @@ const styles = StyleSheet.create({
   benchmarkTitle: {
     fontSize: 15,
     fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontWeight: "600",
     color: COLORS.textPrimary,
   },
   benchmarkCode: {
     fontSize: 12,
     fontFamily: TYPOGRAPHY.fonts.regular,
+    fontWeight: "400",
     color: COLORS.textSecondary,
     marginTop: 2,
   },
@@ -1120,11 +1148,13 @@ const styles = StyleSheet.create({
   meterLabel: {
     fontSize: 12,
     fontFamily: TYPOGRAPHY.fonts.medium,
+    fontWeight: "500",
     color: COLORS.textSecondary,
   },
   meterScore: {
     fontSize: 13,
     fontFamily: TYPOGRAPHY.fonts.bold,
+    fontWeight: "700",
     color: COLORS.textPrimary,
   },
   meterTrack: {
@@ -1150,11 +1180,13 @@ const styles = StyleSheet.create({
   benchmarkMetricValue: {
     fontSize: 14,
     fontFamily: TYPOGRAPHY.fonts.bold,
+    fontWeight: "700",
     color: COLORS.textPrimary,
   },
   benchmarkMetricLabel: {
     fontSize: 11,
     fontFamily: TYPOGRAPHY.fonts.regular,
+    fontWeight: "400",
     color: COLORS.textTertiary,
     marginTop: 2,
   },

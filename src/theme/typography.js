@@ -23,6 +23,44 @@ export const TYPOGRAPHY = {
     bold: "700",
   },
 
+  // Font family mappings (compatible with screens referencing TYPOGRAPHY.fonts.*)
+  fonts: {
+    regular: FONT_FAMILY,
+    medium: FONT_FAMILY,
+    semibold: FONT_FAMILY,
+    bold: FONT_FAMILY,
+  },
+
+  // Headings
+  h1: {
+    fontFamily: FONT_FAMILY,
+    fontSize: 24,
+    fontWeight: "700",
+    lineHeight: 30,
+    color: COLORS.textPrimary,
+  },
+  h2: {
+    fontFamily: FONT_FAMILY,
+    fontSize: 20,
+    fontWeight: "700",
+    lineHeight: 26,
+    color: COLORS.textPrimary,
+  },
+  h3: {
+    fontFamily: FONT_FAMILY,
+    fontSize: 16,
+    fontWeight: "600",
+    lineHeight: 22,
+    color: COLORS.textPrimary,
+  },
+  subheading: {
+    fontFamily: FONT_FAMILY,
+    fontSize: 14,
+    fontWeight: "500",
+    lineHeight: 20,
+    color: COLORS.textSecondary,
+  },
+
   // Consistent Type Scale
   pageTitle: {
     fontFamily: FONT_FAMILY,
@@ -89,5 +127,51 @@ export const TYPOGRAPHY = {
     fontSize: 11,
     fontWeight: "600",
     lineHeight: 14,
+  },
+  bodySmall: {
+    fontFamily: FONT_FAMILY,
+    fontSize: 12,
+    fontWeight: "400",
+    lineHeight: 16,
+    color: COLORS.textPrimary,
+  },
+  bodyMedium: {
+    fontFamily: FONT_FAMILY,
+    fontSize: 13,
+    fontWeight: "500",
+    lineHeight: 18,
+    color: COLORS.textPrimary,
+  },
+  labelSmall: {
+    fontFamily: FONT_FAMILY,
+    fontSize: 11,
+    fontWeight: "500",
+    lineHeight: 14,
+    color: COLORS.textSecondary,
+  },
+  captionSmall: {
+    fontFamily: FONT_FAMILY,
+    fontSize: 10,
+    fontWeight: "400",
+    lineHeight: 13,
+    color: COLORS.textMuted,
+  },
+  captionMedium: {
+    fontFamily: FONT_FAMILY,
+    fontSize: 11,
+    fontWeight: "500",
+    lineHeight: 15,
+    color: COLORS.textSecondary,
+  },
+  code: {
+    fontFamily: Platform.select({
+      web: "monospace",
+      ios: "Menlo",
+      android: "monospace",
+      default: "monospace",
+    }),
+    fontSize: 12,
+    fontWeight: "400",
+    color: COLORS.textPrimary,
   },
 };
