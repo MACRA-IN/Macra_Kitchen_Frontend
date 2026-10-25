@@ -1,86 +1,111 @@
 /**
  * Kitchen Authentication Service
- * Communicates with Macra Kitchen Express auth routes:
- * - POST /api/v1/auth/otp/request
- * - POST /api/v1/auth/otp/verify
- * - GET  /api/v1/auth/me
+ * All auth calls go through the unified apiClient (not raw fetch).
+ *
+ * Endpoints:
+ *   POST /api/v1/auth/login
+ *   POST /api/v1/auth/otp/request
+ *   POST /api/v1/auth/otp/verify
+ *   POST /api/v1/auth/password/reset
+ *   POST /api/v1/auth/password/change
+ *   POST /api/v1/auth/token/refresh  (called automatically by api-client)
+ *   POST /api/v1/auth/logout
+ *   GET  /api/v1/auth/me
  */
 
-import { API_BASE_URL } from "../config/api";
-import { apiClient, setAuthSession, clearAuthSession, getCurrentStaff } from "./api-client";
+import {
+  api,
+  setAuthSession,
+  clearAuthSession,
+  getCurrentStaff,
+  isAuthenticated,
+  subscribeAuth,
+} from "./api-client";
 
-/**
- * Request an OTP for a staff identifier (email or phone).
- */
+/** Login with phone/email + password. Stores tokens in session. */
+export async function loginWithPhoneAndPassword(identifier, password) {
+  if (!identifier?.trim()) throw new Error("Phone number is required.");
+  if (!password) throw new Error("Password is required.");
+
+  const result = await api.post("/api/v1/auth/login", {
+    identifier: identifier.trim(),
+    password,
+  });
+
+  const { accessToken, refreshToken, staff } = result;
+  setAuthSession(accessToken, staff, refreshToken);
+  return { accessToken, staff };
+}
+
+/** Request OTP (anti-enumeration: always resolves even if account not found) */
 export async function requestStaffOtp(identifier) {
-  if (!identifier || !identifier.trim()) {
-    throw new Error("Phone number or email is required.");
-  }
-
-  const response = await fetch(`${API_BASE_URL}/api/v1/auth/otp/request`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ identifier: identifier.trim() }),
-  });
-
-  const json = await response.json();
-  if (!response.ok || !json.success) {
-    throw new Error(json?.error?.message || json?.message || "Failed to request OTP.");
-  }
-
-  return json;
+  if (!identifier?.trim()) throw new Error("Phone number or email is required.");
+  return api.post("/api/v1/auth/otp/request", { identifier: identifier.trim() });
 }
 
-/**
- * Verify OTP and establish an authenticated session.
- * @param {string} identifier - phone or email
- * @param {string} otp - 4-digit OTP code (e.g. '0000')
- */
+/** Verify OTP and establish session */
 export async function verifyStaffOtp(identifier, otp) {
-  if (!identifier || !identifier.trim()) {
-    throw new Error("Phone number or email is required.");
-  }
-  if (!otp || !/^\d{4}$/.test(otp.trim())) {
-    throw new Error("OTP must be exactly four digits.");
-  }
+  if (!identifier?.trim()) throw new Error("Phone number or email is required.");
+  if (!otp || !/^\d{4}$/.test(otp.trim())) throw new Error("OTP must be exactly four digits.");
 
-  const response = await fetch(`${API_BASE_URL}/api/v1/auth/otp/verify`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      identifier: identifier.trim(),
-      otp: otp.trim(),
-    }),
+  const result = await api.post("/api/v1/auth/otp/verify", {
+    identifier: identifier.trim(),
+    otp: otp.trim(),
   });
 
-  const json = await response.json();
-  if (!response.ok || !json.success) {
-    throw new Error(json?.error?.message || json?.message || "Invalid credentials or OTP.");
+  const { accessToken, refreshToken, staff } = result;
+  setAuthSession(accessToken, staff, refreshToken);
+  return { accessToken, staff };
+}
+
+/** Reset password using OTP — also establishes a new session */
+export async function resetPasswordWithOtp(identifier, otp, newPassword) {
+  if (!identifier?.trim()) throw new Error("Phone number is required.");
+  if (!otp || !/^\d{4}$/.test(otp.trim())) throw new Error("OTP must be exactly four digits.");
+  if (!newPassword || newPassword.length < 6) throw new Error("New password must be at least 6 characters.");
+
+  const result = await api.post("/api/v1/auth/password/reset", {
+    identifier: identifier.trim(),
+    otp: otp.trim(),
+    newPassword,
+  });
+
+  if (result?.accessToken) {
+    setAuthSession(result.accessToken, result.staff, result.refreshToken);
   }
-
-  const { token, staff } = json.data;
-  setAuthSession(token, staff);
-  return { token, staff };
+  return result;
 }
 
-/**
- * Fetch the current authenticated user payload from the backend.
- * Endpoint: GET /api/v1/auth/me
- */
+/** Change password for the currently authenticated user */
+export async function changeUserPassword(currentPassword, newPassword) {
+  if (!currentPassword) throw new Error("Current password is required.");
+  if (!newPassword || newPassword.length < 6) throw new Error("New password must be at least 6 characters.");
+  return api.post("/api/v1/auth/password/change", { currentPassword, newPassword });
+}
+
+/** Fetch fresh staff profile from server (refreshes permissions and stores) */
 export async function fetchCurrentUser() {
-  return apiClient("/api/v1/auth/me", { method: "GET" });
+  const staff = await api.get("/api/v1/auth/me");
+  if (staff) {
+    // Update in-memory staff object without changing tokens
+    setAuthSession(null, staff, null); // tokens remain as-is via merge
+  }
+  return staff;
 }
 
 /**
- * Log out the current kitchen staff member.
+ * Log out — calls server to revoke refresh token, clears local session.
+ * Safe to call even if already logged out.
  */
-export function logoutStaff() {
-  clearAuthSession();
+export async function logoutStaff() {
+  try {
+    await api.post("/api/v1/auth/logout", {});
+  } catch {
+    // Ignore errors — clear session regardless
+  } finally {
+    clearAuthSession();
+  }
 }
 
-/**
- * Get active session user from local memory or storage.
- */
-export function getActiveStaffProfile() {
-  return getCurrentStaff();
-}
+export function getActiveStaffProfile() { return getCurrentStaff(); }
+export { isAuthenticated, subscribeAuth };

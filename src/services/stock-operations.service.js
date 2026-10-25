@@ -28,7 +28,7 @@ function formatPayload(data, operation) {
  */
 export async function recordReceipt(data) {
   const body = formatPayload(data, "rcpt");
-  return apiClient("/kitchen/inventory/receipts", {
+  return apiClient("/api/v1/inventory/receipts", {
     method: "POST",
     body: JSON.stringify(body),
   });
@@ -39,7 +39,7 @@ export async function recordReceipt(data) {
  */
 export async function recordConsumption(data) {
   const body = formatPayload(data, "cons");
-  return apiClient("/kitchen/inventory/consumption", {
+  return apiClient("/api/v1/inventory/consumption", {
     method: "POST",
     body: JSON.stringify(body),
   });
@@ -50,7 +50,7 @@ export async function recordConsumption(data) {
  */
 export async function recordWastage(data) {
   const body = formatPayload(data, "wast");
-  return apiClient("/kitchen/inventory/wastage", {
+  return apiClient("/api/v1/inventory/wastage", {
     method: "POST",
     body: JSON.stringify(body),
   });
@@ -61,7 +61,7 @@ export async function recordWastage(data) {
  */
 export async function recordAdjustment(data) {
   const body = formatPayload(data, "adj");
-  return apiClient("/kitchen/inventory/adjustments", {
+  return apiClient("/api/v1/inventory/adjustments", {
     method: "POST",
     body: JSON.stringify(body),
   });

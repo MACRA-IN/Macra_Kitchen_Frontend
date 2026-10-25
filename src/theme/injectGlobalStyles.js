@@ -14,6 +14,17 @@ export function injectGlobalWebStyles() {
   const style = document.createElement("style");
   style.id = styleId;
   style.textContent = `
+    /* === FULL-PAGE VIEWPORT RESET === */
+    html, body, #root {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 100vh !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden;
+      background-color: #F8FAFC;
+    }
+
     /* === ROOT LANDING & SMOOTH ENTRANCES === */
     @keyframes macraAppLanding {
       0% {

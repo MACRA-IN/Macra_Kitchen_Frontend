@@ -1,0 +1,31 @@
+name: CI — Macra Kitchen Frontend
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  validate:
+    name: Lint & Build Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Export Web static bundle (dry-run)
+        run: npx expo export -p web --output-dir dist
+        env:
+          EXPO_PUBLIC_API_URL: https://api.macra.in
+          EXPO_PUBLIC_USE_MOCKS: "false"

@@ -33,7 +33,7 @@ export async function getSop(id) {
  * @param {object} payload - { title, purpose, category, responsibleRole, instructions, createdByStaffId, checklistItems: [...] }
  */
 export async function createSop(payload) {
-  return apiClient("/kitchen/sops", {
+  return apiClient("/api/v1/sops", {
     method: "POST",
     body: JSON.stringify(payload),
   });
@@ -89,7 +89,7 @@ export async function getTask(id) {
  * @param {object} payload - { sopId, sopVersionId, storeId, assignedStaffId, scheduledAt }
  */
 export async function createTask(payload) {
-  return apiClient("/kitchen/sop-tasks", {
+  return apiClient("/api/v1/sop-tasks", {
     method: "POST",
     body: JSON.stringify(payload),
   });

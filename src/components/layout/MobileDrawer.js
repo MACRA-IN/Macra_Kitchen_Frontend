@@ -10,18 +10,22 @@ import Sidebar from "./Sidebar";
 
 export default function MobileDrawer({
   visible,
+  isOpen,
   onClose,
   activeModuleId,
   onSelectModule,
   openIssuesCount = 0,
+  onLogout,
+  currentStaff = null,
 }) {
-  if (!visible) return null;
+  const isDrawerVisible = visible !== undefined ? visible : isOpen;
+  if (!isDrawerVisible) return null;
 
   return (
     <Modal
       transparent
       animationType="fade"
-      visible={visible}
+      visible={Boolean(isDrawerVisible)}
       onRequestClose={onClose}
     >
       <View style={styles.overlay}>
@@ -37,6 +41,8 @@ export default function MobileDrawer({
             onSelectModule={onSelectModule}
             onCloseMobile={onClose}
             openIssuesCount={openIssuesCount}
+            onLogout={onLogout}
+            currentStaff={currentStaff}
             style={styles.sidebarInner}
           />
         </View>
@@ -58,12 +64,14 @@ const styles = StyleSheet.create({
     width: 260,
     height: "100%",
     backgroundColor: COLORS.sidebarBackground,
-    zIndex: 20,
-    elevation: 16,
-    borderRightWidth: 1,
-    borderRightColor: COLORS.border,
+    shadowColor: "#000",
+    shadowOffset: { width: 4, height: 0 },
+    shadowOpacity: 0.15,
+    shadowRadius: 10,
+    elevation: 8,
   },
   sidebarInner: {
     width: "100%",
+    borderRightWidth: 0,
   },
 });

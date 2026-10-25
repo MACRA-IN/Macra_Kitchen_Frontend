@@ -38,7 +38,7 @@ export async function createAssignment({ staffId, storeId }) {
     storeId: String(storeId),
   };
 
-  return apiClient("/kitchen/assignments", {
+  return apiClient("/api/v1/assignments", {
     method: "POST",
     body: JSON.stringify(payload),
   });

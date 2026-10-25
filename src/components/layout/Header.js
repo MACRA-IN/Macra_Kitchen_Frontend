@@ -10,6 +10,7 @@ import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
 import Icon from "../common/Icon";
 import Button from "../common/Button";
+
 export default function Header({
   activeTitle = "Dashboard",
   selectedStore = "ALL",
@@ -19,15 +20,32 @@ export default function Header({
   onOpenQuickAction,
   isMobile = false,
   stores = [],
+  currentStaff = null,
 }) {
-  const storeFilterOptions = [
-    { label: `All Kitchens (${stores.length})`, value: "ALL" },
-    ...stores.map((s) => ({
-      label: s.storeName.replace(/^Macra\s+/i, ""),
-      value: String(s.id),
-      code: s.storeCode,
-    })),
-  ];
+  const isSuperOrOrgAdmin =
+    !currentStaff ||
+    currentStaff.role === "SUPER_ADMIN" ||
+    currentStaff.role === "ORGANIZATION_ADMIN";
+
+  // Filter available stores based on user's authorized scope
+  const availableStores = isSuperOrOrgAdmin
+    ? stores
+    : currentStaff?.activeStores || [];
+
+  const storeFilterOptions = isSuperOrOrgAdmin
+    ? [
+        { label: `All Kitchens (${stores.length})`, value: "ALL" },
+        ...availableStores.map((s) => ({
+          label: s.storeName.replace(/^Macra\s+/i, ""),
+          value: String(s.id),
+          code: s.storeCode,
+        })),
+      ]
+    : availableStores.map((s) => ({
+        label: s.storeName.replace(/^Macra\s+/i, ""),
+        value: String(s.id),
+        code: s.storeCode,
+      }));
 
   return (
     <View style={styles.headerContainer}>
@@ -57,22 +75,29 @@ export default function Header({
 
         {/* Right Actions */}
         <View style={styles.rightArea}>
-          {/* Subtle Sync status chip */}
-          <View style={styles.syncChip}>
-            <View style={styles.syncDot} />
-            <Text style={styles.syncText}>Live Sync</Text>
+          {/* Active Kitchen / Live Sync status chip */}
+          <View style={styles.syncStatusChip}>
+            <View style={styles.syncPulseDot} />
+            <Text style={styles.syncStatusText}>
+              {!isSuperOrOrgAdmin && availableStores.length > 0
+                ? availableStores[0].storeName
+                : "Live Sync"}
+            </Text>
           </View>
 
           {/* Quick Action Button */}
-          <Button
-            title={isMobile ? "Action" : "+ Quick Action"}
-            variant="primary"
-            size="sm"
-            onPress={onOpenQuickAction}
-            style={styles.actionBtn}
-          />
+          {onOpenQuickAction ? (
+            <Button
+              title="Quick Action"
+              variant="primary"
+              size="sm"
+              iconLeft="plus"
+              onPress={onOpenQuickAction}
+              style={styles.quickActionBtn}
+            />
+          ) : null}
 
-          {/* Refresh Button */}
+          {/* Refresh Data Icon Button */}
           <Pressable
             onPress={onRefresh}
             style={({ hovered, pressed }) => [
@@ -88,38 +113,46 @@ export default function Header({
         </View>
       </View>
 
-      {/* Compact Kitchen Selector Filter Chips */}
+      {/* Kitchen Selector Filter Chips / Assigned Branch Indicator */}
       <View style={styles.filterRow}>
-        <Text style={styles.filterLabel}>Store Filter:</Text>
+        <Text style={styles.filterLabel}>
+          {isSuperOrOrgAdmin ? "Store Filter:" : "Assigned Kitchen:"}
+        </Text>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.filterScroll}
         >
-          {storeFilterOptions.map((opt) => {
-            const isSelected = selectedStore === opt.value;
-            return (
-              <Pressable
-                key={opt.value}
-                onPress={() => onSelectStore(opt.value)}
-                style={({ hovered }) => [
-                  styles.filterPill,
-                  hovered && !isSelected && styles.filterPillHovered,
-                  isSelected && styles.filterPillSelected,
-                ]}
-                accessibilityRole="button"
-              >
-                <Text
-                  style={[
-                    styles.filterPillText,
-                    isSelected && styles.filterPillTextSelected,
+          {storeFilterOptions.length > 0 ? (
+            storeFilterOptions.map((opt) => {
+              const isSelected = selectedStore === opt.value;
+              return (
+                <Pressable
+                  key={opt.value}
+                  onPress={() => onSelectStore && onSelectStore(opt.value)}
+                  style={({ hovered }) => [
+                    styles.filterPill,
+                    hovered && !isSelected && styles.filterPillHovered,
+                    isSelected && styles.filterPillSelected,
                   ]}
+                  accessibilityRole="button"
                 >
-                  {opt.label}
-                </Text>
-              </Pressable>
-            );
-          })}
+                  <Text
+                    style={[
+                      styles.filterPillText,
+                      isSelected && styles.filterPillTextSelected,
+                    ]}
+                  >
+                    {opt.label}
+                  </Text>
+                </Pressable>
+              );
+            })
+          ) : (
+            <View style={styles.filterPillSelected}>
+              <Text style={styles.filterPillTextSelected}>No assigned kitchen</Text>
+            </View>
+          )}
         </ScrollView>
       </View>
     </View>
@@ -182,8 +215,8 @@ const styles = StyleSheet.create({
   },
   screenHeading: {
     fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 16,
-    fontWeight: "600",
+    fontSize: 18,
+    fontWeight: "700",
     color: COLORS.textPrimary,
     letterSpacing: -0.2,
   },
@@ -192,31 +225,31 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 8,
   },
-  syncChip: {
+  syncStatusChip: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: COLORS.surfaceSubtle,
+    backgroundColor: COLORS.successLight,
     paddingHorizontal: 8,
     paddingVertical: 4,
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderRadius: 12,
+    marginRight: 4,
   },
-  syncDot: {
+  syncPulseDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
     backgroundColor: COLORS.success,
-    marginRight: 6,
+    marginRight: 5,
   },
-  syncText: {
+  syncStatusText: {
     fontFamily: TYPOGRAPHY.fontFamily,
     fontSize: 11,
-    fontWeight: "500",
-    color: COLORS.textSecondary,
+    fontWeight: "600",
+    color: COLORS.success,
   },
-  actionBtn: {
-    marginLeft: 2,
+  quickActionBtn: {
+    height: 32,
+    paddingHorizontal: 12,
   },
   iconBtn: {
     width: 32,
@@ -229,24 +262,25 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   iconBtnHovered: {
-    backgroundColor: COLORS.surfaceHover,
+    backgroundColor: COLORS.sidebarBackground,
+    borderColor: COLORS.borderHover,
   },
   iconBtnPressed: {
-    backgroundColor: COLORS.surfaceActive,
+    backgroundColor: COLORS.border,
   },
   filterRow: {
     flexDirection: "row",
     alignItems: "center",
-    marginTop: 8,
+    marginTop: 10,
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: COLORS.borderSubtle,
+    borderTopColor: COLORS.borderLight,
   },
   filterLabel: {
     fontFamily: TYPOGRAPHY.fontFamily,
     fontSize: 11,
     fontWeight: "600",
-    color: COLORS.textMuted,
+    color: COLORS.textSecondary,
     marginRight: 8,
   },
   filterScroll: {
@@ -255,15 +289,16 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   filterPill: {
-    paddingHorizontal: 9,
-    paddingVertical: 3,
-    borderRadius: 4,
-    backgroundColor: COLORS.surface,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 6,
+    backgroundColor: COLORS.sidebarBackground,
     borderWidth: 1,
     borderColor: COLORS.border,
   },
   filterPillHovered: {
-    backgroundColor: COLORS.surfaceHover,
+    backgroundColor: COLORS.surface,
+    borderColor: COLORS.borderHover,
   },
   filterPillSelected: {
     backgroundColor: COLORS.primaryLight,
@@ -271,7 +306,7 @@ const styles = StyleSheet.create({
   },
   filterPillText: {
     fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: "500",
     color: COLORS.textSecondary,
   },

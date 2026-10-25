@@ -39,7 +39,7 @@ export async function getRecipe(id) {
  * @param {object} payload - { productName, portionSize, preparationInstructions, preparationTimeMinutes, estimatedFoodCost, isActive, ingredients: [{ itemId, quantityRequired, unit }] }
  */
 export async function createRecipe(payload) {
-  return apiClient("/kitchen/recipes", {
+  return apiClient("/api/v1/recipes", {
     method: "POST",
     body: JSON.stringify(payload),
   });

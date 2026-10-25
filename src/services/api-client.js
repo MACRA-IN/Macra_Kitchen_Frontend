@@ -1,181 +1,194 @@
 /**
- * Core API Client
- * Enterprise HTTP client with token handling, error extraction, and retry logic.
+ * Macra Kitchen — unified API client
+ *
+ * Token storage strategy:
+ *   Native (Expo)  : accessToken in memory, refreshToken in expo-secure-store
+ *   Web            : accessToken in memory, refreshToken in httpOnly cookie (set by server)
+ *
+ * Features:
+ *   - Auto-retry on 401: tries silent token refresh once before clearing session
+ *   - Mock mode: set EXPO_PUBLIC_MOCK_API=true to return mock data without a server
+ *   - All services call this client — no direct fetch() elsewhere
+ *   - Emits auth events (subscribeAuth) for UI updates
  */
 
-import { API_BASE_URL, API_TIMEOUT_MS } from "../config/api";
+import { Platform } from "react-native";
+import { API_BASE_URL, API_TIMEOUT_MS, USE_MOCK } from "../config/api";
+import { mockDispatch } from "./mock/mock-dispatch";
 
-let authToken = null;
-let currentStaff = null;
-let isAuthenticating = null;
+// ── Token store ───────────────────────────────────────────────────────────────
+// Access token: always in-memory only (never persisted)
+let _accessToken = null;
+let _staff = null;
+const _authListeners = new Set();
 
-// Platform-safe storage for Web and Mobile
-function getStoredToken() {
-  if (typeof window !== "undefined" && window.localStorage) {
-    return window.localStorage.getItem("macra_kitchen_token");
+const REFRESH_KEY = "macra_refresh_token";
+
+async function getSecureStore() {
+  if (Platform.OS === "web") return null;
+  try {
+    // Dynamic import so web builds don't bundle native module
+    const { default: SecureStore } = await import("expo-secure-store");
+    return SecureStore;
+  } catch {
+    return null;
   }
-  return authToken;
 }
 
-export function setAuthSession(token, staff) {
-  authToken = token;
-  currentStaff = staff;
-  if (typeof window !== "undefined" && window.localStorage) {
-    if (token) {
-      window.localStorage.setItem("macra_kitchen_token", token);
-      if (staff) {
-        window.localStorage.setItem("macra_kitchen_staff", JSON.stringify(staff));
-      }
-    } else {
-      window.localStorage.removeItem("macra_kitchen_token");
-      window.localStorage.removeItem("macra_kitchen_staff");
-    }
-  }
+async function getStoredRefreshToken() {
+  const store = await getSecureStore();
+  if (store) return store.getItemAsync(REFRESH_KEY);
+  // Web: refresh token is in httpOnly cookie — no JS access needed
+  return null;
+}
+
+async function storeRefreshToken(token) {
+  const store = await getSecureStore();
+  if (store && token) await store.setItemAsync(REFRESH_KEY, token);
+  // Web: token is set by server as httpOnly cookie — nothing to store here
+}
+
+async function removeRefreshToken() {
+  const store = await getSecureStore();
+  if (store) await store.deleteItemAsync(REFRESH_KEY);
+}
+
+// ── Auth event bus ────────────────────────────────────────────────────────────
+export function subscribeAuth(listener) {
+  _authListeners.add(listener);
+  return () => _authListeners.delete(listener);
+}
+
+function notifyAuth(staff) {
+  _authListeners.forEach((fn) => {
+    try { fn(staff); } catch {}
+  });
+}
+
+export function setAuthSession(accessToken, staff, refreshToken) {
+  _accessToken = accessToken;
+  _staff = staff;
+  if (refreshToken) storeRefreshToken(refreshToken);
+  notifyAuth(staff);
 }
 
 export function clearAuthSession() {
-  setAuthSession(null, null);
+  _accessToken = null;
+  _staff = null;
+  removeRefreshToken();
+  notifyAuth(null);
 }
 
-/**
- * Ensure the client has a valid authentication session with the backend.
- * Uses the backend's OTP verification route for kitchen staff.
- */
-export async function ensureAuthenticated() {
-  const existing = getStoredToken();
-  if (existing) {
-    authToken = existing;
-    return existing;
-  }
+export function getCurrentStaff() { return _staff; }
+export function isAuthenticated() { return Boolean(_accessToken); }
 
-  // Prevent multiple concurrent login requests
-  if (isAuthenticating) {
-    return isAuthenticating;
-  }
+// ── Silent token refresh ──────────────────────────────────────────────────────
+let _refreshPromise = null;
 
-  isAuthenticating = (async () => {
+async function silentRefresh() {
+  if (_refreshPromise) return _refreshPromise;
+  _refreshPromise = (async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/v1/auth/otp/verify`, {
+      const rawRefreshToken = await getStoredRefreshToken();
+      const body = rawRefreshToken ? JSON.stringify({ refreshToken: rawRefreshToken }) : undefined;
+
+      const res = await fetch(`${API_BASE_URL}/api/v1/auth/token/refresh`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          identifier: "9999999999",
-          otp: "0000",
-        }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body,
+        credentials: "include", // sends httpOnly cookie on web
       });
 
-      const json = await response.json();
-      if (!response.ok || !json.success) {
-        throw new Error(
-          json?.error?.message || json?.message || "Failed to authenticate with kitchen API"
-        );
+      if (!res.ok) {
+        clearAuthSession();
+        return false;
       }
 
-      setAuthSession(json.data.token, json.data.staff);
-      return json.data.token;
-    } catch (err) {
-      console.warn("Kitchen authentication failed:", err.message);
-      throw err;
+      const payload = await res.json();
+      const { accessToken, refreshToken, staff } = payload?.data ?? {};
+      setAuthSession(accessToken, staff, refreshToken);
+      return true;
+    } catch {
+      clearAuthSession();
+      return false;
     } finally {
-      isAuthenticating = null;
+      _refreshPromise = null;
     }
   })();
-
-  return isAuthenticating;
+  return _refreshPromise;
 }
 
+// ── Core request ─────────────────────────────────────────────────────────────
 /**
- * Perform an authenticated API request
- * @param {string} path - Endpoint path (e.g. '/kitchen/stores')
- * @param {object} options - Fetch options (method, headers, body)
+ * @param {string} path  - e.g. '/api/v1/inventory'
+ * @param {RequestInit & { _retry?: boolean }} options
  */
 export async function apiClient(path, options = {}) {
-  const url = `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
-  
-  // Ensure token is available
-  let token = getStoredToken();
-  if (!token && !path.includes("/auth/")) {
-    try {
-      token = await ensureAuthenticated();
-    } catch (authErr) {
-      throw new Error(`Authentication required: ${authErr.message}`);
-    }
+  const isAuthPath = path.includes("/auth/login") || path.includes("/auth/otp") || path.includes("/auth/password/reset");
+
+  if (USE_MOCK) {
+    return mockDispatch(path, options);
   }
+
+  const url = `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
   const headers = {
     "Content-Type": "application/json",
     Accept: "application/json",
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    ...options.headers,
+    ...(options.headers ?? {}),
   };
 
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+  // Always send the access token in Authorization header
+  if (_accessToken && !isAuthPath) {
+    headers["Authorization"] = `Bearer ${_accessToken}`;
+  }
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), API_TIMEOUT_MS ?? 15000);
+
+  let response;
   try {
-    const response = await fetch(url, {
+    response = await fetch(url, {
       ...options,
       headers,
+      credentials: "include", // sends httpOnly cookie for web refresh flow
       signal: controller.signal,
     });
-
-    clearTimeout(timeoutId);
-
-    // Handle 401 Unauthorized by attempting a re-authentication once
-    if (response.status === 401 && !options._retry && !path.includes("/auth/")) {
-      clearAuthSession();
-      const newToken = await ensureAuthenticated();
-      return apiClient(path, {
-        ...options,
-        _retry: true,
-        headers: {
-          ...headers,
-          Authorization: `Bearer ${newToken}`,
-        },
-      });
-    }
-
-    let payload = null;
-    const contentType = response.headers.get("content-type");
-    if (contentType && contentType.includes("application/json")) {
-      payload = await response.json();
-    } else {
-      payload = { message: await response.text() };
-    }
-
-    if (!response.ok) {
-      const errorMessage =
-        payload?.error?.message ||
-        payload?.message ||
-        `Request failed with status ${response.status}`;
-      const error = new Error(errorMessage);
-      error.status = response.status;
-      error.data = payload;
-      throw error;
-    }
-
-    // Backend returns { success: true, data: ..., message: ... }
-    return payload?.data !== undefined ? payload.data : payload;
   } catch (err) {
     clearTimeout(timeoutId);
-    if (err.name === "AbortError") {
-      throw new Error("Request timed out. Please check your network connection.");
-    }
+    if (err.name === "AbortError") throw new Error("Request timed out. Check your network connection.");
     throw err;
   }
+  clearTimeout(timeoutId);
+
+  // 401 on a protected route → try one silent refresh, then retry
+  if (response.status === 401 && !isAuthPath && !options._retry) {
+    const refreshed = await silentRefresh();
+    if (refreshed) {
+      return apiClient(path, { ...options, _retry: true });
+    }
+    throw Object.assign(new Error("Session expired. Please log in again."), { status: 401 });
+  }
+
+  // Parse body
+  let payload;
+  const ct = response.headers.get("content-type") ?? "";
+  payload = ct.includes("application/json") ? await response.json() : { message: await response.text() };
+
+  if (!response.ok) {
+    const msg = payload?.error?.message ?? payload?.message ?? `Request failed (${response.status})`;
+    throw Object.assign(new Error(msg), { status: response.status, code: payload?.error?.code, data: payload });
+  }
+
+  // Unwrap { success, data, message } envelope
+  return payload?.data !== undefined ? payload.data : payload;
 }
 
-export function getCurrentStaff() {
-  if (currentStaff) return currentStaff;
-  if (typeof window !== "undefined" && window.localStorage) {
-    const stored = window.localStorage.getItem("macra_kitchen_staff");
-    if (stored) {
-      try {
-        currentStaff = JSON.parse(stored);
-      } catch {
-        currentStaff = null;
-      }
-    }
-  }
-  return currentStaff;
-}
+// ── Convenience methods ───────────────────────────────────────────────────────
+export const api = {
+  get: (path, opts) => apiClient(path, { method: "GET", ...opts }),
+  post: (path, body, opts) => apiClient(path, { method: "POST", body: JSON.stringify(body), ...opts }),
+  patch: (path, body, opts) => apiClient(path, { method: "PATCH", body: JSON.stringify(body), ...opts }),
+  put: (path, body, opts) => apiClient(path, { method: "PUT", body: JSON.stringify(body), ...opts }),
+  delete: (path, opts) => apiClient(path, { method: "DELETE", ...opts }),
+};

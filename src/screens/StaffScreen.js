@@ -200,9 +200,9 @@ export default function StaffScreen({
 
   // Summary Metrics calculations
   const totalStaffCount = staffList.length;
-  const managersCount = staffList.filter((s) => s.role === "MANAGER").length;
+  const managersCount = staffList.filter((s) => s.role === "KITCHEN_MANAGER" || s.role === "MANAGER").length;
   const chefsCount = staffList.filter((s) => s.role === "CHEF").length;
-  const kitchenStaffCount = staffList.filter((s) => s.role === "KITCHEN_STAFF").length;
+  const inventoryStaffCount = staffList.filter((s) => s.role === "INVENTORY_STAFF" || s.role === "KITCHEN_STAFF").length;
   const activeAssignmentsCount = assignments.filter((a) => a.isOngoing).length;
 
   // Open Create Staff Modal
@@ -365,13 +365,19 @@ export default function StaffScreen({
   // Format badge for role
   const renderRoleBadge = (role) => {
     switch (role) {
+      case "SUPER_ADMIN":
+        return <Badge variant="primary">Super Admin</Badge>;
+      case "ORGANIZATION_ADMIN":
+        return <Badge variant="secondary">Org Admin</Badge>;
+      case "KITCHEN_MANAGER":
       case "MANAGER":
-        return <Badge variant="primary">Manager</Badge>;
+        return <Badge variant="primary">Kitchen Manager</Badge>;
       case "CHEF":
         return <Badge variant="warning">Chef</Badge>;
+      case "INVENTORY_STAFF":
       case "KITCHEN_STAFF":
       default:
-        return <Badge variant="neutral">Kitchen Staff</Badge>;
+        return <Badge variant="neutral">Inventory Staff</Badge>;
     }
   };
 

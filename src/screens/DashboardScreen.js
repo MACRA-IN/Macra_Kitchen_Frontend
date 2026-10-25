@@ -22,7 +22,7 @@ import LoadingState from "../components/common/LoadingState";
 import {
   loadDashboardData,
   getQuickActions,
-} from "../services/dashboardService";
+} from "../services/dashboard.service";
 
 export default function DashboardScreen({
   selectedStore = "ALL",

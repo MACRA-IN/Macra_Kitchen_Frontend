@@ -5,7 +5,7 @@
 import { apiClient } from "./api-client";
 
 export async function fetchStaff() {
-  return apiClient("/kitchen/staff", { method: "GET" });
+  return apiClient("/api/v1/staff", { method: "GET" });
 }
 
 export async function fetchIssues(status) {
@@ -14,7 +14,7 @@ export async function fetchIssues(status) {
 }
 
 export async function createIssue(data) {
-  return apiClient("/kitchen/issues", {
+  return apiClient("/api/v1/issues", {
     method: "POST",
     body: JSON.stringify(data),
   });

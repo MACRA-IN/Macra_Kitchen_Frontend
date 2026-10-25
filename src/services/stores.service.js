@@ -9,7 +9,7 @@ import { apiClient } from "./api-client";
  * Fetch all dark stores / kitchens from the database
  */
 export async function fetchStores() {
-  return apiClient("/kitchen/stores", { method: "GET" });
+  return apiClient("/api/v1/stores", { method: "GET" });
 }
 
 /**
@@ -23,7 +23,7 @@ export async function createStore(storeData) {
     ...(storeData.latitude ? { latitude: Number(storeData.latitude) } : {}),
     ...(storeData.longitude ? { longitude: Number(storeData.longitude) } : {}),
   };
-  return apiClient("/kitchen/stores", {
+  return apiClient("/api/v1/stores", {
     method: "POST",
     body: JSON.stringify(payload),
   });

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -10,7 +10,9 @@ import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
 import Icon from "../common/Icon";
 import Badge from "../common/Badge";
-import { getNavigationModules } from "../../services/dashboardService";
+import SettingsModal from "../common/SettingsModal";
+import HelpModal from "../common/HelpModal";
+import { getNavigationModules } from "../../services/dashboard.service";
 import { getActiveStaffProfile } from "../../services/auth.service";
 
 export default function Sidebar({
@@ -19,7 +21,13 @@ export default function Sidebar({
   onCloseMobile,
   openIssuesCount = 0,
   style,
+  onLogout,
+  currentStaff = null,
 }) {
+  const staff = currentStaff || getActiveStaffProfile();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+
   // Navigation organized into the 6 enterprise categories
   const categories = [
     { title: "Overview", items: [] },
@@ -30,7 +38,7 @@ export default function Sidebar({
     { title: "Reports & Analytics", items: [] },
   ];
 
-  getNavigationModules().forEach((mod) => {
+  getNavigationModules(staff).forEach((mod) => {
     const group = categories.find((c) => c.title === mod.category);
     if (group) {
       group.items.push(mod);
@@ -117,18 +125,19 @@ export default function Sidebar({
         })}
       </ScrollView>
 
-      {/* User profile / session footer */}
+      {/* User profile / session footer with Settings, Help, and Logout */}
       {(() => {
-        const staff = getActiveStaffProfile();
         const displayName = staff?.name || "Kitchen Operations";
-        const displayRole =
-          staff?.role === "MANAGER"
-            ? "Kitchen Manager"
-            : staff?.role === "CHEF"
-            ? "Head Chef"
-            : staff?.role === "KITCHEN_STAFF"
-            ? "Kitchen Staff"
-            : "Authorized Staff";
+        const roleLabels = {
+          SUPER_ADMIN: "Super Admin",
+          ORGANIZATION_ADMIN: "Org Admin",
+          KITCHEN_MANAGER: "Kitchen Manager",
+          CHEF: "Head Chef",
+          INVENTORY_STAFF: "Inventory Staff",
+          MANAGER: "Kitchen Manager",
+          KITCHEN_STAFF: "Kitchen Staff",
+        };
+        const displayRole = roleLabels[staff?.role] || "Authorized Staff";
         const initials = displayName
           .split(" ")
           .map((n) => n[0])
@@ -137,12 +146,7 @@ export default function Sidebar({
           .toUpperCase() || "MK";
 
         return (
-          <Pressable
-            style={styles.footer}
-            onPress={() => onSelectModule && onSelectModule("staff")}
-            accessibilityRole="button"
-            accessibilityLabel="Staff profile and settings"
-          >
+          <View style={styles.footerRow}>
             <View style={styles.userAvatar}>
               <Text style={styles.avatarLetter}>{initials}</Text>
             </View>
@@ -150,9 +154,57 @@ export default function Sidebar({
               <Text style={styles.userName} numberOfLines={1}>{displayName}</Text>
               <Text style={styles.userRole} numberOfLines={1}>{displayRole}</Text>
             </View>
-          </Pressable>
+            <View style={styles.footerActions}>
+              <Pressable
+                style={styles.iconActionButton}
+                onPress={() => setSettingsOpen(true)}
+                accessibilityRole="button"
+                accessibilityLabel="Open settings modal"
+              >
+                <Icon name="settings" size={15} color={COLORS.textSecondary} />
+              </Pressable>
+
+              <Pressable
+                style={styles.iconActionButton}
+                onPress={() => setHelpOpen(true)}
+                accessibilityRole="button"
+                accessibilityLabel="Open help and support modal"
+              >
+                <Icon name="help-circle" size={15} color={COLORS.textSecondary} />
+              </Pressable>
+
+              {onLogout ? (
+                <Pressable
+                  style={[styles.iconActionButton, styles.logoutButton]}
+                  onPress={onLogout}
+                  accessibilityRole="button"
+                  accessibilityLabel="Log out of session"
+                >
+                  <Icon name="log-out" size={15} color={COLORS.danger} />
+                </Pressable>
+              ) : null}
+            </View>
+          </View>
         );
       })()}
+
+      {/* Settings Modal */}
+      <SettingsModal
+        visible={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        currentStaff={staff}
+        onLogout={onLogout}
+      />
+
+      {/* Help & Support Modal */}
+      <HelpModal
+        visible={helpOpen}
+        onClose={() => setHelpOpen(false)}
+        onSelectModule={(modId) => {
+          if (onSelectModule) onSelectModule(modId);
+          if (onCloseMobile) onCloseMobile();
+        }}
+      />
     </View>
   );
 }
@@ -276,34 +328,36 @@ const styles = StyleSheet.create({
     color: COLORS.primary,
     fontWeight: "600",
   },
-  footer: {
+  footerRow: {
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     borderTopWidth: 1,
     borderTopColor: COLORS.border,
     backgroundColor: COLORS.surface,
+    gap: 8,
   },
   userAvatar: {
-    width: 30,
-    height: 30,
-    borderRadius: 6,
+    width: 32,
+    height: 32,
+    borderRadius: 8,
     backgroundColor: COLORS.primaryLight,
     alignItems: "center",
     justifyContent: "center",
-    marginRight: 10,
     borderWidth: 1,
     borderColor: COLORS.primaryBorder,
+    flexShrink: 0,
   },
   avatarLetter: {
     fontFamily: TYPOGRAPHY.fontFamily,
     color: COLORS.primary,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: "700",
   },
   userInfo: {
     flex: 1,
+    minWidth: 0,
   },
   userName: {
     fontFamily: TYPOGRAPHY.fontFamily,
@@ -315,5 +369,25 @@ const styles = StyleSheet.create({
     fontFamily: TYPOGRAPHY.fontFamily,
     color: COLORS.textSecondary,
     fontSize: 11,
+  },
+  footerActions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    flexShrink: 0,
+  },
+  iconActionButton: {
+    width: 28,
+    height: 28,
+    borderRadius: 6,
+    backgroundColor: "#F1F5F9",
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+  },
+  logoutButton: {
+    backgroundColor: "#FEF2F2",
+    borderColor: "#FECACA",
   },
 });

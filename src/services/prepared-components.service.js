@@ -32,7 +32,7 @@ export async function getPreparedComponent(id) {
  * @param {object} payload - { componentName, stockUnit, isActive }
  */
 export async function createPreparedComponent(payload) {
-  return apiClient("/kitchen/prepared-components", {
+  return apiClient("/api/v1/prepared-components", {
     method: "POST",
     body: JSON.stringify(payload),
   });
@@ -71,7 +71,7 @@ export async function fetchPreparedBatches({
  * @param {object} payload - { componentId, storeId, quantityPrepared, useByAt, recipeId, consumeIngredients }
  */
 export async function createPreparedBatch(payload) {
-  return apiClient("/kitchen/prepared-batches", {
+  return apiClient("/api/v1/prepared-batches", {
     method: "POST",
     body: JSON.stringify(payload),
   });

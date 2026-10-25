@@ -49,7 +49,7 @@ export async function getPurchaseOrder(id) {
  * @param {object} payload - { supplierId, storeId, invoiceReference, items: [{ itemId, quantityOrdered, unitPrice }] }
  */
 export async function createPurchaseOrder(payload) {
-  return apiClient("/kitchen/purchasing", {
+  return apiClient("/api/v1/purchasing", {
     method: "POST",
     body: JSON.stringify(payload),
   });

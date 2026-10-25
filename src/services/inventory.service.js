@@ -9,7 +9,7 @@ import { apiClient } from "./api-client";
  * Fetch all inventory items (catalog) from the database
  */
 export async function fetchItems() {
-  return apiClient("/kitchen/inventory", { method: "GET" });
+  return apiClient("/api/v1/inventory", { method: "GET" });
 }
 
 export const fetchInventoryItems = fetchItems;
@@ -34,7 +34,7 @@ export async function createItem(itemData) {
     stockUnit: itemData.stockUnit.trim(),
     isPerishable: Boolean(itemData.isPerishable),
   };
-  return apiClient("/kitchen/inventory", {
+  return apiClient("/api/v1/inventory", {
     method: "POST",
     body: JSON.stringify(payload),
   });

@@ -33,7 +33,7 @@ export async function getIssue(id) {
  * @param {object} payload - { storeId, itemId, reportedByStaffId, issueType, description }
  */
 export async function reportIssue(payload) {
-  return apiClient("/kitchen/issues", {
+  return apiClient("/api/v1/issues", {
     method: "POST",
     body: JSON.stringify(payload),
   });

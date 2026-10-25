@@ -6,22 +6,31 @@ import Icon from "./Icon";
 import Badge from "./Badge";
 
 /**
- * Enterprise MetricCard Component
- * Refined white card with neutral icon container, clear tabular numbers,
- * consistent padding, and restrained semantic badges.
+ * Enterprise SummaryCard / MetricCard Component
+ * Displays key operational metrics with title, value, subtitle, icon, and semantic badge.
+ * Supports both property conventions (title/subtitle/status & label/detail/urgency).
  */
 export default function SummaryCard({
+  title,
   label,
   value,
+  subtitle,
   detail,
   badgeText,
-  urgency = "default", // default | warning | danger | success
+  badge,
+  status,
+  urgency = "default", // default | primary | warning | danger | success | neutral
   icon,
   onPress,
   style,
 }) {
+  const cardTitle = title || label || "";
+  const cardSubtitle = subtitle || detail || "";
+  const cardBadge = badgeText || badge || null;
+  const effectiveStatus = (status || urgency || "default").toLowerCase();
+
   const getSemanticConfig = () => {
-    switch (urgency) {
+    switch (effectiveStatus) {
       case "warning":
         return {
           iconColor: COLORS.warning,
@@ -44,10 +53,18 @@ export default function SummaryCard({
           badgeVariant: "success",
           valueColor: COLORS.textPrimary,
         };
-      default:
+      case "primary":
         return {
           iconColor: COLORS.primary,
           iconBg: COLORS.primaryLight,
+          badgeVariant: "primary",
+          valueColor: COLORS.textPrimary,
+        };
+      case "neutral":
+      default:
+        return {
+          iconColor: "#64748B",
+          iconBg: "#F1F5F9",
           badgeVariant: "neutral",
           valueColor: COLORS.textPrimary,
         };
@@ -69,7 +86,9 @@ export default function SummaryCard({
       accessibilityRole="summary"
     >
       <View style={styles.topRow}>
-        <Text style={styles.label}>{label}</Text>
+        <Text style={styles.label} numberOfLines={1}>
+          {cardTitle}
+        </Text>
         {icon ? (
           <View style={[styles.iconWrapper, { backgroundColor: config.iconBg }]}>
             <Icon name={icon} size={16} color={config.iconColor} strokeWidth={2} />
@@ -79,16 +98,20 @@ export default function SummaryCard({
 
       <View style={styles.valueRow}>
         <Text style={[styles.value, { color: config.valueColor }]}>
-          {value}
+          {value !== undefined && value !== null ? value : "—"}
         </Text>
-        {badgeText ? (
+        {cardBadge ? (
           <Badge variant={config.badgeVariant} size="sm">
-            {badgeText}
+            {cardBadge}
           </Badge>
         ) : null}
       </View>
 
-      {detail ? <Text style={styles.detail} numberOfLines={1}>{detail}</Text> : null}
+      {cardSubtitle ? (
+        <Text style={styles.detail} numberOfLines={1}>
+          {cardSubtitle}
+        </Text>
+      ) : null}
     </Pressable>
   );
 }
@@ -96,7 +119,7 @@ export default function SummaryCard({
 const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.surface,
-    borderRadius: 8,
+    borderRadius: 10,
     padding: 16,
     borderWidth: 1,
     borderColor: COLORS.border,
@@ -108,42 +131,53 @@ const styles = StyleSheet.create({
   cardHovered: {
     borderColor: "#93C5FD",
     backgroundColor: "#FFFFFF",
-    transform: [{ translateY: -3 }],
+    transform: [{ translateY: -2 }],
     ...SHADOWS.md,
   },
   cardPressed: {
     backgroundColor: COLORS.surfaceHover,
-    transform: [{ translateY: -1 }],
+    transform: [{ translateY: 0 }],
   },
   topRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     marginBottom: 8,
+    gap: 8,
   },
   label: {
-    ...TYPOGRAPHY.label,
-    color: COLORS.textSecondary,
-    fontWeight: "500",
+    fontFamily: TYPOGRAPHY.fontFamily,
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#64748B",
+    flex: 1,
+    letterSpacing: 0.1,
   },
   iconWrapper: {
-    width: 28,
-    height: 28,
-    borderRadius: 6,
+    width: 32,
+    height: 32,
+    borderRadius: 8,
     alignItems: "center",
     justifyContent: "center",
+    flexShrink: 0,
   },
   valueRow: {
     flexDirection: "row",
     alignItems: "baseline",
     justifyContent: "space-between",
-    marginVertical: 2,
+    marginVertical: 4,
   },
   value: {
-    ...TYPOGRAPHY.metricValue,
+    fontFamily: TYPOGRAPHY.fontFamily,
+    fontSize: 26,
+    fontWeight: "800",
+    color: "#0F172A",
+    letterSpacing: -0.5,
   },
   detail: {
-    ...TYPOGRAPHY.caption,
+    fontFamily: TYPOGRAPHY.fontFamily,
+    fontSize: 12,
+    color: "#94A3B8",
     marginTop: 4,
   },
 });

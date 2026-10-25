@@ -14,7 +14,7 @@ import { apiClient } from "./api-client";
  * Returns array of { id, supplierCode, supplierName, contactName, phone, email, address, isActive, createdAt, updatedAt }
  */
 export async function fetchSuppliers() {
-  const result = await apiClient("/kitchen/suppliers", { method: "GET" });
+  const result = await apiClient("/api/v1/suppliers", { method: "GET" });
   return Array.isArray(result) ? result : [];
 }
 
@@ -44,7 +44,7 @@ export async function createSupplier({ supplierName, contactName, phone, email, 
     ...(address && address.trim() ? { address: address.trim() } : {}),
   };
 
-  return apiClient("/kitchen/suppliers", {
+  return apiClient("/api/v1/suppliers", {
     method: "POST",
     body: JSON.stringify(payload),
   });

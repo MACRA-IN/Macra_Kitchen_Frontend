@@ -127,8 +127,66 @@ export const NAVIGATION_MODULES = [
   },
 ];
 
-export function getNavigationModules() {
-  return NAVIGATION_MODULES;
+export function getNavigationModules(staff = null) {
+  if (!staff) return NAVIGATION_MODULES;
+
+  const role = staff.role;
+  if (role === "SUPER_ADMIN" || role === "ORGANIZATION_ADMIN") {
+    return NAVIGATION_MODULES;
+  }
+
+  const effectivePerms = staff.effectivePermissions || [];
+
+  return NAVIGATION_MODULES.filter((module) => {
+    // 1. Check if explicitly in effectivePermissions
+    if (effectivePerms.some((p) => p.module === "*" || p.module === module.id)) {
+      return true;
+    }
+
+    // 2. Default role module sets
+    if (role === "CHEF") {
+      return [
+        "dashboard",
+        "recipes",
+        "prepared-components",
+        "inventory",
+        "stock-operations",
+        "kitchen-issues",
+        "sops-checklists",
+      ].includes(module.id);
+    }
+
+    if (role === "INVENTORY_STAFF" || role === "KITCHEN_STAFF") {
+      return [
+        "dashboard",
+        "inventory",
+        "stock-operations",
+        "stock-history",
+        "purchasing",
+        "kitchen-issues",
+        "sops-checklists",
+      ].includes(module.id);
+    }
+
+    if (role === "KITCHEN_MANAGER" || role === "MANAGER") {
+      return [
+        "dashboard",
+        "inventory",
+        "stock-operations",
+        "stock-history",
+        "staff",
+        "suppliers",
+        "purchasing",
+        "recipes",
+        "prepared-components",
+        "kitchen-issues",
+        "sops-checklists",
+        "reports-alerts",
+      ].includes(module.id);
+    }
+
+    return true;
+  });
 }
 
 export function getQuickActions() {
