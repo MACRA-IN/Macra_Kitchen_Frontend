@@ -49,16 +49,6 @@ export default function LoginScreen({ onLoginSuccess }) {
   const [forgotError, setForgotError] = useState(null);
   const [forgotSuccess, setForgotSuccess] = useState(null);
 
-  // Quick Demo Fill helper
-  const handleQuickFill = (demoPhone, demoMethod = "otp") => {
-    setPhone(demoPhone);
-    setAuthMethod(demoMethod);
-    setErrorMessage(null);
-    if (demoMethod === "otp") {
-      setOtp("0000");
-    }
-  };
-
   // Handle Password Login
   const handlePasswordLogin = async () => {
     setErrorMessage(null);
@@ -518,34 +508,6 @@ export default function LoginScreen({ onLoginSuccess }) {
                 </View>
               )}
             </TouchableOpacity>
-
-            {/* Quick Demo Pre-fill Chips */}
-            <View style={styles.demoFillSection}>
-              <Text style={styles.demoFillTitle}>Fast Demo Sign-In (Click to pre-fill):</Text>
-              <View style={styles.demoChipsRow}>
-                <TouchableOpacity
-                  style={styles.demoChip}
-                  onPress={() => handleQuickFill("9999999999", "otp")}
-                  activeOpacity={0.7}
-                >
-                  <Text style={styles.demoChipText}>👑 Super Admin</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={styles.demoChip}
-                  onPress={() => handleQuickFill("9999999994", "otp")}
-                  activeOpacity={0.7}
-                >
-                  <Text style={styles.demoChipText}>👨‍🍳 Manager</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={styles.demoChip}
-                  onPress={() => handleQuickFill("9876543210", "otp")}
-                  activeOpacity={0.7}
-                >
-                  <Text style={styles.demoChipText}>📦 Inventory</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
 
             {/* Security Guarantee Note */}
             <View style={styles.securityNote}>
@@ -1115,38 +1077,6 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: "700",
     letterSpacing: 0.2,
-  },
-  demoFillSection: {
-    marginTop: 22,
-    paddingTop: 18,
-    borderTopWidth: 1,
-    borderTopColor: "#F1F5F9",
-  },
-  demoFillTitle: {
-    fontSize: 11,
-    fontWeight: "600",
-    color: "#64748B",
-    marginBottom: 8,
-    textTransform: "uppercase",
-    letterSpacing: 0.4,
-  },
-  demoChipsRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 6,
-  },
-  demoChip: {
-    backgroundColor: "#F8FAFC",
-    borderWidth: 1,
-    borderColor: "#E2E8F0",
-    borderRadius: 6,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
-  demoChipText: {
-    fontSize: 11,
-    fontWeight: "600",
-    color: "#334155",
   },
   securityNote: {
     flexDirection: "row",
