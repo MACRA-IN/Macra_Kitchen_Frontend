@@ -19,7 +19,7 @@ const getApiBaseUrl = () => {
 
 export const API_BASE_URL = getApiBaseUrl();
 
-export const API_TIMEOUT_MS = 15000;
+export const API_TIMEOUT_MS = 30000;
 
 /** Set EXPO_PUBLIC_MOCK_API=true to serve mock data without a backend */
 export const USE_MOCK = process.env.EXPO_PUBLIC_MOCK_API === "true";
