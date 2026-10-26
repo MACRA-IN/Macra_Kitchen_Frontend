@@ -34,6 +34,11 @@ export default function LoginScreen({ onLoginSuccess }) {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
 
+  // Focus states for enhanced UI rings
+  const [phoneFocused, setPhoneFocused] = useState(false);
+  const [passwordFocused, setPasswordFocused] = useState(false);
+  const [otpFocused, setOtpFocused] = useState(false);
+
   // Forgot Password Modal State
   const [forgotModalVisible, setForgotModalVisible] = useState(false);
   const [forgotPhone, setForgotPhone] = useState("");
@@ -43,6 +48,16 @@ export default function LoginScreen({ onLoginSuccess }) {
   const [forgotLoading, setForgotLoading] = useState(false);
   const [forgotError, setForgotError] = useState(null);
   const [forgotSuccess, setForgotSuccess] = useState(null);
+
+  // Quick Demo Fill helper
+  const handleQuickFill = (demoPhone, demoMethod = "otp") => {
+    setPhone(demoPhone);
+    setAuthMethod(demoMethod);
+    setErrorMessage(null);
+    if (demoMethod === "otp") {
+      setOtp("0000");
+    }
+  };
 
   // Handle Password Login
   const handlePasswordLogin = async () => {
@@ -79,16 +94,16 @@ export default function LoginScreen({ onLoginSuccess }) {
     setErrorMessage(null);
     const cleanedPhone = phone.trim().replace(/[^0-9]/g, "");
     if (!cleanedPhone || cleanedPhone.length !== 10) {
-      setErrorMessage("Please enter a valid 10-digit mobile number.");
+      setErrorMessage("Please enter a valid 10-digit mobile number first.");
       return;
     }
 
     try {
       setLoading(true);
       await requestStaffOtp(cleanedPhone);
-      setErrorMessage("Verification OTP sent to your mobile. (Default: 0000)");
+      setErrorMessage("Verification code sent to your registered mobile (Test OTP: 0000).");
     } catch (err) {
-      setErrorMessage(err.message || "Failed to send OTP.");
+      setErrorMessage(err.message || "Failed to send verification code.");
     } finally {
       setLoading(false);
     }
@@ -103,7 +118,7 @@ export default function LoginScreen({ onLoginSuccess }) {
       return;
     }
     if (!otp.trim()) {
-      setErrorMessage("Please enter the 4-digit OTP.");
+      setErrorMessage("Please enter the 4-digit verification code.");
       return;
     }
 
@@ -114,7 +129,7 @@ export default function LoginScreen({ onLoginSuccess }) {
         onLoginSuccess(res.staff);
       }
     } catch (err) {
-      setErrorMessage(err.message || "Invalid OTP code.");
+      setErrorMessage(err.message || "Invalid verification code.");
     } finally {
       setLoading(false);
     }
@@ -132,7 +147,7 @@ export default function LoginScreen({ onLoginSuccess }) {
     try {
       setForgotLoading(true);
       await requestStaffOtp(cleanedForgotPhone);
-      setForgotSuccess("Verification code sent! (OTP: 0000)");
+      setForgotSuccess("Verification code sent! (Dev OTP: 0000)");
       setForgotStep(2);
     } catch (err) {
       setForgotError(err.message || "Failed to verify phone number.");
@@ -173,6 +188,7 @@ export default function LoginScreen({ onLoginSuccess }) {
       {isDesktop ? (
         <View style={styles.heroPanel}>
           <View style={styles.heroContent}>
+            {/* Brand Header */}
             <View style={styles.heroBrandRow}>
               <View style={styles.heroLogoBadge}>
                 <Text style={styles.heroLogoText}>MK</Text>
@@ -183,6 +199,7 @@ export default function LoginScreen({ onLoginSuccess }) {
               </View>
             </View>
 
+            {/* Pitch Text */}
             <View style={styles.heroPitch}>
               <Text style={styles.heroPitchHeading}>
                 Centralized Operations, Multi-Branch Agility
@@ -192,7 +209,7 @@ export default function LoginScreen({ onLoginSuccess }) {
               </Text>
             </View>
 
-            {/* Feature Highlight Pills */}
+            {/* Feature Highlight Cards */}
             <View style={styles.featureList}>
               <View style={styles.featureItem}>
                 <View style={styles.featureIconWrap}>
@@ -231,7 +248,7 @@ export default function LoginScreen({ onLoginSuccess }) {
               </View>
             </View>
 
-            {/* Footer Trust Badges */}
+            {/* Footer Trust Indicators */}
             <View style={styles.heroFooter}>
               <View style={styles.liveIndicator}>
                 <View style={styles.liveDot} />
@@ -248,21 +265,24 @@ export default function LoginScreen({ onLoginSuccess }) {
         <ScrollView
           contentContainerStyle={styles.formScrollContent}
           showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
         >
           <View style={styles.formCard}>
             {/* Header / Title */}
             <View style={styles.formHeader}>
-              {!isDesktop ? (
-                <View style={styles.mobileLogoRow}>
-                  <View style={styles.heroLogoBadge}>
-                    <Text style={styles.heroLogoText}>MK</Text>
-                  </View>
-                  <Text style={styles.mobileBrandTitle}>Macra Kitchen</Text>
+              <View style={styles.brandBadgeHeader}>
+                <View style={styles.heroLogoBadgeSmall}>
+                  <Text style={styles.heroLogoTextSmall}>MK</Text>
                 </View>
-              ) : null}
-              <Text style={styles.welcomeHeading}>Sign In to Workstation</Text>
+                <View>
+                  <Text style={styles.brandTitleText}>Macra Kitchen</Text>
+                  <Text style={styles.brandSubtitleText}>Kitchen Terminal Workstation</Text>
+                </View>
+              </View>
+
+              <Text style={styles.welcomeHeading}>Sign In to Operations</Text>
               <Text style={styles.welcomeSubtitle}>
-                Enter your registered mobile credentials to access your authorized kitchen operations.
+                Authenticate with your registered workstation mobile number to manage kitchen inventory, batches, and checklists.
               </Text>
             </View>
 
@@ -274,7 +294,14 @@ export default function LoginScreen({ onLoginSuccess }) {
                   setAuthMethod("password");
                   setErrorMessage(null);
                 }}
+                activeOpacity={0.8}
               >
+                <Icon
+                  name="lock"
+                  size={14}
+                  color={authMethod === "password" ? COLORS.primary : "#64748B"}
+                  style={{ marginRight: 6 }}
+                />
                 <Text
                   style={[
                     styles.tabButtonText,
@@ -290,7 +317,14 @@ export default function LoginScreen({ onLoginSuccess }) {
                   setAuthMethod("otp");
                   setErrorMessage(null);
                 }}
+                activeOpacity={0.8}
               >
+                <Icon
+                  name="key"
+                  size={14}
+                  color={authMethod === "otp" ? COLORS.primary : "#64748B"}
+                  style={{ marginRight: 6 }}
+                />
                 <Text
                   style={[
                     styles.tabButtonText,
@@ -328,11 +362,24 @@ export default function LoginScreen({ onLoginSuccess }) {
               </View>
             ) : null}
 
-            {/* Form Fields */}
+            {/* Field 1: Registered Mobile Number */}
             <View style={styles.formGroup}>
-              <Text style={styles.fieldLabel}>Registered Mobile Number</Text>
-              <View style={styles.inputWrapper}>
-                <Icon name="phone" size={18} color="#64748B" style={styles.inputIcon} />
+              <View style={styles.labelRow}>
+                <Text style={styles.fieldLabel}>Registered Mobile Number</Text>
+                <Text style={styles.fieldHint}>10 Digits</Text>
+              </View>
+              <View
+                style={[
+                  styles.inputWrapper,
+                  phoneFocused && styles.inputWrapperFocused,
+                ]}
+              >
+                {/* Country Code Prefix Pill */}
+                <View style={styles.countryCodePill}>
+                  <Text style={styles.countryCodeText}>+91</Text>
+                </View>
+                <View style={styles.verticalDivider} />
+                <Icon name="phone" size={17} color={phoneFocused ? COLORS.primary : "#64748B"} style={styles.inputIcon} />
                 <TextInput
                   style={styles.textInput}
                   placeholder="Enter 10-digit mobile number"
@@ -342,27 +389,29 @@ export default function LoginScreen({ onLoginSuccess }) {
                     const digits = val.replace(/[^0-9]/g, "").slice(0, 10);
                     setPhone(digits);
                   }}
+                  onFocus={() => setPhoneFocused(true)}
+                  onBlur={() => setPhoneFocused(false)}
                   keyboardType="phone-pad"
                   maxLength={10}
                   autoCapitalize="none"
                 />
-                {phone.length > 0 ? (
-                  <Text
-                    style={[
-                      styles.charCountBadge,
-                      phone.length === 10 && styles.charCountBadgeActive,
-                    ]}
-                  >
+                {phone.length === 10 ? (
+                  <View style={styles.validCheckBadge}>
+                    <Icon name="check" size={13} color="#16A34A" />
+                  </View>
+                ) : phone.length > 0 ? (
+                  <Text style={styles.charCountBadge}>
                     {phone.length}/10
                   </Text>
                 ) : null}
               </View>
             </View>
 
+            {/* Field 2: Password vs OTP */}
             {authMethod === "password" ? (
               <View style={styles.formGroup}>
                 <View style={styles.passwordLabelRow}>
-                  <Text style={styles.fieldLabel}>Password</Text>
+                  <Text style={styles.fieldLabel}>Account Password</Text>
                   <TouchableOpacity
                     onPress={() => {
                       setForgotPhone(phone);
@@ -371,24 +420,33 @@ export default function LoginScreen({ onLoginSuccess }) {
                       setForgotSuccess(null);
                       setForgotModalVisible(true);
                     }}
+                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                   >
                     <Text style={styles.forgotLink}>Forgot Password?</Text>
                   </TouchableOpacity>
                 </View>
-                <View style={styles.inputWrapper}>
-                  <Icon name="lock" size={18} color="#64748B" style={styles.inputIcon} />
+                <View
+                  style={[
+                    styles.inputWrapper,
+                    passwordFocused && styles.inputWrapperFocused,
+                  ]}
+                >
+                  <Icon name="lock" size={17} color={passwordFocused ? COLORS.primary : "#64748B"} style={styles.inputIcon} />
                   <TextInput
                     style={[styles.textInput, { flex: 1 }]}
-                    placeholder="Enter your password"
+                    placeholder="Enter your account password"
                     placeholderTextColor="#94A3B8"
                     value={password}
                     onChangeText={setPassword}
+                    onFocus={() => setPasswordFocused(true)}
+                    onBlur={() => setPasswordFocused(false)}
                     secureTextEntry={!showPassword}
                     autoCapitalize="none"
                   />
                   <TouchableOpacity
                     onPress={() => setShowPassword(!showPassword)}
                     style={styles.eyeButton}
+                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                   >
                     <Icon
                       name={showPassword ? "eye-off" : "eye"}
@@ -400,16 +458,32 @@ export default function LoginScreen({ onLoginSuccess }) {
               </View>
             ) : (
               <View style={styles.formGroup}>
-                <Text style={styles.fieldLabel}>4-Digit OTP Code</Text>
+                <View style={styles.labelRow}>
+                  <Text style={styles.fieldLabel}>4-Digit Verification Code</Text>
+                  <View style={styles.devOtpTag}>
+                    <Text style={styles.devOtpTagText}>Dev OTP: 0000</Text>
+                  </View>
+                </View>
                 <View style={styles.otpRow}>
-                  <View style={[styles.inputWrapper, { flex: 1 }]}>
-                    <Icon name="key" size={18} color="#64748B" style={styles.inputIcon} />
+                  <View
+                    style={[
+                      styles.inputWrapper,
+                      { flex: 1 },
+                      otpFocused && styles.inputWrapperFocused,
+                    ]}
+                  >
+                    <Icon name="key" size={17} color={otpFocused ? COLORS.primary : "#64748B"} style={styles.inputIcon} />
                     <TextInput
-                      style={styles.textInput}
+                      style={[styles.textInput, styles.otpTextInput]}
                       placeholder="0000"
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor="#CBD5E1"
                       value={otp}
-                      onChangeText={setOtp}
+                      onChangeText={(val) => {
+                        const digits = val.replace(/[^0-9]/g, "").slice(0, 4);
+                        setOtp(digits);
+                      }}
+                      onFocus={() => setOtpFocused(true)}
+                      onBlur={() => setOtpFocused(false)}
                       keyboardType="number-pad"
                       maxLength={4}
                     />
@@ -418,6 +492,7 @@ export default function LoginScreen({ onLoginSuccess }) {
                     style={styles.otpRequestBtn}
                     onPress={handleRequestOtp}
                     disabled={loading}
+                    activeOpacity={0.8}
                   >
                     <Text style={styles.otpRequestBtnText}>Send Code</Text>
                   </TouchableOpacity>
@@ -430,19 +505,51 @@ export default function LoginScreen({ onLoginSuccess }) {
               style={[styles.submitButton, loading && styles.submitButtonDisabled]}
               onPress={authMethod === "password" ? handlePasswordLogin : handleVerifyOtp}
               disabled={loading}
+              activeOpacity={0.85}
             >
               {loading ? (
                 <ActivityIndicator color="#FFFFFF" size="small" />
               ) : (
-                <Text style={styles.submitButtonText}>
-                  {authMethod === "password" ? "Sign In to Operations" : "Verify & Sign In"}
-                </Text>
+                <View style={styles.submitBtnContent}>
+                  <Text style={styles.submitButtonText}>
+                    {authMethod === "password" ? "Sign In to Operations" : "Verify & Open Console"}
+                  </Text>
+                  <Icon name="arrow-right" size={16} color="#FFFFFF" style={{ marginLeft: 8 }} />
+                </View>
               )}
             </TouchableOpacity>
 
+            {/* Quick Demo Pre-fill Chips */}
+            <View style={styles.demoFillSection}>
+              <Text style={styles.demoFillTitle}>Fast Demo Sign-In (Click to pre-fill):</Text>
+              <View style={styles.demoChipsRow}>
+                <TouchableOpacity
+                  style={styles.demoChip}
+                  onPress={() => handleQuickFill("9999999999", "otp")}
+                  activeOpacity={0.7}
+                >
+                  <Text style={styles.demoChipText}>👑 Super Admin</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.demoChip}
+                  onPress={() => handleQuickFill("9999999994", "otp")}
+                  activeOpacity={0.7}
+                >
+                  <Text style={styles.demoChipText}>👨‍🍳 Manager</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.demoChip}
+                  onPress={() => handleQuickFill("9876543210", "otp")}
+                  activeOpacity={0.7}
+                >
+                  <Text style={styles.demoChipText}>📦 Inventory</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+
             {/* Security Guarantee Note */}
             <View style={styles.securityNote}>
-              <Icon name="shield" size={14} color="#64748B" />
+              <Icon name="shield" size={13} color="#64748B" />
               <Text style={styles.securityNoteText}>
                 Encrypted terminal connection • Authorized staff access only
               </Text>
@@ -462,7 +569,10 @@ export default function LoginScreen({ onLoginSuccess }) {
           <View style={styles.modalCard}>
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Reset Kitchen Password</Text>
-              <TouchableOpacity onPress={() => setForgotModalVisible(false)}>
+              <TouchableOpacity
+                onPress={() => setForgotModalVisible(false)}
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              >
                 <Icon name="x" size={20} color="#64748B" />
               </TouchableOpacity>
             </View>
@@ -484,12 +594,12 @@ export default function LoginScreen({ onLoginSuccess }) {
             {forgotStep === 1 ? (
               <View>
                 <Text style={styles.modalSubtitle}>
-                  Enter your registered mobile number to receive a verification code.
+                  Enter your registered mobile number to receive a one-time verification code.
                 </Text>
                 <View style={styles.formGroup}>
-                  <Text style={styles.fieldLabel}>Mobile Number</Text>
+                  <Text style={styles.fieldLabel}>Registered Mobile Number</Text>
                   <View style={styles.inputWrapper}>
-                    <Icon name="phone" size={18} color="#64748B" style={styles.inputIcon} />
+                    <Icon name="phone" size={17} color="#64748B" style={styles.inputIcon} />
                     <TextInput
                       style={styles.textInput}
                       value={forgotPhone}
@@ -502,19 +612,8 @@ export default function LoginScreen({ onLoginSuccess }) {
                       placeholderTextColor="#94A3B8"
                       maxLength={10}
                     />
-                    {forgotPhone.length > 0 ? (
-                      <Text
-                        style={[
-                          styles.charCountBadge,
-                          forgotPhone.length === 10 && styles.charCountBadgeActive,
-                        ]}
-                      >
-                        {forgotPhone.length}/10
-                      </Text>
-                    ) : null}
                   </View>
                 </View>
-
                 <TouchableOpacity
                   style={[styles.submitButton, forgotLoading && styles.submitButtonDisabled]}
                   onPress={handleForgotRequestOtp}
@@ -530,19 +629,19 @@ export default function LoginScreen({ onLoginSuccess }) {
             ) : (
               <View>
                 <Text style={styles.modalSubtitle}>
-                  Enter the 4-digit verification code and your new password.
+                  Enter the 4-digit verification code and your new account password.
                 </Text>
                 <View style={styles.formGroup}>
-                  <Text style={styles.fieldLabel}>4-Digit Code (Dev: 0000)</Text>
+                  <Text style={styles.fieldLabel}>4-Digit Code (Dev OTP: 0000)</Text>
                   <View style={styles.inputWrapper}>
-                    <Icon name="key" size={18} color="#64748B" style={styles.inputIcon} />
+                    <Icon name="key" size={17} color="#64748B" style={styles.inputIcon} />
                     <TextInput
-                      style={styles.textInput}
+                      style={[styles.textInput, styles.otpTextInput]}
                       value={forgotOtp}
                       onChangeText={setForgotOtp}
                       keyboardType="number-pad"
                       placeholder="0000"
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor="#CBD5E1"
                       maxLength={4}
                     />
                   </View>
@@ -551,13 +650,13 @@ export default function LoginScreen({ onLoginSuccess }) {
                 <View style={styles.formGroup}>
                   <Text style={styles.fieldLabel}>New Password (min 6 characters)</Text>
                   <View style={styles.inputWrapper}>
-                    <Icon name="lock" size={18} color="#64748B" style={styles.inputIcon} />
+                    <Icon name="lock" size={17} color="#64748B" style={styles.inputIcon} />
                     <TextInput
                       style={styles.textInput}
                       value={newPassword}
                       onChangeText={setNewPassword}
                       secureTextEntry
-                      placeholder="Enter new password"
+                      placeholder="Enter new secure password"
                       placeholderTextColor="#94A3B8"
                     />
                   </View>
@@ -734,64 +833,87 @@ const styles = StyleSheet.create({
   },
   formCard: {
     width: "100%",
-    maxWidth: 440,
+    maxWidth: 460,
     backgroundColor: "#FFFFFF",
-    borderRadius: 18,
+    borderRadius: 20,
     padding: 36,
     borderWidth: 1,
     borderColor: "#E2E8F0",
     shadowColor: "#0F172A",
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.06,
-    shadowRadius: 24,
+    shadowOffset: { width: 0, height: 16 },
+    shadowOpacity: 0.07,
+    shadowRadius: 32,
     elevation: 4,
   },
   formHeader: {
     marginBottom: 24,
   },
-  mobileLogoRow: {
+  brandBadgeHeader: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
     marginBottom: 16,
   },
-  mobileBrandTitle: {
-    fontSize: 18,
+  heroLogoBadgeSmall: {
+    width: 38,
+    height: 38,
+    borderRadius: 10,
+    backgroundColor: COLORS.primary,
+    justifyContent: "center",
+    alignItems: "center",
+    shadowColor: COLORS.primary,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
+  },
+  heroLogoTextSmall: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "800",
+  },
+  brandTitleText: {
+    fontSize: 17,
     fontWeight: "700",
     color: "#0F172A",
   },
+  brandSubtitleText: {
+    fontSize: 12,
+    color: "#64748B",
+  },
   welcomeHeading: {
     fontSize: 22,
-    fontWeight: "700",
+    fontWeight: "800",
     color: "#0F172A",
-    letterSpacing: -0.3,
+    letterSpacing: -0.4,
   },
   welcomeSubtitle: {
     fontSize: 13,
     color: "#64748B",
     marginTop: 6,
-    lineHeight: 18,
+    lineHeight: 19,
   },
   tabContainer: {
     flexDirection: "row",
     backgroundColor: "#F1F5F9",
-    borderRadius: 8,
+    borderRadius: 10,
     padding: 4,
-    marginBottom: 20,
+    marginBottom: 22,
   },
   tabButton: {
     flex: 1,
-    paddingVertical: 8,
+    flexDirection: "row",
+    paddingVertical: 9,
+    justifyContent: "center",
     alignItems: "center",
-    borderRadius: 6,
+    borderRadius: 8,
   },
   tabButtonActive: {
     backgroundColor: "#FFFFFF",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.06,
-    shadowRadius: 2,
-    elevation: 1,
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+    elevation: 2,
   },
   tabButtonText: {
     fontSize: 13,
@@ -805,10 +927,10 @@ const styles = StyleSheet.create({
   noticeBanner: {
     flexDirection: "row",
     alignItems: "center",
-    padding: 10,
-    borderRadius: 8,
-    marginBottom: 16,
-    gap: 8,
+    padding: 12,
+    borderRadius: 10,
+    marginBottom: 18,
+    gap: 10,
   },
   errorNotice: {
     backgroundColor: "#FEF2F2",
@@ -819,6 +941,7 @@ const styles = StyleSheet.create({
     color: COLORS.danger,
     fontSize: 13,
     flex: 1,
+    lineHeight: 18,
   },
   infoNotice: {
     backgroundColor: "#EFF6FF",
@@ -829,21 +952,45 @@ const styles = StyleSheet.create({
     color: COLORS.primary,
     fontSize: 13,
     flex: 1,
+    lineHeight: 18,
   },
   formGroup: {
-    marginBottom: 16,
+    marginBottom: 18,
+  },
+  labelRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 7,
   },
   fieldLabel: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#334155",
-    marginBottom: 6,
+    color: "#1E293B",
+  },
+  fieldHint: {
+    fontSize: 11,
+    color: "#94A3B8",
+    fontWeight: "500",
+  },
+  devOtpTag: {
+    backgroundColor: "#ECFDF5",
+    borderWidth: 1,
+    borderColor: "#A7F3D0",
+    borderRadius: 6,
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+  },
+  devOtpTagText: {
+    fontSize: 10,
+    fontWeight: "700",
+    color: "#059669",
   },
   passwordLabelRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 6,
+    marginBottom: 7,
   },
   forgotLink: {
     fontSize: 12,
@@ -853,12 +1000,37 @@ const styles = StyleSheet.create({
   inputWrapper: {
     flexDirection: "row",
     alignItems: "center",
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: "#CBD5E1",
-    borderRadius: 8,
+    borderRadius: 10,
     backgroundColor: "#FFFFFF",
     paddingHorizontal: 12,
-    height: 46,
+    height: 48,
+    transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+  },
+  inputWrapperFocused: {
+    borderColor: COLORS.primary,
+    backgroundColor: "#FFFFFF",
+    shadowColor: COLORS.primary,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.15,
+    shadowRadius: 6,
+  },
+  countryCodePill: {
+    paddingRight: 8,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  countryCodeText: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: "#475569",
+  },
+  verticalDivider: {
+    width: 1,
+    height: 20,
+    backgroundColor: "#E2E8F0",
+    marginRight: 10,
   },
   inputIcon: {
     marginRight: 10,
@@ -875,15 +1047,27 @@ const styles = StyleSheet.create({
     backgroundColor: "transparent",
     ...(Platform.OS === "web" ? { outlineStyle: "none" } : {}),
   },
+  otpTextInput: {
+    fontSize: 16,
+    letterSpacing: 4,
+    fontWeight: "700",
+    color: "#0F172A",
+  },
+  validCheckBadge: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: "#DCFCE7",
+    justifyContent: "center",
+    alignItems: "center",
+    marginLeft: 6,
+  },
   charCountBadge: {
     fontSize: 11,
     fontWeight: "600",
     color: "#94A3B8",
     marginLeft: 8,
     flexShrink: 0,
-  },
-  charCountBadgeActive: {
-    color: "#16A34A",
   },
   eyeButton: {
     padding: 6,
@@ -894,62 +1078,107 @@ const styles = StyleSheet.create({
   },
   otpRequestBtn: {
     backgroundColor: "#F1F5F9",
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: "#CBD5E1",
-    borderRadius: 8,
+    borderRadius: 10,
     justifyContent: "center",
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
   },
   otpRequestBtnText: {
     fontSize: 13,
-    fontWeight: "600",
+    fontWeight: "700",
     color: COLORS.primary,
   },
   submitButton: {
     backgroundColor: COLORS.primary,
-    height: 46,
-    borderRadius: 8,
+    height: 48,
+    borderRadius: 10,
     justifyContent: "center",
     alignItems: "center",
-    marginTop: 8,
+    marginTop: 6,
     shadowColor: COLORS.primary,
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
+    shadowOpacity: 0.25,
+    shadowRadius: 10,
     elevation: 3,
   },
   submitButtonDisabled: {
-    opacity: 0.7,
+    opacity: 0.65,
+  },
+  submitBtnContent: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
   },
   submitButtonText: {
     color: "#FFFFFF",
     fontSize: 15,
+    fontWeight: "700",
+    letterSpacing: 0.2,
+  },
+  demoFillSection: {
+    marginTop: 22,
+    paddingTop: 18,
+    borderTopWidth: 1,
+    borderTopColor: "#F1F5F9",
+  },
+  demoFillTitle: {
+    fontSize: 11,
     fontWeight: "600",
+    color: "#64748B",
+    marginBottom: 8,
+    textTransform: "uppercase",
+    letterSpacing: 0.4,
+  },
+  demoChipsRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 6,
+  },
+  demoChip: {
+    backgroundColor: "#F8FAFC",
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+    borderRadius: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  demoChipText: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: "#334155",
   },
   securityNote: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 20,
+    marginTop: 18,
     gap: 6,
   },
   securityNoteText: {
     fontSize: 11,
     color: "#94A3B8",
+    textAlign: "center",
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(15, 23, 42, 0.6)",
+    backgroundColor: "rgba(15, 23, 42, 0.65)",
     justifyContent: "center",
     alignItems: "center",
     padding: 16,
   },
   modalCard: {
     width: "100%",
-    maxWidth: 420,
+    maxWidth: 440,
     backgroundColor: "#FFFFFF",
-    borderRadius: 14,
-    padding: 24,
+    borderRadius: 16,
+    padding: 28,
+    borderWidth: 1,
+    borderColor: "#E2E8F0",
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.1,
+    shadowRadius: 24,
   },
   modalHeader: {
     flexDirection: "row",
@@ -958,14 +1187,15 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   modalTitle: {
-    fontSize: 17,
-    fontWeight: "700",
+    fontSize: 18,
+    fontWeight: "800",
     color: "#0F172A",
+    letterSpacing: -0.3,
   },
   modalSubtitle: {
     fontSize: 13,
     color: "#64748B",
-    marginBottom: 16,
-    lineHeight: 18,
+    marginBottom: 18,
+    lineHeight: 19,
   },
 });
