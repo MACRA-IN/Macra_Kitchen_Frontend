@@ -270,7 +270,7 @@ export default function LoginScreen({ onLoginSuccess }) {
                 </View>
               </View>
 
-              <Text style={styles.welcomeHeading}>Sign In to Operations</Text>
+              <Text style={styles.welcomeHeading}>Sign In</Text>
               <Text style={styles.welcomeSubtitle}>
                 Authenticate with your registered workstation mobile number to manage kitchen inventory, batches, and checklists.
               </Text>
@@ -501,9 +501,7 @@ export default function LoginScreen({ onLoginSuccess }) {
                 <ActivityIndicator color="#FFFFFF" size="small" />
               ) : (
                 <View style={styles.submitBtnContent}>
-                  <Text style={styles.submitButtonText}>
-                    {authMethod === "password" ? "Sign In to Operations" : "Verify & Open Console"}
-                  </Text>
+                  <Text style={styles.submitButtonText}>Sign In</Text>
                   <Icon name="arrow-right" size={16} color="#FFFFFF" style={{ marginLeft: 8 }} />
                 </View>
               )}
