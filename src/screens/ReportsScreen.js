@@ -1,11 +1,10 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
   Pressable,
-  TextInput,
   ActivityIndicator,
   useWindowDimensions,
   Platform,
@@ -30,13 +29,10 @@ import {
 import { fetchStores } from "../services/stores.service";
 
 const DATE_RANGES = [
-  { label: "Today", value: "today" },
-  { label: "Last 2 Days", value: "2d" },
   { label: "Last 7 Days", value: "7d" },
   { label: "Last 30 Days", value: "30d" },
   { label: "Quarter", value: "90d" },
   { label: "All Time", value: "ALL" },
-  { label: "Calendar", value: "custom", icon: "calendar" },
 ];
 
 const TABS = [
@@ -46,40 +42,13 @@ const TABS = [
   { id: "cross-kitchen", label: "Cross-Kitchen Benchmarks", icon: "grid" },
 ];
 
-const formatDateToYMD = (d) => {
-  const date = new Date(d);
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-};
-
-const formatDateLabel = (d) => {
-  if (!d) return "";
-  const date = typeof d === "string" && !d.includes("T") ? new Date(`${d}T00:00:00`) : new Date(d);
-  return date.toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-};
-
 export default function ReportsScreen({ selectedStore, onSelectStore, onNavigateModule }) {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 992;
 
   // Active view states
   const [activeTab, setActiveTab] = useState("overview");
-  const [selectedRange, setSelectedRange] = useState("today");
-  const todayStr = useMemo(() => formatDateToYMD(new Date()), []);
-  const yesterdayStr = useMemo(() => {
-    const y = new Date();
-    y.setDate(y.getDate() - 1);
-    return formatDateToYMD(y);
-  }, []);
-  const [customStartDate, setCustomStartDate] = useState(yesterdayStr);
-  const [customEndDate, setCustomEndDate] = useState(todayStr);
-  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [selectedRange, setSelectedRange] = useState("30d");
   const [stores, setStores] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -93,81 +62,17 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
   const [benchmarksData, setBenchmarksData] = useState(null);
   const [alertsData, setAlertsData] = useState(null);
 
-  // Compute ISO dates based on selected range or custom calendar dates
-  const getDateBounds = useCallback((range, customStart, customEnd) => {
+  // Compute ISO dates based on selected range
+  const getDateBounds = (range) => {
     if (range === "ALL") return { startDate: null, endDate: null };
-
-    if (range === "custom") {
-      if (!customStart && !customEnd) return { startDate: null, endDate: null };
-      const start = customStart ? new Date(`${customStart}T00:00:00.000`) : null;
-      const end = customEnd ? new Date(`${customEnd}T23:59:59.999`) : new Date();
-      return {
-        startDate: start ? start.toISOString() : null,
-        endDate: end ? end.toISOString() : null,
-      };
-    }
-
     const now = new Date();
-    const end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
-
-    if (range === "today") {
-      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
-      return { startDate: start.toISOString(), endDate: end.toISOString() };
-    }
-
-    if (range === "2d") {
-      // Last 2 days: Yesterday 00:00:00 through today 23:59:59
-      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 0, 0, 0, 0);
-      return { startDate: start.toISOString(), endDate: end.toISOString() };
-    }
-
-    if (range === "7d") {
-      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6, 0, 0, 0, 0);
-      return { startDate: start.toISOString(), endDate: end.toISOString() };
-    }
-
-    if (range === "30d") {
-      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 29, 0, 0, 0, 0);
-      return { startDate: start.toISOString(), endDate: end.toISOString() };
-    }
-
-    if (range === "90d") {
-      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 89, 0, 0, 0, 0);
-      return { startDate: start.toISOString(), endDate: end.toISOString() };
-    }
-
-    return { startDate: null, endDate: null };
-  }, []);
-
-  const activeDateLabel = useMemo(() => {
-    if (selectedRange === "today") {
-      return `Today (${formatDateLabel(new Date())})`;
-    }
-    if (selectedRange === "2d") {
-      return `Last 2 Days (${formatDateLabel(yesterdayStr)} – ${formatDateLabel(todayStr)})`;
-    }
-    if (selectedRange === "7d") {
-      return "Last 7 Days";
-    }
-    if (selectedRange === "30d") {
-      return "Last 30 Days";
-    }
-    if (selectedRange === "90d") {
-      return "Quarter (Last 90 Days)";
-    }
-    if (selectedRange === "ALL") {
-      return "All Historical Records";
-    }
-    if (selectedRange === "custom") {
-      if (customStartDate && customEndDate) {
-        return `${formatDateLabel(customStartDate)} – ${formatDateLabel(customEndDate)}`;
-      }
-      if (customStartDate) return `From ${formatDateLabel(customStartDate)}`;
-      if (customEndDate) return `Up to ${formatDateLabel(customEndDate)}`;
-      return "Custom Calendar Range";
-    }
-    return "";
-  }, [selectedRange, customStartDate, customEndDate, todayStr, yesterdayStr]);
+    const days = range === "7d" ? 7 : range === "30d" ? 30 : 90;
+    const start = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
+    return {
+      startDate: start.toISOString(),
+      endDate: now.toISOString(),
+    };
+  };
 
   // Load Dark Stores dropdown
   useEffect(() => {
@@ -188,7 +93,7 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
     setError(null);
 
     const storeIdParam = selectedStore?.id ? String(selectedStore.id) : "ALL";
-    const { startDate, endDate } = getDateBounds(selectedRange, customStartDate, customEndDate);
+    const { startDate, endDate } = getDateBounds(selectedRange);
     const queryParams = { storeId: storeIdParam, startDate, endDate };
 
     try {
@@ -212,7 +117,7 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
       setLoading(false);
       setRefreshing(false);
     }
-  }, [selectedStore, selectedRange, customStartDate, customEndDate, getDateBounds]);
+  }, [selectedStore, selectedRange]);
 
   useEffect(() => {
     loadReportsData();
@@ -324,45 +229,25 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
 
           {/* Date Range Selector */}
           <View style={styles.rangeButtonGroup}>
-            {DATE_RANGES.map((r) => {
-              const isActive = selectedRange === r.value;
-              return (
-                <Pressable
-                  key={r.value}
+            {DATE_RANGES.map((r) => (
+              <Pressable
+                key={r.value}
+                style={[
+                  styles.rangeButton,
+                  selectedRange === r.value && styles.rangeButtonActive,
+                ]}
+                onPress={() => setSelectedRange(r.value)}
+              >
+                <Text
                   style={[
-                    styles.rangeButton,
-                    isActive && styles.rangeButtonActive,
+                    styles.rangeButtonText,
+                    selectedRange === r.value && styles.rangeButtonTextActive,
                   ]}
-                  onPress={() => {
-                    if (r.value === "custom") {
-                      setShowDatePicker((prev) => !prev);
-                    } else {
-                      setShowDatePicker(false);
-                    }
-                    setSelectedRange(r.value);
-                  }}
                 >
-                  <View style={styles.rangeButtonContent}>
-                    {r.icon && (
-                      <Icon
-                        name={r.icon}
-                        size={12}
-                        color={isActive ? COLORS.primary : COLORS.textSecondary}
-                        style={{ marginRight: 4 }}
-                      />
-                    )}
-                    <Text
-                      style={[
-                        styles.rangeButtonText,
-                        isActive && styles.rangeButtonTextActive,
-                      ]}
-                    >
-                      {r.label}
-                    </Text>
-                  </View>
-                </Pressable>
-              );
-            })}
+                  {r.label}
+                </Text>
+              </Pressable>
+            ))}
           </View>
 
           {/* Action Buttons */}
@@ -383,202 +268,6 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
               loadReportsData(true);
             }}
           />
-        </View>
-      </View>
-
-      {/* Calendar Date Range Picker Bar (Collapsible / On Custom) */}
-      {(selectedRange === "custom" || showDatePicker) && (
-        <View style={styles.calendarPickerBar}>
-          <View style={styles.calendarPickerLeft}>
-            <View style={styles.calendarPickerHeading}>
-              <Icon name="calendar" size={15} color={COLORS.primary} />
-              <Text style={styles.calendarPickerTitle}>Calendar Date Filter:</Text>
-            </View>
-
-            <View style={styles.dateInputsRow}>
-              <View style={styles.dateInputGroup}>
-                <Text style={styles.dateInputLabel}>From:</Text>
-                {Platform.OS === "web" ? (
-                  <input
-                    type="date"
-                    value={customStartDate}
-                    max={customEndDate || todayStr}
-                    onChange={(e) => {
-                      setCustomStartDate(e.target.value);
-                      setSelectedRange("custom");
-                    }}
-                    style={{
-                      fontFamily: "inherit",
-                      fontSize: "13px",
-                      padding: "5px 10px",
-                      border: `1px solid ${COLORS.border}`,
-                      borderRadius: "6px",
-                      backgroundColor: COLORS.surface,
-                      color: COLORS.textPrimary,
-                      outline: "none",
-                      cursor: "pointer",
-                    }}
-                  />
-                ) : (
-                  <TextInput
-                    style={styles.dateTextInput}
-                    value={customStartDate}
-                    placeholder="YYYY-MM-DD"
-                    placeholderTextColor={COLORS.textTertiary}
-                    onChangeText={(val) => {
-                      setCustomStartDate(val);
-                      setSelectedRange("custom");
-                    }}
-                  />
-                )}
-              </View>
-
-              <View style={styles.dateInputGroup}>
-                <Text style={styles.dateInputLabel}>To:</Text>
-                {Platform.OS === "web" ? (
-                  <input
-                    type="date"
-                    value={customEndDate}
-                    min={customStartDate}
-                    max={todayStr}
-                    onChange={(e) => {
-                      setCustomEndDate(e.target.value);
-                      setSelectedRange("custom");
-                    }}
-                    style={{
-                      fontFamily: "inherit",
-                      fontSize: "13px",
-                      padding: "5px 10px",
-                      border: `1px solid ${COLORS.border}`,
-                      borderRadius: "6px",
-                      backgroundColor: COLORS.surface,
-                      color: COLORS.textPrimary,
-                      outline: "none",
-                      cursor: "pointer",
-                    }}
-                  />
-                ) : (
-                  <TextInput
-                    style={styles.dateTextInput}
-                    value={customEndDate}
-                    placeholder="YYYY-MM-DD"
-                    placeholderTextColor={COLORS.textTertiary}
-                    onChangeText={(val) => {
-                      setCustomEndDate(val);
-                      setSelectedRange("custom");
-                    }}
-                  />
-                )}
-              </View>
-
-              <View style={styles.quickDateChipsContainer}>
-                <Pressable
-                  style={[
-                    styles.quickDateChip,
-                    customStartDate === todayStr && customEndDate === todayStr && styles.quickDateChipActive,
-                  ]}
-                  onPress={() => {
-                    setCustomStartDate(todayStr);
-                    setCustomEndDate(todayStr);
-                    setSelectedRange("today");
-                    setShowDatePicker(false);
-                  }}
-                >
-                  <Text
-                    style={[
-                      styles.quickDateChipText,
-                      customStartDate === todayStr && customEndDate === todayStr && styles.quickDateChipTextActive,
-                    ]}
-                  >
-                    Today
-                  </Text>
-                </Pressable>
-
-                <Pressable
-                  style={[
-                    styles.quickDateChip,
-                    customStartDate === yesterdayStr && customEndDate === todayStr && styles.quickDateChipActive,
-                  ]}
-                  onPress={() => {
-                    setCustomStartDate(yesterdayStr);
-                    setCustomEndDate(todayStr);
-                    setSelectedRange("2d");
-                    setShowDatePicker(false);
-                  }}
-                >
-                  <Text
-                    style={[
-                      styles.quickDateChipText,
-                      customStartDate === yesterdayStr && customEndDate === todayStr && styles.quickDateChipTextActive,
-                    ]}
-                  >
-                    Last 2 Days
-                  </Text>
-                </Pressable>
-
-                <Pressable
-                  style={styles.quickDateChip}
-                  onPress={() => {
-                    const d7 = new Date();
-                    d7.setDate(d7.getDate() - 6);
-                    setCustomStartDate(formatDateToYMD(d7));
-                    setCustomEndDate(todayStr);
-                    setSelectedRange("7d");
-                    setShowDatePicker(false);
-                  }}
-                >
-                  <Text style={styles.quickDateChipText}>Last 7 Days</Text>
-                </Pressable>
-              </View>
-            </View>
-          </View>
-
-          <View style={styles.calendarPickerActions}>
-            <Button
-              title="Apply Range"
-              variant="primary"
-              size="sm"
-              iconLeft="check"
-              onPress={() => {
-                setSelectedRange("custom");
-                loadReportsData();
-              }}
-            />
-          </View>
-        </View>
-      )}
-
-      {/* Active Filter Period Sub-bar */}
-      <View style={styles.activePeriodBar}>
-        <View style={styles.activePeriodItem}>
-          <Icon name="calendar" size={13} color={COLORS.primary} />
-          <Text style={styles.activePeriodLabel}>Viewing Period:</Text>
-          <Text style={styles.activePeriodValue}>{activeDateLabel}</Text>
-        </View>
-
-        <View style={styles.activePeriodRight}>
-          <Pressable
-            style={styles.changeDatesBtn}
-            onPress={() => {
-              setShowDatePicker((prev) => !prev);
-              if (!showDatePicker && selectedRange !== "custom") {
-                setSelectedRange("custom");
-              }
-            }}
-          >
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-              <Icon
-                name="calendar"
-                size={12}
-                color={COLORS.primary}
-              />
-              <Text style={styles.changeDatesBtnText}>
-                {showDatePicker || selectedRange === "custom"
-                  ? "Close Calendar"
-                  : "Pick Custom Dates"}
-              </Text>
-            </View>
-          </Pressable>
         </View>
       </View>
 
@@ -1068,13 +757,13 @@ const styles = StyleSheet.create({
   },
   pageTitle: {
     fontSize: 20,
-    fontFamily: TYPOGRAPHY.fonts.bold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "700",
     color: COLORS.textPrimary,
   },
   pageSubtitle: {
     fontSize: 12,
-    fontFamily: TYPOGRAPHY.fonts.regular,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "400",
     color: COLORS.textSecondary,
     marginTop: 2,
@@ -1108,13 +797,13 @@ const styles = StyleSheet.create({
   },
   filterChipText: {
     fontSize: 12,
-    fontFamily: TYPOGRAPHY.fonts.medium,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "500",
     color: COLORS.textSecondary,
   },
   filterChipTextActive: {
     color: COLORS.primary,
-    fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "600",
   },
   rangeButtonGroup: {
@@ -1136,150 +825,14 @@ const styles = StyleSheet.create({
   },
   rangeButtonText: {
     fontSize: 12,
-    fontFamily: TYPOGRAPHY.fonts.medium,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "500",
     color: COLORS.textSecondary,
   },
   rangeButtonTextActive: {
     color: COLORS.primary,
-    fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "600",
-  },
-  rangeButtonContent: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  calendarPickerBar: {
-    backgroundColor: COLORS.surface,
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 12,
-  },
-  calendarPickerLeft: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: 14,
-  },
-  calendarPickerHeading: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-  },
-  calendarPickerTitle: {
-    fontSize: 13,
-    fontFamily: TYPOGRAPHY.fonts.semibold,
-    fontWeight: "600",
-    color: COLORS.textPrimary,
-  },
-  dateInputsRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    gap: 12,
-  },
-  dateInputGroup: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-  },
-  dateInputLabel: {
-    fontSize: 12,
-    fontFamily: TYPOGRAPHY.fonts.medium,
-    fontWeight: "500",
-    color: COLORS.textSecondary,
-  },
-  dateTextInput: {
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: 6,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    fontSize: 13,
-    color: COLORS.textPrimary,
-    backgroundColor: COLORS.background,
-    minWidth: 110,
-  },
-  quickDateChipsContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-  },
-  quickDateChip: {
-    backgroundColor: COLORS.background,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: 6,
-    paddingHorizontal: 9,
-    paddingVertical: 5,
-  },
-  quickDateChipActive: {
-    backgroundColor: COLORS.surface,
-    borderColor: COLORS.primary,
-  },
-  quickDateChipText: {
-    fontSize: 11,
-    fontFamily: TYPOGRAPHY.fonts.medium,
-    fontWeight: "500",
-    color: COLORS.textSecondary,
-  },
-  quickDateChipTextActive: {
-    color: COLORS.primary,
-    fontWeight: "600",
-  },
-  calendarPickerActions: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  activePeriodBar: {
-    backgroundColor: COLORS.surface,
-    paddingHorizontal: 20,
-    paddingVertical: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.borderLight,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  activePeriodItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-  },
-  activePeriodLabel: {
-    fontSize: 12,
-    fontFamily: TYPOGRAPHY.fonts.regular,
-    color: COLORS.textSecondary,
-  },
-  activePeriodValue: {
-    fontSize: 12,
-    fontFamily: TYPOGRAPHY.fonts.semibold,
-    fontWeight: "600",
-    color: COLORS.textPrimary,
-  },
-  activePeriodRight: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  changeDatesBtn: {
-    paddingVertical: 3,
-    paddingHorizontal: 8,
-    borderRadius: 4,
-    backgroundColor: COLORS.background,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  changeDatesBtnText: {
-    fontSize: 11,
-    fontFamily: TYPOGRAPHY.fonts.medium,
-    fontWeight: "500",
-    color: COLORS.primary,
   },
   exportNotice: {
     flexDirection: "row",
@@ -1293,7 +846,7 @@ const styles = StyleSheet.create({
   },
   exportNoticeText: {
     fontSize: 13,
-    fontFamily: TYPOGRAPHY.fonts.medium,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "500",
     color: COLORS.success,
   },
@@ -1330,13 +883,13 @@ const styles = StyleSheet.create({
   },
   tabButtonText: {
     fontSize: 14,
-    fontFamily: TYPOGRAPHY.fonts.medium,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "500",
     color: COLORS.textSecondary,
   },
   tabButtonTextActive: {
     color: COLORS.primary,
-    fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "600",
   },
   tabSection: {
@@ -1387,19 +940,19 @@ const styles = StyleSheet.create({
   },
   alertItemTitle: {
     fontSize: 13,
-    fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "600",
     color: COLORS.textPrimary,
   },
   alertItemMessage: {
     fontSize: 12,
-    fontFamily: TYPOGRAPHY.fonts.regular,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "400",
     color: COLORS.textSecondary,
   },
   alertItemTime: {
     fontSize: 11,
-    fontFamily: TYPOGRAPHY.fonts.regular,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "400",
     color: COLORS.textTertiary,
     marginTop: 2,
@@ -1417,13 +970,13 @@ const styles = StyleSheet.create({
   },
   categoryBarTitle: {
     fontSize: 13,
-    fontFamily: TYPOGRAPHY.fonts.medium,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "500",
     color: COLORS.textPrimary,
   },
   categoryBarCost: {
     fontSize: 12,
-    fontFamily: TYPOGRAPHY.fonts.regular,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "400",
     color: COLORS.textSecondary,
   },
@@ -1462,7 +1015,7 @@ const styles = StyleSheet.create({
   },
   tableCol: {
     fontSize: 13,
-    fontFamily: TYPOGRAPHY.fonts.regular,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "400",
     color: COLORS.textPrimary,
   },
@@ -1474,33 +1027,33 @@ const styles = StyleSheet.create({
   colStatus: { flex: 1, alignItems: "center" },
   itemNameText: {
     fontSize: 13,
-    fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "600",
     color: COLORS.textPrimary,
   },
   itemCodeText: {
     fontSize: 11,
-    fontFamily: TYPOGRAPHY.fonts.regular,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "400",
     color: COLORS.textTertiary,
   },
   boldNum: {
-    fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "600",
   },
   costNum: {
-    fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "600",
     color: COLORS.critical,
   },
   costRed: {
     color: COLORS.critical,
-    fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "600",
   },
   costGreen: {
     color: COLORS.success,
-    fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "600",
   },
   reasonRow: {
@@ -1518,13 +1071,13 @@ const styles = StyleSheet.create({
   },
   reasonText: {
     fontSize: 13,
-    fontFamily: TYPOGRAPHY.fonts.medium,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "500",
     color: COLORS.textPrimary,
   },
   reasonCostText: {
     fontSize: 13,
-    fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "600",
     color: COLORS.textPrimary,
   },
@@ -1538,20 +1091,20 @@ const styles = StyleSheet.create({
   },
   recentItemName: {
     fontSize: 13,
-    fontFamily: TYPOGRAPHY.fonts.medium,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "500",
     color: COLORS.textPrimary,
   },
   recentMeta: {
     fontSize: 11,
-    fontFamily: TYPOGRAPHY.fonts.regular,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "400",
     color: COLORS.textTertiary,
     marginTop: 2,
   },
   recentCost: {
     fontSize: 13,
-    fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "600",
     color: COLORS.critical,
   },
@@ -1574,13 +1127,13 @@ const styles = StyleSheet.create({
   },
   benchmarkTitle: {
     fontSize: 15,
-    fontFamily: TYPOGRAPHY.fonts.semibold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "600",
     color: COLORS.textPrimary,
   },
   benchmarkCode: {
     fontSize: 12,
-    fontFamily: TYPOGRAPHY.fonts.regular,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "400",
     color: COLORS.textSecondary,
     marginTop: 2,
@@ -1594,13 +1147,13 @@ const styles = StyleSheet.create({
   },
   meterLabel: {
     fontSize: 12,
-    fontFamily: TYPOGRAPHY.fonts.medium,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "500",
     color: COLORS.textSecondary,
   },
   meterScore: {
     fontSize: 13,
-    fontFamily: TYPOGRAPHY.fonts.bold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "700",
     color: COLORS.textPrimary,
   },
@@ -1626,14 +1179,13 @@ const styles = StyleSheet.create({
   },
   benchmarkMetricValue: {
     fontSize: 14,
-    fontFamily: TYPOGRAPHY.fonts.bold,
+    fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "700",
     color: COLORS.textPrimary,
   },
   benchmarkMetricLabel: {
     fontSize: 11,
     fontFamily: TYPOGRAPHY.fonts.regular,
-    fontWeight: "400",
     color: COLORS.textTertiary,
     marginTop: 2,
   },

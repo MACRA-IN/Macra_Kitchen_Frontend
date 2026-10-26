@@ -16,6 +16,13 @@ const FONT_FAMILY = Platform.select({
 export const TYPOGRAPHY = {
   fontFamily: FONT_FAMILY,
 
+  fonts: {
+    regular: FONT_FAMILY,
+    medium: FONT_FAMILY,
+    semibold: FONT_FAMILY,
+    bold: FONT_FAMILY,
+  },
+
   weights: {
     regular: "400",
     medium: "500",
