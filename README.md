@@ -26,22 +26,18 @@ The application is configured to connect to the Macra backend API at:
 http://127.0.0.1:3000
 ```
 
-To point to a different backend host or cloud instance, create a `.env` file or export `EXPO_PUBLIC_API_URL`:
+To point to a different backend host or cloud instance, create a `.env` file (or copy `.env.example`):
 ```bash
-EXPO_PUBLIC_API_URL=http://localhost:3000
+cp .env.example .env
 ```
-
-Ensure the Macra backend daemon is running:
-```bash
-# In your local macra_backend repository:
-npm install
-node src/server.js
-```
+Default connection is `http://localhost:3000`.
 
 ### 4. Run the Development Server
 
-For Web (recommended for desktop kitchen management):
+For Web (desktop kitchen management):
 ```bash
+npm run dev
+# or
 npm run web
 ```
 This opens the app in your default browser at `http://localhost:8081`.
