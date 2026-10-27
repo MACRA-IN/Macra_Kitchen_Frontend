@@ -71,12 +71,23 @@ export default function StockOperationsScreen({
   selectedStore = "ALL",
   onSelectStore,
   onNavigateModule,
+  initialOperation = "RECEIPT",
+  currentStaff,
 }) {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 992;
 
   // Active operation tab
-  const [activeType, setActiveType] = useState("RECEIPT");
+  const [activeType, setActiveType] = useState(initialOperation || "RECEIPT");
+
+  // Keep activeType in sync if initialOperation changes (e.g. from Quick Actions)
+  useEffect(() => {
+    if (initialOperation) {
+      setActiveType(initialOperation);
+      setFormError("");
+      setSuccessResult(null);
+    }
+  }, [initialOperation]);
 
   // Reference data
   const [stores, setStores] = useState([]);
@@ -110,34 +121,49 @@ export default function StockOperationsScreen({
         fetchItems(),
         fetchStaff().catch(() => []),
       ]);
-      setStores(Array.isArray(st) ? st : []);
-      setItems(Array.isArray(it) ? it : []);
-      setStaffList(Array.isArray(stf) ? stf : []);
+      const validStores = Array.isArray(st) ? st : [];
+      const validItems = Array.isArray(it) ? it : [];
+      const validStaff = Array.isArray(stf) ? stf : [];
 
-      // Default selection if available
-      if (st && st.length > 0) {
-        if (selectedStore !== "ALL" && st.some((s) => String(s.id) === String(selectedStore))) {
+      setStores(validStores);
+      setItems(validItems);
+      setStaffList(validStaff);
+
+      // Default store selection
+      if (validStores.length > 0) {
+        if (selectedStore !== "ALL" && validStores.some((s) => String(s.id) === String(selectedStore))) {
           setFormStoreId(String(selectedStore));
         } else {
-          setFormStoreId(String(st[0].id));
+          setFormStoreId(String(validStores[0].id));
         }
       }
-      if (it && it.length > 0) {
-        setFormItemId(String(it[0].id));
+      if (validItems.length > 0) {
+        setFormItemId(String(validItems[0].id));
       }
-      if (stf && stf.length > 0) {
-        setFormStaffId(String(stf[0].id));
+      if (validStaff.length > 0) {
+        if (currentStaff?.id && validStaff.some((s) => String(s.id) === String(currentStaff.id))) {
+          setFormStaffId(String(currentStaff.id));
+        } else {
+          setFormStaffId(String(validStaff[0].id));
+        }
       }
     } catch (err) {
       setRefError(err.message || "Failed to load reference data from backend");
     } finally {
       setLoadingRefs(false);
     }
-  }, [selectedStore]);
+  }, [selectedStore, currentStaff]);
 
   useEffect(() => {
     loadReferenceData();
   }, [loadReferenceData]);
+
+  // Synchronize store selection when selectedStore changes in header filter
+  useEffect(() => {
+    if (selectedStore !== "ALL" && stores.some((s) => String(s.id) === String(selectedStore))) {
+      setFormStoreId(String(selectedStore));
+    }
+  }, [selectedStore, stores]);
 
   // Check store balance when store or item changes
   useEffect(() => {

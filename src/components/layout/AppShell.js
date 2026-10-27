@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import {
   View,
+  Text,
+  Pressable,
   StyleSheet,
   SafeAreaView,
   StatusBar,
@@ -10,9 +12,12 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { COLORS } from "../../theme/colors";
+import { TYPOGRAPHY } from "../../theme/typography";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import MobileDrawer from "./MobileDrawer";
+import Modal from "../common/Modal";
+import Icon from "../common/Icon";
 import LoginScreen from "../../screens/LoginScreen";
 import DashboardScreen from "../../screens/DashboardScreen";
 import StoresScreen from "../../screens/StoresScreen";
@@ -28,7 +33,10 @@ import KitchenIssuesScreen from "../../screens/KitchenIssuesScreen";
 import SOPsChecklistsScreen from "../../screens/SOPsChecklistsScreen";
 import ReportsScreen from "../../screens/ReportsScreen";
 import PlaceholderScreen from "../../screens/PlaceholderScreen";
-import { getNavigationModules } from "../../services/dashboard.service";
+import {
+  getNavigationModules,
+  getQuickActions,
+} from "../../services/dashboard.service";
 import { fetchStores } from "../../services/stores.service";
 import { fetchIssues } from "../../services/kitchen-issues.service";
 import {
@@ -53,6 +61,7 @@ export default function AppShell() {
   const [selectedStore, setSelectedStore] = useState("ALL");
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [quickActionModalOpen, setQuickActionModalOpen] = useState(false);
+  const [stockOperationType, setStockOperationType] = useState("RECEIPT");
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [stores, setStores] = useState([]);
   const [openIssuesCount, setOpenIssuesCount] = useState(0);
@@ -191,6 +200,13 @@ export default function AppShell() {
     }
   };
 
+  const handleNavigateModule = useCallback((moduleId, operationType) => {
+    if (operationType) {
+      setStockOperationType(operationType);
+    }
+    setActiveModuleId(moduleId);
+  }, []);
+
   // 1. Initial Auth Loading State
   if (authChecking) {
     return (
@@ -220,7 +236,7 @@ export default function AppShell() {
         {isDesktop ? (
           <Sidebar
             activeModuleId={activeModule.id}
-            onSelectModule={setActiveModuleId}
+            onSelectModule={handleNavigateModule}
             openIssuesCount={openIssuesCount}
             onLogout={handleLogout}
             currentStaff={currentStaff}
@@ -234,7 +250,7 @@ export default function AppShell() {
             onClose={() => setMobileDrawerOpen(false)}
             activeModuleId={activeModule.id}
             onSelectModule={(id) => {
-              setActiveModuleId(id);
+              handleNavigateModule(id);
               setMobileDrawerOpen(false);
             }}
             openIssuesCount={openIssuesCount}
@@ -250,6 +266,7 @@ export default function AppShell() {
             selectedStore={selectedStore}
             onSelectStore={setSelectedStore}
             onOpenMobileMenu={() => setMobileDrawerOpen(true)}
+            onOpenQuickAction={() => setQuickActionModalOpen(true)}
             onRefresh={handleRefresh}
             isMobile={!isDesktop}
             stores={stores}
@@ -269,53 +286,191 @@ export default function AppShell() {
               <DashboardScreen
                 selectedStore={selectedStore}
                 onSelectStore={setSelectedStore}
-                onNavigateToModule={setActiveModuleId}
+                onNavigateModule={handleNavigateModule}
+                onNavigateToModule={handleNavigateModule}
                 currentStaff={currentStaff}
+                isRefreshing={isRefreshing}
               />
             )}
             {activeModule.id === "kitchens" && (
-              <StoresScreen selectedStore={selectedStore} currentStaff={currentStaff} />
+              <StoresScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={handleNavigateModule}
+                currentStaff={currentStaff}
+              />
             )}
             {activeModule.id === "inventory" && (
-              <InventoryScreen selectedStore={selectedStore} currentStaff={currentStaff} />
+              <InventoryScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={handleNavigateModule}
+                currentStaff={currentStaff}
+              />
             )}
             {activeModule.id === "stock-operations" && (
-              <StockOperationsScreen selectedStore={selectedStore} currentStaff={currentStaff} />
+              <StockOperationsScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={handleNavigateModule}
+                initialOperation={stockOperationType}
+                currentStaff={currentStaff}
+              />
             )}
             {activeModule.id === "stock-history" && (
-              <StockHistoryScreen selectedStore={selectedStore} currentStaff={currentStaff} />
+              <StockHistoryScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={handleNavigateModule}
+                currentStaff={currentStaff}
+              />
             )}
             {activeModule.id === "staff" && (
               <StaffScreen
                 selectedStore={selectedStore}
                 onSelectStore={setSelectedStore}
+                onNavigateModule={handleNavigateModule}
                 currentStaff={currentStaff}
               />
             )}
             {activeModule.id === "suppliers" && (
-              <SuppliersScreen selectedStore={selectedStore} currentStaff={currentStaff} />
+              <SuppliersScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={handleNavigateModule}
+                currentStaff={currentStaff}
+              />
             )}
             {activeModule.id === "purchasing" && (
-              <PurchasingScreen selectedStore={selectedStore} currentStaff={currentStaff} />
+              <PurchasingScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={handleNavigateModule}
+                currentStaff={currentStaff}
+              />
             )}
             {activeModule.id === "recipes" && (
-              <RecipesScreen selectedStore={selectedStore} currentStaff={currentStaff} />
+              <RecipesScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={handleNavigateModule}
+                currentStaff={currentStaff}
+              />
             )}
             {activeModule.id === "prepared-components" && (
-              <PreparedComponentsScreen selectedStore={selectedStore} currentStaff={currentStaff} />
+              <PreparedComponentsScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={handleNavigateModule}
+                currentStaff={currentStaff}
+              />
             )}
             {activeModule.id === "kitchen-issues" && (
-              <KitchenIssuesScreen selectedStore={selectedStore} currentStaff={currentStaff} />
+              <KitchenIssuesScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={handleNavigateModule}
+                currentStaff={currentStaff}
+              />
             )}
             {activeModule.id === "sops-checklists" && (
-              <SOPsChecklistsScreen selectedStore={selectedStore} currentStaff={currentStaff} />
+              <SOPsChecklistsScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={handleNavigateModule}
+                currentStaff={currentStaff}
+              />
             )}
             {activeModule.id === "reports-alerts" && (
-              <ReportsScreen selectedStore={selectedStore} currentStaff={currentStaff} />
+              <ReportsScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={handleNavigateModule}
+                currentStaff={currentStaff}
+              />
             )}
           </Animated.View>
         </View>
       </View>
+
+      {/* Quick Operational Actions Global Modal */}
+      <Modal
+        visible={quickActionModalOpen}
+        onClose={() => setQuickActionModalOpen(false)}
+        title="Quick Operational Actions"
+        subtitle="Direct pathways to ledger mutations and inventory workflows"
+        maxWidth={500}
+      >
+        <View style={styles.modalActionsList}>
+          {getQuickActions().map((action) => (
+            <Pressable
+              key={action.id}
+              style={({ hovered, pressed }) => [
+                styles.modalActionItem,
+                hovered && styles.modalActionItemHovered,
+                pressed && styles.modalActionItemPressed,
+              ]}
+              onPress={() => {
+                setQuickActionModalOpen(false);
+                handleNavigateModule(action.moduleId, action.operation);
+              }}
+              accessibilityRole="button"
+            >
+              <View
+                style={[
+                  styles.modalActionIconBox,
+                  { backgroundColor: action.bgColor },
+                ]}
+              >
+                <Icon
+                  name={action.icon}
+                  size={18}
+                  color={action.color}
+                  strokeWidth={2}
+                />
+              </View>
+              <View style={styles.modalActionTextGroup}>
+                <Text style={styles.modalActionTitle}>{action.label}</Text>
+                <Text style={styles.modalActionDesc}>{action.description}</Text>
+              </View>
+              <Icon name="chevronRight" size={14} color={COLORS.textMuted} />
+            </Pressable>
+          ))}
+          <Pressable
+            style={({ hovered, pressed }) => [
+              styles.modalActionItem,
+              hovered && styles.modalActionItemHovered,
+              pressed && styles.modalActionItemPressed,
+            ]}
+            onPress={() => {
+              setQuickActionModalOpen(false);
+              handleNavigateModule("kitchen-issues");
+            }}
+            accessibilityRole="button"
+          >
+            <View
+              style={[
+                styles.modalActionIconBox,
+                { backgroundColor: "#FEF2F2" },
+              ]}
+            >
+              <Icon
+                name="issues"
+                size={18}
+                color={COLORS.critical}
+                strokeWidth={2}
+              />
+            </View>
+            <View style={styles.modalActionTextGroup}>
+              <Text style={styles.modalActionTitle}>Report Kitchen Issue</Text>
+              <Text style={styles.modalActionDesc}>
+                Log equipment failure, shortage, or floor bottleneck
+              </Text>
+            </View>
+            <Icon name="chevronRight" size={14} color={COLORS.textMuted} />
+          </Pressable>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -347,4 +502,48 @@ const styles = StyleSheet.create({
     flex: 1,
     position: "relative",
   },
+  modalActionsList: {
+    gap: 8,
+    marginTop: 4,
+  },
+  modalActionItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+    padding: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    backgroundColor: COLORS.surface,
+    cursor: Platform.OS === "web" ? "pointer" : "default",
+  },
+  modalActionItemHovered: {
+    backgroundColor: COLORS.surfaceSubtle,
+    borderColor: COLORS.primaryLight,
+  },
+  modalActionItemPressed: {
+    backgroundColor: COLORS.surfaceSubtle,
+    transform: [{ scale: 0.99 }],
+  },
+  modalActionIconBox: {
+    width: 38,
+    height: 38,
+    borderRadius: 8,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalActionTextGroup: {
+    flex: 1,
+  },
+  modalActionTitle: {
+    ...TYPOGRAPHY.labelMedium,
+    color: COLORS.textPrimary,
+    fontWeight: "600",
+  },
+  modalActionDesc: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.textSecondary,
+    marginTop: 2,
+  },
 });
+

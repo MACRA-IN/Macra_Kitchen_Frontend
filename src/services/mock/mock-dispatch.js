@@ -56,6 +56,56 @@ export async function mockDispatch(path, options = {}) {
     return mockStore.purchasing;
   }
 
+  // Inventory movements / mutations
+  if (path.includes("/inventory/receipts") && method === "POST") {
+    const body = typeof options.body === "string" ? JSON.parse(options.body) : (options.body || {});
+    return {
+      movementCode: `SM-${Date.now().toString(36).toUpperCase()}`,
+      movementType: "RECEIPT",
+      quantityDelta: Number(body.quantity || 1),
+      previousQuantity: 10,
+      resultingQuantity: 10 + Number(body.quantity || 1),
+      reason: body.reason || "Supplier delivery received",
+      createdAt: new Date().toISOString(),
+    };
+  }
+  if (path.includes("/inventory/consumption") && method === "POST") {
+    const body = typeof options.body === "string" ? JSON.parse(options.body) : (options.body || {});
+    return {
+      movementCode: `SM-${Date.now().toString(36).toUpperCase()}`,
+      movementType: "CONSUMPTION",
+      quantityDelta: -Number(body.quantity || 1),
+      previousQuantity: 15,
+      resultingQuantity: Math.max(0, 15 - Number(body.quantity || 1)),
+      reason: body.reason || "Kitchen prep consumption",
+      createdAt: new Date().toISOString(),
+    };
+  }
+  if (path.includes("/inventory/wastage") && method === "POST") {
+    const body = typeof options.body === "string" ? JSON.parse(options.body) : (options.body || {});
+    return {
+      movementCode: `SM-${Date.now().toString(36).toUpperCase()}`,
+      movementType: "WASTAGE",
+      quantityDelta: -Number(body.quantity || 1),
+      previousQuantity: 10,
+      resultingQuantity: Math.max(0, 10 - Number(body.quantity || 1)),
+      reason: body.reason || "Spoilage / waste log",
+      createdAt: new Date().toISOString(),
+    };
+  }
+  if (path.includes("/inventory/adjustments") && method === "POST") {
+    const body = typeof options.body === "string" ? JSON.parse(options.body) : (options.body || {});
+    return {
+      movementCode: `SM-${Date.now().toString(36).toUpperCase()}`,
+      movementType: "ADJUSTMENT",
+      quantityDelta: -Number(body.quantity || 1),
+      previousQuantity: 12,
+      resultingQuantity: Math.max(0, 12 - Number(body.quantity || 1)),
+      reason: body.reason || "Physical count reconciliation",
+      createdAt: new Date().toISOString(),
+    };
+  }
+
   // Fallback: simulate a 404
   console.warn(`[MOCK] No mock handler for ${method} ${path} — returning empty object`);
   return {};

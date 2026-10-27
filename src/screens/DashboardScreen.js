@@ -28,10 +28,12 @@ export default function DashboardScreen({
   selectedStore = "ALL",
   onSelectStore,
   onNavigateModule,
+  onNavigateToModule,
   isRefreshing = false,
   quickActionModalVisible = false,
   onCloseQuickActionModal,
 }) {
+  const navigate = onNavigateModule || onNavigateToModule;
   const { width } = useWindowDimensions();
   const isDesktop = width >= 1024;
   const isTablet = width >= 680 && width < 1024;
@@ -152,7 +154,7 @@ export default function DashboardScreen({
           badgeText={metrics?.totalIngredients?.badge ?? "Catalog"}
           icon="archive"
           urgency="default"
-          onPress={() => onNavigateModule && onNavigateModule("inventory")}
+          onPress={() => navigate && navigate("inventory")}
         />
         <SummaryCard
           label="Low Stock Items"
@@ -161,7 +163,7 @@ export default function DashboardScreen({
           badgeText={metrics?.lowStockItems?.badge ?? "Normal"}
           icon="alert-triangle"
           urgency={metrics?.lowStockItems?.urgency ?? "default"}
-          onPress={() => onNavigateModule && onNavigateModule("inventory")}
+          onPress={() => navigate && navigate("inventory")}
         />
         <SummaryCard
           label="Expiring Soon"
@@ -170,7 +172,7 @@ export default function DashboardScreen({
           badgeText={metrics?.expiringSoon?.badge ?? "Clean"}
           icon="clock"
           urgency={metrics?.expiringSoon?.urgency ?? "default"}
-          onPress={() => onNavigateModule && onNavigateModule("stock-history")}
+          onPress={() => navigate && navigate("stock-history")}
         />
         <SummaryCard
           label="Open Issues"
@@ -179,7 +181,7 @@ export default function DashboardScreen({
           badgeText={metrics?.openIssues?.badge ?? "Clean"}
           icon="issues"
           urgency={metrics?.openIssues?.urgency ?? "default"}
-          onPress={() => onNavigateModule && onNavigateModule("kitchen-issues")}
+          onPress={() => navigate && navigate("kitchen-issues")}
         />
       </View>
 
@@ -195,7 +197,7 @@ export default function DashboardScreen({
             key={action.id}
             onPress={() => {
               if (onCloseQuickActionModal) onCloseQuickActionModal();
-              if (onNavigateModule) onNavigateModule(action.moduleId);
+              if (navigate) navigate(action.moduleId, action.operation);
             }}
             style={({ hovered, pressed }) => [
               styles.quickActionCard,
@@ -250,7 +252,7 @@ export default function DashboardScreen({
               title="Manage Stores"
               variant="ghost"
               size="sm"
-              onPress={() => onNavigateModule && onNavigateModule("kitchens")}
+              onPress={() => navigate && navigate("kitchens")}
             />
           )
         }
@@ -266,7 +268,7 @@ export default function DashboardScreen({
             title="+ Add Dark Store"
             variant="primary"
             size="sm"
-            onPress={() => onNavigateModule && onNavigateModule("kitchens")}
+            onPress={() => navigate && navigate("kitchens")}
             style={{ marginTop: 12 }}
           />
         </Card>
@@ -362,7 +364,7 @@ export default function DashboardScreen({
                     size="sm"
                     onPress={() => {
                       onSelectStore(String(kitchen.id));
-                      if (onNavigateModule) onNavigateModule("inventory");
+                      if (navigate) navigate("inventory");
                     }}
                   />
                 </View>
@@ -484,7 +486,7 @@ export default function DashboardScreen({
                 variant="ghost"
                 size="sm"
                 onPress={() =>
-                  onNavigateModule && onNavigateModule("stock-history")
+                  navigate && navigate("stock-history")
                 }
               />
             }
@@ -503,7 +505,7 @@ export default function DashboardScreen({
                   variant="secondary"
                   size="sm"
                   onPress={() =>
-                    onNavigateModule && onNavigateModule("stock-operations")
+                    navigate && navigate("stock-operations")
                   }
                   style={{ marginTop: 10 }}
                 />
