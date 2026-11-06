@@ -1,0 +1,362 @@
+[
+  {
+    "service": "assignments.service.js",
+    "method": "GET",
+    "url": "/kitchen/assignments${query}"
+  },
+  {
+    "service": "assignments.service.js",
+    "method": "POST",
+    "url": "/api/v1/assignments"
+  },
+  {
+    "service": "auth.service.js",
+    "method": "GET",
+    "url": "/api/v1/auth/me"
+  },
+  {
+    "service": "auth.service.js",
+    "method": "POST",
+    "url": "/api/v1/auth/login"
+  },
+  {
+    "service": "auth.service.js",
+    "method": "POST",
+    "url": "/api/v1/auth/logout"
+  },
+  {
+    "service": "auth.service.js",
+    "method": "POST",
+    "url": "/api/v1/auth/otp/request"
+  },
+  {
+    "service": "auth.service.js",
+    "method": "POST",
+    "url": "/api/v1/auth/otp/verify"
+  },
+  {
+    "service": "auth.service.js",
+    "method": "POST",
+    "url": "/api/v1/auth/password/change"
+  },
+  {
+    "service": "auth.service.js",
+    "method": "POST",
+    "url": "/api/v1/auth/password/reset"
+  },
+  {
+    "service": "catalog.service.js",
+    "method": "GET",
+    "url": "/api/v1/staff"
+  },
+  {
+    "service": "catalog.service.js",
+    "method": "GET",
+    "url": "/kitchen/issues${query}"
+  },
+  {
+    "service": "catalog.service.js",
+    "method": "POST",
+    "url": "/api/v1/issues"
+  },
+  {
+    "service": "inventory.service.js",
+    "method": "GET",
+    "url": "/api/v1/inventory"
+  },
+  {
+    "service": "inventory.service.js",
+    "method": "GET",
+    "url": "/kitchen/inventory/${id}"
+  },
+  {
+    "service": "inventory.service.js",
+    "method": "GET",
+    "url": "/kitchen/inventory/stores/${storeId}"
+  },
+  {
+    "service": "inventory.service.js",
+    "method": "POST",
+    "url": "/api/v1/inventory"
+  },
+  {
+    "service": "kitchen-issues.service.js",
+    "method": "GET",
+    "url": "/kitchen/issues/${id}"
+  },
+  {
+    "service": "kitchen-issues.service.js",
+    "method": "GET",
+    "url": "/kitchen/issues${qs}"
+  },
+  {
+    "service": "kitchen-issues.service.js",
+    "method": "PATCH",
+    "url": "/kitchen/issues/${id}"
+  },
+  {
+    "service": "kitchen-issues.service.js",
+    "method": "POST",
+    "url": "/api/v1/issues"
+  },
+  {
+    "service": "prepared-components.service.js",
+    "method": "GET",
+    "url": "/kitchen/prepared-batches${qs}"
+  },
+  {
+    "service": "prepared-components.service.js",
+    "method": "GET",
+    "url": "/kitchen/prepared-components/${id}"
+  },
+  {
+    "service": "prepared-components.service.js",
+    "method": "GET",
+    "url": "/kitchen/prepared-components${qs}"
+  },
+  {
+    "service": "prepared-components.service.js",
+    "method": "POST",
+    "url": "/api/v1/prepared-batches"
+  },
+  {
+    "service": "prepared-components.service.js",
+    "method": "POST",
+    "url": "/api/v1/prepared-components"
+  },
+  {
+    "service": "prepared-components.service.js",
+    "method": "POST",
+    "url": "/kitchen/prepared-batches/${batchId}/consume"
+  },
+  {
+    "service": "prepared-components.service.js",
+    "method": "POST",
+    "url": "/kitchen/prepared-batches/${batchId}/waste"
+  },
+  {
+    "service": "purchasing.service.js",
+    "method": "GET",
+    "url": "/kitchen/purchasing/${id}"
+  },
+  {
+    "service": "purchasing.service.js",
+    "method": "GET",
+    "url": "/kitchen/purchasing/${id}/receipts"
+  },
+  {
+    "service": "purchasing.service.js",
+    "method": "GET",
+    "url": "/kitchen/purchasing${qs}"
+  },
+  {
+    "service": "purchasing.service.js",
+    "method": "PATCH",
+    "url": "/kitchen/purchasing/${id}"
+  },
+  {
+    "service": "purchasing.service.js",
+    "method": "POST",
+    "url": "/api/v1/purchasing"
+  },
+  {
+    "service": "purchasing.service.js",
+    "method": "POST",
+    "url": "/kitchen/purchasing/${id}/cancel"
+  },
+  {
+    "service": "purchasing.service.js",
+    "method": "POST",
+    "url": "/kitchen/purchasing/${id}/place"
+  },
+  {
+    "service": "purchasing.service.js",
+    "method": "POST",
+    "url": "/kitchen/purchasing/${id}/receipts"
+  },
+  {
+    "service": "recipes.service.js",
+    "method": "GET",
+    "url": "/kitchen/recipes/${id}"
+  },
+  {
+    "service": "recipes.service.js",
+    "method": "GET",
+    "url": "/kitchen/recipes${qs}"
+  },
+  {
+    "service": "recipes.service.js",
+    "method": "PATCH",
+    "url": "/kitchen/recipes/${id}/status"
+  },
+  {
+    "service": "recipes.service.js",
+    "method": "POST",
+    "url": "/api/v1/recipes"
+  },
+  {
+    "service": "reports.service.js",
+    "method": "GET",
+    "url": "/kitchen/reports/alerts${qs}"
+  },
+  {
+    "service": "reports.service.js",
+    "method": "GET",
+    "url": "/kitchen/reports/cross-kitchen${qs}"
+  },
+  {
+    "service": "reports.service.js",
+    "method": "GET",
+    "url": "/kitchen/reports/movements${qs}"
+  },
+  {
+    "service": "reports.service.js",
+    "method": "GET",
+    "url": "/kitchen/reports/summary${qs}"
+  },
+  {
+    "service": "reports.service.js",
+    "method": "GET",
+    "url": "/kitchen/reports/variance${qs}"
+  },
+  {
+    "service": "reports.service.js",
+    "method": "GET",
+    "url": "/kitchen/reports/wastage${qs}"
+  },
+  {
+    "service": "sops.service.js",
+    "method": "GET",
+    "url": "/kitchen/sop-tasks/${id}"
+  },
+  {
+    "service": "sops.service.js",
+    "method": "GET",
+    "url": "/kitchen/sop-tasks${qs}"
+  },
+  {
+    "service": "sops.service.js",
+    "method": "GET",
+    "url": "/kitchen/sops/${id}"
+  },
+  {
+    "service": "sops.service.js",
+    "method": "GET",
+    "url": "/kitchen/sops${qs}"
+  },
+  {
+    "service": "sops.service.js",
+    "method": "PATCH",
+    "url": "/kitchen/sop-tasks/${id}/status"
+  },
+  {
+    "service": "sops.service.js",
+    "method": "PATCH",
+    "url": "/kitchen/sops/${id}/status"
+  },
+  {
+    "service": "sops.service.js",
+    "method": "POST",
+    "url": "/api/v1/sop-tasks"
+  },
+  {
+    "service": "sops.service.js",
+    "method": "POST",
+    "url": "/api/v1/sops"
+  },
+  {
+    "service": "sops.service.js",
+    "method": "POST",
+    "url": "/kitchen/sop-tasks/${taskId}/results"
+  },
+  {
+    "service": "sops.service.js",
+    "method": "POST",
+    "url": "/kitchen/sops/${id}/versions"
+  },
+  {
+    "service": "staff.service.js",
+    "method": "DELETE",
+    "url": "/kitchen/staff/${id}/permissions/${overrideId}"
+  },
+  {
+    "service": "staff.service.js",
+    "method": "GET",
+    "url": "/kitchen/staff/${id}/permissions"
+  },
+  {
+    "service": "staff.service.js",
+    "method": "GET",
+    "url": "/kitchen/staff${qs}"
+  },
+  {
+    "service": "staff.service.js",
+    "method": "PATCH",
+    "url": "/kitchen/staff/${id}"
+  },
+  {
+    "service": "staff.service.js",
+    "method": "POST",
+    "url": "/api/v1/staff"
+  },
+  {
+    "service": "staff.service.js",
+    "method": "POST",
+    "url": "/kitchen/staff/${id}/permissions"
+  },
+  {
+    "service": "stock-history.service.js",
+    "method": "GET",
+    "url": "/kitchen/inventory/movements?limit=${encodeURIComponent(limit)}"
+  },
+  {
+    "service": "stock-operations.service.js",
+    "method": "POST",
+    "url": "/api/v1/inventory/adjustments"
+  },
+  {
+    "service": "stock-operations.service.js",
+    "method": "POST",
+    "url": "/api/v1/inventory/consumption"
+  },
+  {
+    "service": "stock-operations.service.js",
+    "method": "POST",
+    "url": "/api/v1/inventory/receipts"
+  },
+  {
+    "service": "stock-operations.service.js",
+    "method": "POST",
+    "url": "/api/v1/inventory/wastage"
+  },
+  {
+    "service": "stores.service.js",
+    "method": "GET",
+    "url": "/api/v1/stores"
+  },
+  {
+    "service": "stores.service.js",
+    "method": "PATCH",
+    "url": "/kitchen/stores/${id}"
+  },
+  {
+    "service": "stores.service.js",
+    "method": "POST",
+    "url": "/api/v1/stores"
+  },
+  {
+    "service": "suppliers.service.js",
+    "method": "GET",
+    "url": "/api/v1/suppliers"
+  },
+  {
+    "service": "suppliers.service.js",
+    "method": "PATCH",
+    "url": "/kitchen/suppliers/${id}"
+  },
+  {
+    "service": "suppliers.service.js",
+    "method": "POST",
+    "url": "/api/v1/suppliers"
+  }
+]

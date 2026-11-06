@@ -2,11 +2,15 @@
   "name": "macra_frontend",
   "version": "1.0.0",
   "main": "index.js",
+  "engines": {
+    "node": "^20.19.4 || ^22.13.0 || ^24.3.0 || >= 25.0.0"
+  },
   "dependencies": {
     "@expo/metro-runtime": "~57.0.17",
     "expo": "~57.0.29",
     "expo-secure-store": "~57.0.4",
     "expo-status-bar": "~57.0.1",
+    "jest-expo": "~57.0.6",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.86.3",
@@ -17,7 +21,44 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write \"src/**/*.{js,jsx,json,md}\" \"docs/**/*.{json,md}\" \"*.{js,json,mjs}\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,json,md}\" \"docs/**/*.{json,md}\" \"*.{js,json,mjs}\"",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:update": "jest -u",
+    "check:endpoints": "node scripts/check-endpoints.js",
+    "check:styles": "node scripts/check-styles.js",
+    "build:web": "expo export -p web --output-dir dist",
+    "verify": "npm run lint && npm run format:check && npm run test && npm run check:endpoints && npm run check:styles",
+    "prepare": "husky"
   },
-  "private": true
+  "lint-staged": {
+    "*.{js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md}": [
+      "prettier --write"
+    ]
+  },
+  "private": true,
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@testing-library/react-native": "^14.1.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import-x": "^4.17.1",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
+    "prettier": "^3.9.10",
+    "react-test-renderer": "^19.2.3"
+  }
 }
