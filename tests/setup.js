@@ -28,3 +28,7 @@ Date.prototype.toLocaleDateString = function (locales, options) {
     ...options,
   });
 };
+
+// Snapshot Style Normalizer: flattens style arrays into unified objects
+const styleSerializer = require("./helpers/styleSerializer");
+expect.addSnapshotSerializer(styleSerializer);
