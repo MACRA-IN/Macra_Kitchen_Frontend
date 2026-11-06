@@ -547,7 +547,8 @@ export const MOCK_NAVIGATION_MODULES = [
     icon: "store",
     implemented: false,
     backendEntity: "DarkStore & StaffStoreAssignment",
-    description: "Manage dark store locations, kitchen capacity, geofencing, operating hours, and store configurations.",
+    description:
+      "Manage dark store locations, kitchen capacity, geofencing, operating hours, and store configurations.",
   },
   {
     id: "inventory",
@@ -556,7 +557,8 @@ export const MOCK_NAVIGATION_MODULES = [
     icon: "archive",
     implemented: false,
     backendEntity: "InventoryItem & StoreInventory",
-    description: "Track SKU catalog, unit costs, stock units, reorder points, per-store quantities, and safety buffers.",
+    description:
+      "Track SKU catalog, unit costs, stock units, reorder points, per-store quantities, and safety buffers.",
   },
   {
     id: "stock-operations",
@@ -565,7 +567,8 @@ export const MOCK_NAVIGATION_MODULES = [
     icon: "repeat",
     implemented: false,
     backendEntity: "StockMovement & InventoryBatch",
-    description: "Record incoming goods, kitchen consumption, wastage logs, manual adjustments, and inter-store transfers.",
+    description:
+      "Record incoming goods, kitchen consumption, wastage logs, manual adjustments, and inter-store transfers.",
   },
   {
     id: "stock-history",
@@ -574,7 +577,8 @@ export const MOCK_NAVIGATION_MODULES = [
     icon: "clock",
     implemented: false,
     backendEntity: "StockMovement Audit Trail",
-    description: "Immutable timeline and audit logs of all inventory movements, staff stamps, and batch tracking.",
+    description:
+      "Immutable timeline and audit logs of all inventory movements, staff stamps, and batch tracking.",
   },
   {
     id: "staff",
@@ -583,7 +587,8 @@ export const MOCK_NAVIGATION_MODULES = [
     icon: "users",
     implemented: false,
     backendEntity: "KitchenStaff & StaffStoreAssignment",
-    description: "Roster kitchen staff, assign chefs and kitchen staff to stores, manage roles, and monitor attendance.",
+    description:
+      "Roster kitchen staff, assign chefs and kitchen staff to stores, manage roles, and monitor attendance.",
   },
   {
     id: "suppliers",
@@ -592,7 +597,8 @@ export const MOCK_NAVIGATION_MODULES = [
     icon: "truck",
     implemented: false,
     backendEntity: "Supplier & SupplierStoreItem",
-    description: "Maintain verified vendor directory, procurement contracts, item pricing, lead times, and terms.",
+    description:
+      "Maintain verified vendor directory, procurement contracts, item pricing, lead times, and terms.",
   },
   {
     id: "purchasing",
@@ -601,7 +607,8 @@ export const MOCK_NAVIGATION_MODULES = [
     icon: "shopping-bag",
     implemented: false,
     backendEntity: "PurchaseOrder, PurchaseOrderItem & PurchaseOrderReceipt",
-    description: "Create draft purchase orders, approve requisitions, dispatch to suppliers, and verify physical delivery receipts.",
+    description:
+      "Create draft purchase orders, approve requisitions, dispatch to suppliers, and verify physical delivery receipts.",
   },
   {
     id: "recipes",
@@ -610,7 +617,8 @@ export const MOCK_NAVIGATION_MODULES = [
     icon: "book-open",
     implemented: false,
     backendEntity: "Recipe & RecipeIngredient",
-    description: "Manage standardized recipes, portion weights, ingredient quantities, preparation instructions, and food costing.",
+    description:
+      "Manage standardized recipes, portion weights, ingredient quantities, preparation instructions, and food costing.",
   },
   {
     id: "prepared-components",
@@ -619,7 +627,8 @@ export const MOCK_NAVIGATION_MODULES = [
     icon: "layers",
     implemented: false,
     backendEntity: "PreparedComponent, PreparedBatch & PreparedStockMovement",
-    description: "Control pre-prepped sub-recipes (sauces, marinated proteins, dressings), batch expiry tags, and prep yields.",
+    description:
+      "Control pre-prepped sub-recipes (sauces, marinated proteins, dressings), batch expiry tags, and prep yields.",
   },
   {
     id: "kitchen-issues",
@@ -628,7 +637,8 @@ export const MOCK_NAVIGATION_MODULES = [
     icon: "alert-triangle",
     implemented: false,
     backendEntity: "KitchenIssue (Shortage, Quality, Equipment)",
-    description: "Log operational bottlenecks, ingredient shortages, temperature deviations, and track supervisor resolutions.",
+    description:
+      "Log operational bottlenecks, ingredient shortages, temperature deviations, and track supervisor resolutions.",
   },
   {
     id: "sops-checklists",
@@ -637,7 +647,8 @@ export const MOCK_NAVIGATION_MODULES = [
     icon: "check-square",
     implemented: false,
     backendEntity: "KitchenSop, KitchenSopVersion, KitchenSopTask & Result",
-    description: "Opening & closing checklists, hygiene audits, temperature monitoring, and mandatory compliance tasks.",
+    description:
+      "Opening & closing checklists, hygiene audits, temperature monitoring, and mandatory compliance tasks.",
   },
   {
     id: "reports-alerts",
@@ -646,6 +657,7 @@ export const MOCK_NAVIGATION_MODULES = [
     icon: "file-text",
     implemented: false,
     backendEntity: "Analytics, Movement Aggregations & Threshold Alerts",
-    description: "Food cost variance, wastage reports, fast-moving items, compliance logs, and cross-kitchen comparisons.",
+    description:
+      "Food cost variance, wastage reports, fast-moving items, compliance logs, and cross-kitchen comparisons.",
   },
 ];

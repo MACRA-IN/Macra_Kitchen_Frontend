@@ -60,7 +60,8 @@ export const NAVIGATION_MODULES = [
     icon: "users",
     implemented: true,
     backendEntity: "KitchenStaff & StaffStoreAssignment",
-    description: "Roster kitchen staff, assign chefs and kitchen staff to stores, and manage roles.",
+    description:
+      "Roster kitchen staff, assign chefs and kitchen staff to stores, and manage roles.",
   },
   {
     id: "suppliers",

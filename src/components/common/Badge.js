@@ -7,13 +7,7 @@ import { TYPOGRAPHY } from "../../theme/typography";
  * Enterprise StatusBadge Component
  * Clean, restrained pill badges with clear semantic states.
  */
-export default function Badge({
-  children,
-  variant = "neutral",
-  size = "md",
-  style,
-  textStyle,
-}) {
+export default function Badge({ children, variant = "neutral", size = "md", style, textStyle }) {
   const getBadgeStyle = () => {
     switch (variant) {
       case "success":
@@ -71,21 +65,9 @@ export default function Badge({
   const isSmall = size === "sm";
 
   return (
-    <View
-      style={[
-        styles.badge,
-        getBadgeStyle(),
-        isSmall ? styles.badgeSm : styles.badgeMd,
-        style,
-      ]}
-    >
+    <View style={[styles.badge, getBadgeStyle(), isSmall ? styles.badgeSm : styles.badgeMd, style]}>
       <Text
-        style={[
-          styles.text,
-          getTextStyle(),
-          isSmall ? styles.textSm : styles.textMd,
-          textStyle,
-        ]}
+        style={[styles.text, getTextStyle(), isSmall ? styles.textSm : styles.textMd, textStyle]}
       >
         {children}
       </Text>

@@ -21,6 +21,7 @@ In strict alignment with the **Zero-Mock Policy**, all runtime procurement data 
 The purchasing module is mounted in `macra_backend/src/app.js` under both `/kitchen/purchasing` and `/kitchen/purchase-orders`.
 
 ### 1.1 `GET /kitchen/purchasing` (and `/kitchen/purchase-orders`)
+
 - **Authentication:** `authenticateKitchen` (Bearer JWT)
 - **Authorization:** `MANAGER`, `CHEF`, `KITCHEN_STAFF`
 - **Query Parameters (Zod Validated):**
@@ -44,11 +45,13 @@ The purchasing module is mounted in `macra_backend/src/app.js` under both `/kitc
   ```
 
 ### 1.2 `GET /kitchen/purchasing/:id`
+
 - **Authentication:** `authenticateKitchen`
 - **Authorization:** All kitchen roles
 - **Response (`200 OK`):** Full purchase order object including `supplier`, `store`, `createdBy` staff, `items` (with inventory item details, `quantityOrdered`, `quantityReceived`, `rejectedQuantity`, `unitPrice`, `lineTotal`, `outstandingQuantity`), `summary` (total calculated amount and quantities), and `receipts` history.
 
 ### 1.3 `POST /kitchen/purchasing`
+
 - **Authentication:** `authenticateKitchen`
 - **Authorization:** `MANAGER`, `CHEF`
 - **Request Body (Zod Validated):**
@@ -61,7 +64,7 @@ The purchasing module is mounted in `macra_backend/src/app.js` under both `/kitc
       {
         "itemId": 1,
         "quantityOrdered": 25.5,
-        "unitPrice": 140.00
+        "unitPrice": 140.0
       }
     ]
   }
@@ -76,12 +79,14 @@ The purchasing module is mounted in `macra_backend/src/app.js` under both `/kitc
 - **Response (`201 Created`):** Populated draft purchase order.
 
 ### 1.4 `PATCH /kitchen/purchasing/:id`
+
 - **Authentication:** `authenticateKitchen`
 - **Authorization:** `MANAGER`, `CHEF`
 - **Business Rules:** Allowed **only** when `status === "DRAFT"`. Rejects with `409 Conflict` if order is in any other status.
 - **Request Body:** Partial update for `supplierId`, `storeId`, `invoiceReference`, or `items`.
 
 ### 1.5 `POST /kitchen/purchasing/:id/place`
+
 - **Authentication:** `authenticateKitchen`
 - **Authorization:** `MANAGER`, `CHEF`
 - **Business Rules:**
@@ -91,6 +96,7 @@ The purchasing module is mounted in `macra_backend/src/app.js` under both `/kitc
 - **Response (`200 OK`):** Updated purchase order with status `ORDERED`.
 
 ### 1.6 `POST /kitchen/purchasing/:id/cancel`
+
 - **Authentication:** `authenticateKitchen`
 - **Authorization:** `MANAGER`, `CHEF`
 - **Business Rules:**
@@ -99,6 +105,7 @@ The purchasing module is mounted in `macra_backend/src/app.js` under both `/kitc
   - Transitions `status: "CANCELLED"`.
 
 ### 1.7 `POST /kitchen/purchasing/:id/receipts`
+
 - **Authentication:** `authenticateKitchen`
 - **Authorization:** `MANAGER`, `CHEF`, `KITCHEN_STAFF` (dock receiving)
 - **Request Body (Zod Validated):**
@@ -126,6 +133,7 @@ The purchasing module is mounted in `macra_backend/src/app.js` under both `/kitc
   8. **Order Status Recalculation:** If all items are fully received, transitions PO status to `RECEIVED`. If any item received, transitions to `PARTIALLY_RECEIVED`.
 
 ### 1.8 `GET /kitchen/purchasing/:id/receipts`
+
 - **Authentication:** `authenticateKitchen`
 - **Response (`200 OK`):** Historical array of receipt events, line quantities accepted/rejected, and timestamps.
 
@@ -136,6 +144,7 @@ The purchasing module is mounted in `macra_backend/src/app.js` under both `/kitc
 The frontend service and screen were enhanced to deliver an enterprise-grade procurement experience.
 
 ### 2.1 Service Layer (`macra_frontend/src/services/purchasing.service.js`)
+
 - `fetchPurchaseOrders({ storeId, status, supplierId })`
 - `getPurchaseOrder(id)`
 - `createPurchaseOrder(payload)`
@@ -147,6 +156,7 @@ The frontend service and screen were enhanced to deliver an enterprise-grade pro
 - `receivePurchasedStock(payload)` (Direct dock receiving)
 
 ### 2.2 Screen Implementation (`macra_frontend/src/screens/PurchasingScreen.js`)
+
 1. **Interactive Navigation & Real-time KPIs:**
    - Total Orders (live database count)
    - Active Vendors (live supplier count)
@@ -183,7 +193,9 @@ The frontend service and screen were enhanced to deliver an enterprise-grade pro
 ## 3. Automated Tests & Build Verification
 
 ### 3.1 Backend Test Suite (`npm test`)
+
 Executed using Node's native test runner (`node --test`):
+
 ```text
 ✔ public codes use the database id and fixed width (1.03ms)
 ✔ BigInt values are safe for JSON responses (0.91ms)
@@ -195,14 +207,17 @@ Executed using Node's native test runner (`node --test`):
 ```
 
 ### 3.2 Frontend Production Bundle (`npx expo export -p web`)
+
 ```text
 Starting Metro Bundler
 Web Bundled 2283ms index.js (240 modules)
 Exported: dist
 ```
+
 Export completed in 2283ms with **0 errors and 0 warnings**.
 
 ### 3.3 Visual Verification (Browser Subagent)
+
 - **Purchasing Orders Tab (Empty State):** Captured in `purchasing_orders_empty_1792414792455.png`.
 - **Formulate Purchase Order Modal:** Captured in `formulate_po_modal_1792414810148.png`.
 - **Direct Inward Dock Tab:** Captured in `direct_dock_tab_1792425073944.png`.
@@ -211,19 +226,19 @@ Export completed in 2283ms with **0 errors and 0 warnings**.
 
 ## 4. Files Created or Modified
 
-| Repository | File | Status | Description |
-|---|---|---|---|
-| `macra_backend` | `src/modules/purchasing/schemas.js` | Created | Zod schemas for PO creation, listing query, and dock receipts |
-| `macra_backend` | `src/modules/purchasing/service.js` | Created | Business logic, status transitions, atomic inventory transactions |
-| `macra_backend` | `src/modules/purchasing/routes.js` | Created | Express routes with role authorization and validation |
-| `macra_backend` | `src/controllers/kitchen/purchasing.controller.js` | Created | HTTP controller mapping service calls to JSON responses |
-| `macra_backend` | `src/app.js` | Modified | Mounted `/kitchen/purchasing` and `/kitchen/purchase-orders` |
-| `macra_backend` | `src/middlewares/validate.js` | Modified | Fixed Express 5 `req.query` getter assignment using `Object.defineProperty` |
-| `macra_backend` | `test/purchasing.test.js` | Created | Unit tests for purchasing validation schemas |
-| `macra_backend` | `test/integration.test.js` | Created | Integration tests verifying authentication and endpoint responses |
-| `macra_frontend` | `src/services/purchasing.service.js` | Modified | API client methods for real PO creation, transitions, and receipts |
-| `macra_frontend` | `src/screens/PurchasingScreen.js` | Modified | Complete UI for PO list, formulation modal, details, and dock receipts |
-| `macra_frontend` | `purchasing_backend_integration_report.md` | Created | Full audit and integration report |
+| Repository       | File                                               | Status   | Description                                                                 |
+| ---------------- | -------------------------------------------------- | -------- | --------------------------------------------------------------------------- |
+| `macra_backend`  | `src/modules/purchasing/schemas.js`                | Created  | Zod schemas for PO creation, listing query, and dock receipts               |
+| `macra_backend`  | `src/modules/purchasing/service.js`                | Created  | Business logic, status transitions, atomic inventory transactions           |
+| `macra_backend`  | `src/modules/purchasing/routes.js`                 | Created  | Express routes with role authorization and validation                       |
+| `macra_backend`  | `src/controllers/kitchen/purchasing.controller.js` | Created  | HTTP controller mapping service calls to JSON responses                     |
+| `macra_backend`  | `src/app.js`                                       | Modified | Mounted `/kitchen/purchasing` and `/kitchen/purchase-orders`                |
+| `macra_backend`  | `src/middlewares/validate.js`                      | Modified | Fixed Express 5 `req.query` getter assignment using `Object.defineProperty` |
+| `macra_backend`  | `test/purchasing.test.js`                          | Created  | Unit tests for purchasing validation schemas                                |
+| `macra_backend`  | `test/integration.test.js`                         | Created  | Integration tests verifying authentication and endpoint responses           |
+| `macra_frontend` | `src/services/purchasing.service.js`               | Modified | API client methods for real PO creation, transitions, and receipts          |
+| `macra_frontend` | `src/screens/PurchasingScreen.js`                  | Modified | Complete UI for PO list, formulation modal, details, and dock receipts      |
+| `macra_frontend` | `purchasing_backend_integration_report.md`         | Created  | Full audit and integration report                                           |
 
 ---
 

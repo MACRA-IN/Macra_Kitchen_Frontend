@@ -9,11 +9,13 @@ This document provides a comprehensive specification and technical guide for the
 The **Stores & Inventory** module is the core operational backbone of Macra Kitchen. It connects the React Native / Expo Web frontend to the Express backend and PostgreSQL (hosted on Neon) via Prisma ORM.
 
 ### Key Principles
+
 - **100% Real Database Backing:** No hardcoded business counts, mock API responses, fabricated metric percentages, or fallback demonstration fixtures. If the database is empty, genuine empty states are displayed.
 - **Enterprise Design System:** Built on a clean white-and-blue SaaS aesthetic with crisp typography, high contrast, responsive data tables, accessible modal dialogs, and semantic status badges.
 - **Strict Data Integrity:** Consequential inventory operations require validation, idempotency enforcement, and affirmative user confirmation. All state updates persist to PostgreSQL before the UI updates.
 
 ### Sub-Modules
+
 1. **Kitchens / Stores (`StoresScreen.js`):** Dark store registration, facility location metadata, operational status toggles, and multi-kitchen filtering.
 2. **Inventory Management (`InventoryScreen.js`):** Central catalog tracking (SKUs, units, categories, perishability) combined with real-time per-store stock balances and reorder threshold alerts.
 3. **Stock Operations (`StockOperationsScreen.js`):** Dedicated transaction console supporting four core ledger movements: Goods Receipts, Kitchen Consumption, Spoilage/Wastage, and Manual Audits.
@@ -134,22 +136,22 @@ model StockMovement {
 
 ### 4.2 Verified Backend API Contracts
 
-| Method | Endpoint | Description | Request Body / Query | Success Response |
-|---|---|---|---|---|
-| `GET` | `/health` | System health check | None | `{ success: true, data: { status: "ok" } }` |
-| `POST` | `/api/v1/auth/otp/verify` | Staff login & token generation | `{ identifier, otp }` | `{ success: true, data: { token, expiresIn, staff } }` |
-| `GET` | `/kitchen/stores` | List all dark stores | None | `{ success: true, data: DarkStore[] }` |
-| `POST` | `/kitchen/stores` | Create a new dark store | `{ storeName, address, latitude?, longitude? }` | `201 Created` with new store record |
-| `PATCH` | `/kitchen/stores/:id` | Update an existing store | Partial store fields | `{ success: true, data: DarkStore }` |
-| `GET` | `/kitchen/inventory` | List catalog items | None | `{ success: true, data: InventoryItem[] }` |
-| `POST` | `/kitchen/inventory` | Add item to catalog | `{ itemName, itemType, category?, stockUnit, isPerishable }` | `201 Created` with new item record |
-| `GET` | `/kitchen/inventory/:id` | Get item details + balances | `params.id` | `{ success: true, data: InventoryItem & inventories & batches }` |
-| `GET` | `/kitchen/inventory/stores/:storeId` | Get store stock balances | `params.storeId` | `{ success: true, data: StoreInventory[] }` |
-| `GET` | `/kitchen/inventory/movements` | List movement audit trail | `?limit=50` | `{ success: true, data: StockMovement[] }` |
-| `POST` | `/kitchen/inventory/receipts` | Record incoming stock | `{ storeId, itemId, quantity, reason, staffId?, idempotencyKey? }` | `201 Created` with movement record |
-| `POST` | `/kitchen/inventory/consumption` | Record kitchen recipe use | Same payload as receipts | `201 Created` with movement record |
-| `POST` | `/kitchen/inventory/wastage` | Record spoilage / waste | Same payload as receipts | `201 Created` with movement record |
-| `POST` | `/kitchen/inventory/adjustments` | Manual inventory audit | Same payload as receipts | `201 Created` with movement record |
+| Method  | Endpoint                             | Description                    | Request Body / Query                                               | Success Response                                                 |
+| ------- | ------------------------------------ | ------------------------------ | ------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| `GET`   | `/health`                            | System health check            | None                                                               | `{ success: true, data: { status: "ok" } }`                      |
+| `POST`  | `/api/v1/auth/otp/verify`            | Staff login & token generation | `{ identifier, otp }`                                              | `{ success: true, data: { token, expiresIn, staff } }`           |
+| `GET`   | `/kitchen/stores`                    | List all dark stores           | None                                                               | `{ success: true, data: DarkStore[] }`                           |
+| `POST`  | `/kitchen/stores`                    | Create a new dark store        | `{ storeName, address, latitude?, longitude? }`                    | `201 Created` with new store record                              |
+| `PATCH` | `/kitchen/stores/:id`                | Update an existing store       | Partial store fields                                               | `{ success: true, data: DarkStore }`                             |
+| `GET`   | `/kitchen/inventory`                 | List catalog items             | None                                                               | `{ success: true, data: InventoryItem[] }`                       |
+| `POST`  | `/kitchen/inventory`                 | Add item to catalog            | `{ itemName, itemType, category?, stockUnit, isPerishable }`       | `201 Created` with new item record                               |
+| `GET`   | `/kitchen/inventory/:id`             | Get item details + balances    | `params.id`                                                        | `{ success: true, data: InventoryItem & inventories & batches }` |
+| `GET`   | `/kitchen/inventory/stores/:storeId` | Get store stock balances       | `params.storeId`                                                   | `{ success: true, data: StoreInventory[] }`                      |
+| `GET`   | `/kitchen/inventory/movements`       | List movement audit trail      | `?limit=50`                                                        | `{ success: true, data: StockMovement[] }`                       |
+| `POST`  | `/kitchen/inventory/receipts`        | Record incoming stock          | `{ storeId, itemId, quantity, reason, staffId?, idempotencyKey? }` | `201 Created` with movement record                               |
+| `POST`  | `/kitchen/inventory/consumption`     | Record kitchen recipe use      | Same payload as receipts                                           | `201 Created` with movement record                               |
+| `POST`  | `/kitchen/inventory/wastage`         | Record spoilage / waste        | Same payload as receipts                                           | `201 Created` with movement record                               |
+| `POST`  | `/kitchen/inventory/adjustments`     | Manual inventory audit         | Same payload as receipts                                           | `201 Created` with movement record                               |
 
 ---
 
@@ -252,29 +254,31 @@ src/
 
 All components adhere to the centralized design system:
 
-| Token Category | Token / Value | Application |
-|---|---|---|
-| **Primary Brand** | `#2563EB` | Active buttons, primary highlights, focused inputs |
-| **Primary Subtle**| `#EFF6FF` | Selected chip backgrounds, active card highlights |
-| **Canvas Background** | `#F5F7FB` | Main viewport background |
-| **Card Surface** | `#FFFFFF` | Cards, tables, modals, input containers |
-| **Border Divider**| `#E2E8F0` | Structural card and table borders (1px) |
-| **Primary Text** | `#172B4D` | Dark navy headings, SKU titles, primary values |
-| **Secondary Text**| `#64748B` | Subtitles, labels, descriptions |
-| **Muted Text** | `#94A3B8` | Column headers, timestamps, placeholders |
-| **Success** | `#16A34A` / `#F0FDF4` | Positive delta receipts, healthy stock badges |
-| **Warning** | `#D97706` / `#FFFBEB` | Low-stock alerts, consumption operations |
-| **Critical** | `#DC2626` / `#FEF2F2` | Wastage, out-of-stock items, validation errors |
+| Token Category        | Token / Value         | Application                                        |
+| --------------------- | --------------------- | -------------------------------------------------- |
+| **Primary Brand**     | `#2563EB`             | Active buttons, primary highlights, focused inputs |
+| **Primary Subtle**    | `#EFF6FF`             | Selected chip backgrounds, active card highlights  |
+| **Canvas Background** | `#F5F7FB`             | Main viewport background                           |
+| **Card Surface**      | `#FFFFFF`             | Cards, tables, modals, input containers            |
+| **Border Divider**    | `#E2E8F0`             | Structural card and table borders (1px)            |
+| **Primary Text**      | `#172B4D`             | Dark navy headings, SKU titles, primary values     |
+| **Secondary Text**    | `#64748B`             | Subtitles, labels, descriptions                    |
+| **Muted Text**        | `#94A3B8`             | Column headers, timestamps, placeholders           |
+| **Success**           | `#16A34A` / `#F0FDF4` | Positive delta receipts, healthy stock badges      |
+| **Warning**           | `#D97706` / `#FFFBEB` | Low-stock alerts, consumption operations           |
+| **Critical**          | `#DC2626` / `#FEF2F2` | Wastage, out-of-stock items, validation errors     |
 
 ---
 
 ## 8. Development & Verification Guide
 
 ### 8.1 Prerequisites
+
 - Node.js 18+ (tested on Node v24)
 - PostgreSQL database (Neon connection string in backend `.env`)
 
 ### 8.2 Starting the Backend
+
 ```bash
 cd macra_backend
 npm install
@@ -284,6 +288,7 @@ npm start
 ```
 
 ### 8.3 Starting the Frontend
+
 ```bash
 cd macra_frontend
 npm install
@@ -292,6 +297,7 @@ npx expo start --web
 ```
 
 ### 8.4 Production Bundle Validation
+
 ```bash
 cd macra_frontend
 npx expo export -p web

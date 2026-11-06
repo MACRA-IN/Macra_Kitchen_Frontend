@@ -62,7 +62,8 @@ export async function verifyStaffOtp(identifier, otp) {
 export async function resetPasswordWithOtp(identifier, otp, newPassword) {
   if (!identifier?.trim()) throw new Error("Phone number is required.");
   if (!otp || !/^\d{4}$/.test(otp.trim())) throw new Error("OTP must be exactly four digits.");
-  if (!newPassword || newPassword.length < 6) throw new Error("New password must be at least 6 characters.");
+  if (!newPassword || newPassword.length < 6)
+    throw new Error("New password must be at least 6 characters.");
 
   const result = await api.post("/api/v1/auth/password/reset", {
     identifier: identifier.trim(),
@@ -79,7 +80,8 @@ export async function resetPasswordWithOtp(identifier, otp, newPassword) {
 /** Change password for the currently authenticated user */
 export async function changeUserPassword(currentPassword, newPassword) {
   if (!currentPassword) throw new Error("Current password is required.");
-  if (!newPassword || newPassword.length < 6) throw new Error("New password must be at least 6 characters.");
+  if (!newPassword || newPassword.length < 6)
+    throw new Error("New password must be at least 6 characters.");
   return api.post("/api/v1/auth/password/change", { currentPassword, newPassword });
 }
 
@@ -107,5 +109,7 @@ export async function logoutStaff() {
   }
 }
 
-export function getActiveStaffProfile() { return getCurrentStaff(); }
+export function getActiveStaffProfile() {
+  return getCurrentStaff();
+}
 export { isAuthenticated, subscribeAuth };

@@ -73,7 +73,9 @@ export default function LoginScreen({ onLoginSuccess }) {
         onLoginSuccess(res.staff);
       }
     } catch (err) {
-      setErrorMessage(err.message || "Invalid credentials. Please verify your mobile number and password.");
+      setErrorMessage(
+        err.message || "Invalid credentials. Please verify your mobile number and password."
+      );
     } finally {
       setLoading(false);
     }
@@ -195,7 +197,9 @@ export default function LoginScreen({ onLoginSuccess }) {
                 Centralized Operations, Multi-Branch Agility
               </Text>
               <Text style={styles.heroPitchBody}>
-                Real-time kitchen telemetry, dynamic branch roster reassignments, standardized Bill of Materials (BOM) costing, and digital HACCP food safety checklists across dark stores.
+                Real-time kitchen telemetry, dynamic branch roster reassignments, standardized Bill
+                of Materials (BOM) costing, and digital HACCP food safety checklists across dark
+                stores.
               </Text>
             </View>
 
@@ -208,7 +212,8 @@ export default function LoginScreen({ onLoginSuccess }) {
                 <View style={{ flex: 1 }}>
                   <Text style={styles.featureTitle}>Dynamic Branch Scoping</Text>
                   <Text style={styles.featureDesc}>
-                    Chefs and kitchen managers instantly access assigned outlets with automated permission gating.
+                    Chefs and kitchen managers instantly access assigned outlets with automated
+                    permission gating.
                   </Text>
                 </View>
               </View>
@@ -232,7 +237,8 @@ export default function LoginScreen({ onLoginSuccess }) {
                 <View style={{ flex: 1 }}>
                   <Text style={styles.featureTitle}>Atomic Stock Tracking</Text>
                   <Text style={styles.featureDesc}>
-                    Automatic ingredient deduction on batch prep, real-time wastage logs, and shelf-life monitoring.
+                    Automatic ingredient deduction on batch prep, real-time wastage logs, and
+                    shelf-life monitoring.
                   </Text>
                 </View>
               </View>
@@ -272,7 +278,8 @@ export default function LoginScreen({ onLoginSuccess }) {
 
               <Text style={styles.welcomeHeading}>Sign In</Text>
               <Text style={styles.welcomeSubtitle}>
-                Authenticate with your registered workstation mobile number to manage kitchen inventory, batches, and checklists.
+                Authenticate with your registered workstation mobile number to manage kitchen
+                inventory, batches, and checklists.
               </Text>
             </View>
 
@@ -316,10 +323,7 @@ export default function LoginScreen({ onLoginSuccess }) {
                   style={{ marginRight: 6 }}
                 />
                 <Text
-                  style={[
-                    styles.tabButtonText,
-                    authMethod === "otp" && styles.tabButtonTextActive,
-                  ]}
+                  style={[styles.tabButtonText, authMethod === "otp" && styles.tabButtonTextActive]}
                 >
                   Quick OTP Login
                 </Text>
@@ -358,18 +362,18 @@ export default function LoginScreen({ onLoginSuccess }) {
                 <Text style={styles.fieldLabel}>Registered Mobile Number</Text>
                 <Text style={styles.fieldHint}>10 Digits</Text>
               </View>
-              <View
-                style={[
-                  styles.inputWrapper,
-                  phoneFocused && styles.inputWrapperFocused,
-                ]}
-              >
+              <View style={[styles.inputWrapper, phoneFocused && styles.inputWrapperFocused]}>
                 {/* Country Code Prefix Pill */}
                 <View style={styles.countryCodePill}>
                   <Text style={styles.countryCodeText}>+91</Text>
                 </View>
                 <View style={styles.verticalDivider} />
-                <Icon name="phone" size={17} color={phoneFocused ? COLORS.primary : "#64748B"} style={styles.inputIcon} />
+                <Icon
+                  name="phone"
+                  size={17}
+                  color={phoneFocused ? COLORS.primary : "#64748B"}
+                  style={styles.inputIcon}
+                />
                 <TextInput
                   style={styles.textInput}
                   placeholder="Enter 10-digit mobile number"
@@ -390,9 +394,7 @@ export default function LoginScreen({ onLoginSuccess }) {
                     <Icon name="check" size={13} color="#16A34A" />
                   </View>
                 ) : phone.length > 0 ? (
-                  <Text style={styles.charCountBadge}>
-                    {phone.length}/10
-                  </Text>
+                  <Text style={styles.charCountBadge}>{phone.length}/10</Text>
                 ) : null}
               </View>
             </View>
@@ -415,13 +417,13 @@ export default function LoginScreen({ onLoginSuccess }) {
                     <Text style={styles.forgotLink}>Forgot Password?</Text>
                   </TouchableOpacity>
                 </View>
-                <View
-                  style={[
-                    styles.inputWrapper,
-                    passwordFocused && styles.inputWrapperFocused,
-                  ]}
-                >
-                  <Icon name="lock" size={17} color={passwordFocused ? COLORS.primary : "#64748B"} style={styles.inputIcon} />
+                <View style={[styles.inputWrapper, passwordFocused && styles.inputWrapperFocused]}>
+                  <Icon
+                    name="lock"
+                    size={17}
+                    color={passwordFocused ? COLORS.primary : "#64748B"}
+                    style={styles.inputIcon}
+                  />
                   <TextInput
                     style={[styles.textInput, { flex: 1 }]}
                     placeholder="Enter your account password"
@@ -438,11 +440,7 @@ export default function LoginScreen({ onLoginSuccess }) {
                     style={styles.eyeButton}
                     hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                   >
-                    <Icon
-                      name={showPassword ? "eye-off" : "eye"}
-                      size={18}
-                      color="#64748B"
-                    />
+                    <Icon name={showPassword ? "eye-off" : "eye"} size={18} color="#64748B" />
                   </TouchableOpacity>
                 </View>
               </View>
@@ -462,7 +460,12 @@ export default function LoginScreen({ onLoginSuccess }) {
                       otpFocused && styles.inputWrapperFocused,
                     ]}
                   >
-                    <Icon name="key" size={17} color={otpFocused ? COLORS.primary : "#64748B"} style={styles.inputIcon} />
+                    <Icon
+                      name="key"
+                      size={17}
+                      color={otpFocused ? COLORS.primary : "#64748B"}
+                      style={styles.inputIcon}
+                    />
                     <TextInput
                       style={[styles.textInput, styles.otpTextInput]}
                       placeholder="0000"

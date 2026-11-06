@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  Modal,
-  View,
-  StyleSheet,
-  Pressable,
-} from "react-native";
+import { Modal, View, StyleSheet, Pressable } from "react-native";
 import { COLORS } from "../../theme/colors";
 import Sidebar from "./Sidebar";
 

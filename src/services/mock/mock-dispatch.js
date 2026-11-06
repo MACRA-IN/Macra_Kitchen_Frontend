@@ -30,7 +30,11 @@ export async function mockDispatch(path, options = {}) {
 
   // Auth
   if (path.includes("/auth/login") && method === "POST") {
-    return { accessToken: "mock-access-token", refreshToken: "mock-refresh", staff: mockStore.auth.staff };
+    return {
+      accessToken: "mock-access-token",
+      refreshToken: "mock-refresh",
+      staff: mockStore.auth.staff,
+    };
   }
   if (path.includes("/auth/me") && method === "GET") {
     return mockStore.auth.staff;
@@ -58,7 +62,7 @@ export async function mockDispatch(path, options = {}) {
 
   // Inventory movements / mutations
   if (path.includes("/inventory/receipts") && method === "POST") {
-    const body = typeof options.body === "string" ? JSON.parse(options.body) : (options.body || {});
+    const body = typeof options.body === "string" ? JSON.parse(options.body) : options.body || {};
     return {
       movementCode: `SM-${Date.now().toString(36).toUpperCase()}`,
       movementType: "RECEIPT",
@@ -70,7 +74,7 @@ export async function mockDispatch(path, options = {}) {
     };
   }
   if (path.includes("/inventory/consumption") && method === "POST") {
-    const body = typeof options.body === "string" ? JSON.parse(options.body) : (options.body || {});
+    const body = typeof options.body === "string" ? JSON.parse(options.body) : options.body || {};
     return {
       movementCode: `SM-${Date.now().toString(36).toUpperCase()}`,
       movementType: "CONSUMPTION",
@@ -82,7 +86,7 @@ export async function mockDispatch(path, options = {}) {
     };
   }
   if (path.includes("/inventory/wastage") && method === "POST") {
-    const body = typeof options.body === "string" ? JSON.parse(options.body) : (options.body || {});
+    const body = typeof options.body === "string" ? JSON.parse(options.body) : options.body || {};
     return {
       movementCode: `SM-${Date.now().toString(36).toUpperCase()}`,
       movementType: "WASTAGE",
@@ -94,7 +98,7 @@ export async function mockDispatch(path, options = {}) {
     };
   }
   if (path.includes("/inventory/adjustments") && method === "POST") {
-    const body = typeof options.body === "string" ? JSON.parse(options.body) : (options.body || {});
+    const body = typeof options.body === "string" ? JSON.parse(options.body) : options.body || {};
     return {
       movementCode: `SM-${Date.now().toString(36).toUpperCase()}`,
       movementType: "ADJUSTMENT",

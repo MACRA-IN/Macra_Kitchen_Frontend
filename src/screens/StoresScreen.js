@@ -21,11 +21,7 @@ import EmptyState from "../components/common/EmptyState";
 import LoadingState from "../components/common/LoadingState";
 import { fetchStores, createStore, updateStore } from "../services/stores.service";
 
-export default function StoresScreen({
-  selectedStore = "ALL",
-  onSelectStore,
-  onNavigateModule,
-}) {
+export default function StoresScreen({ selectedStore = "ALL", onSelectStore, onNavigateModule }) {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 992;
   const isTablet = width >= 640 && width < 992;
@@ -235,7 +231,8 @@ export default function StoresScreen({
           </View>
           <Text style={styles.title}>Kitchens & Dark Stores</Text>
           <Text style={styles.subtitle}>
-            Manage production kitchens, cloud delivery hubs, geolocation coordinates, and dispatch facilities.
+            Manage production kitchens, cloud delivery hubs, geolocation coordinates, and dispatch
+            facilities.
           </Text>
         </View>
 
@@ -291,13 +288,12 @@ export default function StoresScreen({
                 onPress={() => setStatusFilter(status)}
                 style={[styles.statusChip, isSel && styles.statusChipSelected]}
               >
-                <Text
-                  style={[
-                    styles.statusChipText,
-                    isSel && styles.statusChipTextSelected,
-                  ]}
-                >
-                  {status === "ALL" ? "All Statuses" : status === "ACTIVE" ? "Operational" : "Inactive"}
+                <Text style={[styles.statusChipText, isSel && styles.statusChipTextSelected]}>
+                  {status === "ALL"
+                    ? "All Statuses"
+                    : status === "ACTIVE"
+                      ? "Operational"
+                      : "Inactive"}
                 </Text>
               </Pressable>
             );
@@ -334,24 +330,17 @@ export default function StoresScreen({
         >
           {filteredStores.map((store) => {
             const isSelected =
-              String(selectedStore) === String(store.id) ||
-              selectedStore === store.storeCode;
+              String(selectedStore) === String(store.id) || selectedStore === store.storeCode;
 
             return (
               <Card
                 key={store.id}
-                style={[
-                  styles.storeCard,
-                  isSelected && styles.storeCardSelected,
-                ]}
+                style={[styles.storeCard, isSelected && styles.storeCardSelected]}
                 headerStyle={styles.storeCardHeader}
                 title={store.storeName}
                 subtitle={store.address}
                 rightAction={
-                  <Badge
-                    variant={store.isActive ? "success" : "neutral"}
-                    size="sm"
-                  >
+                  <Badge variant={store.isActive ? "success" : "neutral"} size="sm">
                     {store.isActive ? "Operational" : "Inactive"}
                   </Badge>
                 }
@@ -588,15 +577,11 @@ export default function StoresScreen({
             </View>
             <View style={styles.detailRow}>
               <Text style={styles.detailLabel}>Latitude:</Text>
-              <Text style={styles.detailValue}>
-                {activeStore.latitude ?? "None"}
-              </Text>
+              <Text style={styles.detailValue}>{activeStore.latitude ?? "None"}</Text>
             </View>
             <View style={styles.detailRow}>
               <Text style={styles.detailLabel}>Longitude:</Text>
-              <Text style={styles.detailValue}>
-                {activeStore.longitude ?? "None"}
-              </Text>
+              <Text style={styles.detailValue}>{activeStore.longitude ?? "None"}</Text>
             </View>
             <View style={styles.detailRow}>
               <Text style={styles.detailLabel}>Status:</Text>

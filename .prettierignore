@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+dist_test/
+web-build/
+package-lock.json
+.git/
+coverage/
+*.log
+

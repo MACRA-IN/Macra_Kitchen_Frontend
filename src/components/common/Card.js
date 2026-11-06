@@ -22,9 +22,7 @@ export default function Card({
             {title ? <Text style={styles.title}>{title}</Text> : null}
             {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
           </View>
-          {rightAction ? (
-            <View style={styles.actionArea}>{rightAction}</View>
-          ) : null}
+          {rightAction ? <View style={styles.actionArea}>{rightAction}</View> : null}
         </View>
       ) : null}
       <View style={[styles.content, contentStyle]}>{children}</View>

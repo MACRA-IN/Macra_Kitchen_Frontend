@@ -61,7 +61,9 @@ export function subscribeAuth(listener) {
 
 function notifyAuth(staff) {
   _authListeners.forEach((fn) => {
-    try { fn(staff); } catch {}
+    try {
+      fn(staff);
+    } catch {}
   });
 }
 
@@ -79,8 +81,12 @@ export function clearAuthSession() {
   notifyAuth(null);
 }
 
-export function getCurrentStaff() { return _staff; }
-export function isAuthenticated() { return Boolean(_accessToken); }
+export function getCurrentStaff() {
+  return _staff;
+}
+export function isAuthenticated() {
+  return Boolean(_accessToken);
+}
 
 // ── Silent token refresh ──────────────────────────────────────────────────────
 let _refreshPromise = null;
@@ -124,7 +130,10 @@ async function silentRefresh() {
  * @param {RequestInit & { _retry?: boolean }} options
  */
 export async function apiClient(path, options = {}) {
-  const isAuthPath = path.includes("/auth/login") || path.includes("/auth/otp") || path.includes("/auth/password/reset");
+  const isAuthPath =
+    path.includes("/auth/login") ||
+    path.includes("/auth/otp") ||
+    path.includes("/auth/password/reset");
 
   if (USE_MOCK) {
     return mockDispatch(path, options);
@@ -156,7 +165,8 @@ export async function apiClient(path, options = {}) {
     });
   } catch (err) {
     clearTimeout(timeoutId);
-    if (err.name === "AbortError") throw new Error("Request timed out. Check your network connection.");
+    if (err.name === "AbortError")
+      throw new Error("Request timed out. Check your network connection.");
     throw err;
   }
   clearTimeout(timeoutId);
@@ -173,11 +183,18 @@ export async function apiClient(path, options = {}) {
   // Parse body
   let payload;
   const ct = response.headers.get("content-type") ?? "";
-  payload = ct.includes("application/json") ? await response.json() : { message: await response.text() };
+  payload = ct.includes("application/json")
+    ? await response.json()
+    : { message: await response.text() };
 
   if (!response.ok) {
-    const msg = payload?.error?.message ?? payload?.message ?? `Request failed (${response.status})`;
-    throw Object.assign(new Error(msg), { status: response.status, code: payload?.error?.code, data: payload });
+    const msg =
+      payload?.error?.message ?? payload?.message ?? `Request failed (${response.status})`;
+    throw Object.assign(new Error(msg), {
+      status: response.status,
+      code: payload?.error?.code,
+      data: payload,
+    });
   }
 
   // Unwrap { success, data, message } envelope
@@ -187,8 +204,11 @@ export async function apiClient(path, options = {}) {
 // ── Convenience methods ───────────────────────────────────────────────────────
 export const api = {
   get: (path, opts) => apiClient(path, { method: "GET", ...opts }),
-  post: (path, body, opts) => apiClient(path, { method: "POST", body: JSON.stringify(body), ...opts }),
-  patch: (path, body, opts) => apiClient(path, { method: "PATCH", body: JSON.stringify(body), ...opts }),
-  put: (path, body, opts) => apiClient(path, { method: "PUT", body: JSON.stringify(body), ...opts }),
+  post: (path, body, opts) =>
+    apiClient(path, { method: "POST", body: JSON.stringify(body), ...opts }),
+  patch: (path, body, opts) =>
+    apiClient(path, { method: "PATCH", body: JSON.stringify(body), ...opts }),
+  put: (path, body, opts) =>
+    apiClient(path, { method: "PUT", body: JSON.stringify(body), ...opts }),
   delete: (path, opts) => apiClient(path, { method: "DELETE", ...opts }),
 };

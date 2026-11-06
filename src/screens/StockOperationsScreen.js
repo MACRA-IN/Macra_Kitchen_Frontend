@@ -131,7 +131,10 @@ export default function StockOperationsScreen({
 
       // Default store selection
       if (validStores.length > 0) {
-        if (selectedStore !== "ALL" && validStores.some((s) => String(s.id) === String(selectedStore))) {
+        if (
+          selectedStore !== "ALL" &&
+          validStores.some((s) => String(s.id) === String(selectedStore))
+        ) {
           setFormStoreId(String(selectedStore));
         } else {
           setFormStoreId(String(validStores[0].id));
@@ -289,12 +292,7 @@ export default function StockOperationsScreen({
         <Icon name="alert-triangle" size={36} color={COLORS.critical} />
         <Text style={styles.errorTitle}>Failed to Connect to Database API</Text>
         <Text style={styles.errorMessage}>{refError}</Text>
-        <Button
-          title="Retry Loading"
-          variant="primary"
-          size="md"
-          onPress={loadReferenceData}
-        />
+        <Button title="Retry Loading" variant="primary" size="md" onPress={loadReferenceData} />
       </View>
     );
   }
@@ -318,7 +316,8 @@ export default function StockOperationsScreen({
           </View>
           <Text style={styles.title}>Stock Movement Operations</Text>
           <Text style={styles.subtitle}>
-            Execute real ledger transactions. Receipts increment on-hand balances; consumption, wastage, and adjustments debit available stock.
+            Execute real ledger transactions. Receipts increment on-hand balances; consumption,
+            wastage, and adjustments debit available stock.
           </Text>
         </View>
 
@@ -357,28 +356,15 @@ export default function StockOperationsScreen({
                 setFormError("");
                 setSuccessResult(null);
               }}
-              style={[
-                styles.opCard,
-                isSelected && styles.opCardSelected,
-              ]}
+              style={[styles.opCard, isSelected && styles.opCardSelected]}
             >
-              <View
-                style={[
-                  styles.opIconCircle,
-                  { backgroundColor: op.bgColor },
-                ]}
-              >
+              <View style={[styles.opIconCircle, { backgroundColor: op.bgColor }]}>
                 <Icon name={op.icon} size={18} color={op.color} strokeWidth={2} />
               </View>
 
               <View style={styles.opTextGroup}>
                 <View style={styles.opTitleRow}>
-                  <Text
-                    style={[
-                      styles.opTitle,
-                      isSelected && styles.opTitleSelected,
-                    ]}
-                  >
+                  <Text style={[styles.opTitle, isSelected && styles.opTitleSelected]}>
                     {op.title}
                   </Text>
                   <Badge variant={op.badgeVariant} size="sm">
@@ -422,7 +408,11 @@ export default function StockOperationsScreen({
                 <Text style={{ fontWeight: "700" }}>
                   {successResult.resultingQuantity} {selectedItem?.stockUnit || "units"}
                 </Text>{" "}
-                (delta: {successResult.quantityDelta > 0 ? `+${successResult.quantityDelta}` : successResult.quantityDelta}).
+                (delta:{" "}
+                {successResult.quantityDelta > 0
+                  ? `+${successResult.quantityDelta}`
+                  : successResult.quantityDelta}
+                ).
               </Text>
             </View>
           </View>
@@ -445,16 +435,10 @@ export default function StockOperationsScreen({
                       <Pressable
                         key={s.id}
                         onPress={() => setFormStoreId(String(s.id))}
-                        style={[
-                          styles.selectPill,
-                          isSel && styles.selectPillSelected,
-                        ]}
+                        style={[styles.selectPill, isSel && styles.selectPillSelected]}
                       >
                         <Text
-                          style={[
-                            styles.selectPillText,
-                            isSel && styles.selectPillTextSelected,
-                          ]}
+                          style={[styles.selectPillText, isSel && styles.selectPillTextSelected]}
                         >
                           {s.storeName} ({s.storeCode})
                         </Text>
@@ -482,16 +466,10 @@ export default function StockOperationsScreen({
                       <Pressable
                         key={it.id}
                         onPress={() => setFormItemId(String(it.id))}
-                        style={[
-                          styles.selectPill,
-                          isSel && styles.selectPillSelected,
-                        ]}
+                        style={[styles.selectPill, isSel && styles.selectPillSelected]}
                       >
                         <Text
-                          style={[
-                            styles.selectPillText,
-                            isSel && styles.selectPillTextSelected,
-                          ]}
+                          style={[styles.selectPillText, isSel && styles.selectPillTextSelected]}
                         >
                           {it.itemName} ({it.stockUnit})
                         </Text>
@@ -509,9 +487,8 @@ export default function StockOperationsScreen({
           <View style={styles.balanceStatusBanner}>
             <Icon name="archive" size={15} color={COLORS.primary} />
             <Text style={styles.balanceBannerText}>
-              Current balance for{" "}
-              <Text style={{ fontWeight: "600" }}>{selectedItem.itemName}</Text> at{" "}
-              <Text style={{ fontWeight: "600" }}>{selectedStoreObj.storeName}</Text>:{" "}
+              Current balance for <Text style={{ fontWeight: "600" }}>{selectedItem.itemName}</Text>{" "}
+              at <Text style={{ fontWeight: "600" }}>{selectedStoreObj.storeName}</Text>:{" "}
               {checkingBalance ? (
                 "Checking ledger..."
               ) : currentBalance !== null ? (
@@ -559,17 +536,9 @@ export default function StockOperationsScreen({
                     <Pressable
                       key={stf.id}
                       onPress={() => setFormStaffId(String(stf.id))}
-                      style={[
-                        styles.selectPill,
-                        isSel && styles.selectPillSelected,
-                      ]}
+                      style={[styles.selectPill, isSel && styles.selectPillSelected]}
                     >
-                      <Text
-                        style={[
-                          styles.selectPillText,
-                          isSel && styles.selectPillTextSelected,
-                        ]}
-                      >
+                      <Text style={[styles.selectPillText, isSel && styles.selectPillTextSelected]}>
                         {stf.name} ({stf.role})
                       </Text>
                     </Pressable>
@@ -600,10 +569,10 @@ export default function StockOperationsScreen({
               activeType === "RECEIPT"
                 ? "e.g. PO-8921 Delivery verified from Fresh Farms"
                 : activeType === "CONSUMPTION"
-                ? "e.g. Daily lunch prep batch #4 for rice bowls"
-                : activeType === "WASTAGE"
-                ? "e.g. Damaged during refrigerated storage transfer"
-                : "e.g. Weekly physical inventory count reconciliation"
+                  ? "e.g. Daily lunch prep batch #4 for rice bowls"
+                  : activeType === "WASTAGE"
+                    ? "e.g. Damaged during refrigerated storage transfer"
+                    : "e.g. Weekly physical inventory count reconciliation"
             }
             placeholderTextColor={COLORS.textMuted}
             value={formReason}
@@ -662,8 +631,7 @@ export default function StockOperationsScreen({
             style={{ marginBottom: 8 }}
           />
           <Text style={styles.confirmText}>
-            You are about to record a{" "}
-            <Text style={{ fontWeight: "700" }}>{activeType}</Text> of{" "}
+            You are about to record a <Text style={{ fontWeight: "700" }}>{activeType}</Text> of{" "}
             <Text style={{ fontWeight: "700" }}>
               {formQuantity} {selectedItem?.stockUnit}
             </Text>{" "}

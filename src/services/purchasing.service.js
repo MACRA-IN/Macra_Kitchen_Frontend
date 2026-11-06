@@ -11,18 +11,47 @@ import { recordReceipt } from "./stock-operations.service";
  * enum PurchaseOrderStatus { DRAFT, ORDERED, PARTIALLY_RECEIVED, RECEIVED, CANCELLED }
  */
 export const PURCHASE_ORDER_STATUSES = [
-  { value: "DRAFT", label: "Draft", variant: "neutral", description: "Draft created; pending order confirmation" },
-  { value: "ORDERED", label: "Ordered", variant: "primary", description: "Submitted to vendor; awaiting delivery" },
-  { value: "PARTIALLY_RECEIVED", label: "Partially Received", variant: "warning", description: "Partial shipment verified at store" },
-  { value: "RECEIVED", label: "Received", variant: "success", description: "Complete delivery accepted into store inventory" },
-  { value: "CANCELLED", label: "Cancelled", variant: "danger", description: "Order cancelled; voided without receipt" },
+  {
+    value: "DRAFT",
+    label: "Draft",
+    variant: "neutral",
+    description: "Draft created; pending order confirmation",
+  },
+  {
+    value: "ORDERED",
+    label: "Ordered",
+    variant: "primary",
+    description: "Submitted to vendor; awaiting delivery",
+  },
+  {
+    value: "PARTIALLY_RECEIVED",
+    label: "Partially Received",
+    variant: "warning",
+    description: "Partial shipment verified at store",
+  },
+  {
+    value: "RECEIVED",
+    label: "Received",
+    variant: "success",
+    description: "Complete delivery accepted into store inventory",
+  },
+  {
+    value: "CANCELLED",
+    label: "Cancelled",
+    variant: "danger",
+    description: "Order cancelled; voided without receipt",
+  },
 ];
 
 /**
  * Fetch purchase orders from the backend API.
  * Supports filters for storeId, status, and supplierId.
  */
-export async function fetchPurchaseOrders({ storeId = null, status = null, supplierId = null } = {}) {
+export async function fetchPurchaseOrders({
+  storeId = null,
+  status = null,
+  supplierId = null,
+} = {}) {
   const params = new URLSearchParams();
   if (storeId && storeId !== "ALL") params.append("storeId", storeId);
   if (status && status !== "ALL") params.append("status", status);

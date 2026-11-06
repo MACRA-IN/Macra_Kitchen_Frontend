@@ -327,7 +327,10 @@ export default function PurchasingScreen({
     const linesInit = {};
     if (order.items) {
       order.items.forEach((it) => {
-        const remaining = Math.max(0, Number(it.quantityOrdered) - Number(it.quantityReceived || 0));
+        const remaining = Math.max(
+          0,
+          Number(it.quantityOrdered) - Number(it.quantityReceived || 0)
+        );
         linesInit[String(it.id)] = {
           acceptedQuantity: remaining > 0 ? String(remaining) : "0",
           rejectedQuantity: "0",
@@ -530,7 +533,8 @@ export default function PurchasingScreen({
         <View>
           <Text style={styles.pageTitle}>Purchasing & Procurement</Text>
           <Text style={styles.pageSubtitle}>
-            Full procurement lifecycle: Formulation, Vendor Ordering, Multi-Stage Goods Receiving, and Stock Movements.
+            Full procurement lifecycle: Formulation, Vendor Ordering, Multi-Stage Goods Receiving,
+            and Stock Movements.
           </Text>
         </View>
 
@@ -603,12 +607,7 @@ export default function PurchasingScreen({
             size={16}
             color={activeTab === "orders" ? COLORS.primary : COLORS.textSecondary}
           />
-          <Text
-            style={[
-              styles.tabBtnText,
-              activeTab === "orders" && styles.tabBtnTextActive,
-            ]}
-          >
+          <Text style={[styles.tabBtnText, activeTab === "orders" && styles.tabBtnTextActive]}>
             Purchase Orders ({purchaseOrders.length})
           </Text>
         </Pressable>
@@ -622,12 +621,7 @@ export default function PurchasingScreen({
             size={16}
             color={activeTab === "receive" ? COLORS.primary : COLORS.textSecondary}
           />
-          <Text
-            style={[
-              styles.tabBtnText,
-              activeTab === "receive" && styles.tabBtnTextActive,
-            ]}
-          >
+          <Text style={[styles.tabBtnText, activeTab === "receive" && styles.tabBtnTextActive]}>
             Direct Inward Dock
           </Text>
         </Pressable>
@@ -651,10 +645,7 @@ export default function PurchasingScreen({
 
             <View style={styles.storeFilterChips}>
               <Pressable
-                style={[
-                  styles.filterPill,
-                  storeFilter === "ALL" && styles.filterPillActive,
-                ]}
+                style={[styles.filterPill, storeFilter === "ALL" && styles.filterPillActive]}
                 onPress={() => {
                   setStoreFilter("ALL");
                   if (onSelectStore) onSelectStore("ALL");
@@ -789,7 +780,8 @@ export default function PurchasingScreen({
                       <Text
                         style={[
                           styles.selectionItemTitle,
-                          dockForm.supplierId === String(sup.id) && styles.selectionItemTitleSelected,
+                          dockForm.supplierId === String(sup.id) &&
+                            styles.selectionItemTitleSelected,
                         ]}
                       >
                         {sup.supplierName} ({sup.supplierCode})
@@ -922,7 +914,8 @@ export default function PurchasingScreen({
                     <Text
                       style={[
                         styles.selectionItemTitle,
-                        newPoForm.supplierId === String(sup.id) && styles.selectionItemTitleSelected,
+                        newPoForm.supplierId === String(sup.id) &&
+                          styles.selectionItemTitleSelected,
                       ]}
                     >
                       {sup.supplierName} ({sup.supplierCode})
@@ -1048,15 +1041,23 @@ export default function PurchasingScreen({
             {/* Added Items List */}
             {newPoForm.items.length === 0 ? (
               <View style={styles.emptyLinesBox}>
-                <Text style={styles.emptyLinesText}>No items added yet. Select an item above and click "Add Line".</Text>
+                <Text style={styles.emptyLinesText}>
+                  No items added yet. Select an item above and click "Add Line".
+                </Text>
               </View>
             ) : (
               <View style={styles.linesTable}>
                 <View style={styles.linesHeader}>
                   <Text style={[styles.lineHeadCol, { flex: 3 }]}>Item</Text>
-                  <Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>Quantity</Text>
-                  <Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>Unit Price</Text>
-                  <Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>Line Total</Text>
+                  <Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>
+                    Quantity
+                  </Text>
+                  <Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>
+                    Unit Price
+                  </Text>
+                  <Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>
+                    Line Total
+                  </Text>
                   <Text style={[styles.lineHeadCol, { width: 40 }]}></Text>
                 </View>
 
@@ -1131,25 +1132,32 @@ export default function PurchasingScreen({
               <View style={styles.detailCol}>
                 <Text style={styles.detailLabel}>Vendor / Supplier</Text>
                 <Text style={styles.detailVal}>
-                  {selectedOrder.supplier?.supplierName || selectedOrder.supplierName || "Direct Supplier"}
+                  {selectedOrder.supplier?.supplierName ||
+                    selectedOrder.supplierName ||
+                    "Direct Supplier"}
                 </Text>
               </View>
               <View style={styles.detailCol}>
                 <Text style={styles.detailLabel}>Destination Kitchen</Text>
                 <Text style={styles.detailVal}>
-                  {selectedOrder.store?.storeName || selectedOrder.storeName || `Store #${selectedOrder.storeId}`}
+                  {selectedOrder.store?.storeName ||
+                    selectedOrder.storeName ||
+                    `Store #${selectedOrder.storeId}`}
                 </Text>
               </View>
               <View style={styles.detailCol}>
                 <Text style={styles.detailLabel}>Created By</Text>
                 <Text style={styles.detailVal}>
-                  {selectedOrder.createdBy?.name || "Kitchen Staff"} ({selectedOrder.createdBy?.staffCode || "KS"})
+                  {selectedOrder.createdBy?.name || "Kitchen Staff"} (
+                  {selectedOrder.createdBy?.staffCode || "KS"})
                 </Text>
               </View>
               <View style={styles.detailCol}>
                 <Text style={styles.detailLabel}>Order Date</Text>
                 <Text style={styles.detailVal}>
-                  {new Date(selectedOrder.orderedAt || selectedOrder.createdAt).toLocaleDateString()}
+                  {new Date(
+                    selectedOrder.orderedAt || selectedOrder.createdAt
+                  ).toLocaleDateString()}
                 </Text>
               </View>
             </View>
@@ -1177,7 +1185,8 @@ export default function PurchasingScreen({
                 </>
               ) : null}
 
-              {selectedOrder.status === "ORDERED" || selectedOrder.status === "PARTIALLY_RECEIVED" ? (
+              {selectedOrder.status === "ORDERED" ||
+              selectedOrder.status === "PARTIALLY_RECEIVED" ? (
                 <>
                   <Button
                     title="Receive Inward Goods"
@@ -1203,7 +1212,9 @@ export default function PurchasingScreen({
               {selectedOrder.status === "RECEIVED" ? (
                 <View style={styles.completedBanner}>
                   <Icon name="check-circle" size={16} color={COLORS.success} />
-                  <Text style={styles.completedBannerText}>This order is fully received and closed.</Text>
+                  <Text style={styles.completedBannerText}>
+                    This order is fully received and closed.
+                  </Text>
                 </View>
               ) : null}
             </View>
@@ -1214,10 +1225,16 @@ export default function PurchasingScreen({
               <View style={styles.linesTable}>
                 <View style={styles.linesHeader}>
                   <Text style={[styles.lineHeadCol, { flex: 3 }]}>Item</Text>
-                  <Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>Ordered</Text>
-                  <Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>Received</Text>
+                  <Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>
+                    Ordered
+                  </Text>
+                  <Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>
+                    Received
+                  </Text>
                   <Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>Price</Text>
-                  <Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>Line Total</Text>
+                  <Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>
+                    Line Total
+                  </Text>
                 </View>
 
                 {(selectedOrder.items || []).map((it) => (
@@ -1235,7 +1252,8 @@ export default function PurchasingScreen({
                         {
                           flex: 1.5,
                           textAlign: "right",
-                          color: Number(it.quantityReceived) > 0 ? COLORS.success : COLORS.textSecondary,
+                          color:
+                            Number(it.quantityReceived) > 0 ? COLORS.success : COLORS.textSecondary,
                           fontWeight: Number(it.quantityReceived) > 0 ? "600" : "400",
                         },
                       ]}
@@ -1246,7 +1264,9 @@ export default function PurchasingScreen({
                       ₹{it.unitPrice}
                     </Text>
                     <Text style={[styles.lineCellBold, { flex: 1.5, textAlign: "right" }]}>
-                      ₹{it.lineTotal || (Number(it.quantityOrdered) * Number(it.unitPrice)).toFixed(2)}
+                      ₹
+                      {it.lineTotal ||
+                        (Number(it.quantityOrdered) * Number(it.unitPrice)).toFixed(2)}
                     </Text>
                   </View>
                 ))}
@@ -1275,7 +1295,8 @@ export default function PurchasingScreen({
                     {(rcpt.lines || []).map((rl) => (
                       <View key={rl.id} style={styles.receiptLineRow}>
                         <Text style={styles.receiptItemName}>
-                          {rl.purchaseOrderItem?.item?.itemName || `Item Line #${rl.purchaseOrderItemId}`}
+                          {rl.purchaseOrderItem?.item?.itemName ||
+                            `Item Line #${rl.purchaseOrderItemId}`}
                         </Text>
                         <Text style={styles.receiptAcceptedText}>
                           Accepted: +{rl.acceptedQuantity}
@@ -1295,7 +1316,9 @@ export default function PurchasingScreen({
         visible={receivePoModalVisible}
         onClose={() => setReceivePoModalVisible(false)}
         title="Receive Goods Against Order"
-        subtitle={selectedOrder ? `Accept incoming delivery for ${selectedOrder.purchaseOrderCode}` : ""}
+        subtitle={
+          selectedOrder ? `Accept incoming delivery for ${selectedOrder.purchaseOrderCode}` : ""
+        }
         primaryActionTitle={actionLoading ? "Recording Receipt..." : "Confirm Inward Goods"}
         onPrimaryAction={handleRecordPoReceipt}
         secondaryActionTitle="Cancel"
@@ -1311,18 +1334,24 @@ export default function PurchasingScreen({
           ) : null}
 
           <Text style={styles.helperText}>
-            Enter the quantity delivered by the vendor. This will atomically increase StoreInventory balances and record an immutable StockMovement ledger entry.
+            Enter the quantity delivered by the vendor. This will atomically increase StoreInventory
+            balances and record an immutable StockMovement ledger entry.
           </Text>
 
           <View style={styles.linesTable}>
             <View style={styles.linesHeader}>
               <Text style={[styles.lineHeadCol, { flex: 3 }]}>Item</Text>
               <Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>Remaining</Text>
-              <Text style={[styles.lineHeadCol, { flex: 2, textAlign: "right" }]}>Accepted Qty</Text>
+              <Text style={[styles.lineHeadCol, { flex: 2, textAlign: "right" }]}>
+                Accepted Qty
+              </Text>
             </View>
 
             {(selectedOrder?.items || []).map((it) => {
-              const remaining = Math.max(0, Number(it.quantityOrdered) - Number(it.quantityReceived || 0));
+              const remaining = Math.max(
+                0,
+                Number(it.quantityOrdered) - Number(it.quantityReceived || 0)
+              );
               const currentInput = receiptLinesForm[String(it.id)]?.acceptedQuantity || "";
 
               return (

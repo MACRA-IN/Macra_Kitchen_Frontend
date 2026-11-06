@@ -1,4 +1,5 @@
 # Macra Kitchen — Kitchen Production Module
+
 ## Database Audit, Backend API Verification, Recipes & Prepared Components Implementation Report
 
 **Date:** October 22, 2026  
@@ -6,7 +7,7 @@
 **Frontend Repository:** `https://github.com/MACRA-IN/Macra_Kitchen_Module.git` — Branch: `develop`  
 **Backend Repository:** `https://github.com/MACRA-IN/macra_backend.git` — Branch: `main`  
 **Database:** PostgreSQL on Neon via Prisma ORM  
-**Architecture:** Zero-Mock Policy, 100% Live Database-Backed APIs  
+**Architecture:** Zero-Mock Policy, 100% Live Database-Backed APIs
 
 ---
 
@@ -26,23 +27,24 @@ The backend `schema.prisma` and the physical PostgreSQL catalog (`information_sc
 
 ### 2.1 Prisma Models & Physical Tables
 
-| Prisma Model | Mapped Table | Primary Key | Total Records | Operational Role |
-| :--- | :--- | :--- | :--- | :--- |
-| `Product` | `"Product"` | `id BigInt` | 0 | Master dish/product identity linked to recipes. |
-| `Recipe` | `"Recipe"` | `id BigInt` (seq) | 0 | Standardized recipe formulations, portion sizes, versioning. |
-| `RecipeIngredient` | `"RecipeIngredient"` | `id BigInt` (seq) | 0 | Bill of Materials (BOM) join model mapping recipes to raw items. |
-| `PreparedComponent` | `"PreparedComponent"` | `id BigInt` (seq) | 0 | Master catalog of prepared sub-recipes (sauces, doughs, bases). |
-| `PreparedBatch` | `"PreparedBatch"` | `id BigInt` (seq) | 0 | Individual physical production batches with use-by dates. |
-| `PreparedStockMovement`| `"PreparedStockMovement"`| `id BigInt` (seq) | 0 | Immutable ledger tracking prep, usage, and wastage per batch. |
-| `DarkStore` | `"DarkStore"` | `id BigInt` (seq) | 2 | Physical kitchen locations (`DS000001`, `DS000002`). |
-| `InventoryItem` | `"InventoryItem"` | `id BigInt` (seq) | 1 | Master catalog inventory items (`IT000001` Brown rice). |
-| `StoreInventory` | `"StoreInventory"` | `id BigInt` (seq) | 1 | Physical balance of inventory items at specific dark stores. |
-| `StockMovement` | `"StockMovement"` | `id BigInt` (seq) | 1 | Immutable raw inventory stock movement audit trail. |
-| `KitchenStaff` | `"KitchenStaff"` | `id BigInt` (seq) | 2 | Kitchen managers, chefs, and kitchen staff members. |
+| Prisma Model            | Mapped Table              | Primary Key       | Total Records | Operational Role                                                 |
+| :---------------------- | :------------------------ | :---------------- | :------------ | :--------------------------------------------------------------- |
+| `Product`               | `"Product"`               | `id BigInt`       | 0             | Master dish/product identity linked to recipes.                  |
+| `Recipe`                | `"Recipe"`                | `id BigInt` (seq) | 0             | Standardized recipe formulations, portion sizes, versioning.     |
+| `RecipeIngredient`      | `"RecipeIngredient"`      | `id BigInt` (seq) | 0             | Bill of Materials (BOM) join model mapping recipes to raw items. |
+| `PreparedComponent`     | `"PreparedComponent"`     | `id BigInt` (seq) | 0             | Master catalog of prepared sub-recipes (sauces, doughs, bases).  |
+| `PreparedBatch`         | `"PreparedBatch"`         | `id BigInt` (seq) | 0             | Individual physical production batches with use-by dates.        |
+| `PreparedStockMovement` | `"PreparedStockMovement"` | `id BigInt` (seq) | 0             | Immutable ledger tracking prep, usage, and wastage per batch.    |
+| `DarkStore`             | `"DarkStore"`             | `id BigInt` (seq) | 2             | Physical kitchen locations (`DS000001`, `DS000002`).             |
+| `InventoryItem`         | `"InventoryItem"`         | `id BigInt` (seq) | 1             | Master catalog inventory items (`IT000001` Brown rice).          |
+| `StoreInventory`        | `"StoreInventory"`        | `id BigInt` (seq) | 1             | Physical balance of inventory items at specific dark stores.     |
+| `StockMovement`         | `"StockMovement"`         | `id BigInt` (seq) | 1             | Immutable raw inventory stock movement audit trail.              |
+| `KitchenStaff`          | `"KitchenStaff"`          | `id BigInt` (seq) | 2             | Kitchen managers, chefs, and kitchen staff members.              |
 
 ### 2.2 Detailed Model Specifications
 
 #### 1. `Recipe`
+
 - `id`: `BigInt` (Primary Key, sequence `Recipe_id_seq`)
 - `recipeCode`: `String @unique @db.VarChar(12)` (Format: `RC000001`)
 - `productId`: `BigInt` (Foreign Key -> `Product.id`, `ON DELETE RESTRICT`)
@@ -61,6 +63,7 @@ The backend `schema.prisma` and the physical PostgreSQL catalog (`information_sc
   - Index: `[productId, isActive]`
 
 #### 2. `RecipeIngredient`
+
 - `id`: `BigInt` (Primary Key, sequence `RecipeIngredient_id_seq`)
 - `recipeId`: `BigInt` (Foreign Key -> `Recipe.id`, `ON DELETE RESTRICT`)
 - `itemId`: `BigInt` (Foreign Key -> `InventoryItem.id`, `ON DELETE RESTRICT`)
@@ -72,6 +75,7 @@ The backend `schema.prisma` and the physical PostgreSQL catalog (`information_sc
   - Unique compound index: `[recipeId, itemId]` (prevents duplicate raw item mapping in a recipe)
 
 #### 3. `PreparedComponent`
+
 - `id`: `BigInt` (Primary Key, sequence `PreparedComponent_id_seq`)
 - `componentCode`: `String @unique @db.VarChar(12)` (Format: `PC000001`)
 - `componentName`: `String @db.VarChar(180)`
@@ -82,6 +86,7 @@ The backend `schema.prisma` and the physical PostgreSQL catalog (`information_sc
   - Unique index on (`componentCode`)
 
 #### 4. `PreparedBatch`
+
 - `id`: `BigInt` (Primary Key, sequence `PreparedBatch_id_seq`)
 - `batchCode`: `String @unique @db.VarChar(14)` (Format: `PB000001`)
 - `componentId`: `BigInt` (Foreign Key -> `PreparedComponent.id`, `ON DELETE RESTRICT`)
@@ -98,6 +103,7 @@ The backend `schema.prisma` and the physical PostgreSQL catalog (`information_sc
   - Compound index on `[storeId, componentId, batchStatus, useByAt]`
 
 #### 5. `PreparedStockMovement`
+
 - `id`: `BigInt` (Primary Key, sequence `PreparedStockMovement_id_seq`)
 - `movementCode`: `String @unique @db.VarChar(14)` (Format: `PM000001`)
 - `batchId`: `BigInt` (Foreign Key -> `PreparedBatch.id`, `ON DELETE RESTRICT`)
@@ -121,36 +127,38 @@ The missing routes have been implemented in `macra_backend` adhering to existing
 
 ### 3.1 Recipes API (`/kitchen/recipes`)
 
-| Method | Endpoint | Auth | Roles | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/kitchen/recipes` | `Bearer JWT` | All Kitchen Roles | List master recipes with query filtering by `search`, `status` (`ACTIVE`, `DRAFT`, `ALL`), `limit`, and `offset`. |
-| `GET` | `/kitchen/recipes/:id` | `Bearer JWT` | All Kitchen Roles | Retrieve full recipe details including BOM ingredients, author, and version history. |
-| `POST` | `/kitchen/recipes` | `Bearer JWT` | `MANAGER`, `CHEF` | Create a new formulation with ingredients BOM, instructions, yield, and auto-incremented version number. |
-| `PATCH` | `/kitchen/recipes/:id/status` | `Bearer JWT` | `MANAGER`, `CHEF` | Toggle recipe active status (deactivates prior active versions of same product). |
+| Method  | Endpoint                      | Auth         | Roles             | Description                                                                                                       |
+| :------ | :---------------------------- | :----------- | :---------------- | :---------------------------------------------------------------------------------------------------------------- |
+| `GET`   | `/kitchen/recipes`            | `Bearer JWT` | All Kitchen Roles | List master recipes with query filtering by `search`, `status` (`ACTIVE`, `DRAFT`, `ALL`), `limit`, and `offset`. |
+| `GET`   | `/kitchen/recipes/:id`        | `Bearer JWT` | All Kitchen Roles | Retrieve full recipe details including BOM ingredients, author, and version history.                              |
+| `POST`  | `/kitchen/recipes`            | `Bearer JWT` | `MANAGER`, `CHEF` | Create a new formulation with ingredients BOM, instructions, yield, and auto-incremented version number.          |
+| `PATCH` | `/kitchen/recipes/:id/status` | `Bearer JWT` | `MANAGER`, `CHEF` | Toggle recipe active status (deactivates prior active versions of same product).                                  |
 
 ### 3.2 Prepared Components API (`/kitchen/prepared-components`)
 
-| Method | Endpoint | Auth | Roles | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/kitchen/prepared-components` | `Bearer JWT` | All Kitchen Roles | List master prepared components with active batch counts and current stock totals. |
-| `GET` | `/kitchen/prepared-components/:id` | `Bearer JWT` | All Kitchen Roles | Retrieve single component with batch history and movement ledger. |
-| `POST` | `/kitchen/prepared-components` | `Bearer JWT` | `MANAGER`, `CHEF` | Create a master prepared component (e.g., sauces, doughs, prepped fillings). |
+| Method | Endpoint                           | Auth         | Roles             | Description                                                                        |
+| :----- | :--------------------------------- | :----------- | :---------------- | :--------------------------------------------------------------------------------- |
+| `GET`  | `/kitchen/prepared-components`     | `Bearer JWT` | All Kitchen Roles | List master prepared components with active batch counts and current stock totals. |
+| `GET`  | `/kitchen/prepared-components/:id` | `Bearer JWT` | All Kitchen Roles | Retrieve single component with batch history and movement ledger.                  |
+| `POST` | `/kitchen/prepared-components`     | `Bearer JWT` | `MANAGER`, `CHEF` | Create a master prepared component (e.g., sauces, doughs, prepped fillings).       |
 
 ### 3.3 Production Batches API (`/kitchen/prepared-batches`)
 
-| Method | Endpoint | Auth | Roles | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/kitchen/prepared-batches` | `Bearer JWT` | All Kitchen Roles | List prepared batches filtered by `storeId`, `componentId`, `status`. |
-| `POST` | `/kitchen/prepared-batches` | `Bearer JWT` | `MANAGER`, `CHEF`, `KITCHEN_STAFF` | Create production batch with use-by date. Optionally executes atomic raw ingredient deductions via recipe reference. |
+| Method | Endpoint                                | Auth         | Roles                              | Description                                                                                                                  |
+| :----- | :-------------------------------------- | :----------- | :--------------------------------- | :--------------------------------------------------------------------------------------------------------------------------- |
+| `GET`  | `/kitchen/prepared-batches`             | `Bearer JWT` | All Kitchen Roles                  | List prepared batches filtered by `storeId`, `componentId`, `status`.                                                        |
+| `POST` | `/kitchen/prepared-batches`             | `Bearer JWT` | `MANAGER`, `CHEF`, `KITCHEN_STAFF` | Create production batch with use-by date. Optionally executes atomic raw ingredient deductions via recipe reference.         |
 | `POST` | `/kitchen/prepared-batches/:id/consume` | `Bearer JWT` | `MANAGER`, `CHEF`, `KITCHEN_STAFF` | Record batch usage during kitchen service, creating a `CONSUMPTION` movement. Transitions to `DEPLETED` when zero remaining. |
-| `POST` | `/kitchen/prepared-batches/:id/waste` | `Bearer JWT` | `MANAGER`, `CHEF` | Log spoilage or quality rejection, creating a `WASTAGE` movement. |
+| `POST` | `/kitchen/prepared-batches/:id/waste`   | `Bearer JWT` | `MANAGER`, `CHEF`                  | Log spoilage or quality rejection, creating a `WASTAGE` movement.                                                            |
 
 ---
 
 ## 4. Phase 6 & Phase 7 — Inventory & Production Transaction Behavior
 
 ### 4.1 Atomic Batch Creation & Ingredient Consumption Flow
+
 When a kitchen production batch is started with `consumeIngredients: true` and a valid `recipeId`:
+
 1. **Verification**: Validates existence and active status of `PreparedComponent` and `DarkStore`.
 2. **Recipe Scaling**: Calculates proportional ingredient requirements:
    $$\text{Scale Factor} = \frac{\text{Quantity Prepared}}{\text{Recipe Portion Size}}$$
@@ -162,27 +170,29 @@ When a kitchen production batch is started with `consumeIngredients: true` and a
 
 ### 4.2 Role-Based Access Enforcement
 
-| Operation | `MANAGER` | `CHEF` | `KITCHEN_STAFF` |
-| :--- | :---: | :---: | :---: |
-| View Recipes & BOM | Allowed | Allowed | Allowed |
-| Formulate / Edit Recipes | Allowed | Allowed | Denied (403) |
-| Activate / Deactivate Recipes | Allowed | Allowed | Denied (403) |
-| Create Master Components | Allowed | Allowed | Denied (403) |
-| View Prepared Batches | Allowed | Allowed | Allowed |
-| Start Preparation Batch | Allowed | Allowed | Allowed |
-| Record Batch Consumption | Allowed | Allowed | Allowed |
-| Log Batch Wastage / Spoilage | Allowed | Allowed | Denied (403) |
+| Operation                     | `MANAGER` | `CHEF`  | `KITCHEN_STAFF` |
+| :---------------------------- | :-------: | :-----: | :-------------: |
+| View Recipes & BOM            |  Allowed  | Allowed |     Allowed     |
+| Formulate / Edit Recipes      |  Allowed  | Allowed |  Denied (403)   |
+| Activate / Deactivate Recipes |  Allowed  | Allowed |  Denied (403)   |
+| Create Master Components      |  Allowed  | Allowed |  Denied (403)   |
+| View Prepared Batches         |  Allowed  | Allowed |     Allowed     |
+| Start Preparation Batch       |  Allowed  | Allowed |     Allowed     |
+| Record Batch Consumption      |  Allowed  | Allowed |     Allowed     |
+| Log Batch Wastage / Spoilage  |  Allowed  | Allowed |  Denied (403)   |
 
 ---
 
 ## 5. Phase 8 & Phase 9 — Frontend Architecture & UI Implementation
 
 ### 5.1 Architecture & Design System Adherence
+
 - **Authenticated Client**: Reuses [api-client.js](file:///c:/Macra/Macra_Frontend/src/services/api-client.js) with JWT header attachment, token expiration recovery, and platform-safe storage.
 - **Design System Tokens**: Fully styled using [colors.js](file:///c:/Macra/Macra_Frontend/src/theme/colors.js) (Primary Blue `#2563EB`, Dark Navy `#172B4D`, Slate `#64748B`, Surface `#FFFFFF`, Border `#E2E8F0`).
 - **Responsive Layout**: Adapts dynamically between desktop multi-column grids and mobile single-column layouts (`useWindowDimensions`).
 
 ### 5.2 Recipes Screen ([RecipesScreen.js](file:///c:/Macra/Macra_Frontend/src/screens/RecipesScreen.js))
+
 - **Live Directory**: Fetches recipes via `fetchRecipes()`.
 - **Search & Filter Bar**: Instant search by formulation name/code, filter chips for All, Active, Draft.
 - **Card Grid**: Displays recipe code, product name, portion yield, prep time, estimated cost, ingredients count, and active status.
@@ -190,6 +200,7 @@ When a kitchen production batch is started with `consumeIngredients: true` and a
 - **Formulation Modal**: Dynamic BOM builder allowing chefs to select real inventory items from the catalog, specify quantities, units, instructions, and target yield.
 
 ### 5.3 Prepared Components Screen ([PreparedComponentsScreen.js](file:///c:/Macra/Macra_Frontend/src/screens/PreparedComponentsScreen.js))
+
 - **Two Cohesive Tabs**:
   - **Tab 1: Active Production Batches**: Real-time batch table with store filtering, remaining stock badges, shelf-life expiry indicators (`Valid`, `Expiring Soon`, `Expired`), and direct quick actions (`Record Usage`, `Log Spoilage`).
   - **Tab 2: Master Component Catalog**: Master directory of prepared items with active batch counts and aggregated total stock.
@@ -202,6 +213,7 @@ When a kitchen production batch is started with `consumeIngredients: true` and a
 ## 6. Files Created and Modified
 
 ### 6.1 Backend (`Macra_Backend`)
+
 - **Created**:
   - [src/modules/recipes/service.js](file:///c:/Macra/Macra_Backend/src/modules/recipes/service.js)
   - [src/modules/recipes/routes.js](file:///c:/Macra/Macra_Backend/src/modules/recipes/routes.js)
@@ -220,6 +232,7 @@ When a kitchen production batch is started with `consumeIngredients: true` and a
   - `package-lock.json` (Preserved intact)
 
 ### 6.2 Frontend (`Macra_Frontend`)
+
 - **Created**:
   - [src/services/recipes.service.js](file:///c:/Macra/Macra_Frontend/src/services/recipes.service.js)
   - [src/services/prepared-components.service.js](file:///c:/Macra/Macra_Frontend/src/services/prepared-components.service.js)

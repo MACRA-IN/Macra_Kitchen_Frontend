@@ -1,12 +1,5 @@
 import React, { useState } from "react";
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  Modal,
-  ScrollView,
-} from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, Modal, ScrollView } from "react-native";
 import { COLORS } from "../../theme/colors";
 import Icon from "./Icon";
 import Badge from "./Badge";
@@ -56,12 +49,7 @@ export default function HelpModal({ visible, onClose, onSelectModule }) {
   ];
 
   return (
-    <Modal
-      visible={visible}
-      transparent
-      animationType="fade"
-      onRequestClose={onClose}
-    >
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.modalOverlay}>
         <View style={styles.modalContainer}>
           {/* Header */}
@@ -98,21 +86,13 @@ export default function HelpModal({ visible, onClose, onSelectModule }) {
                 size={16}
                 color={activeTab === "guide" ? COLORS.primary : "#64748B"}
               />
-              <Text
-                style={[
-                  styles.tabBtnText,
-                  activeTab === "guide" && styles.tabBtnTextActive,
-                ]}
-              >
+              <Text style={[styles.tabBtnText, activeTab === "guide" && styles.tabBtnTextActive]}>
                 Operations Guide
               </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
-              style={[
-                styles.tabBtn,
-                activeTab === "contacts" && styles.tabBtnActive,
-              ]}
+              style={[styles.tabBtn, activeTab === "contacts" && styles.tabBtnActive]}
               onPress={() => setActiveTab("contacts")}
             >
               <Icon
@@ -121,20 +101,14 @@ export default function HelpModal({ visible, onClose, onSelectModule }) {
                 color={activeTab === "contacts" ? COLORS.primary : "#64748B"}
               />
               <Text
-                style={[
-                  styles.tabBtnText,
-                  activeTab === "contacts" && styles.tabBtnTextActive,
-                ]}
+                style={[styles.tabBtnText, activeTab === "contacts" && styles.tabBtnTextActive]}
               >
                 Emergency Contacts
               </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
-              style={[
-                styles.tabBtn,
-                activeTab === "shortcuts" && styles.tabBtnActive,
-              ]}
+              style={[styles.tabBtn, activeTab === "shortcuts" && styles.tabBtnActive]}
               onPress={() => setActiveTab("shortcuts")}
             >
               <Icon
@@ -143,20 +117,14 @@ export default function HelpModal({ visible, onClose, onSelectModule }) {
                 color={activeTab === "shortcuts" ? COLORS.primary : "#64748B"}
               />
               <Text
-                style={[
-                  styles.tabBtnText,
-                  activeTab === "shortcuts" && styles.tabBtnTextActive,
-                ]}
+                style={[styles.tabBtnText, activeTab === "shortcuts" && styles.tabBtnTextActive]}
               >
                 Shortcuts
               </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
-              style={[
-                styles.tabBtn,
-                activeTab === "diagnostics" && styles.tabBtnActive,
-              ]}
+              style={[styles.tabBtn, activeTab === "diagnostics" && styles.tabBtnActive]}
               onPress={() => setActiveTab("diagnostics")}
             >
               <Icon
@@ -165,10 +133,7 @@ export default function HelpModal({ visible, onClose, onSelectModule }) {
                 color={activeTab === "diagnostics" ? COLORS.primary : "#64748B"}
               />
               <Text
-                style={[
-                  styles.tabBtnText,
-                  activeTab === "diagnostics" && styles.tabBtnTextActive,
-                ]}
+                style={[styles.tabBtnText, activeTab === "diagnostics" && styles.tabBtnTextActive]}
               >
                 Diagnostics
               </Text>
@@ -191,12 +156,7 @@ export default function HelpModal({ visible, onClose, onSelectModule }) {
                 <View style={styles.guideList}>
                   {guides.map((g, idx) => (
                     <View key={idx} style={styles.guideCard}>
-                      <View
-                        style={[
-                          styles.guideIconWrap,
-                          { backgroundColor: `${g.color}15` },
-                        ]}
-                      >
+                      <View style={[styles.guideIconWrap, { backgroundColor: `${g.color}15` }]}>
                         <Icon name={g.icon} size={20} color={g.color} />
                       </View>
                       <View style={{ flex: 1 }}>
@@ -210,9 +170,7 @@ export default function HelpModal({ visible, onClose, onSelectModule }) {
                               onSelectModule(g.moduleId);
                             }}
                           >
-                            <Text style={styles.guideLinkText}>
-                              Open module →
-                            </Text>
+                            <Text style={styles.guideLinkText}>Open module →</Text>
                           </TouchableOpacity>
                         ) : null}
                       </View>
@@ -227,7 +185,8 @@ export default function HelpModal({ visible, onClose, onSelectModule }) {
               <View style={styles.tabSection}>
                 <Text style={styles.sectionHeading}>24/7 Kitchen Escalation Hotlines</Text>
                 <Text style={styles.sectionSub}>
-                  Use for urgent facility outages, cold-chain temperature violations, or POS/IT failure.
+                  Use for urgent facility outages, cold-chain temperature violations, or POS/IT
+                  failure.
                 </Text>
 
                 <View style={styles.contactList}>
@@ -237,14 +196,14 @@ export default function HelpModal({ visible, onClose, onSelectModule }) {
                         <Icon name="phone" size={18} color="#2563EB" />
                       </View>
                       <View style={{ flex: 1 }}>
-                        <Text style={styles.contactTitle}>
-                          Central Kitchen Operations Dispatch
-                        </Text>
+                        <Text style={styles.contactTitle}>Central Kitchen Operations Dispatch</Text>
                         <Text style={styles.contactMeta}>
                           Direct Line for dark store inventory emergencies
                         </Text>
                       </View>
-                      <Badge variant="primary" size="sm">24/7 Live</Badge>
+                      <Badge variant="primary" size="sm">
+                        24/7 Live
+                      </Badge>
                     </View>
                     <Text style={styles.contactValue}>+91 98765 43210</Text>
                   </View>
@@ -272,9 +231,7 @@ export default function HelpModal({ visible, onClose, onSelectModule }) {
                         <Icon name="settings" size={18} color="#D97706" />
                       </View>
                       <View style={{ flex: 1 }}>
-                        <Text style={styles.contactTitle}>
-                          IT & Cloud Infrastructure Helpdesk
-                        </Text>
+                        <Text style={styles.contactTitle}>IT & Cloud Infrastructure Helpdesk</Text>
                         <Text style={styles.contactMeta}>
                           Kitchen terminal connectivity, thermal printer, or sensor issues
                         </Text>

@@ -19,10 +19,7 @@ import HealthMeter from "../components/common/HealthMeter";
 import DataTable from "../components/common/DataTable";
 import Icon from "../components/common/Icon";
 import LoadingState from "../components/common/LoadingState";
-import {
-  loadDashboardData,
-  getQuickActions,
-} from "../services/dashboard.service";
+import { loadDashboardData, getQuickActions } from "../services/dashboard.service";
 
 export default function DashboardScreen({
   selectedStore = "ALL",
@@ -120,16 +117,15 @@ export default function DashboardScreen({
           </View>
           <Text style={styles.heroTitle}>Inventory & Production Dashboard</Text>
           <Text style={styles.heroSubtitle}>
-            Live metrics aggregated from PostgreSQL through the Macra Kitchen API. Real-time balances, threshold alerts, and operations ledgers.
+            Live metrics aggregated from PostgreSQL through the Macra Kitchen API. Real-time
+            balances, threshold alerts, and operations ledgers.
           </Text>
         </View>
 
         <View style={styles.liveSyncBadge}>
           <View style={styles.liveDot} />
           <Text style={styles.liveSyncText}>Database Connected</Text>
-          {lastUpdated ? (
-            <Text style={styles.syncTime}>· {lastUpdated}</Text>
-          ) : null}
+          {lastUpdated ? <Text style={styles.syncTime}>· {lastUpdated}</Text> : null}
         </View>
       </View>
 
@@ -206,18 +202,8 @@ export default function DashboardScreen({
             ]}
             accessibilityRole="button"
           >
-            <View
-              style={[
-                styles.quickActionIconBox,
-                { backgroundColor: action.bgColor },
-              ]}
-            >
-              <Icon
-                name={action.icon}
-                size={16}
-                color={action.color}
-                strokeWidth={2}
-              />
+            <View style={[styles.quickActionIconBox, { backgroundColor: action.bgColor }]}>
+              <Icon name={action.icon} size={16} color={action.color} strokeWidth={2} />
             </View>
             <View style={styles.quickActionTextGroup}>
               <Text style={styles.quickActionTitle}>{action.label}</Text>
@@ -282,24 +268,17 @@ export default function DashboardScreen({
         >
           {kitchenSummaries.map((kitchen) => {
             const isSelected =
-              String(selectedStore) === String(kitchen.id) ||
-              selectedStore === kitchen.storeCode;
+              String(selectedStore) === String(kitchen.id) || selectedStore === kitchen.storeCode;
 
             return (
               <Card
                 key={kitchen.id}
-                style={[
-                  styles.kitchenCard,
-                  isSelected && styles.kitchenCardSelected,
-                ]}
+                style={[styles.kitchenCard, isSelected && styles.kitchenCardSelected]}
                 headerStyle={styles.kitchenCardHeader}
                 title={kitchen.storeName}
                 subtitle={kitchen.address}
                 rightAction={
-                  <Badge
-                    variant={kitchen.isActive ? "success" : "neutral"}
-                    size="sm"
-                  >
+                  <Badge variant={kitchen.isActive ? "success" : "neutral"} size="sm">
                     {kitchen.isActive ? "Operational" : "Inactive"}
                   </Badge>
                 }
@@ -327,9 +306,7 @@ export default function DashboardScreen({
                   </View>
                   <View style={styles.kitchenMetaItem}>
                     <Text style={styles.kitchenMetaLabel}>Tracked SKUs</Text>
-                    <Text style={styles.kitchenMetaVal}>
-                      {kitchen.inventoryCount} Items
-                    </Text>
+                    <Text style={styles.kitchenMetaVal}>{kitchen.inventoryCount} Items</Text>
                   </View>
                   <View style={styles.kitchenMetaItem}>
                     <Text style={styles.kitchenMetaLabel}>Open Issues</Text>
@@ -353,9 +330,7 @@ export default function DashboardScreen({
                     title={isSelected ? "Active Filter" : "Filter This Store"}
                     variant={isSelected ? "primary" : "secondary"}
                     size="sm"
-                    onPress={() =>
-                      onSelectStore(isSelected ? "ALL" : String(kitchen.id))
-                    }
+                    onPress={() => onSelectStore(isSelected ? "ALL" : String(kitchen.id))}
                     style={styles.kitchenActionBtn}
                   />
                   <Button
@@ -375,22 +350,14 @@ export default function DashboardScreen({
       )}
 
       {/* Two Column Layout: Watchlists and Activity */}
-      <View
-        style={[
-          styles.twoColContainer,
-          isDesktop && styles.twoColDesktop,
-        ]}
-      >
+      <View style={[styles.twoColContainer, isDesktop && styles.twoColDesktop]}>
         {/* Column 1: Low Stock Watchlist */}
         <View style={styles.columnArea}>
           <Card
             title="Low Stock Watchlist"
             subtitle="Inventory items below or at minimum reorder threshold"
             rightAction={
-              <Badge
-                variant={lowStockWatchlist.length > 0 ? "warning" : "success"}
-                size="sm"
-              >
+              <Badge variant={lowStockWatchlist.length > 0 ? "warning" : "success"} size="sm">
                 {lowStockWatchlist.length} Items
               </Badge>
             }
@@ -485,18 +452,14 @@ export default function DashboardScreen({
                 title="View All"
                 variant="ghost"
                 size="sm"
-                onPress={() =>
-                  navigate && navigate("stock-history")
-                }
+                onPress={() => navigate && navigate("stock-history")}
               />
             }
           >
             {recentMovements.length === 0 ? (
               <View style={styles.emptyMovements}>
                 <Icon name="clock" size={24} color={COLORS.textMuted} />
-                <Text style={styles.emptyMovementsTitle}>
-                  No movements recorded yet
-                </Text>
+                <Text style={styles.emptyMovementsTitle}>No movements recorded yet</Text>
                 <Text style={styles.emptyMovementsSubtitle}>
                   Stock transactions executed in Stock Operations will stream here in real time.
                 </Text>
@@ -504,9 +467,7 @@ export default function DashboardScreen({
                   title="Execute Stock Operation"
                   variant="secondary"
                   size="sm"
-                  onPress={() =>
-                    navigate && navigate("stock-operations")
-                  }
+                  onPress={() => navigate && navigate("stock-operations")}
                   style={{ marginTop: 10 }}
                 />
               </View>
@@ -542,28 +503,16 @@ export default function DashboardScreen({
                               backgroundColor: isPositive
                                 ? COLORS.success
                                 : isWastage
-                                ? COLORS.critical
-                                : COLORS.primary,
+                                  ? COLORS.critical
+                                  : COLORS.primary,
                             },
                           ]}
                         />
                         <View style={styles.movementInfo}>
                           <View style={styles.movementTitleRow}>
-                            <Text style={styles.movementItemName}>
-                              {move.itemName}
-                            </Text>
-                            <View
-                              style={[
-                                styles.qtyDeltaBadge,
-                                { backgroundColor: deltaBg },
-                              ]}
-                            >
-                              <Text
-                                style={[
-                                  styles.qtyDeltaText,
-                                  { color: deltaColor },
-                                ]}
-                              >
+                            <Text style={styles.movementItemName}>{move.itemName}</Text>
+                            <View style={[styles.qtyDeltaBadge, { backgroundColor: deltaBg }]}>
+                              <Text style={[styles.qtyDeltaText, { color: deltaColor }]}>
                                 {prefix}
                                 {deltaNum} {move.stockUnit}
                               </Text>
@@ -573,9 +522,7 @@ export default function DashboardScreen({
                             {move.movementType} · {move.storeName}
                           </Text>
                           {move.reason ? (
-                            <Text style={styles.movementReason}>
-                              Reason: {move.reason}
-                            </Text>
+                            <Text style={styles.movementReason}>Reason: {move.reason}</Text>
                           ) : null}
                         </View>
                         <Text style={styles.movementTimeAgo}>

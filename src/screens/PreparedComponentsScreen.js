@@ -30,7 +30,11 @@ import {
 import { fetchRecipes } from "../services/recipes.service";
 import { fetchStores } from "../services/stores.service";
 
-export default function PreparedComponentsScreen({ selectedStore, onSelectStore, onNavigateModule }) {
+export default function PreparedComponentsScreen({
+  selectedStore,
+  onSelectStore,
+  onNavigateModule,
+}) {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 992;
 
@@ -299,9 +303,13 @@ export default function PreparedComponentsScreen({ selectedStore, onSelectStore,
     if (diffHours < 0) {
       return <Badge label="EXPIRED" variant="danger" size="sm" />;
     } else if (diffHours <= 24) {
-      return <Badge label={`EXPIRING SOON (${Math.round(diffHours)}h)`} variant="warning" size="sm" />;
+      return (
+        <Badge label={`EXPIRING SOON (${Math.round(diffHours)}h)`} variant="warning" size="sm" />
+      );
     } else {
-      return <Badge label={`VALID (${Math.round(diffHours / 24)}d left)`} variant="success" size="sm" />;
+      return (
+        <Badge label={`VALID (${Math.round(diffHours / 24)}d left)`} variant="success" size="sm" />
+      );
     }
   };
 
@@ -312,7 +320,8 @@ export default function PreparedComponentsScreen({ selectedStore, onSelectStore,
         <View style={styles.titleArea}>
           <Text style={styles.screenTitle}>Prepared Components & Production Batches</Text>
           <Text style={styles.screenSubtitle}>
-            Pre-prepped sub-recipes, kitchen batch tracking, use-by controls, and atomic ingredient consumption.
+            Pre-prepped sub-recipes, kitchen batch tracking, use-by controls, and atomic ingredient
+            consumption.
           </Text>
         </View>
 
@@ -389,7 +398,9 @@ export default function PreparedComponentsScreen({ selectedStore, onSelectStore,
                       style={[styles.filterChip, selected && styles.filterChipSelected]}
                       onPress={() => setBatchStatusFilter(btn.id)}
                     >
-                      <Text style={[styles.filterChipText, selected && styles.filterChipTextSelected]}>
+                      <Text
+                        style={[styles.filterChipText, selected && styles.filterChipTextSelected]}
+                      >
                         {btn.label}
                       </Text>
                     </Pressable>
@@ -410,7 +421,13 @@ export default function PreparedComponentsScreen({ selectedStore, onSelectStore,
             <Card style={styles.errorCard}>
               <Icon name="alert-triangle" size={20} color={COLORS.critical} />
               <Text style={styles.errorText}>{batchesError}</Text>
-              <Button title="Retry" variant="secondary" size="sm" onPress={loadBatches} style={{ marginTop: 8 }} />
+              <Button
+                title="Retry"
+                variant="secondary"
+                size="sm"
+                onPress={loadBatches}
+                style={{ marginTop: 8 }}
+              />
             </Card>
           ) : batches.length === 0 ? (
             <EmptyState
@@ -453,7 +470,12 @@ export default function PreparedComponentsScreen({ selectedStore, onSelectStore,
                     <View style={styles.qtyBox}>
                       <View style={styles.qtyCol}>
                         <Text style={styles.qtyLabel}>Remaining Stock</Text>
-                        <Text style={[styles.qtyVal, { color: remainingQty > 0 ? COLORS.primary : COLORS.textMuted }]}>
+                        <Text
+                          style={[
+                            styles.qtyVal,
+                            { color: remainingQty > 0 ? COLORS.primary : COLORS.textMuted },
+                          ]}
+                        >
                           {remainingQty.toFixed(2)} {unit}
                         </Text>
                       </View>
@@ -545,7 +567,13 @@ export default function PreparedComponentsScreen({ selectedStore, onSelectStore,
             <Card style={styles.errorCard}>
               <Icon name="alert-triangle" size={20} color={COLORS.critical} />
               <Text style={styles.errorText}>{componentsError}</Text>
-              <Button title="Retry" variant="secondary" size="sm" onPress={loadComponents} style={{ marginTop: 8 }} />
+              <Button
+                title="Retry"
+                variant="secondary"
+                size="sm"
+                onPress={loadComponents}
+                style={{ marginTop: 8 }}
+              />
             </Card>
           ) : components.length === 0 ? (
             <EmptyState
@@ -564,20 +592,32 @@ export default function PreparedComponentsScreen({ selectedStore, onSelectStore,
                 <Text style={[styles.tableTh, { flex: 1.2 }]}>Item Code</Text>
                 <Text style={[styles.tableTh, { flex: 2 }]}>Component Name</Text>
                 <Text style={[styles.tableTh, { flex: 1 }]}>Stock Unit</Text>
-                <Text style={[styles.tableTh, { flex: 1, textAlign: "right" }]}>Active Batches</Text>
-                <Text style={[styles.tableTh, { flex: 1.2, textAlign: "right" }]}>Total In Stock</Text>
+                <Text style={[styles.tableTh, { flex: 1, textAlign: "right" }]}>
+                  Active Batches
+                </Text>
+                <Text style={[styles.tableTh, { flex: 1.2, textAlign: "right" }]}>
+                  Total In Stock
+                </Text>
                 <Text style={[styles.tableTh, { flex: 1.2, textAlign: "center" }]}>Action</Text>
               </View>
 
               {components.map((c) => (
                 <View key={c.id} style={styles.tableRow}>
-                  <Text style={[styles.tableTd, styles.codeFont, { flex: 1.2 }]}>{c.componentCode}</Text>
-                  <Text style={[styles.tableTd, { flex: 2, fontWeight: "600" }]}>{c.componentName}</Text>
-                  <Text style={[styles.tableTd, { flex: 1, color: COLORS.textSecondary }]}>{c.stockUnit}</Text>
+                  <Text style={[styles.tableTd, styles.codeFont, { flex: 1.2 }]}>
+                    {c.componentCode}
+                  </Text>
+                  <Text style={[styles.tableTd, { flex: 2, fontWeight: "600" }]}>
+                    {c.componentName}
+                  </Text>
+                  <Text style={[styles.tableTd, { flex: 1, color: COLORS.textSecondary }]}>
+                    {c.stockUnit}
+                  </Text>
                   <Text style={[styles.tableTd, { flex: 1, textAlign: "right" }]}>
                     {c.activeBatchesCount || 0} batches
                   </Text>
-                  <Text style={[styles.tableTd, { flex: 1.2, textAlign: "right", fontWeight: "700" }]}>
+                  <Text
+                    style={[styles.tableTd, { flex: 1.2, textAlign: "right", fontWeight: "700" }]}
+                  >
                     {Number(c.totalRemaining || 0).toFixed(2)} {c.stockUnit}
                   </Text>
                   <View style={{ flex: 1.2, alignItems: "center" }}>
@@ -744,7 +784,8 @@ export default function PreparedComponentsScreen({ selectedStore, onSelectStore,
           <View style={styles.recipeLinkBox}>
             <Text style={styles.recipeLinkTitle}>Recipe Ingredient Deductions (Optional)</Text>
             <Text style={styles.recipeLinkSubtitle}>
-              Link a standardized recipe to automatically calculate and deduct raw ingredients from store inventory.
+              Link a standardized recipe to automatically calculate and deduct raw ingredients from
+              store inventory.
             </Text>
 
             <View style={[styles.formGroup, { marginTop: 8 }]}>
@@ -779,8 +820,12 @@ export default function PreparedComponentsScreen({ selectedStore, onSelectStore,
                   setBatchForm((p) => ({ ...p, consumeIngredients: !p.consumeIngredients }))
                 }
               >
-                <View style={[styles.checkbox, batchForm.consumeIngredients && styles.checkboxActive]}>
-                  {batchForm.consumeIngredients ? <Icon name="check-square" size={14} color="#FFF" /> : null}
+                <View
+                  style={[styles.checkbox, batchForm.consumeIngredients && styles.checkboxActive]}
+                >
+                  {batchForm.consumeIngredients ? (
+                    <Icon name="check-square" size={14} color="#FFF" />
+                  ) : null}
                 </View>
                 <Text style={styles.toggleText}>
                   Atomically deduct required ingredient stock from store inventory

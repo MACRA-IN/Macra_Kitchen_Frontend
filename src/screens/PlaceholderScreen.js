@@ -11,10 +11,7 @@ export default function PlaceholderScreen({ module, onBackToDashboard }) {
   if (!module) return null;
 
   return (
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.contentContainer}
-    >
+    <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
       <View style={[styles.heroCard, SHADOWS.sm]}>
         <View style={styles.iconCircle}>
           <Icon name={module.icon} size={28} color={COLORS.primary} strokeWidth={2} />
@@ -48,30 +45,24 @@ export default function PlaceholderScreen({ module, onBackToDashboard }) {
       >
         <View style={styles.infoRow}>
           <Text style={styles.infoLabel}>Target Backend Models:</Text>
-          <Text style={styles.infoValue}>
-            {module.backendEntity || "Prisma Relational Schema"}
-          </Text>
+          <Text style={styles.infoValue}>{module.backendEntity || "Prisma Relational Schema"}</Text>
         </View>
 
         <View style={styles.infoRow}>
           <Text style={styles.infoLabel}>State in Prototype:</Text>
-          <Text style={styles.infoValue}>
-            Mock / Placeholder (No active API connection yet)
-          </Text>
+          <Text style={styles.infoValue}>Mock / Placeholder (No active API connection yet)</Text>
         </View>
 
         <View style={styles.infoRow}>
           <Text style={styles.infoLabel}>Authentication Scope:</Text>
-          <Text style={styles.infoValue}>
-            Role-gated (Kitchen Staff, Chef, Manager)
-          </Text>
+          <Text style={styles.infoValue}>Role-gated (Kitchen Staff, Chef, Manager)</Text>
         </View>
 
         <View style={styles.noticeBox}>
           <Icon name="info" size={16} color={COLORS.infoText} />
           <Text style={styles.noticeText}>
-            This module is reserved for Phase 2 development. To preserve system
-            stability, mock data is only wired into the Dashboard Overview.
+            This module is reserved for Phase 2 development. To preserve system stability, mock data
+            is only wired into the Dashboard Overview.
           </Text>
         </View>
       </Card>

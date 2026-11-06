@@ -94,7 +94,8 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
         ]);
         setStores(storesList);
         setInventoryItems(itemsList);
-        const initialStore = getStoreId(selectedStore) || (storesList.length > 0 ? String(storesList[0].id) : "");
+        const initialStore =
+          getStoreId(selectedStore) || (storesList.length > 0 ? String(storesList[0].id) : "");
         if (initialStore && !reportForm.storeId) {
           setReportForm((prev) => ({ ...prev, storeId: initialStore }));
         }
@@ -138,7 +139,13 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
     const storeName = (issue.store?.storeName || "").toLowerCase();
     const itemName = (issue.item?.itemName || "").toLowerCase();
     const reporter = (issue.reportedBy?.name || "").toLowerCase();
-    return code.includes(q) || desc.includes(q) || storeName.includes(q) || itemName.includes(q) || reporter.includes(q);
+    return (
+      code.includes(q) ||
+      desc.includes(q) ||
+      storeName.includes(q) ||
+      itemName.includes(q) ||
+      reporter.includes(q)
+    );
   });
 
   // Calculate metrics
@@ -257,7 +264,8 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
         <View style={styles.headerLeft}>
           <Text style={styles.title}>Kitchen Issues & Incident Management</Text>
           <Text style={styles.subtitle}>
-            Log operational bottlenecks, ingredient shortages, equipment failures, and supervisor resolutions.
+            Log operational bottlenecks, ingredient shortages, equipment failures, and supervisor
+            resolutions.
           </Text>
         </View>
         <View style={styles.headerRight}>
@@ -278,9 +286,13 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
         <View style={styles.storeFilterBanner}>
           <Icon name="map-pin" size={16} color={COLORS.primary} />
           <Text style={styles.storeFilterText}>
-            Filtering by Kitchen: <Text style={styles.storeFilterBold}>{selectedStore.storeName}</Text>
+            Filtering by Kitchen:{" "}
+            <Text style={styles.storeFilterBold}>{selectedStore.storeName}</Text>
           </Text>
-          <Pressable onPress={() => onSelectStore && onSelectStore(null)} style={styles.clearStoreButton}>
+          <Pressable
+            onPress={() => onSelectStore && onSelectStore(null)}
+            style={styles.clearStoreButton}
+          >
             <Text style={styles.clearStoreText}>Show All Stores</Text>
           </Pressable>
         </View>
@@ -317,7 +329,9 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
               <Icon name="loader" size={18} color={COLORS.primaryHover} />
             </View>
           </View>
-          <Text style={[styles.metricValue, { color: COLORS.primaryHover }]}>{inProgressCount}</Text>
+          <Text style={[styles.metricValue, { color: COLORS.primaryHover }]}>
+            {inProgressCount}
+          </Text>
           <Text style={styles.metricSub}>Currently being addressed</Text>
         </Card>
 
@@ -362,7 +376,12 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
                   style={[styles.filterChip, statusFilter === opt.value && styles.filterChipActive]}
                   onPress={() => setStatusFilter(opt.value)}
                 >
-                  <Text style={[styles.filterChipText, statusFilter === opt.value && styles.filterChipTextActive]}>
+                  <Text
+                    style={[
+                      styles.filterChipText,
+                      statusFilter === opt.value && styles.filterChipTextActive,
+                    ]}
+                  >
                     {opt.label}
                   </Text>
                 </Pressable>
@@ -380,7 +399,12 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
                   style={[styles.filterChip, typeFilter === opt.value && styles.filterChipActive]}
                   onPress={() => setTypeFilter(opt.value)}
                 >
-                  <Text style={[styles.filterChipText, typeFilter === opt.value && styles.filterChipTextActive]}>
+                  <Text
+                    style={[
+                      styles.filterChipText,
+                      typeFilter === opt.value && styles.filterChipTextActive,
+                    ]}
+                  >
                     {opt.label}
                   </Text>
                 </Pressable>
@@ -585,7 +609,9 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
               style={[styles.selectChip, !reportForm.itemId && styles.selectChipActive]}
               onPress={() => setReportForm((p) => ({ ...p, itemId: "" }))}
             >
-              <Text style={[styles.selectChipText, !reportForm.itemId && styles.selectChipTextActive]}>
+              <Text
+                style={[styles.selectChipText, !reportForm.itemId && styles.selectChipTextActive]}
+              >
                 None / Not Item-Specific
               </Text>
             </Pressable>
@@ -643,7 +669,11 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
       <Modal
         visible={detailsModalOpen}
         onClose={() => setDetailsModalOpen(false)}
-        title={selectedIssue ? `Incident Audit: ${selectedIssue.issueCode || `KI#${selectedIssue.id}`}` : "Issue Details"}
+        title={
+          selectedIssue
+            ? `Incident Audit: ${selectedIssue.issueCode || `KI#${selectedIssue.id}`}`
+            : "Issue Details"
+        }
       >
         {selectedIssue && (
           <ScrollView style={styles.modalScroll}>
@@ -661,18 +691,23 @@ export default function KitchenIssuesScreen({ selectedStore, onSelectStore, onNa
               </View>
               <View style={styles.auditRow}>
                 <Text style={styles.auditKey}>Store / Kitchen:</Text>
-                <Text style={styles.auditVal}>{selectedIssue.store?.storeName || `Store #${selectedIssue.storeId}`}</Text>
+                <Text style={styles.auditVal}>
+                  {selectedIssue.store?.storeName || `Store #${selectedIssue.storeId}`}
+                </Text>
               </View>
               <View style={styles.auditRow}>
                 <Text style={styles.auditKey}>Reported By:</Text>
                 <Text style={styles.auditVal}>
-                  {selectedIssue.reportedBy?.name || "Kitchen Staff"} ({selectedIssue.reportedBy?.role || "STAFF"})
+                  {selectedIssue.reportedBy?.name || "Kitchen Staff"} (
+                  {selectedIssue.reportedBy?.role || "STAFF"})
                 </Text>
               </View>
               <View style={styles.auditRow}>
                 <Text style={styles.auditKey}>Reported Timestamp:</Text>
                 <Text style={styles.auditVal}>
-                  {selectedIssue.reportedAt ? new Date(selectedIssue.reportedAt).toLocaleString("en-IN") : "—"}
+                  {selectedIssue.reportedAt
+                    ? new Date(selectedIssue.reportedAt).toLocaleString("en-IN")
+                    : "—"}
                 </Text>
               </View>
               {selectedIssue.item && (
@@ -775,7 +810,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 22,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.textPrimary,
   },
   subtitle: {
@@ -804,7 +839,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   storeFilterBold: {
-    fontWeight: '700',
+    fontWeight: "700",
   },
   clearStoreButton: {
     paddingHorizontal: 10,
@@ -817,7 +852,7 @@ const styles = StyleSheet.create({
   clearStoreText: {
     fontSize: 11,
     color: COLORS.primary,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   metricsGrid: {
     flexDirection: "row",
@@ -841,7 +876,7 @@ const styles = StyleSheet.create({
   },
   metricLabel: {
     fontSize: 11,
-    fontWeight: '600',
+    fontWeight: "600",
     color: COLORS.textSecondary,
     textTransform: "uppercase",
     letterSpacing: 0.5,
@@ -855,7 +890,7 @@ const styles = StyleSheet.create({
   },
   metricValue: {
     fontSize: 28,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.textPrimary,
   },
   metricSub: {
@@ -906,7 +941,7 @@ const styles = StyleSheet.create({
   },
   filterLabel: {
     fontSize: 11,
-    fontWeight: '600',
+    fontWeight: "600",
     color: COLORS.textSecondary,
   },
   chipRow: {
@@ -929,11 +964,11 @@ const styles = StyleSheet.create({
   filterChipText: {
     fontSize: 11,
     color: COLORS.textSecondary,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   filterChipTextActive: {
     color: COLORS.primary,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   tableCard: {
     backgroundColor: COLORS.surface,
@@ -952,7 +987,7 @@ const styles = StyleSheet.create({
   },
   tableColHeader: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.textSecondary,
     textTransform: "uppercase",
     letterSpacing: 0.5,
@@ -973,7 +1008,7 @@ const styles = StyleSheet.create({
   },
   issueCodeText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.primary,
   },
   reportedDateSub: {
@@ -984,7 +1019,7 @@ const styles = StyleSheet.create({
   storeText: {
     fontSize: 13,
     color: COLORS.textPrimary,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   descriptionText: {
     fontSize: 13,
@@ -993,7 +1028,7 @@ const styles = StyleSheet.create({
   },
   itemNameText: {
     fontSize: 13,
-    fontWeight: '500',
+    fontWeight: "500",
     color: COLORS.textPrimary,
   },
   itemCodeText: {
@@ -1007,7 +1042,7 @@ const styles = StyleSheet.create({
   },
   reporterNameText: {
     fontSize: 13,
-    fontWeight: '500',
+    fontWeight: "500",
     color: COLORS.textPrimary,
   },
   reporterRoleText: {
@@ -1025,7 +1060,7 @@ const styles = StyleSheet.create({
   },
   errorTitle: {
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.critical,
     marginTop: 12,
   },
@@ -1048,7 +1083,7 @@ const styles = StyleSheet.create({
   },
   formLabel: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.textPrimary,
     textTransform: "uppercase",
     letterSpacing: 0.5,
@@ -1076,11 +1111,11 @@ const styles = StyleSheet.create({
   selectChipText: {
     fontSize: 11,
     color: COLORS.textSecondary,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   selectChipTextActive: {
     color: COLORS.primary,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   textArea: {
     backgroundColor: COLORS.background,
@@ -1107,7 +1142,7 @@ const styles = StyleSheet.create({
   formErrorText: {
     fontSize: 11,
     color: COLORS.critical,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   modalFooter: {
     flexDirection: "row",
@@ -1135,11 +1170,11 @@ const styles = StyleSheet.create({
   auditKey: {
     fontSize: 11,
     color: COLORS.textSecondary,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   auditVal: {
     fontSize: 11,
-    fontWeight: '600',
+    fontWeight: "600",
     color: COLORS.textPrimary,
   },
   descriptionBox: {
@@ -1157,7 +1192,7 @@ const styles = StyleSheet.create({
   resolvedAuditNotice: {
     fontSize: 11,
     color: COLORS.success,
-    fontWeight: '500',
+    fontWeight: "500",
     marginTop: 10,
   },
 });

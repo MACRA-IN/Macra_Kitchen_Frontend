@@ -14,12 +14,7 @@ import Icon from "./Icon";
 import Badge from "./Badge";
 import { changeUserPassword } from "../../services/auth.service";
 
-export default function SettingsModal({
-  visible,
-  onClose,
-  currentStaff,
-  onLogout,
-}) {
+export default function SettingsModal({ visible, onClose, currentStaff, onLogout }) {
   const [activeTab, setActiveTab] = useState("profile"); // "profile" | "security" | "preferences"
 
   // Password Change State
@@ -51,10 +46,9 @@ export default function SettingsModal({
   const assignedStoreNames =
     assignedStores.length > 0
       ? assignedStores.map((s) => s.storeName).join(", ")
-      : currentStaff?.role === "SUPER_ADMIN" ||
-        currentStaff?.role === "ORGANIZATION_ADMIN"
-      ? "All Dark Stores (Global Operations Access)"
-      : "Unassigned to active kitchen";
+      : currentStaff?.role === "SUPER_ADMIN" || currentStaff?.role === "ORGANIZATION_ADMIN"
+        ? "All Dark Stores (Global Operations Access)"
+        : "Unassigned to active kitchen";
 
   const handlePasswordSubmit = async () => {
     setErrorMsg(null);
@@ -88,12 +82,7 @@ export default function SettingsModal({
   };
 
   return (
-    <Modal
-      visible={visible}
-      transparent
-      animationType="fade"
-      onRequestClose={onClose}
-    >
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.modalOverlay}>
         <View style={styles.modalContainer}>
           {/* Header */}
@@ -134,12 +123,7 @@ export default function SettingsModal({
                 size={16}
                 color={activeTab === "profile" ? COLORS.primary : "#64748B"}
               />
-              <Text
-                style={[
-                  styles.tabBtnText,
-                  activeTab === "profile" && styles.tabBtnTextActive,
-                ]}
-              >
+              <Text style={[styles.tabBtnText, activeTab === "profile" && styles.tabBtnTextActive]}>
                 Profile & Access
               </Text>
             </TouchableOpacity>
@@ -158,20 +142,14 @@ export default function SettingsModal({
                 color={activeTab === "security" ? COLORS.primary : "#64748B"}
               />
               <Text
-                style={[
-                  styles.tabBtnText,
-                  activeTab === "security" && styles.tabBtnTextActive,
-                ]}
+                style={[styles.tabBtnText, activeTab === "security" && styles.tabBtnTextActive]}
               >
                 Change Password
               </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
-              style={[
-                styles.tabBtn,
-                activeTab === "preferences" && styles.tabBtnActive,
-              ]}
+              style={[styles.tabBtn, activeTab === "preferences" && styles.tabBtnActive]}
               onPress={() => {
                 setActiveTab("preferences");
                 setErrorMsg(null);
@@ -184,10 +162,7 @@ export default function SettingsModal({
                 color={activeTab === "preferences" ? COLORS.primary : "#64748B"}
               />
               <Text
-                style={[
-                  styles.tabBtnText,
-                  activeTab === "preferences" && styles.tabBtnTextActive,
-                ]}
+                style={[styles.tabBtnText, activeTab === "preferences" && styles.tabBtnTextActive]}
               >
                 Preferences
               </Text>
@@ -214,13 +189,9 @@ export default function SettingsModal({
                         {displayRole.replace(/_/g, " ")}
                       </Badge>
                     </View>
-                    <Text style={styles.profilePhone}>
-                      Mobile: {displayPhone}
-                    </Text>
+                    <Text style={styles.profilePhone}>Mobile: {displayPhone}</Text>
                     {currentStaff?.staffCode ? (
-                      <Text style={styles.profileMeta}>
-                        Staff Code: {currentStaff.staffCode}
-                      </Text>
+                      <Text style={styles.profileMeta}>Staff Code: {currentStaff.staffCode}</Text>
                     ) : null}
                   </View>
                 </View>
@@ -313,11 +284,7 @@ export default function SettingsModal({
                       onPress={() => setShowPassword(!showPassword)}
                       style={styles.eyeBtn}
                     >
-                      <Icon
-                        name={showPassword ? "eye-off" : "eye"}
-                        size={18}
-                        color="#64748B"
-                      />
+                      <Icon name={showPassword ? "eye-off" : "eye"} size={18} color="#64748B" />
                     </TouchableOpacity>
                   </View>
                 </View>
@@ -390,10 +357,7 @@ export default function SettingsModal({
                     {["15s", "30s", "60s"].map((rate) => (
                       <TouchableOpacity
                         key={rate}
-                        style={[
-                          styles.pillBtn,
-                          autoRefreshRate === rate && styles.pillBtnActive,
-                        ]}
+                        style={[styles.pillBtn, autoRefreshRate === rate && styles.pillBtnActive]}
                         onPress={() => setAutoRefreshRate(rate)}
                       >
                         <Text
@@ -420,17 +384,11 @@ export default function SettingsModal({
                     {["comfortable", "compact"].map((mode) => (
                       <TouchableOpacity
                         key={mode}
-                        style={[
-                          styles.pillBtn,
-                          uiDensity === mode && styles.pillBtnActive,
-                        ]}
+                        style={[styles.pillBtn, uiDensity === mode && styles.pillBtnActive]}
                         onPress={() => setUiDensity(mode)}
                       >
                         <Text
-                          style={[
-                            styles.pillText,
-                            uiDensity === mode && styles.pillTextActive,
-                          ]}
+                          style={[styles.pillText, uiDensity === mode && styles.pillTextActive]}
                         >
                           {mode.charAt(0).toUpperCase() + mode.slice(1)}
                         </Text>

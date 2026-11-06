@@ -3,13 +3,7 @@ import { View, Text, StyleSheet } from "react-native";
 import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
 
-export default function SectionHeading({
-  title,
-  subtitle,
-  rightComponent,
-  tag,
-  style,
-}) {
+export default function SectionHeading({ title, subtitle, rightComponent, tag, style }) {
   return (
     <View style={[styles.container, style]}>
       <View style={styles.titleArea}>
@@ -19,9 +13,7 @@ export default function SectionHeading({
         </View>
         {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
       </View>
-      {rightComponent ? (
-        <View style={styles.rightArea}>{rightComponent}</View>
-      ) : null}
+      {rightComponent ? <View style={styles.rightArea}>{rightComponent}</View> : null}
     </View>
   );
 }

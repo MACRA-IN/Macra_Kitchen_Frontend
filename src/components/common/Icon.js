@@ -160,9 +160,7 @@ const PATHS = {
     { type: "line", x1: 12, y1: 5, x2: 12, y2: 19 },
     { type: "line", x1: 5, y1: 12, x2: 19, y2: 12 },
   ],
-  check: [
-    { type: "polyline", points: "20 6 9 17 4 12" },
-  ],
+  check: [{ type: "polyline", points: "20 6 9 17 4 12" }],
   "check-circle": [
     { type: "path", d: "M22 11.08V12a10 10 0 1 1-5.93-9.14" },
     { type: "polyline", points: "22 4 12 14.01 9 11.01" },
@@ -174,7 +172,10 @@ const PATHS = {
   ],
   trash: [
     { type: "polyline", points: "3 6 5 6 21 6" },
-    { type: "path", d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" },
+    {
+      type: "path",
+      d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
+    },
     { type: "line", x1: 10, y1: 11, x2: 10, y2: 17 },
     { type: "line", x1: 14, y1: 11, x2: 14, y2: 17 },
   ],
@@ -182,23 +183,15 @@ const PATHS = {
     { type: "path", d: "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" },
     { type: "rect", x: 8, y: 2, width: 8, height: 4, rx: 1 },
   ],
-  chevronRight: [
-    { type: "polyline", points: "9 18 15 12 9 6" },
-  ],
-  chevronDown: [
-    { type: "polyline", points: "6 9 12 15 18 9" },
-  ],
+  chevronRight: [{ type: "polyline", points: "9 18 15 12 9 6" }],
+  chevronDown: [{ type: "polyline", points: "6 9 12 15 18 9" }],
   info: [
     { type: "circle", cx: 12, cy: 12, r: 10 },
     { type: "line", x1: 12, y1: 16, x2: 12, y2: 12 },
     { type: "line", x1: 12, y1: 8, x2: 12.01, y2: 8 },
   ],
-  filter: [
-    { type: "polygon", points: "22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" },
-  ],
-  activity: [
-    { type: "polyline", points: "22 12 18 12 15 21 9 3 6 12 2 12" },
-  ],
+  filter: [{ type: "polygon", points: "22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" }],
+  activity: [{ type: "polyline", points: "22 12 18 12 15 21 9 3 6 12 2 12" }],
   calendar: [
     { type: "rect", x: 3, y: 4, width: 18, height: 18, rx: 2, ry: 2 },
     { type: "line", x1: 16, y1: 2, x2: 16, y2: 6 },
@@ -288,26 +281,19 @@ const PATHS = {
     { type: "path", d: "M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" },
     { type: "circle", cx: 12, cy: 7, r: 4 },
   ],
-  shield: [
-    { type: "path", d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" },
-  ],
+  shield: [{ type: "path", d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" }],
   mail: [
-    { type: "path", d: "M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" },
+    {
+      type: "path",
+      d: "M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z",
+    },
     { type: "polyline", points: "22 6 12 13 2 6" },
   ],
   // Fallback outline (subtle outline circle instead of 4 boxes)
-  _fallback: [
-    { type: "circle", cx: 12, cy: 12, r: 9 },
-  ],
+  _fallback: [{ type: "circle", cx: 12, cy: 12, r: 9 }],
 };
 
-export default function Icon({
-  name,
-  size = 18,
-  color = "#64748B",
-  strokeWidth = 2,
-  style,
-}) {
+export default function Icon({ name, size = 18, color = "#64748B", strokeWidth = 2, style }) {
   // Normalize name by removing extra spaces and checking lowercased
   const normalizedKey = (name || "").toLowerCase().trim();
   const elements = PATHS[name] || PATHS[normalizedKey] || PATHS._fallback;
@@ -316,11 +302,7 @@ export default function Icon({
     // Native Web SVG rendering - 100% crisp vector, zero font flashing
     return (
       <View
-        style={[
-          styles.container,
-          { width: size, height: size },
-          style,
-        ]}
+        style={[styles.container, { width: size, height: size }, style]}
         accessibilityRole="image"
       >
         {React.createElement(
@@ -348,11 +330,7 @@ export default function Icon({
   // Cross-platform fallback container
   return (
     <View
-      style={[
-        styles.container,
-        { width: size, height: size },
-        style,
-      ]}
+      style={[styles.container, { width: size, height: size }, style]}
       accessibilityRole="image"
     />
   );

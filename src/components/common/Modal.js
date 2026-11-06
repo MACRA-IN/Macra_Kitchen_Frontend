@@ -50,12 +50,7 @@ export default function Modal({
   if (!visible) return null;
 
   return (
-    <RNModal
-      transparent
-      animationType="fade"
-      visible={visible}
-      onRequestClose={onClose}
-    >
+    <RNModal transparent animationType="fade" visible={visible} onRequestClose={onClose}>
       <View style={styles.overlay}>
         <Pressable style={styles.backdrop} onPress={onClose} />
         <Animated.View
@@ -68,9 +63,7 @@ export default function Modal({
           <View style={styles.header}>
             <View style={styles.titleArea}>
               <Text style={styles.title}>{title}</Text>
-              {subtitle ? (
-                <Text style={styles.subtitle}>{subtitle}</Text>
-              ) : null}
+              {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
             </View>
             <Pressable
               onPress={onClose}

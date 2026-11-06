@@ -33,10 +33,7 @@ import KitchenIssuesScreen from "../../screens/KitchenIssuesScreen";
 import SOPsChecklistsScreen from "../../screens/SOPsChecklistsScreen";
 import ReportsScreen from "../../screens/ReportsScreen";
 import PlaceholderScreen from "../../screens/PlaceholderScreen";
-import {
-  getNavigationModules,
-  getQuickActions,
-} from "../../services/dashboard.service";
+import { getNavigationModules, getQuickActions } from "../../services/dashboard.service";
 import { fetchStores } from "../../services/stores.service";
 import { fetchIssues } from "../../services/kitchen-issues.service";
 import {
@@ -167,15 +164,21 @@ export default function AppShell() {
   const handleRefresh = useCallback(() => {
     setIsRefreshing(true);
     Promise.all([
-      fetchCurrentUser().then((fresh) => {
-        if (fresh) setCurrentStaff(fresh);
-      }).catch(() => {}),
-      fetchStores().then((data) => {
-        if (Array.isArray(data)) setStores(data);
-      }).catch(() => {}),
-      fetchIssues({ status: "OPEN" }).then((data) => {
-        if (Array.isArray(data)) setOpenIssuesCount(data.length);
-      }).catch(() => {}),
+      fetchCurrentUser()
+        .then((fresh) => {
+          if (fresh) setCurrentStaff(fresh);
+        })
+        .catch(() => {}),
+      fetchStores()
+        .then((data) => {
+          if (Array.isArray(data)) setStores(data);
+        })
+        .catch(() => {}),
+      fetchIssues({ status: "OPEN" })
+        .then((data) => {
+          if (Array.isArray(data)) setOpenIssuesCount(data.length);
+        })
+        .catch(() => {}),
     ]).finally(() => {
       setTimeout(() => setIsRefreshing(false), 500);
     });
@@ -222,10 +225,8 @@ export default function AppShell() {
   }
 
   // 3. Authenticated State: Operations Console
-  const activeModule =
-    navigationModules.find((m) => m.id === activeModuleId) ||
-    navigationModules[0] ||
-    { id: "dashboard", title: "Dashboard" };
+  const activeModule = navigationModules.find((m) => m.id === activeModuleId) ||
+    navigationModules[0] || { id: "dashboard", title: "Dashboard" };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -416,18 +417,8 @@ export default function AppShell() {
               }}
               accessibilityRole="button"
             >
-              <View
-                style={[
-                  styles.modalActionIconBox,
-                  { backgroundColor: action.bgColor },
-                ]}
-              >
-                <Icon
-                  name={action.icon}
-                  size={18}
-                  color={action.color}
-                  strokeWidth={2}
-                />
+              <View style={[styles.modalActionIconBox, { backgroundColor: action.bgColor }]}>
+                <Icon name={action.icon} size={18} color={action.color} strokeWidth={2} />
               </View>
               <View style={styles.modalActionTextGroup}>
                 <Text style={styles.modalActionTitle}>{action.label}</Text>
@@ -448,18 +439,8 @@ export default function AppShell() {
             }}
             accessibilityRole="button"
           >
-            <View
-              style={[
-                styles.modalActionIconBox,
-                { backgroundColor: "#FEF2F2" },
-              ]}
-            >
-              <Icon
-                name="issues"
-                size={18}
-                color={COLORS.critical}
-                strokeWidth={2}
-              />
+            <View style={[styles.modalActionIconBox, { backgroundColor: "#FEF2F2" }]}>
+              <Icon name="issues" size={18} color={COLORS.critical} strokeWidth={2} />
             </View>
             <View style={styles.modalActionTextGroup}>
               <Text style={styles.modalActionTitle}>Report Kitchen Issue</Text>
@@ -546,4 +527,3 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
 });
-

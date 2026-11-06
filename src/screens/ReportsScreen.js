@@ -88,36 +88,39 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
   }, []);
 
   // Main data loader
-  const loadReportsData = useCallback(async (isSilent = false) => {
-    if (!isSilent) setLoading(true);
-    setError(null);
+  const loadReportsData = useCallback(
+    async (isSilent = false) => {
+      if (!isSilent) setLoading(true);
+      setError(null);
 
-    const storeIdParam = selectedStore?.id ? String(selectedStore.id) : "ALL";
-    const { startDate, endDate } = getDateBounds(selectedRange);
-    const queryParams = { storeId: storeIdParam, startDate, endDate };
+      const storeIdParam = selectedStore?.id ? String(selectedStore.id) : "ALL";
+      const { startDate, endDate } = getDateBounds(selectedRange);
+      const queryParams = { storeId: storeIdParam, startDate, endDate };
 
-    try {
-      const [sumRes, wasRes, varRes, crossRes, altRes] = await Promise.all([
-        fetchReportsSummary(queryParams),
-        fetchWastageReport(queryParams),
-        fetchFoodCostVariance(queryParams),
-        fetchCrossKitchenComparison({ startDate, endDate }),
-        fetchOperationalAlerts({ storeId: storeIdParam }),
-      ]);
+      try {
+        const [sumRes, wasRes, varRes, crossRes, altRes] = await Promise.all([
+          fetchReportsSummary(queryParams),
+          fetchWastageReport(queryParams),
+          fetchFoodCostVariance(queryParams),
+          fetchCrossKitchenComparison({ startDate, endDate }),
+          fetchOperationalAlerts({ storeId: storeIdParam }),
+        ]);
 
-      setSummaryData(sumRes);
-      setWastageData(wasRes);
-      setVarianceData(varRes);
-      setBenchmarksData(crossRes);
-      setAlertsData(altRes);
-    } catch (err) {
-      console.error("Failed to load reports data:", err);
-      setError(err?.message || "Failed to load reports and analytics data");
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }, [selectedStore, selectedRange]);
+        setSummaryData(sumRes);
+        setWastageData(wasRes);
+        setVarianceData(varRes);
+        setBenchmarksData(crossRes);
+        setAlertsData(altRes);
+      } catch (err) {
+        console.error("Failed to load reports data:", err);
+        setError(err?.message || "Failed to load reports and analytics data");
+      } finally {
+        setLoading(false);
+        setRefreshing(false);
+      }
+    },
+    [selectedStore, selectedRange]
+  );
 
   useEffect(() => {
     loadReportsData();
@@ -157,10 +160,7 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.setAttribute("href", url);
-      link.setAttribute(
-        "download",
-        `macra_reports_${selectedRange}_${Date.now()}.csv`
-      );
+      link.setAttribute("download", `macra_reports_${selectedRange}_${Date.now()}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -186,18 +186,10 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
           {/* Store Selector */}
           <View style={styles.filterChipGroup}>
             <Pressable
-              style={[
-                styles.filterChip,
-                !selectedStore && styles.filterChipActive,
-              ]}
+              style={[styles.filterChip, !selectedStore && styles.filterChipActive]}
               onPress={() => onSelectStore && onSelectStore(null)}
             >
-              <Text
-                style={[
-                  styles.filterChipText,
-                  !selectedStore && styles.filterChipTextActive,
-                ]}
-              >
+              <Text style={[styles.filterChipText, !selectedStore && styles.filterChipTextActive]}>
                 All Stores
               </Text>
             </Pressable>
@@ -207,17 +199,11 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
               return (
                 <Pressable
                   key={st.id}
-                  style={[
-                    styles.filterChip,
-                    isSelected && styles.filterChipActive,
-                  ]}
+                  style={[styles.filterChip, isSelected && styles.filterChipActive]}
                   onPress={() => onSelectStore && onSelectStore(st)}
                 >
                   <Text
-                    style={[
-                      styles.filterChipText,
-                      isSelected && styles.filterChipTextActive,
-                    ]}
+                    style={[styles.filterChipText, isSelected && styles.filterChipTextActive]}
                     numberOfLines={1}
                   >
                     {st.storeName.replace("Macra ", "")}
@@ -232,10 +218,7 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
             {DATE_RANGES.map((r) => (
               <Pressable
                 key={r.value}
-                style={[
-                  styles.rangeButton,
-                  selectedRange === r.value && styles.rangeButtonActive,
-                ]}
+                style={[styles.rangeButton, selectedRange === r.value && styles.rangeButtonActive]}
                 onPress={() => setSelectedRange(r.value)}
               >
                 <Text
@@ -311,7 +294,13 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
               label="Food Cost Variance"
               value={`${metrics.foodCostVariancePercent > 0 ? "+" : ""}${metrics.foodCostVariancePercent || 0}%`}
               detail={`Actual: ${formatCurrency(metrics.actualConsumptionCost)} (BOM Std: ${formatCurrency(metrics.theoreticalCost)})`}
-              urgency={metrics.foodCostVariancePercent > 10 ? "danger" : metrics.foodCostVariancePercent > 5 ? "warning" : "success"}
+              urgency={
+                metrics.foodCostVariancePercent > 10
+                  ? "danger"
+                  : metrics.foodCostVariancePercent > 5
+                    ? "warning"
+                    : "success"
+              }
               icon="trending-up"
               badgeText={metrics.foodCostVariancePercent <= 5 ? "On Target" : "Over Target"}
             />
@@ -320,7 +309,13 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
               label="Active Critical Alerts"
               value={metrics.activeAlertsCount || 0}
               detail={`${metrics.lowStockCount || 0} Low Stock · ${metrics.expiringBatchesCount || 0} Expiring · ${metrics.openIssuesCount || 0} Issues`}
-              urgency={metrics.activeAlertsCount > 5 ? "danger" : metrics.activeAlertsCount > 0 ? "warning" : "success"}
+              urgency={
+                metrics.activeAlertsCount > 5
+                  ? "danger"
+                  : metrics.activeAlertsCount > 0
+                    ? "warning"
+                    : "success"
+              }
               icon="alert-triangle"
               badgeText={metrics.activeAlertsCount > 0 ? "Attention" : "Clear"}
             />
@@ -329,7 +324,13 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
               label="Kitchen Health Index"
               value={`${metrics.averageHealthScore || 100}%`}
               detail={`Compliance and stock velocity status`}
-              urgency={metrics.averageHealthScore < 70 ? "danger" : metrics.averageHealthScore < 85 ? "warning" : "success"}
+              urgency={
+                metrics.averageHealthScore < 70
+                  ? "danger"
+                  : metrics.averageHealthScore < 85
+                    ? "warning"
+                    : "success"
+              }
               icon="activity"
               badgeText={metrics.averageHealthScore >= 85 ? "Optimal" : "Monitored"}
             />
@@ -350,9 +351,7 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
                     size={18}
                     color={isActive ? COLORS.primary : COLORS.textSecondary}
                   />
-                  <Text
-                    style={[styles.tabButtonText, isActive && styles.tabButtonTextActive]}
-                  >
+                  <Text style={[styles.tabButtonText, isActive && styles.tabButtonTextActive]}>
                     {tab.label}
                   </Text>
                 </Pressable>
@@ -370,7 +369,7 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
                   subtitle={`${alertsData?.count || 0} active conditions requiring intervention`}
                   style={styles.cardFlex}
                 >
-                  {(!alertsData?.alerts || alertsData.alerts.length === 0) ? (
+                  {!alertsData?.alerts || alertsData.alerts.length === 0 ? (
                     <EmptyState
                       icon="check-circle"
                       title="All Clear"
@@ -383,9 +382,7 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
                           <View
                             style={[
                               styles.alertSeverityDot,
-                              alt.severity === "CRITICAL"
-                                ? styles.dotCritical
-                                : styles.dotWarning,
+                              alt.severity === "CRITICAL" ? styles.dotCritical : styles.dotWarning,
                             ]}
                           />
                           <View style={styles.alertItemContent}>
@@ -418,7 +415,7 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
                   subtitle="Loss attribution across food and packaging groups"
                   style={styles.cardFlex}
                 >
-                  {(!wastageData?.categoryBreakdown || wastageData.categoryBreakdown.length === 0) ? (
+                  {!wastageData?.categoryBreakdown || wastageData.categoryBreakdown.length === 0 ? (
                     <EmptyState
                       icon="pie-chart"
                       title="No Category Losses"
@@ -444,8 +441,8 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
                                     idx === 0
                                       ? COLORS.critical
                                       : idx === 1
-                                      ? COLORS.warning
-                                      : COLORS.primary,
+                                        ? COLORS.warning
+                                        : COLORS.primary,
                                 },
                               ]}
                             />
@@ -467,7 +464,7 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
                 title="Top Wasted Catalog Items"
                 subtitle="Highest financial and inventory loss items in the selected period"
               >
-                {(!wastageData?.topItems || wastageData.topItems.length === 0) ? (
+                {!wastageData?.topItems || wastageData.topItems.length === 0 ? (
                   <EmptyState
                     icon="check-circle"
                     title="Zero Wastage Logged"
@@ -514,7 +511,9 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
               </Card>
 
               {/* Reasons Breakdown */}
-              <View style={[styles.dualColumn, !isDesktop && styles.singleColumn, { marginTop: 16 }]}>
+              <View
+                style={[styles.dualColumn, !isDesktop && styles.singleColumn, { marginTop: 16 }]}
+              >
                 <Card
                   title="Wastage Loss by Root Cause"
                   subtitle="Recorded supervisor reasons"
@@ -559,7 +558,7 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
                 title="Theoretical BOM vs. Actual Kitchen Consumption"
                 subtitle="Evaluates ingredient consumption against standard recipe formulations"
               >
-                {(!varianceData?.items || varianceData.items.length === 0) ? (
+                {!varianceData?.items || varianceData.items.length === 0 ? (
                   <EmptyState
                     icon="check-circle"
                     title="No Consumption Records"
@@ -606,8 +605,8 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
                               item.status === "ON_TARGET"
                                 ? "success"
                                 : item.status === "ATTENTION"
-                                ? "warning"
-                                : "danger"
+                                  ? "warning"
+                                  : "danger"
                             }
                             size="xs"
                           >
@@ -629,7 +628,7 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
                 title="Enterprise Dark Store Benchmarks"
                 subtitle="Comparative operational efficiency, health rating, and waste metrics across dark stores"
               >
-                {(!benchmarksData?.stores || benchmarksData.stores.length === 0) ? (
+                {!benchmarksData?.stores || benchmarksData.stores.length === 0 ? (
                   <EmptyState
                     icon="store"
                     title="No Dark Stores Found"
@@ -642,15 +641,17 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
                         <View style={styles.benchmarkHeader}>
                           <View>
                             <Text style={styles.benchmarkTitle}>{st.storeName}</Text>
-                            <Text style={styles.benchmarkCode}>{st.storeCode} · {st.address}</Text>
+                            <Text style={styles.benchmarkCode}>
+                              {st.storeCode} · {st.address}
+                            </Text>
                           </View>
                           <Badge
                             variant={
                               st.efficiencyTier === "EXCELLENT"
                                 ? "success"
                                 : st.efficiencyTier === "GOOD"
-                                ? "warning"
-                                : "danger"
+                                  ? "warning"
+                                  : "danger"
                             }
                             size="sm"
                           >
@@ -674,8 +675,8 @@ export default function ReportsScreen({ selectedStore, onSelectStore, onNavigate
                                     st.healthScore >= 85
                                       ? COLORS.success
                                       : st.healthScore >= 70
-                                      ? COLORS.warning
-                                      : COLORS.critical,
+                                        ? COLORS.warning
+                                        : COLORS.critical,
                                 },
                               ]}
                             />

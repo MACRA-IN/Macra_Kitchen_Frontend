@@ -19,7 +19,12 @@ import Card from "../components/common/Card";
 import Modal from "../components/common/Modal";
 import EmptyState from "../components/common/EmptyState";
 import LoadingState from "../components/common/LoadingState";
-import { fetchRecipes, getRecipe, createRecipe, toggleRecipeStatus } from "../services/recipes.service";
+import {
+  fetchRecipes,
+  getRecipe,
+  createRecipe,
+  toggleRecipeStatus,
+} from "../services/recipes.service";
 import { fetchItems } from "../services/inventory.service";
 
 export default function RecipesScreen({ onNavigateModule }) {
@@ -158,8 +163,12 @@ export default function RecipesScreen({ onNavigateModule }) {
     const payload = {
       productName: formData.productName.trim(),
       portionSize: Number(formData.portionSize) || 1,
-      preparationTimeMinutes: formData.preparationTimeMinutes ? Number(formData.preparationTimeMinutes) : undefined,
-      estimatedFoodCost: formData.estimatedFoodCost ? Number(formData.estimatedFoodCost) : undefined,
+      preparationTimeMinutes: formData.preparationTimeMinutes
+        ? Number(formData.preparationTimeMinutes)
+        : undefined,
+      estimatedFoodCost: formData.estimatedFoodCost
+        ? Number(formData.estimatedFoodCost)
+        : undefined,
       preparationInstructions: formData.preparationInstructions.trim() || undefined,
       isActive: formData.isActive,
       ingredients: validIngredients.map((i) => ({
@@ -201,7 +210,8 @@ export default function RecipesScreen({ onNavigateModule }) {
         <View style={styles.titleArea}>
           <Text style={styles.screenTitle}>Standardized Recipes & Formulations</Text>
           <Text style={styles.screenSubtitle}>
-            Master recipe bills of materials, versioned instructions, yields, and database-backed food costing.
+            Master recipe bills of materials, versioned instructions, yields, and database-backed
+            food costing.
           </Text>
         </View>
 
@@ -270,7 +280,13 @@ export default function RecipesScreen({ onNavigateModule }) {
         <Card style={styles.errorCard}>
           <Icon name="alert-triangle" size={20} color={COLORS.critical} />
           <Text style={styles.errorText}>{errorMessage}</Text>
-          <Button title="Retry" variant="secondary" size="sm" onPress={loadRecipes} style={{ marginTop: 8 }} />
+          <Button
+            title="Retry"
+            variant="secondary"
+            size="sm"
+            onPress={loadRecipes}
+            style={{ marginTop: 8 }}
+          />
         </Card>
       ) : recipes.length === 0 ? (
         <EmptyState
@@ -316,7 +332,9 @@ export default function RecipesScreen({ onNavigateModule }) {
                   <View style={styles.statItem}>
                     <Text style={styles.statLabel}>Portion Yield</Text>
                     <Text style={styles.statValue}>
-                      {r.portionSize ? `${Number(r.portionSize).toFixed(1)} Portions` : "1.0 Portion"}
+                      {r.portionSize
+                        ? `${Number(r.portionSize).toFixed(1)} Portions`
+                        : "1.0 Portion"}
                     </Text>
                   </View>
 
@@ -407,7 +425,9 @@ export default function RecipesScreen({ onNavigateModule }) {
               <View style={styles.detailStatBox}>
                 <Text style={styles.detailStatTitle}>Prep Time</Text>
                 <Text style={styles.detailStatNum}>
-                  {selectedRecipe.preparationTimeMinutes ? `${selectedRecipe.preparationTimeMinutes} min` : "Not set"}
+                  {selectedRecipe.preparationTimeMinutes
+                    ? `${selectedRecipe.preparationTimeMinutes} min`
+                    : "Not set"}
                 </Text>
               </View>
               <View style={styles.detailStatBox}>
@@ -424,7 +444,9 @@ export default function RecipesScreen({ onNavigateModule }) {
             {selectedRecipe.preparationInstructions ? (
               <View style={styles.instructionsSection}>
                 <Text style={styles.sectionHeaderTitle}>Standard Operating Instructions</Text>
-                <Text style={styles.fullInstructionsText}>{selectedRecipe.preparationInstructions}</Text>
+                <Text style={styles.fullInstructionsText}>
+                  {selectedRecipe.preparationInstructions}
+                </Text>
               </View>
             ) : null}
 
@@ -434,8 +456,10 @@ export default function RecipesScreen({ onNavigateModule }) {
                 Bill of Materials ({selectedRecipe.ingredients?.length || 0} Ingredients)
               </Text>
 
-              {(!selectedRecipe.ingredients || selectedRecipe.ingredients.length === 0) ? (
-                <Text style={styles.noIngredientsText}>No specific ingredients mapped to this formulation.</Text>
+              {!selectedRecipe.ingredients || selectedRecipe.ingredients.length === 0 ? (
+                <Text style={styles.noIngredientsText}>
+                  No specific ingredients mapped to this formulation.
+                </Text>
               ) : (
                 <View style={styles.tableBox}>
                   <View style={styles.tableHeaderRow}>
@@ -450,13 +474,21 @@ export default function RecipesScreen({ onNavigateModule }) {
                       <Text style={[styles.tableTd, styles.codeFont, { flex: 1.2 }]}>
                         {ing.item?.itemCode || `IT${ing.itemId}`}
                       </Text>
-                      <Text style={[styles.tableTd, { flex: 2, fontWeight: "500" }]} numberOfLines={1}>
+                      <Text
+                        style={[styles.tableTd, { flex: 2, fontWeight: "500" }]}
+                        numberOfLines={1}
+                      >
                         {ing.item?.itemName || `Item #${ing.itemId}`}
                       </Text>
                       <Text style={[styles.tableTd, { flex: 1, textAlign: "right" }]}>
                         {Number(ing.quantityRequired).toFixed(3)}
                       </Text>
-                      <Text style={[styles.tableTd, { flex: 0.8, textAlign: "right", color: COLORS.textSecondary }]}>
+                      <Text
+                        style={[
+                          styles.tableTd,
+                          { flex: 0.8, textAlign: "right", color: COLORS.textSecondary },
+                        ]}
+                      >
                         {ing.unit}
                       </Text>
                     </View>
@@ -550,7 +582,9 @@ export default function RecipesScreen({ onNavigateModule }) {
                 placeholder="e.g. 25"
                 placeholderTextColor={COLORS.textMuted}
                 value={formData.preparationTimeMinutes}
-                onChangeText={(text) => setFormData((p) => ({ ...p, preparationTimeMinutes: text }))}
+                onChangeText={(text) =>
+                  setFormData((p) => ({ ...p, preparationTimeMinutes: text }))
+                }
               />
             </View>
 
@@ -596,12 +630,7 @@ export default function RecipesScreen({ onNavigateModule }) {
           <View style={styles.ingredientsBuilder}>
             <View style={styles.builderHeader}>
               <Text style={styles.builderTitle}>Ingredient Bill of Materials</Text>
-              <Button
-                title="+ Add Item"
-                variant="secondary"
-                size="sm"
-                onPress={addIngredientRow}
-              />
+              <Button title="+ Add Item" variant="secondary" size="sm" onPress={addIngredientRow} />
             </View>
 
             {formData.ingredients.map((ing, idx) => (
@@ -665,10 +694,7 @@ export default function RecipesScreen({ onNavigateModule }) {
 
                 {/* Delete row */}
                 {formData.ingredients.length > 1 ? (
-                  <Pressable
-                    style={styles.deleteRowBtn}
-                    onPress={() => removeIngredientRow(idx)}
-                  >
+                  <Pressable style={styles.deleteRowBtn} onPress={() => removeIngredientRow(idx)}>
                     <Icon name="close" size={14} color={COLORS.critical} />
                   </Pressable>
                 ) : null}

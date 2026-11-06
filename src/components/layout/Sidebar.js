@@ -1,11 +1,5 @@
 import React, { useState } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  Pressable,
-} from "react-native";
+import { View, Text, StyleSheet, ScrollView, Pressable } from "react-native";
 import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
 import Icon from "../common/Icon";
@@ -101,10 +95,7 @@ export default function Sidebar({
                         style={styles.navIcon}
                       />
                       <Text
-                        style={[
-                          styles.navLabel,
-                          isActive && styles.navLabelActive,
-                        ]}
+                        style={[styles.navLabel, isActive && styles.navLabelActive]}
                         numberOfLines={1}
                       >
                         {item.title}
@@ -138,12 +129,13 @@ export default function Sidebar({
           KITCHEN_STAFF: "Kitchen Staff",
         };
         const displayRole = roleLabels[staff?.role] || "Authorized Staff";
-        const initials = displayName
-          .split(" ")
-          .map((n) => n[0])
-          .join("")
-          .slice(0, 2)
-          .toUpperCase() || "MK";
+        const initials =
+          displayName
+            .split(" ")
+            .map((n) => n[0])
+            .join("")
+            .slice(0, 2)
+            .toUpperCase() || "MK";
 
         return (
           <View style={styles.footerRow}>
@@ -151,8 +143,12 @@ export default function Sidebar({
               <Text style={styles.avatarLetter}>{initials}</Text>
             </View>
             <View style={styles.userInfo}>
-              <Text style={styles.userName} numberOfLines={1}>{displayName}</Text>
-              <Text style={styles.userRole} numberOfLines={1}>{displayRole}</Text>
+              <Text style={styles.userName} numberOfLines={1}>
+                {displayName}
+              </Text>
+              <Text style={styles.userRole} numberOfLines={1}>
+                {displayRole}
+              </Text>
             </View>
             <View style={styles.footerActions}>
               <Pressable

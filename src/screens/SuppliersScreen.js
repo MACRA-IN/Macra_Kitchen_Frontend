@@ -19,15 +19,9 @@ import Icon from "../components/common/Icon";
 import Modal from "../components/common/Modal";
 import LoadingState from "../components/common/LoadingState";
 import EmptyState from "../components/common/EmptyState";
-import {
-  fetchSuppliers,
-  createSupplier,
-  updateSupplier,
-} from "../services/suppliers.service";
+import { fetchSuppliers, createSupplier, updateSupplier } from "../services/suppliers.service";
 
-export default function SuppliersScreen({
-  onNavigateModule,
-}) {
+export default function SuppliersScreen({ onNavigateModule }) {
   const { width } = useWindowDimensions();
   const isMobile = width < 768;
 
@@ -93,7 +87,14 @@ export default function SuppliersScreen({
         const matchesPhone = s.phone?.toLowerCase().includes(q);
         const matchesEmail = s.email?.toLowerCase().includes(q);
         const matchesAddress = s.address?.toLowerCase().includes(q);
-        if (!matchesName && !matchesCode && !matchesContact && !matchesPhone && !matchesEmail && !matchesAddress) {
+        if (
+          !matchesName &&
+          !matchesCode &&
+          !matchesContact &&
+          !matchesPhone &&
+          !matchesEmail &&
+          !matchesAddress
+        ) {
           return false;
         }
       }
@@ -198,9 +199,7 @@ export default function SuppliersScreen({
       key: "code",
       title: "Vendor Code",
       width: 120,
-      render: (row) => (
-        <Text style={styles.codeText}>{row.supplierCode || `#${row.id}`}</Text>
-      ),
+      render: (row) => <Text style={styles.codeText}>{row.supplierCode || `#${row.id}`}</Text>,
     },
     {
       key: "name",
@@ -231,9 +230,7 @@ export default function SuppliersScreen({
       width: 180,
       render: (row) => (
         <View>
-          {row.phone ? (
-            <Text style={styles.phoneText}>📞 {row.phone}</Text>
-          ) : null}
+          {row.phone ? <Text style={styles.phoneText}>📞 {row.phone}</Text> : null}
           {row.email ? (
             <Text style={styles.emailText} numberOfLines={1}>
               ✉️ {row.email}
@@ -385,10 +382,7 @@ export default function SuppliersScreen({
             {["ALL", "ACTIVE", "INACTIVE"].map((st) => (
               <Pressable
                 key={st}
-                style={[
-                  styles.filterPill,
-                  statusFilter === st && styles.filterPillActive,
-                ]}
+                style={[styles.filterPill, statusFilter === st && styles.filterPillActive]}
                 onPress={() => setStatusFilter(st)}
               >
                 <Text
@@ -633,7 +627,9 @@ export default function SuppliersScreen({
                   <Badge variant={selectedSupplier.isActive ? "success" : "danger"} size="sm">
                     {selectedSupplier.isActive ? "Active Account" : "Inactive"}
                   </Badge>
-                  <Badge variant="primary" size="sm">Verified Vendor</Badge>
+                  <Badge variant="primary" size="sm">
+                    Verified Vendor
+                  </Badge>
                 </View>
               </View>
             </View>

@@ -68,14 +68,14 @@ model StaffStoreAssignment {
 
 ### Role Mapping Analysis
 
-| Business Role Requested | Prisma Enum Equivalent | System Scope & Capabilities |
-| :--- | :--- | :--- |
-| **Main Admin** / **Operations Manager** | `MANAGER` | Full operational oversight, staff roster creation & updates, store assignments, inventory management. |
-| **Store Manager** / **Kitchen Manager** | `MANAGER` | Store-level operations management scoped via `StaffStoreAssignment`. |
-| **Head Chef** / **Culinary Specialist** | `CHEF` | Food preparation, recipe ingredients, prepared batches, ingredient consumption logging. |
-| **Staff** / **Kitchen Associate** | `KITCHEN_STAFF` | Checklist execution, store-level inventory inspection, basic handling. |
+| Business Role Requested                 | Prisma Enum Equivalent | System Scope & Capabilities                                                                           |
+| :-------------------------------------- | :--------------------- | :---------------------------------------------------------------------------------------------------- |
+| **Main Admin** / **Operations Manager** | `MANAGER`              | Full operational oversight, staff roster creation & updates, store assignments, inventory management. |
+| **Store Manager** / **Kitchen Manager** | `MANAGER`              | Store-level operations management scoped via `StaffStoreAssignment`.                                  |
+| **Head Chef** / **Culinary Specialist** | `CHEF`                 | Food preparation, recipe ingredients, prepared batches, ingredient consumption logging.               |
+| **Staff** / **Kitchen Associate**       | `KITCHEN_STAFF`        | Checklist execution, store-level inventory inspection, basic handling.                                |
 
-*Note: The database does not define a separate `ADMIN` or `STORE_MANAGER` enum. All managerial roles use `MANAGER`, and location boundaries are established through `StaffStoreAssignment`.*
+_Note: The database does not define a separate `ADMIN` or `STORE_MANAGER` enum. All managerial roles use `MANAGER`, and location boundaries are established through `StaffStoreAssignment`._
 
 ---
 
@@ -96,14 +96,14 @@ model StaffStoreAssignment {
 
 ## 3. Verified Backend API Endpoints
 
-| Method | Endpoint | Request Schema | Response | Description |
-| :---: | :--- | :--- | :--- | :--- |
-| `GET` | `/kitchen/staff` | None | `{ success: true, data: KitchenStaff[] }` | Lists all staff sorted by name. |
-| `POST` | `/kitchen/staff` | `{ name: string, role: StaffRole, phone?: string, email?: string }` | `{ success: true, data: KitchenStaff }` | Creates staff member with auto-generated code (`KS...`). |
-| `PATCH` | `/kitchen/staff/:id` | `{ name?: string, role?: StaffRole, phone?: string, email?: string }` | `{ success: true, data: KitchenStaff }` | Updates mutable staff profile fields. |
-| `GET` | `/kitchen/assignments` | Optional query: `?storeId=<id>` | `{ success: true, data: StaffStoreAssignment[] }` | Lists active staff assignments. |
-| `POST` | `/kitchen/assignments` | `{ staffId: BigInt, storeId: BigInt }` | `{ success: true, data: StaffStoreAssignment }` | Assigns a staff member to a dark store. |
-| `GET` | `/api/v1/auth/me` | Bearer Token | `{ success: true, data: { sub, staffCode, role, name } }` | Fetches active session profile. |
+| Method  | Endpoint               | Request Schema                                                        | Response                                                  | Description                                              |
+| :-----: | :--------------------- | :-------------------------------------------------------------------- | :-------------------------------------------------------- | :------------------------------------------------------- |
+|  `GET`  | `/kitchen/staff`       | None                                                                  | `{ success: true, data: KitchenStaff[] }`                 | Lists all staff sorted by name.                          |
+| `POST`  | `/kitchen/staff`       | `{ name: string, role: StaffRole, phone?: string, email?: string }`   | `{ success: true, data: KitchenStaff }`                   | Creates staff member with auto-generated code (`KS...`). |
+| `PATCH` | `/kitchen/staff/:id`   | `{ name?: string, role?: StaffRole, phone?: string, email?: string }` | `{ success: true, data: KitchenStaff }`                   | Updates mutable staff profile fields.                    |
+|  `GET`  | `/kitchen/assignments` | Optional query: `?storeId=<id>`                                       | `{ success: true, data: StaffStoreAssignment[] }`         | Lists active staff assignments.                          |
+| `POST`  | `/kitchen/assignments` | `{ staffId: BigInt, storeId: BigInt }`                                | `{ success: true, data: StaffStoreAssignment }`           | Assigns a staff member to a dark store.                  |
+|  `GET`  | `/api/v1/auth/me`      | Bearer Token                                                          | `{ success: true, data: { sub, staffCode, role, name } }` | Fetches active session profile.                          |
 
 ---
 

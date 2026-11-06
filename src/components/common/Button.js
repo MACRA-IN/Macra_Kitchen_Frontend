@@ -1,11 +1,5 @@
 import React from "react";
-import {
-  Pressable,
-  Text,
-  StyleSheet,
-  ActivityIndicator,
-  View,
-} from "react-native";
+import { Pressable, Text, StyleSheet, ActivityIndicator, View } from "react-native";
 import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
 import Icon from "./Icon";
@@ -28,18 +22,10 @@ export default function Button({
 
     switch (variant) {
       case "primary":
-        bg = pressed
-          ? COLORS.primaryActive
-          : hovered
-          ? COLORS.primaryHover
-          : COLORS.primary;
+        bg = pressed ? COLORS.primaryActive : hovered ? COLORS.primaryHover : COLORS.primary;
         break;
       case "secondary":
-        bg = pressed
-          ? COLORS.surfaceHover
-          : hovered
-          ? COLORS.surfaceSubtle
-          : COLORS.surface;
+        bg = pressed ? COLORS.surfaceHover : hovered ? COLORS.surfaceSubtle : COLORS.surface;
         border = COLORS.border;
         break;
       case "outline":
@@ -47,11 +33,7 @@ export default function Button({
         border = COLORS.primary;
         break;
       case "ghost":
-        bg = pressed
-          ? COLORS.surfaceActive
-          : hovered
-          ? COLORS.surfaceHover
-          : "transparent";
+        bg = pressed ? COLORS.surfaceActive : hovered ? COLORS.surfaceHover : "transparent";
         break;
       case "danger":
         bg = pressed ? "#B91C1C" : COLORS.danger;
@@ -94,20 +76,11 @@ export default function Button({
       accessibilityState={{ disabled: disabled || loading }}
     >
       {loading ? (
-        <ActivityIndicator
-          size="small"
-          color={textColor}
-          style={styles.spinner}
-        />
+        <ActivityIndicator size="small" color={textColor} style={styles.spinner} />
       ) : (
         <View style={styles.contentRow}>
           {iconLeft ? (
-            <Icon
-              name={iconLeft}
-              size={iconSize}
-              color={textColor}
-              style={styles.iconLeft}
-            />
+            <Icon name={iconLeft} size={iconSize} color={textColor} style={styles.iconLeft} />
           ) : null}
           {title ? (
             <Text
@@ -122,12 +95,7 @@ export default function Button({
             </Text>
           ) : null}
           {iconRight ? (
-            <Icon
-              name={iconRight}
-              size={iconSize}
-              color={textColor}
-              style={styles.iconRight}
-            />
+            <Icon name={iconRight} size={iconSize} color={textColor} style={styles.iconRight} />
           ) : null}
         </View>
       )}

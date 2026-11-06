@@ -21,12 +21,7 @@ import Icon from "../components/common/Icon";
 import Modal from "../components/common/Modal";
 import LoadingState from "../components/common/LoadingState";
 import EmptyState from "../components/common/EmptyState";
-import {
-  fetchStaff,
-  createStaff,
-  updateStaff,
-  STAFF_ROLES,
-} from "../services/staff.service";
+import { fetchStaff, createStaff, updateStaff, STAFF_ROLES } from "../services/staff.service";
 import {
   fetchAssignments,
   createAssignment,
@@ -40,11 +35,7 @@ import {
   logoutStaff,
 } from "../services/auth.service";
 
-export default function StaffScreen({
-  selectedStore = "ALL",
-  onSelectStore,
-  onNavigateModule,
-}) {
+export default function StaffScreen({ selectedStore = "ALL", onSelectStore, onNavigateModule }) {
   const { width } = useWindowDimensions();
   const isMobile = width < 768;
 
@@ -179,7 +170,14 @@ export default function StaffScreen({
 
       return true;
     });
-  }, [staffList, roleFilter, statusFilter, searchQuery, assignmentStoreFilter, staffAssignmentsMap]);
+  }, [
+    staffList,
+    roleFilter,
+    statusFilter,
+    searchQuery,
+    assignmentStoreFilter,
+    staffAssignmentsMap,
+  ]);
 
   // Filtered assignments list
   const filteredAssignments = useMemo(() => {
@@ -200,9 +198,13 @@ export default function StaffScreen({
 
   // Summary Metrics calculations
   const totalStaffCount = staffList.length;
-  const managersCount = staffList.filter((s) => s.role === "KITCHEN_MANAGER" || s.role === "MANAGER").length;
+  const managersCount = staffList.filter(
+    (s) => s.role === "KITCHEN_MANAGER" || s.role === "MANAGER"
+  ).length;
   const chefsCount = staffList.filter((s) => s.role === "CHEF").length;
-  const inventoryStaffCount = staffList.filter((s) => s.role === "INVENTORY_STAFF" || s.role === "KITCHEN_STAFF").length;
+  const inventoryStaffCount = staffList.filter(
+    (s) => s.role === "INVENTORY_STAFF" || s.role === "KITCHEN_STAFF"
+  ).length;
   const activeAssignmentsCount = assignments.filter((a) => a.isOngoing).length;
 
   // Open Create Staff Modal
@@ -290,7 +292,11 @@ export default function StaffScreen({
   // Open Create Assignment Modal
   const handleOpenCreateAssignment = (defaultStaffId = "") => {
     setAssignmentForm({
-      staffId: defaultStaffId ? String(defaultStaffId) : staffList[0] ? String(staffList[0].id) : "",
+      staffId: defaultStaffId
+        ? String(defaultStaffId)
+        : staffList[0]
+          ? String(staffList[0].id)
+          : "",
       storeId: stores[0] ? String(stores[0].id) : "",
     });
     setFormError(null);
@@ -387,9 +393,7 @@ export default function StaffScreen({
       key: "code",
       title: "Staff Code",
       width: 110,
-      render: (row) => (
-        <Text style={styles.codeText}>{row.staffCode || `#${row.id}`}</Text>
-      ),
+      render: (row) => <Text style={styles.codeText}>{row.staffCode || `#${row.id}`}</Text>,
     },
     {
       key: "name",
@@ -416,9 +420,7 @@ export default function StaffScreen({
       width: 160,
       render: (row) => (
         <View>
-          <Text style={styles.contactText}>
-            {row.phone ? `📞 ${row.phone}` : "No phone"}
-          </Text>
+          <Text style={styles.contactText}>{row.phone ? `📞 ${row.phone}` : "No phone"}</Text>
           {row.email ? (
             <Text style={styles.emailText} numberOfLines={1}>
               ✉️ {row.email}
@@ -434,9 +436,7 @@ export default function StaffScreen({
       render: (row) => {
         const assignedStores = staffAssignmentsMap.get(String(row.id)) || [];
         if (assignedStores.length === 0) {
-          return (
-            <Text style={styles.unassignedText}>Unassigned</Text>
-          );
+          return <Text style={styles.unassignedText}>Unassigned</Text>;
         }
         return (
           <View style={styles.storeChipsWrap}>
@@ -560,10 +560,7 @@ export default function StaffScreen({
           <View style={styles.titleRow}>
             <Text style={styles.pageTitle}>Staff & Kitchen Assignments</Text>
             {currentUser ? (
-              <Pressable
-                style={styles.currentUserPill}
-                onPress={() => setAuthModalVisible(true)}
-              >
+              <Pressable style={styles.currentUserPill} onPress={() => setAuthModalVisible(true)}>
                 <View style={styles.activeDot} />
                 <Text style={styles.currentUserText}>
                   {currentUser.name} ({currentUser.role})
@@ -649,12 +646,7 @@ export default function StaffScreen({
             size={16}
             color={activeTab === "directory" ? COLORS.primary : COLORS.textSecondary}
           />
-          <Text
-            style={[
-              styles.tabBtnText,
-              activeTab === "directory" && styles.tabBtnTextActive,
-            ]}
-          >
+          <Text style={[styles.tabBtnText, activeTab === "directory" && styles.tabBtnTextActive]}>
             Staff Directory ({staffList.length})
           </Text>
         </Pressable>
@@ -668,12 +660,7 @@ export default function StaffScreen({
             size={16}
             color={activeTab === "assignments" ? COLORS.primary : COLORS.textSecondary}
           />
-          <Text
-            style={[
-              styles.tabBtnText,
-              activeTab === "assignments" && styles.tabBtnTextActive,
-            ]}
-          >
+          <Text style={[styles.tabBtnText, activeTab === "assignments" && styles.tabBtnTextActive]}>
             Store Assignments ({assignments.length})
           </Text>
         </Pressable>
@@ -687,12 +674,7 @@ export default function StaffScreen({
             size={16}
             color={activeTab === "roles" ? COLORS.primary : COLORS.textSecondary}
           />
-          <Text
-            style={[
-              styles.tabBtnText,
-              activeTab === "roles" && styles.tabBtnTextActive,
-            ]}
-          >
+          <Text style={[styles.tabBtnText, activeTab === "roles" && styles.tabBtnTextActive]}>
             Role Permissions
           </Text>
         </Pressable>
@@ -725,10 +707,7 @@ export default function StaffScreen({
                 {["ALL", "MANAGER", "CHEF", "KITCHEN_STAFF"].map((r) => (
                   <Pressable
                     key={r}
-                    style={[
-                      styles.filterPill,
-                      roleFilter === r && styles.filterPillActive,
-                    ]}
+                    style={[styles.filterPill, roleFilter === r && styles.filterPillActive]}
                     onPress={() => setRoleFilter(r)}
                   >
                     <Text
@@ -748,10 +727,7 @@ export default function StaffScreen({
                 {["ALL", "ACTIVE", "INACTIVE"].map((st) => (
                   <Pressable
                     key={st}
-                    style={[
-                      styles.filterPill,
-                      statusFilter === st && styles.filterPillActive,
-                    ]}
+                    style={[styles.filterPill, statusFilter === st && styles.filterPillActive]}
                     onPress={() => setStatusFilter(st)}
                   >
                     <Text
@@ -861,7 +837,8 @@ export default function StaffScreen({
                   <Text
                     style={[
                       styles.filterPillText,
-                      String(assignmentStoreFilter) === String(st.id) && styles.filterPillTextActive,
+                      String(assignmentStoreFilter) === String(st.id) &&
+                        styles.filterPillTextActive,
                     ]}
                   >
                     {st.storeName.replace(/^Macra\s+/i, "")}
@@ -904,11 +881,14 @@ export default function StaffScreen({
               {/* MANAGER */}
               <View style={styles.roleCardBox}>
                 <View style={styles.roleCardHeader}>
-                  <Badge variant="primary" size="md">MANAGER</Badge>
+                  <Badge variant="primary" size="md">
+                    MANAGER
+                  </Badge>
                   <Text style={styles.roleCardTitle}>Kitchen Operations Manager</Text>
                 </View>
                 <Text style={styles.roleCardDesc}>
-                  Executive oversight over one or more dark stores. Full authority to manage staff rosters, store assignments, catalog, and inventory.
+                  Executive oversight over one or more dark stores. Full authority to manage staff
+                  rosters, store assignments, catalog, and inventory.
                 </Text>
                 <View style={styles.permissionList}>
                   <View style={styles.permRow}>
@@ -917,7 +897,9 @@ export default function StaffScreen({
                   </View>
                   <View style={styles.permRow}>
                     <Icon name="check-circle" size={14} color={COLORS.success} />
-                    <Text style={styles.permText}>Stock Operations: Receipts, Transfers, Adjustments</Text>
+                    <Text style={styles.permText}>
+                      Stock Operations: Receipts, Transfers, Adjustments
+                    </Text>
                   </View>
                   <View style={styles.permRow}>
                     <Icon name="check-circle" size={14} color={COLORS.success} />
@@ -925,7 +907,9 @@ export default function StaffScreen({
                   </View>
                   <View style={styles.permRow}>
                     <Icon name="check-circle" size={14} color={COLORS.success} />
-                    <Text style={styles.permText}>View Executive Analytics & Inventory History</Text>
+                    <Text style={styles.permText}>
+                      View Executive Analytics & Inventory History
+                    </Text>
                   </View>
                 </View>
               </View>
@@ -933,16 +917,21 @@ export default function StaffScreen({
               {/* CHEF */}
               <View style={styles.roleCardBox}>
                 <View style={styles.roleCardHeader}>
-                  <Badge variant="warning" size="md">CHEF</Badge>
+                  <Badge variant="warning" size="md">
+                    CHEF
+                  </Badge>
                   <Text style={styles.roleCardTitle}>Culinary Specialist / Head Chef</Text>
                 </View>
                 <Text style={styles.roleCardDesc}>
-                  Responsible for kitchen food preparation, recipe formulation, component preparation, and ingredient consumption tracking.
+                  Responsible for kitchen food preparation, recipe formulation, component
+                  preparation, and ingredient consumption tracking.
                 </Text>
                 <View style={styles.permissionList}>
                   <View style={styles.permRow}>
                     <Icon name="check-circle" size={14} color={COLORS.success} />
-                    <Text style={styles.permText}>Record Production Batches & Prepared Movements</Text>
+                    <Text style={styles.permText}>
+                      Record Production Batches & Prepared Movements
+                    </Text>
                   </View>
                   <View style={styles.permRow}>
                     <Icon name="check-circle" size={14} color={COLORS.success} />
@@ -954,7 +943,9 @@ export default function StaffScreen({
                   </View>
                   <View style={styles.permRow}>
                     <Icon name="close" size={14} color={COLORS.textMuted} />
-                    <Text style={[styles.permText, styles.permDisabled]}>Cannot mutate staff roster or store config</Text>
+                    <Text style={[styles.permText, styles.permDisabled]}>
+                      Cannot mutate staff roster or store config
+                    </Text>
                   </View>
                 </View>
               </View>
@@ -962,11 +953,14 @@ export default function StaffScreen({
               {/* KITCHEN_STAFF */}
               <View style={styles.roleCardBox}>
                 <View style={styles.roleCardHeader}>
-                  <Badge variant="neutral" size="md">KITCHEN_STAFF</Badge>
+                  <Badge variant="neutral" size="md">
+                    KITCHEN_STAFF
+                  </Badge>
                   <Text style={styles.roleCardTitle}>Kitchen Operations Staff</Text>
                 </View>
                 <Text style={styles.roleCardDesc}>
-                  Frontline kitchen workers performing packing, inventory counts, checklist execution, and handling.
+                  Frontline kitchen workers performing packing, inventory counts, checklist
+                  execution, and handling.
                 </Text>
                 <View style={styles.permissionList}>
                   <View style={styles.permRow}>
@@ -983,7 +977,9 @@ export default function StaffScreen({
                   </View>
                   <View style={styles.permRow}>
                     <Icon name="close" size={14} color={COLORS.textMuted} />
-                    <Text style={[styles.permText, styles.permDisabled]}>Cannot create staff or override store assignments</Text>
+                    <Text style={[styles.permText, styles.permDisabled]}>
+                      Cannot create staff or override store assignments
+                    </Text>
                   </View>
                 </View>
               </View>
@@ -1089,7 +1085,9 @@ export default function StaffScreen({
         visible={editStaffModalVisible}
         onClose={() => setEditStaffModalVisible(false)}
         title="Edit Staff Member"
-        subtitle={selectedStaff ? `Updating ${selectedStaff.staffCode} (${selectedStaff.name})` : ""}
+        subtitle={
+          selectedStaff ? `Updating ${selectedStaff.staffCode} (${selectedStaff.name})` : ""
+        }
         primaryActionTitle={formSubmitting ? "Saving..." : "Save Changes"}
         onPrimaryAction={handleUpdateStaff}
         maxWidth={500}
@@ -1196,10 +1194,7 @@ export default function StaffScreen({
                 <Text style={styles.detailName}>{selectedStaff.name}</Text>
                 <View style={styles.detailRoleRow}>
                   {renderRoleBadge(selectedStaff.role)}
-                  <Badge
-                    variant={selectedStaff.isActive ? "success" : "danger"}
-                    size="sm"
-                  >
+                  <Badge variant={selectedStaff.isActive ? "success" : "danger"} size="sm">
                     {selectedStaff.isActive ? "Active Account" : "Inactive"}
                   </Badge>
                 </View>
@@ -1219,15 +1214,11 @@ export default function StaffScreen({
               </View>
               <View style={styles.detailFieldItem}>
                 <Text style={styles.detailFieldLabel}>Phone Number</Text>
-                <Text style={styles.detailFieldValue}>
-                  {selectedStaff.phone || "Not recorded"}
-                </Text>
+                <Text style={styles.detailFieldValue}>{selectedStaff.phone || "Not recorded"}</Text>
               </View>
               <View style={styles.detailFieldItem}>
                 <Text style={styles.detailFieldLabel}>Email</Text>
-                <Text style={styles.detailFieldValue}>
-                  {selectedStaff.email || "Not recorded"}
-                </Text>
+                <Text style={styles.detailFieldValue}>{selectedStaff.email || "Not recorded"}</Text>
               </View>
               <View style={styles.detailFieldItem}>
                 <Text style={styles.detailFieldLabel}>Joined</Text>
@@ -1274,14 +1265,12 @@ export default function StaffScreen({
                     <View key={i} style={styles.assignedStoreItem}>
                       <Icon name="store" size={16} color={COLORS.primary} />
                       <View style={{ flex: 1, marginLeft: 8 }}>
-                        <Text style={styles.assignedStoreItemTitle}>
-                          {st.storeName}
-                        </Text>
-                        <Text style={styles.assignedStoreItemCode}>
-                          Code: {st.storeCode}
-                        </Text>
+                        <Text style={styles.assignedStoreItemTitle}>{st.storeName}</Text>
+                        <Text style={styles.assignedStoreItemCode}>Code: {st.storeCode}</Text>
                       </View>
-                      <Badge variant="success" size="sm">Active</Badge>
+                      <Badge variant="success" size="sm">
+                        Active
+                      </Badge>
                     </View>
                   ))}
                 </View>
@@ -1333,7 +1322,8 @@ export default function StaffScreen({
                     <Text
                       style={[
                         styles.selectionItemTitle,
-                        assignmentForm.staffId === String(s.id) && styles.selectionItemTitleSelected,
+                        assignmentForm.staffId === String(s.id) &&
+                          styles.selectionItemTitleSelected,
                       ]}
                     >
                       {s.name}
@@ -1368,7 +1358,8 @@ export default function StaffScreen({
                     <Text
                       style={[
                         styles.selectionItemTitle,
-                        assignmentForm.storeId === String(st.id) && styles.selectionItemTitleSelected,
+                        assignmentForm.storeId === String(st.id) &&
+                          styles.selectionItemTitleSelected,
                       ]}
                     >
                       {st.storeName}
@@ -1402,19 +1393,12 @@ export default function StaffScreen({
             <View style={styles.activeSessionBanner}>
               <Icon name="check-circle" size={20} color={COLORS.success} />
               <View style={{ flex: 1, marginLeft: 10 }}>
-                <Text style={styles.activeSessionTitle}>
-                  Signed in as {currentUser.name}
-                </Text>
+                <Text style={styles.activeSessionTitle}>Signed in as {currentUser.name}</Text>
                 <Text style={styles.activeSessionSub}>
                   Staff Code: {currentUser.staffCode} • Role: {currentUser.role}
                 </Text>
               </View>
-              <Button
-                title="Sign Out"
-                variant="danger"
-                size="sm"
-                onPress={handleLogout}
-              />
+              <Button title="Sign Out" variant="danger" size="sm" onPress={handleLogout} />
             </View>
           ) : null}
 
@@ -1453,9 +1437,7 @@ export default function StaffScreen({
               value={authForm.otp}
               onChangeText={(text) => setAuthForm({ ...authForm, otp: text })}
             />
-            <Text style={styles.helperText}>
-              Development default OTP is set to 0000.
-            </Text>
+            <Text style={styles.helperText}>Development default OTP is set to 0000.</Text>
           </View>
         </View>
       </Modal>

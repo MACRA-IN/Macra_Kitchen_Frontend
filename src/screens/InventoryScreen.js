@@ -20,7 +20,12 @@ import Modal from "../components/common/Modal";
 import EmptyState from "../components/common/EmptyState";
 import LoadingState from "../components/common/LoadingState";
 import DataTable from "../components/common/DataTable";
-import { fetchItems, fetchItem, createItem, fetchStoreInventory } from "../services/inventory.service";
+import {
+  fetchItems,
+  fetchItem,
+  createItem,
+  fetchStoreInventory,
+} from "../services/inventory.service";
 import { fetchStores } from "../services/stores.service";
 
 export default function InventoryScreen({
@@ -65,10 +70,7 @@ export default function InventoryScreen({
   const loadData = useCallback(async () => {
     try {
       setError(null);
-      const [fetchedItems, fetchedStores] = await Promise.all([
-        fetchItems(),
-        fetchStores(),
-      ]);
+      const [fetchedItems, fetchedStores] = await Promise.all([fetchItems(), fetchStores()]);
 
       setItems(Array.isArray(fetchedItems) ? fetchedItems : []);
       setStores(Array.isArray(fetchedStores) ? fetchedStores : []);
@@ -190,17 +192,9 @@ export default function InventoryScreen({
 
   const enrichedItems = items.map((item) => {
     const balances = balanceMap.get(String(item.id)) || [];
-    const totalOnHand = balances.reduce(
-      (sum, b) => sum + Number(b.quantityOnHand || 0),
-      0
-    );
-    const totalReserved = balances.reduce(
-      (sum, b) => sum + Number(b.quantityReserved || 0),
-      0
-    );
-    const hasLowStock = balances.some(
-      (b) => Number(b.quantityOnHand) <= Number(b.reorderLevel)
-    );
+    const totalOnHand = balances.reduce((sum, b) => sum + Number(b.quantityOnHand || 0), 0);
+    const totalReserved = balances.reduce((sum, b) => sum + Number(b.quantityReserved || 0), 0);
+    const hasLowStock = balances.some((b) => Number(b.quantityOnHand) <= Number(b.reorderLevel));
 
     return {
       ...item,
@@ -221,8 +215,7 @@ export default function InventoryScreen({
       item.itemCode.toLowerCase().includes(q) ||
       (item.category && item.category.toLowerCase().includes(q));
 
-    const matchesType =
-      typeFilter === "ALL" || item.itemType === typeFilter;
+    const matchesType = typeFilter === "ALL" || item.itemType === typeFilter;
 
     let matchesStock = true;
     if (stockStatusFilter === "LOW_STOCK") {
@@ -280,14 +273,13 @@ export default function InventoryScreen({
             <Text style={styles.eyebrow}>INVENTORY CATALOG & BALANCES</Text>
             <Text style={styles.divider}>·</Text>
             <Text style={styles.location}>
-              {selectedStore === "ALL"
-                ? "All Kitchens"
-                : `Store #${selectedStore}`}
+              {selectedStore === "ALL" ? "All Kitchens" : `Store #${selectedStore}`}
             </Text>
           </View>
           <Text style={styles.title}>Inventory Management</Text>
           <Text style={styles.subtitle}>
-            Live catalog specifications, stock balances, reorder points, and unit tracking backed by PostgreSQL.
+            Live catalog specifications, stock balances, reorder points, and unit tracking backed by
+            PostgreSQL.
           </Text>
         </View>
 
@@ -401,8 +393,8 @@ export default function InventoryScreen({
                     item.itemType === "INGREDIENT"
                       ? "info"
                       : item.itemType === "PACKAGING"
-                      ? "neutral"
-                      : "warning"
+                        ? "neutral"
+                        : "warning"
                   }
                   size="sm"
                 >
@@ -415,10 +407,7 @@ export default function InventoryScreen({
               dataIndex: "isPerishable",
               flex: 1,
               render: (item) => (
-                <Badge
-                  variant={item.isPerishable ? "warning" : "neutral"}
-                  size="sm"
-                >
+                <Badge variant={item.isPerishable ? "warning" : "neutral"} size="sm">
                   {item.isPerishable ? "Perishable" : "Shelf-Stable"}
                 </Badge>
               ),
@@ -429,9 +418,7 @@ export default function InventoryScreen({
               flex: 1.2,
               render: (item) => {
                 if (!item.hasStockRecord) {
-                  return (
-                    <Text style={styles.noStockText}>No stock record</Text>
-                  );
+                  return <Text style={styles.noStockText}>No stock record</Text>;
                 }
                 return (
                   <View>
@@ -439,9 +426,7 @@ export default function InventoryScreen({
                       {item.totalOnHand} {item.stockUnit}
                     </Text>
                     {item.totalReserved > 0 ? (
-                      <Text style={styles.reservedVal}>
-                        ({item.totalReserved} reserved)
-                      </Text>
+                      <Text style={styles.reservedVal}>({item.totalReserved} reserved)</Text>
                     ) : null}
                   </View>
                 );
@@ -461,10 +446,7 @@ export default function InventoryScreen({
                   );
                 }
                 return (
-                  <Badge
-                    variant={item.isLowStock ? "danger" : "success"}
-                    size="sm"
-                  >
+                  <Badge variant={item.isLowStock ? "danger" : "success"} size="sm">
                     {item.isLowStock ? "Low Stock" : "Sufficient"}
                   </Badge>
                 );
@@ -502,20 +484,10 @@ export default function InventoryScreen({
                   </Text>
                 </View>
                 <Badge
-                  variant={
-                    item.isLowStock
-                      ? "danger"
-                      : item.hasStockRecord
-                      ? "success"
-                      : "neutral"
-                  }
+                  variant={item.isLowStock ? "danger" : item.hasStockRecord ? "success" : "neutral"}
                   size="sm"
                 >
-                  {item.isLowStock
-                    ? "Low Stock"
-                    : item.hasStockRecord
-                    ? "In Stock"
-                    : "Unstocked"}
+                  {item.isLowStock ? "Low Stock" : item.hasStockRecord ? "In Stock" : "Unstocked"}
                 </Badge>
               </View>
 
@@ -586,10 +558,7 @@ export default function InventoryScreen({
                 style={[styles.typeOption, formType === t && styles.typeOptionSelected]}
               >
                 <Text
-                  style={[
-                    styles.typeOptionText,
-                    formType === t && styles.typeOptionTextSelected,
-                  ]}
+                  style={[styles.typeOptionText, formType === t && styles.typeOptionTextSelected]}
                 >
                   {t}
                 </Text>
@@ -626,22 +595,14 @@ export default function InventoryScreen({
               <Text style={styles.inputLabel}>Perishable Good?</Text>
               <Pressable
                 onPress={() => setFormPerishable(!formPerishable)}
-                style={[
-                  styles.toggleBtn,
-                  formPerishable && styles.toggleBtnActive,
-                ]}
+                style={[styles.toggleBtn, formPerishable && styles.toggleBtnActive]}
               >
                 <Icon
                   name={formPerishable ? "check" : "close"}
                   size={14}
                   color={formPerishable ? COLORS.successText : COLORS.textMuted}
                 />
-                <Text
-                  style={[
-                    styles.toggleText,
-                    formPerishable && styles.toggleTextActive,
-                  ]}
-                >
+                <Text style={[styles.toggleText, formPerishable && styles.toggleTextActive]}>
                   {formPerishable ? "Yes (Perishable)" : "No (Shelf-stable)"}
                 </Text>
               </Pressable>
@@ -692,8 +653,8 @@ export default function InventoryScreen({
                 <View key={inv.id} style={styles.subCard}>
                   <Text style={styles.subCardTitle}>Store #{inv.storeId}</Text>
                   <Text style={styles.subCardBody}>
-                    On Hand: {inv.quantityOnHand} {detailedItem.stockUnit} ·
-                    Reorder Level: {inv.reorderLevel} {detailedItem.stockUnit}
+                    On Hand: {inv.quantityOnHand} {detailedItem.stockUnit} · Reorder Level:{" "}
+                    {inv.reorderLevel} {detailedItem.stockUnit}
                   </Text>
                 </View>
               ))

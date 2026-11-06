@@ -19,12 +19,14 @@ export const STAFF_ROLES = [
   {
     value: "SUPER_ADMIN",
     label: "Super Admin",
-    description: "Full organization-wide authority across all kitchens, staff, permissions, and settings",
+    description:
+      "Full organization-wide authority across all kitchens, staff, permissions, and settings",
   },
   {
     value: "ORGANIZATION_ADMIN",
     label: "Organization Admin",
-    description: "Multi-kitchen operations, staff creation, roster management, and authorized modules",
+    description:
+      "Multi-kitchen operations, staff creation, roster management, and authorized modules",
   },
   {
     value: "KITCHEN_MANAGER",
@@ -34,12 +36,14 @@ export const STAFF_ROLES = [
   {
     value: "CHEF",
     label: "Head Chef / Line Chef",
-    description: "Standardized recipes, batch prep, ingredient usage, and kitchen food safety checks",
+    description:
+      "Standardized recipes, batch prep, ingredient usage, and kitchen food safety checks",
   },
   {
     value: "INVENTORY_STAFF",
     label: "Inventory Staff",
-    description: "Dock receipts, physical stock counts, wastage, adjustments, and storage audit trails",
+    description:
+      "Dock receipts, physical stock counts, wastage, adjustments, and storage audit trails",
   },
   // Legacy aliases
   {
@@ -57,7 +61,12 @@ export const STAFF_ROLES = [
 /**
  * Fetch kitchen staff members from the live database with active filters.
  */
-export async function fetchStaff({ search = "", role = "ALL", status = "ALL", storeId = "ALL" } = {}) {
+export async function fetchStaff({
+  search = "",
+  role = "ALL",
+  status = "ALL",
+  storeId = "ALL",
+} = {}) {
   const params = new URLSearchParams();
   if (search && search.trim()) params.append("search", search.trim());
   if (role && role !== "ALL") params.append("role", role);

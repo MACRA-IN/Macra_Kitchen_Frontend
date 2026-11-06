@@ -21,13 +21,7 @@ export default function DataTable({
   const isMobile = width < 768;
 
   if (!data || data.length === 0) {
-    return (
-      <EmptyState
-        title={emptyTitle}
-        subtitle={emptySubtitle}
-        icon="archive"
-      />
-    );
+    return <EmptyState title={emptyTitle} subtitle={emptySubtitle} icon="archive" />;
   }
 
   // Mobile card list

@@ -24,7 +24,9 @@ The backend `schema.prisma` file was audited directly, and the live database on 
 ### 1. Database Models & Schema Definition
 
 #### `Supplier` (Table: `suppliers`)
+
 Represents vendor entities supplying items across kitchens and central stores.
+
 - **`id`**: `String` (`@id @default(uuid())`) — Primary Key.
 - **`supplierCode`**: `String` (`@unique`) — Public code formatted as `SU000001` via sequential counter.
 - **`supplierName`**: `String` — Required vendor business name.
@@ -40,7 +42,9 @@ Represents vendor entities supplying items across kitchens and central stores.
   - `purchaseOrders`: `PurchaseOrder[]` (One-to-many purchase orders).
 
 #### `SupplierStoreItem` (Table: `supplier_store_items`)
+
 Maps negotiated procurement pricing and lead times between suppliers, stores, and catalog items.
+
 - **`id`**: `String` (`@id @default(uuid())`) — Primary Key.
 - **`supplierId`**: `String` (`@db.Uuid`) — FK to `Supplier.id`.
 - **`storeId`**: `String` (`@db.Uuid`) — FK to `Store.id`.
@@ -53,7 +57,9 @@ Maps negotiated procurement pricing and lead times between suppliers, stores, an
 - **Constraints:** `@@unique([supplierId, storeId, itemId])`.
 
 #### `PurchaseOrder` (Table: `purchase_orders`)
+
 Master purchase order document for stock replenishments.
+
 - **`id`**: `String` (`@id @default(uuid())`) — Primary Key.
 - **`purchaseOrderCode`**: `String` (`@unique`) — Public PO code (e.g., `PO000001`).
 - **`supplierId`**: `String` (`@db.Uuid`) — FK to `Supplier.id`.
@@ -71,7 +77,9 @@ Master purchase order document for stock replenishments.
   - `receipts`: `PurchaseOrderReceipt[]` (One-to-many physical receipt events).
 
 #### `PurchaseOrderItem` (Table: `purchase_order_items`)
+
 Line-item specifications for ordered items.
+
 - **`id`**: `String` (`@id @default(uuid())`) — Primary Key.
 - **`purchaseOrderId`**: `String` (`@db.Uuid`) — FK to `PurchaseOrder.id`.
 - **`itemId`**: `String` (`@db.Uuid`) — FK to `Item.id`.
@@ -84,11 +92,14 @@ Line-item specifications for ordered items.
   - `item`: `Item` (`fields: [itemId], references: [id]`).
 
 #### `PurchaseOrderReceipt` & `PurchaseOrderReceiptLine`
+
 Supports historical tracking of multi-batch or partial dock receipts against purchase orders.
+
 - `PurchaseOrderReceipt` references `purchaseOrderId`, `receivedByStaffId`, `receiptNumber`, `receivedAt`.
 - `PurchaseOrderReceiptLine` records `itemId`, `quantityReceived`, `quantityRejected`, `remarks`.
 
 ### 2. Enum Definitions
+
 ```prisma
 enum PurchaseOrderStatus {
   DRAFT
@@ -100,7 +111,9 @@ enum PurchaseOrderStatus {
 ```
 
 ### 3. Live Database Audit Results
+
 Direct query to the live Neon PostgreSQL database confirmed:
+
 - **`Supplier` Count:** 1 record:
   - Code: `SU000001`
   - Name: `Test Supplier`
@@ -119,7 +132,9 @@ Direct query to the live Neon PostgreSQL database confirmed:
 ### 1. Verified & Registered Endpoints
 
 #### Suppliers API (`macra_backend/src/modules/catalog/`)
+
 Mounted at `/kitchen` via `src/app.js`:
+
 - **`GET /kitchen/suppliers`**:
   - Auth: Authenticated Bearer token (`auth.middleware.js`).
   - Access: All authenticated kitchen staff roles (`MANAGER`, `CHEF`, `KITCHEN_STAFF`).
@@ -135,7 +150,9 @@ Mounted at `/kitchen` via `src/app.js`:
   - Body: Update fields (`supplierName`, `contactName`, `phone`, `email`, `address`, `isActive`).
 
 #### Inward Goods & Stock Receipt API (`macra_backend/src/modules/inventory/`)
+
 Mounted at `/kitchen/inventory`:
+
 - **`POST /kitchen/inventory/receipts`**:
   - Auth: Authenticated Bearer token.
   - Role: `MANAGER`, `CHEF`, `KITCHEN_STAFF`.
@@ -146,6 +163,7 @@ Mounted at `/kitchen/inventory`:
 ### 2. Identified Backend Gaps
 
 #### Missing Purchase Order Endpoints
+
 - Inspection of `macra_backend/src/app.js` and `macra_backend/src/modules/` revealed that `macra_backend/src/modules/purchasing/` is currently empty.
 - No Express routes are registered for:
   - `GET /kitchen/purchase-orders`
@@ -161,6 +179,7 @@ Mounted at `/kitchen/inventory`:
 The **Suppliers** module was built using the standard Macra Kitchen white-and-blue design language and integrated into the global application shell.
 
 ### 1. Architecture & Service Layer
+
 - **Service:** `macra_frontend/src/services/suppliers.service.js`
   - `fetchSuppliers()`: Fetches suppliers from `GET /kitchen/suppliers`.
   - `createSupplier(payload)`: Posts new supplier to `POST /kitchen/suppliers`.
@@ -168,6 +187,7 @@ The **Suppliers** module was built using the standard Macra Kitchen white-and-bl
   - Reuses the existing authenticated `apiClient` with automatic token attachment and error extraction.
 
 ### 2. Screen Capabilities (`src/screens/SuppliersScreen.js`)
+
 - **KPI Metrics:**
   - Total Suppliers (live count from DB).
   - Active Suppliers (`isActive: true`).
@@ -190,12 +210,14 @@ The **Suppliers** module was built using the standard Macra Kitchen white-and-bl
 The **Purchasing** module was developed to bridge verified procurement models with operational store inventory workflows.
 
 ### 1. Architecture & Service Layer
+
 - **Service:** `macra_frontend/src/services/purchasing.service.js`
   - Exposes verified enum definitions: `DRAFT`, `ORDERED`, `PARTIALLY_RECEIVED`, `RECEIVED`, `CANCELLED`.
   - `fetchPurchaseOrders()`: Queries backend PO routes; falls back gracefully to a verified empty collection when routes are not yet mounted.
   - `receivePurchasedStock(payload)`: Connects physical dock goods inwards to the verified `POST /kitchen/inventory/receipts` endpoint.
 
 ### 2. Screen Capabilities (`src/screens/PurchasingScreen.js`)
+
 - **Tab 1: Purchase Orders (Live DB State):**
   - Renders true database state (0 orders).
   - Explicit notification badge explaining that the Prisma models exist in Neon DB, but the backend Express purchasing routes are not yet exposed.
@@ -220,6 +242,7 @@ The **Purchasing** module was developed to bridge verified procurement models wi
 ## E. Verification & Visual Evidence
 
 ### 1. Build Verification
+
 - Expo Web production bundle was executed:
   ```bash
   npx expo export -p web
@@ -227,7 +250,9 @@ The **Purchasing** module was developed to bridge verified procurement models wi
   **Result:** Export completed in 2871ms with 0 compilation errors and 0 lint warnings.
 
 ### 2. Visual Browser Verification
+
 The browser subagent performed live verification on `http://localhost:51850/`:
+
 - **Suppliers Directory:** Verified live table displaying `SU000001 - Test Supplier` with active badges and KPI counts (Total: 1, Active: 1, Inactive: 0).
 - **Add Supplier Modal:** Verified responsive modal dialog with form inputs and validation feedback.
 - **Purchasing Orders List:** Verified genuine empty state with backend architecture notice.
@@ -238,15 +263,15 @@ The browser subagent performed live verification on `http://localhost:51850/`:
 
 ## F. Files Created or Modified
 
-| File | Change | Description |
-|---|---|---|
-| `macra_frontend/src/services/suppliers.service.js` | Created | API client methods for supplier listing, creation, and updates |
-| `macra_frontend/src/services/purchasing.service.js` | Created | API client methods for purchase orders and goods receiving |
-| `macra_frontend/src/screens/SuppliersScreen.js` | Created | Full directory, search, filter, Add/Edit/View modals |
-| `macra_frontend/src/screens/PurchasingScreen.js` | Created | Purchase order list, Inward Dock receipt form, lifecycle inspector |
-| `macra_frontend/src/components/layout/AppShell.js` | Modified | Wired `suppliers` and `purchasing` module routes |
-| `macra_frontend/src/services/dashboardService.js` | Modified | Marked `suppliers` and `purchasing` as implemented modules |
-| `macra_frontend/suppliers_purchasing_audit_report.md` | Created | Comprehensive audit and implementation documentation |
+| File                                                  | Change   | Description                                                        |
+| ----------------------------------------------------- | -------- | ------------------------------------------------------------------ |
+| `macra_frontend/src/services/suppliers.service.js`    | Created  | API client methods for supplier listing, creation, and updates     |
+| `macra_frontend/src/services/purchasing.service.js`   | Created  | API client methods for purchase orders and goods receiving         |
+| `macra_frontend/src/screens/SuppliersScreen.js`       | Created  | Full directory, search, filter, Add/Edit/View modals               |
+| `macra_frontend/src/screens/PurchasingScreen.js`      | Created  | Purchase order list, Inward Dock receipt form, lifecycle inspector |
+| `macra_frontend/src/components/layout/AppShell.js`    | Modified | Wired `suppliers` and `purchasing` module routes                   |
+| `macra_frontend/src/services/dashboardService.js`     | Modified | Marked `suppliers` and `purchasing` as implemented modules         |
+| `macra_frontend/suppliers_purchasing_audit_report.md` | Created  | Comprehensive audit and implementation documentation               |
 
 ---
 

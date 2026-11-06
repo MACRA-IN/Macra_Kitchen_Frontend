@@ -1,11 +1,5 @@
 import React from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  Pressable,
-  ScrollView,
-} from "react-native";
+import { View, Text, StyleSheet, Pressable, ScrollView } from "react-native";
 import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
 import Icon from "../common/Icon";
@@ -28,9 +22,7 @@ export default function Header({
     currentStaff.role === "ORGANIZATION_ADMIN";
 
   // Filter available stores based on user's authorized scope
-  const availableStores = isSuperOrOrgAdmin
-    ? stores
-    : currentStaff?.activeStores || [];
+  const availableStores = isSuperOrOrgAdmin ? stores : currentStaff?.activeStores || [];
 
   const storeFilterOptions = isSuperOrOrgAdmin
     ? [
@@ -138,10 +130,7 @@ export default function Header({
                   accessibilityRole="button"
                 >
                   <Text
-                    style={[
-                      styles.filterPillText,
-                      isSelected && styles.filterPillTextSelected,
-                    ]}
+                    style={[styles.filterPillText, isSelected && styles.filterPillTextSelected]}
                   >
                     {opt.label}
                   </Text>

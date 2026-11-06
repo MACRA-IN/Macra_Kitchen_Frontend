@@ -122,7 +122,8 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
         setStores(storesData);
         setStaffList(staffData);
 
-        const initialStore = getStoreId(selectedStore) || (storesData[0]?.id ? String(storesData[0].id) : "");
+        const initialStore =
+          getStoreId(selectedStore) || (storesData[0]?.id ? String(storesData[0].id) : "");
         if (initialStore && !scheduleForm.storeId) {
           setScheduleForm((prev) => ({ ...prev, storeId: initialStore }));
         }
@@ -236,9 +237,7 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
       });
       setExecutingTask(updatedTask);
       // Also update in tasks list
-      setTasks((prev) =>
-        prev.map((t) => (t.id === updatedTask.id ? updatedTask : t))
-      );
+      setTasks((prev) => prev.map((t) => (t.id === updatedTask.id ? updatedTask : t)));
     } catch (err) {
       console.error("Failed to submit checklist item result:", err);
       alert(err?.message || "Failed to submit result.");
@@ -369,7 +368,8 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
         <View style={styles.headerLeft}>
           <Text style={styles.title}>SOPs, Food Safety & Checklists</Text>
           <Text style={styles.subtitle}>
-            Standard operating procedures, hygiene verification, opening/closing audits, and staff compliance tasks.
+            Standard operating procedures, hygiene verification, opening/closing audits, and staff
+            compliance tasks.
           </Text>
         </View>
         <View style={styles.headerRight}>
@@ -524,7 +524,12 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
               <Icon name="alert-triangle" size={32} color={COLORS.critical} />
               <Text style={styles.errorTitle}>Error Loading Tasks</Text>
               <Text style={styles.errorText}>{tasksError}</Text>
-              <Button title="Retry" variant="outline" onPress={loadTasks} style={{ marginTop: 12 }} />
+              <Button
+                title="Retry"
+                variant="outline"
+                onPress={loadTasks}
+                style={{ marginTop: 12 }}
+              />
             </Card>
           ) : tasks.length === 0 ? (
             <Card style={styles.emptyCard}>
@@ -549,13 +554,16 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
                 <Text style={[styles.tableColHeader, { flex: 1.5 }]}>Scheduled At</Text>
                 <Text style={[styles.tableColHeader, { flex: 1.5 }]}>Progress</Text>
                 <Text style={[styles.tableColHeader, { flex: 1.2 }]}>Status</Text>
-                <Text style={[styles.tableColHeader, { flex: 1.2, textAlign: "right" }]}>Actions</Text>
+                <Text style={[styles.tableColHeader, { flex: 1.2, textAlign: "right" }]}>
+                  Actions
+                </Text>
               </View>
 
               {tasks.map((task, idx) => {
                 const totalItems = task.sopVersion?.checklistItems?.length || 0;
                 const completedResults = task.results?.length || 0;
-                const progressPct = totalItems > 0 ? Math.round((completedResults / totalItems) * 100) : 0;
+                const progressPct =
+                  totalItems > 0 ? Math.round((completedResults / totalItems) * 100) : 0;
                 const schedTime = task.scheduledAt
                   ? new Date(task.scheduledAt).toLocaleDateString("en-IN", {
                       month: "short",
@@ -580,7 +588,9 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
                       </Text>
                       <View style={{ flexDirection: "row", gap: 6, marginTop: 4 }}>
                         {getCategoryBadge(task.sop?.category)}
-                        <Text style={styles.versionBadge}>v{task.sopVersion?.versionNumber || 1}</Text>
+                        <Text style={styles.versionBadge}>
+                          v{task.sopVersion?.versionNumber || 1}
+                        </Text>
                       </View>
                     </View>
 
@@ -594,7 +604,9 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
                       <Text style={styles.reporterNameText} numberOfLines={1}>
                         {task.assignedStaff?.name || `Staff #${task.assignedStaffId}`}
                       </Text>
-                      <Text style={styles.reporterRoleText}>{task.assignedStaff?.role || "STAFF"}</Text>
+                      <Text style={styles.reporterRoleText}>
+                        {task.assignedStaff?.role || "STAFF"}
+                      </Text>
                     </View>
 
                     <View style={[styles.tableCell, { flex: 1.5 }]}>
@@ -680,7 +692,12 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
               <Icon name="alert-triangle" size={32} color={COLORS.critical} />
               <Text style={styles.errorTitle}>Error Loading SOPs</Text>
               <Text style={styles.errorText}>{sopsError}</Text>
-              <Button title="Retry" variant="outline" onPress={loadSops} style={{ marginTop: 12 }} />
+              <Button
+                title="Retry"
+                variant="outline"
+                onPress={loadSops}
+                style={{ marginTop: 12 }}
+              />
             </Card>
           ) : sops.length === 0 ? (
             <Card style={styles.emptyCard}>
@@ -706,7 +723,9 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
                     <View style={styles.sopCardHeader}>
                       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                         <Text style={styles.sopCodeText}>{sop.sopCode}</Text>
-                        <Text style={styles.versionBadge}>v{latestVersion?.versionNumber || 1}</Text>
+                        <Text style={styles.versionBadge}>
+                          v{latestVersion?.versionNumber || 1}
+                        </Text>
                       </View>
                       {getCategoryBadge(sop.category)}
                     </View>
@@ -883,7 +902,9 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
             <View style={styles.auditCard}>
               <View style={styles.auditRow}>
                 <Text style={styles.auditKey}>Kitchen Store:</Text>
-                <Text style={styles.auditVal}>{executingTask.store?.storeName || `Store #${executingTask.storeId}`}</Text>
+                <Text style={styles.auditVal}>
+                  {executingTask.store?.storeName || `Store #${executingTask.storeId}`}
+                </Text>
               </View>
               <View style={styles.auditRow}>
                 <Text style={styles.auditKey}>Assigned Staff:</Text>
@@ -1040,10 +1061,7 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
             {SOP_CATEGORIES.filter((c) => c.value !== "ALL").map((c) => (
               <Pressable
                 key={c.value}
-                style={[
-                  styles.selectChip,
-                  sopForm.category === c.value && styles.selectChipActive,
-                ]}
+                style={[styles.selectChip, sopForm.category === c.value && styles.selectChipActive]}
                 onPress={() => setSopForm((p) => ({ ...p, category: c.value }))}
               >
                 <Text
@@ -1101,7 +1119,14 @@ export default function SOPsChecklistsScreen({ selectedStore, onSelectStore, onN
             onChangeText={(txt) => setSopForm((p) => ({ ...p, instructions: txt }))}
           />
 
-          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 16 }}>
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginTop: 16,
+            }}
+          >
             <Text style={styles.formLabel}>Checklist Items *</Text>
             <Button title="+ Add Item" variant="outline" size="small" onPress={handleAddSopItem} />
           </View>
@@ -1190,7 +1215,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 22,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.textPrimary,
   },
   subtitle: {
@@ -1225,7 +1250,7 @@ const styles = StyleSheet.create({
   },
   tabButtonText: {
     fontSize: 13,
-    fontWeight: '600',
+    fontWeight: "600",
     color: COLORS.textSecondary,
   },
   tabButtonTextActive: {
@@ -1253,7 +1278,7 @@ const styles = StyleSheet.create({
   },
   metricLabel: {
     fontSize: 11,
-    fontWeight: '600',
+    fontWeight: "600",
     color: COLORS.textSecondary,
     textTransform: "uppercase",
     letterSpacing: 0.5,
@@ -1267,7 +1292,7 @@ const styles = StyleSheet.create({
   },
   metricValue: {
     fontSize: 28,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.textPrimary,
   },
   metricSub: {
@@ -1315,7 +1340,7 @@ const styles = StyleSheet.create({
   },
   filterLabel: {
     fontSize: 11,
-    fontWeight: '600',
+    fontWeight: "600",
     color: COLORS.textSecondary,
   },
   chipRow: {
@@ -1338,11 +1363,11 @@ const styles = StyleSheet.create({
   filterChipText: {
     fontSize: 11,
     color: COLORS.textSecondary,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   filterChipTextActive: {
     color: COLORS.primary,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   tableCard: {
     backgroundColor: COLORS.surface,
@@ -1361,7 +1386,7 @@ const styles = StyleSheet.create({
   },
   tableColHeader: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.textSecondary,
     textTransform: "uppercase",
     letterSpacing: 0.5,
@@ -1382,17 +1407,17 @@ const styles = StyleSheet.create({
   },
   taskCodeText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.primary,
   },
   sopTitleText: {
     fontSize: 13,
-    fontWeight: '600',
+    fontWeight: "600",
     color: COLORS.textPrimary,
   },
   versionBadge: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.textSecondary,
     backgroundColor: COLORS.surfaceActive,
     paddingHorizontal: 6,
@@ -1402,11 +1427,11 @@ const styles = StyleSheet.create({
   storeText: {
     fontSize: 13,
     color: COLORS.textPrimary,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   reporterNameText: {
     fontSize: 13,
-    fontWeight: '500',
+    fontWeight: "500",
     color: COLORS.textPrimary,
   },
   reporterRoleText: {
@@ -1444,7 +1469,7 @@ const styles = StyleSheet.create({
   },
   errorTitle: {
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.critical,
     marginTop: 12,
   },
@@ -1484,12 +1509,12 @@ const styles = StyleSheet.create({
   },
   sopCodeText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.primary,
   },
   sopCardTitle: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.textPrimary,
   },
   sopCardPurpose: {
@@ -1544,7 +1569,7 @@ const styles = StyleSheet.create({
   },
   formLabel: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.textPrimary,
     textTransform: "uppercase",
     letterSpacing: 0.5,
@@ -1572,11 +1597,11 @@ const styles = StyleSheet.create({
   selectChipText: {
     fontSize: 11,
     color: COLORS.textSecondary,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   selectChipTextActive: {
     color: COLORS.primary,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   textInput: {
     backgroundColor: COLORS.background,
@@ -1613,7 +1638,7 @@ const styles = StyleSheet.create({
   formErrorText: {
     fontSize: 11,
     color: COLORS.critical,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   modalFooter: {
     flexDirection: "row",
@@ -1641,11 +1666,11 @@ const styles = StyleSheet.create({
   auditKey: {
     fontSize: 11,
     color: COLORS.textSecondary,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   auditVal: {
     fontSize: 11,
-    fontWeight: '600',
+    fontWeight: "600",
     color: COLORS.textPrimary,
   },
   instructionsBanner: {
@@ -1687,7 +1712,7 @@ const styles = StyleSheet.create({
   },
   itemIndexText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.textSecondary,
   },
   checkItemDesc: {
@@ -1698,7 +1723,7 @@ const styles = StyleSheet.create({
   criticalNotice: {
     fontSize: 11,
     color: COLORS.critical,
-    fontWeight: '600',
+    fontWeight: "600",
     marginTop: 2,
   },
   checkItemActions: {
@@ -1730,7 +1755,7 @@ const styles = StyleSheet.create({
   },
   resultBtnText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.textSecondary,
   },
   resultBtnTextActive: {
@@ -1744,7 +1769,7 @@ const styles = StyleSheet.create({
   },
   itemIdxText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: "700",
     color: COLORS.textMuted,
     width: 24,
   },
@@ -1763,11 +1788,11 @@ const styles = StyleSheet.create({
   criticalToggleText: {
     fontSize: 11,
     color: COLORS.textSecondary,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   criticalToggleTextActive: {
     color: COLORS.critical,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   removeItemBtn: {
     padding: 6,

@@ -1,4 +1,5 @@
 # Macra Kitchen — Operations & Compliance Module Documentation
+
 ## Kitchen Issues, SOPs & Checklist Compliance Workflow
 
 This document provides a comprehensive technical specification and operational guide for the **Operations & Compliance** section within the Macra Kitchen console. It covers system architecture, database contracts, backend API endpoints, frontend service layers, UI screen implementations, operational workflows, and the end-to-end data flow between all system tiers.
@@ -10,6 +11,7 @@ This document provides a comprehensive technical specification and operational g
 The **Operations & Compliance** module provides operational incident logging, bottleneck escalation, standard operating procedure (SOP) management, and digital hygiene/safety checklist execution for Macra Kitchen.
 
 ### Key Architectural Tenets
+
 - **100% Real Database Backing:** All data originates from real PostgreSQL tables hosted on Neon via Prisma ORM. No mocked data arrays, fake issue counts, or synthetic checklist completion percentages exist.
 - **Enterprise Design System:** Built on the standardized white-and-blue SaaS aesthetic with crisp typography, restrained status badges, responsive data tables, accessible modal dialogs, and real-time visual progress feedback.
 - **Atomic Transactions:** SOP creation, multi-item version updates, and checklist task result submissions execute within interactive database transactions (`prisma.$transaction`) to preserve referential integrity.
@@ -74,6 +76,7 @@ The **Operations & Compliance** module provides operational incident logging, bo
 The database schema defined in `prisma/schema.prisma` establishes 6 interrelated entities:
 
 ### 3.1 `KitchenIssue` — Incident & Bottleneck Logging
+
 Tracks physical equipment failures, inventory shortages, substitutions, quality complaints, and supervisor resolutions.
 
 ```prisma
@@ -102,17 +105,18 @@ model KitchenIssue {
 }
 ```
 
-* **Issue Types:**
-  * `SHORTAGE`: Out-of-stock raw ingredients or packaging items.
-  * `QUALITY`: Sub-standard produce, texture defects, or temperature anomalies.
-  * `SUBSTITUTION`: Ingredients replaced with emergency alternatives.
-  * `EQUIPMENT`: Broken appliances, ovens, chillers, or POS kitchen printers.
-  * `OTHER`: Miscellaneous operational bottlenecks.
-* **Resolution Lifecycles:** `OPEN` $\rightarrow$ `IN_PROGRESS` $\rightarrow$ `RESOLVED`.
+- **Issue Types:**
+  - `SHORTAGE`: Out-of-stock raw ingredients or packaging items.
+  - `QUALITY`: Sub-standard produce, texture defects, or temperature anomalies.
+  - `SUBSTITUTION`: Ingredients replaced with emergency alternatives.
+  - `EQUIPMENT`: Broken appliances, ovens, chillers, or POS kitchen printers.
+  - `OTHER`: Miscellaneous operational bottlenecks.
+- **Resolution Lifecycles:** `OPEN` $\rightarrow$ `IN_PROGRESS` $\rightarrow$ `RESOLVED`.
 
 ---
 
 ### 3.2 `KitchenSop` — Master Standard Operating Procedure
+
 Maintains the centralized operational procedure library.
 
 ```prisma
@@ -132,17 +136,18 @@ model KitchenSop {
 }
 ```
 
-* **Procedure Categories:**
-  * `OPENING`: Morning prep walkthrough, line calibration, and cold storage inspection.
-  * `PREPARATION`: Core cooking standards, prep stations, and batch sanitization.
-  * `QUALITY`: Critical control points (CCP), probe temperature checks, and portion tasting.
-  * `PACKAGING`: Food safety sealing, dispatch staging, and temperature containment.
-  * `CLEANING`: Sanitation schedules, grease trap servicing, and deep washes.
-  * `CLOSING`: Evening shut-down, refrigeration seals, waste logging, and lock-up.
+- **Procedure Categories:**
+  - `OPENING`: Morning prep walkthrough, line calibration, and cold storage inspection.
+  - `PREPARATION`: Core cooking standards, prep stations, and batch sanitization.
+  - `QUALITY`: Critical control points (CCP), probe temperature checks, and portion tasting.
+  - `PACKAGING`: Food safety sealing, dispatch staging, and temperature containment.
+  - `CLEANING`: Sanitation schedules, grease trap servicing, and deep washes.
+  - `CLOSING`: Evening shut-down, refrigeration seals, waste logging, and lock-up.
 
 ---
 
 ### 3.3 `KitchenSopVersion` & `KitchenSopChecklistItem` — Versioned Steps & Checkpoints
+
 Ensures historical auditability. When procedure instructions change, a new version is created rather than mutating historical records.
 
 ```prisma
@@ -181,6 +186,7 @@ model KitchenSopChecklistItem {
 ---
 
 ### 3.4 `KitchenSopTask` & `KitchenSopTaskResult` — Execution Ledger
+
 Represents a scheduled checklist audit assigned to a kitchen associate and dark store facility.
 
 ```prisma
@@ -232,87 +238,89 @@ All endpoints enforce Bearer JWT authentication via `authenticateKitchen` and se
 
 ### 4.1 Kitchen Issues Endpoints (`/kitchen/issues`)
 
-| Method | Endpoint | Auth Roles | Request Payload / Params | Response Summary |
-| :---: | :--- | :---: | :--- | :--- |
-| `GET` | `/kitchen/issues` | All | Query: `?status=`, `?storeId=`, `?issueType=` | Array of issues with joined `store`, `item`, `reportedBy`, and `resolvedBy` relations. |
-| `GET` | `/kitchen/issues/:id` | All | Param: `id` | Single issue with all relations. Returns 404 if not found. |
-| `POST` | `/kitchen/issues` | All | `{ storeId, itemId?, reportedByStaffId, issueType, description }` | 201 Created with generated public code `KI000001` and status `OPEN`. |
-| `PATCH` | `/kitchen/issues/:id` | All | `{ resolutionStatus, resolutionNotes?, resolvedByStaffId? }` | Updated issue. Sets `resolvedAt = new Date()` when moving to `RESOLVED`. |
+| Method  | Endpoint              | Auth Roles | Request Payload / Params                                          | Response Summary                                                                       |
+| :-----: | :-------------------- | :--------: | :---------------------------------------------------------------- | :------------------------------------------------------------------------------------- |
+|  `GET`  | `/kitchen/issues`     |    All     | Query: `?status=`, `?storeId=`, `?issueType=`                     | Array of issues with joined `store`, `item`, `reportedBy`, and `resolvedBy` relations. |
+|  `GET`  | `/kitchen/issues/:id` |    All     | Param: `id`                                                       | Single issue with all relations. Returns 404 if not found.                             |
+| `POST`  | `/kitchen/issues`     |    All     | `{ storeId, itemId?, reportedByStaffId, issueType, description }` | 201 Created with generated public code `KI000001` and status `OPEN`.                   |
+| `PATCH` | `/kitchen/issues/:id` |    All     | `{ resolutionStatus, resolutionNotes?, resolvedByStaffId? }`      | Updated issue. Sets `resolvedAt = new Date()` when moving to `RESOLVED`.               |
 
 ### 4.2 SOPs & Checklist Endpoints (`/kitchen/sops` & `/kitchen/sop-tasks`)
 
-| Method | Endpoint | Auth Roles | Request Payload / Params | Response Summary |
-| :---: | :--- | :---: | :--- | :--- |
-| `GET` | `/kitchen/sops` | All | Query: `?category=`, `?isActive=`, `?search=` | Array of SOPs with latest active `versions` and `checklistItems`. |
-| `GET` | `/kitchen/sops/:id` | All | Param: `id` | Full SOP details with historical versions and execution metrics. |
-| `POST` | `/kitchen/sops` | `MANAGER`, `CHEF` | `{ title, purpose?, category, responsibleRole, instructions, createdByStaffId, checklistItems: [...] }` | 201 Created with generated public code `SP000001`, version 1, and checklist items. |
-| `POST` | `/kitchen/sops/:id/versions` | `MANAGER`, `CHEF` | `{ instructions, createdByStaffId, checklistItems: [...] }` | 201 Created with version $N+1$. |
-| `PATCH` | `/kitchen/sops/:id/status` | `MANAGER`, `CHEF` | `{ isActive: boolean }` | Toggles active status. |
-| `GET` | `/kitchen/sop-tasks` | All | Query: `?storeId=`, `?taskStatus=`, `?sopId=` | Array of tasks with joined `sop`, `sopVersion`, `store`, `assignedStaff`, and `results`. |
-| `GET` | `/kitchen/sop-tasks/:id` | All | Param: `id` | Single task execution with all completed checklist item results. |
-| `POST` | `/kitchen/sop-tasks` | All | `{ sopId, sopVersionId?, storeId, assignedStaffId, scheduledAt? }` | 201 Created task with status `SCHEDULED`. |
-| `PATCH` | `/kitchen/sop-tasks/:id/status` | All | `{ taskStatus: "SCHEDULED"\|"IN_PROGRESS"\|"COMPLETED"\|"SKIPPED" }` | Updates task status, setting `startedAt` or `completedAt`. |
-| `POST` | `/kitchen/sop-tasks/:id/results` | All | `{ checklistItemId, completedByStaffId, resultStatus: "PASS"\|"FAIL"\|"NA", notes?, evidenceUrl? }` | Upserts checklist item result. Automatically transitions task to `COMPLETED` when all items are done. |
+| Method  | Endpoint                         |    Auth Roles     | Request Payload / Params                                                                                | Response Summary                                                                                      |
+| :-----: | :------------------------------- | :---------------: | :------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------- |
+|  `GET`  | `/kitchen/sops`                  |        All        | Query: `?category=`, `?isActive=`, `?search=`                                                           | Array of SOPs with latest active `versions` and `checklistItems`.                                     |
+|  `GET`  | `/kitchen/sops/:id`              |        All        | Param: `id`                                                                                             | Full SOP details with historical versions and execution metrics.                                      |
+| `POST`  | `/kitchen/sops`                  | `MANAGER`, `CHEF` | `{ title, purpose?, category, responsibleRole, instructions, createdByStaffId, checklistItems: [...] }` | 201 Created with generated public code `SP000001`, version 1, and checklist items.                    |
+| `POST`  | `/kitchen/sops/:id/versions`     | `MANAGER`, `CHEF` | `{ instructions, createdByStaffId, checklistItems: [...] }`                                             | 201 Created with version $N+1$.                                                                       |
+| `PATCH` | `/kitchen/sops/:id/status`       | `MANAGER`, `CHEF` | `{ isActive: boolean }`                                                                                 | Toggles active status.                                                                                |
+|  `GET`  | `/kitchen/sop-tasks`             |        All        | Query: `?storeId=`, `?taskStatus=`, `?sopId=`                                                           | Array of tasks with joined `sop`, `sopVersion`, `store`, `assignedStaff`, and `results`.              |
+|  `GET`  | `/kitchen/sop-tasks/:id`         |        All        | Param: `id`                                                                                             | Single task execution with all completed checklist item results.                                      |
+| `POST`  | `/kitchen/sop-tasks`             |        All        | `{ sopId, sopVersionId?, storeId, assignedStaffId, scheduledAt? }`                                      | 201 Created task with status `SCHEDULED`.                                                             |
+| `PATCH` | `/kitchen/sop-tasks/:id/status`  |        All        | `{ taskStatus: "SCHEDULED"\|"IN_PROGRESS"\|"COMPLETED"\|"SKIPPED" }`                                    | Updates task status, setting `startedAt` or `completedAt`.                                            |
+| `POST`  | `/kitchen/sop-tasks/:id/results` |        All        | `{ checklistItemId, completedByStaffId, resultStatus: "PASS"\|"FAIL"\|"NA", notes?, evidenceUrl? }`     | Upserts checklist item result. Automatically transitions task to `COMPLETED` when all items are done. |
 
 ---
 
 ## 5. Frontend UI & Screen Implementation
 
 ### 5.1 Kitchen Issues Screen ([`src/screens/KitchenIssuesScreen.js`](file:///c:/Macra/Macra_Frontend/src/screens/KitchenIssuesScreen.js))
-* **Database Summary Metrics**:
-  * Total Issues Reported
-  * Open Bottlenecks (Warning amber)
-  * In Progress (Primary blue)
-  * Resolved Count (Success green)
-* **Search & Filter Bar**:
-  * Free-text search input matching code, description, store name, item, or reporter.
-  * Status filter chips: `All Statuses`, `Open`, `In Progress`, `Resolved`.
-  * Category filter chips: `All Types`, `Shortage`, `Quality`, `Substitution`, `Equipment`, `Other`.
-* **Incident Directory Table**:
-  * Responsive data table with issue code (`KI000001`), timestamp, category badge, store name, description, inventory item link, reporter attribution, status badge, and "View/Resolve" button.
-* **"Report Kitchen Issue" Modal**:
-  * Kitchen store selector chip group (populated from `fetchStores`).
-  * Issue category chip group.
-  * Related inventory item dropdown (from `fetchInventoryItems`).
-  * Multi-line incident description input with validation and error banner.
-* **"Issue Audit & Resolution" Modal**:
-  * Complete audit trail breakdown (reporter name, role, timestamp, store, affected SKU).
-  * Status transition selector (`OPEN`, `IN_PROGRESS`, `RESOLVED`).
-  * Supervisor resolution notes input with immediate database persistence.
+
+- **Database Summary Metrics**:
+  - Total Issues Reported
+  - Open Bottlenecks (Warning amber)
+  - In Progress (Primary blue)
+  - Resolved Count (Success green)
+- **Search & Filter Bar**:
+  - Free-text search input matching code, description, store name, item, or reporter.
+  - Status filter chips: `All Statuses`, `Open`, `In Progress`, `Resolved`.
+  - Category filter chips: `All Types`, `Shortage`, `Quality`, `Substitution`, `Equipment`, `Other`.
+- **Incident Directory Table**:
+  - Responsive data table with issue code (`KI000001`), timestamp, category badge, store name, description, inventory item link, reporter attribution, status badge, and "View/Resolve" button.
+- **"Report Kitchen Issue" Modal**:
+  - Kitchen store selector chip group (populated from `fetchStores`).
+  - Issue category chip group.
+  - Related inventory item dropdown (from `fetchInventoryItems`).
+  - Multi-line incident description input with validation and error banner.
+- **"Issue Audit & Resolution" Modal**:
+  - Complete audit trail breakdown (reporter name, role, timestamp, store, affected SKU).
+  - Status transition selector (`OPEN`, `IN_PROGRESS`, `RESOLVED`).
+  - Supervisor resolution notes input with immediate database persistence.
 
 ---
 
 ### 5.2 SOPs & Checklists Screen ([`src/screens/SOPsChecklistsScreen.js`](file:///c:/Macra/Macra_Frontend/src/screens/SOPsChecklistsScreen.js))
-* **Dual Tab Architecture**:
-  * **Tab 1: Daily Checklists & Execution**:
-    * Scheduled task audit table with real-time visual progress bars (`4/4 items (100%)`).
-    * Interactive Checklist Runner modal with instant `PASS`, `FAIL`, and `N/A` buttons.
-    * Real-time result recording via `/kitchen/sop-tasks/:id/results` with immediate auto-completion on final item pass.
-    * "Schedule Checklist Run" modal.
-  * **Tab 2: Master SOP Directory**:
-    * Clean procedure cards with SOP code, category badge, version tag (e.g. `v1`), responsible role, and total checklist step count.
-    * Detailed procedure execution instructions box.
-    * "Create New SOP" modal with dynamic checklist item builder and critical food-safety toggles.
-    * One-click procedure activation/deactivation.
-* **Database-Driven Compliance Metric**:
-  * Calculated strictly from persisted `KitchenSopTask` records:
+
+- **Dual Tab Architecture**:
+  - **Tab 1: Daily Checklists & Execution**:
+    - Scheduled task audit table with real-time visual progress bars (`4/4 items (100%)`).
+    - Interactive Checklist Runner modal with instant `PASS`, `FAIL`, and `N/A` buttons.
+    - Real-time result recording via `/kitchen/sop-tasks/:id/results` with immediate auto-completion on final item pass.
+    - "Schedule Checklist Run" modal.
+  - **Tab 2: Master SOP Directory**:
+    - Clean procedure cards with SOP code, category badge, version tag (e.g. `v1`), responsible role, and total checklist step count.
+    - Detailed procedure execution instructions box.
+    - "Create New SOP" modal with dynamic checklist item builder and critical food-safety toggles.
+    - One-click procedure activation/deactivation.
+- **Database-Driven Compliance Metric**:
+  - Calculated strictly from persisted `KitchenSopTask` records:
     $$\text{Store Compliance Rate} = \frac{\text{Completed Tasks}}{\text{Total Tasks}} \times 100$$
 
 ---
 
 ## 6. Role-Based Access Control (RBAC) Matrix
 
-| Operation | `MANAGER` | `CHEF` | `KITCHEN_STAFF` |
-| :--- | :---: | :---: | :---: |
-| View Kitchen Issues | ✅ Allowed | ✅ Allowed | ✅ Allowed |
-| Report Kitchen Issue | ✅ Allowed | ✅ Allowed | ✅ Allowed |
-| Resolve Issue & Add Notes | ✅ Allowed | ✅ Allowed | ❌ Denied |
-| View Master SOP Directory | ✅ Allowed | ✅ Allowed | ✅ Allowed |
-| Create New SOP | ✅ Allowed | ✅ Allowed | ❌ Denied (403) |
-| Create New SOP Version | ✅ Allowed | ✅ Allowed | ❌ Denied (403) |
-| Activate / Deactivate SOP | ✅ Allowed | ✅ Allowed | ❌ Denied (403) |
-| Schedule Checklist Run | ✅ Allowed | ✅ Allowed | ✅ Allowed |
-| Execute Checklist & Record Results | ✅ Allowed | ✅ Allowed | ✅ Allowed |
+| Operation                          | `MANAGER`  |   `CHEF`   | `KITCHEN_STAFF` |
+| :--------------------------------- | :--------: | :--------: | :-------------: |
+| View Kitchen Issues                | ✅ Allowed | ✅ Allowed |   ✅ Allowed    |
+| Report Kitchen Issue               | ✅ Allowed | ✅ Allowed |   ✅ Allowed    |
+| Resolve Issue & Add Notes          | ✅ Allowed | ✅ Allowed |    ❌ Denied    |
+| View Master SOP Directory          | ✅ Allowed | ✅ Allowed |   ✅ Allowed    |
+| Create New SOP                     | ✅ Allowed | ✅ Allowed | ❌ Denied (403) |
+| Create New SOP Version             | ✅ Allowed | ✅ Allowed | ❌ Denied (403) |
+| Activate / Deactivate SOP          | ✅ Allowed | ✅ Allowed | ❌ Denied (403) |
+| Schedule Checklist Run             | ✅ Allowed | ✅ Allowed |   ✅ Allowed    |
+| Execute Checklist & Record Results | ✅ Allowed | ✅ Allowed |   ✅ Allowed    |
 
 ---
 
@@ -361,6 +369,7 @@ ALL OPERATIONS & COMPLIANCE BACKEND TESTS PASSED (10/10)!
 ## 8. Files Created & Modified
 
 ### 8.1 Backend (`Macra_Backend`)
+
 - **Created:**
   - [`src/modules/sops/service.js`](../Macra_Backend/src/modules/sops/service.js) — SOP transactions, versions, checklist items, tasks, and item result logging.
   - [`src/modules/sops/routes.js`](../Macra_Backend/src/modules/sops/routes.js) — Express routes with Zod validation schemas and role guards.
@@ -373,6 +382,7 @@ ALL OPERATIONS & COMPLIANCE BACKEND TESTS PASSED (10/10)!
   - [`src/lib/prisma.js`](../Macra_Backend/src/lib/prisma.js) — Configured pg pool idle timeouts and reconnect listeners for serverless Neon PostgreSQL.
 
 ### 8.2 Frontend (`Macra_Frontend`)
+
 - **Created:**
   - [`src/services/kitchen-issues.service.js`](./src/services/kitchen-issues.service.js) — API client for kitchen issues directory, reporting, and resolution.
   - [`src/services/sops.service.js`](./src/services/sops.service.js) — API client for SOPs catalog, task scheduling, and checklist item result submissions.
@@ -387,6 +397,7 @@ ALL OPERATIONS & COMPLIANCE BACKEND TESTS PASSED (10/10)!
 ## 9. Verification & Operational Instructions
 
 ### 9.1 Starting the Backend Server
+
 ```bash
 cd Macra_Backend
 npm start
@@ -395,6 +406,7 @@ npm start
 ```
 
 ### 9.2 Starting the Frontend Console
+
 ```bash
 cd Macra_Frontend
 npx expo start --web
@@ -402,6 +414,7 @@ npx expo start --web
 ```
 
 ### 9.3 Running the Automated Test Suite
+
 ```bash
 cd Macra_Backend
 node test/operations_compliance.test.js

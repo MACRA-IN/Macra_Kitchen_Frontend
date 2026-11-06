@@ -65,7 +65,12 @@ export async function toggleSopStatus(id, isActive) {
  * Fetch scheduled or executed checklist tasks.
  * Supports filtering by store, task status, sop, and staff.
  */
-export async function fetchTasks({ storeId = null, taskStatus = "ALL", sopId = null, assignedStaffId = null } = {}) {
+export async function fetchTasks({
+  storeId = null,
+  taskStatus = "ALL",
+  sopId = null,
+  assignedStaffId = null,
+} = {}) {
   const params = new URLSearchParams();
   if (storeId) params.append("storeId", storeId);
   if (taskStatus && taskStatus !== "ALL") params.append("taskStatus", taskStatus);

@@ -1,4 +1,5 @@
 # Macra Kitchen — Operations & Compliance Audit & Verification Report
+
 ## Kitchen Issues, SOPs & Checklist Compliance Implementation
 
 This comprehensive audit and verification report documents the full-stack database audit, API verification, architectural integration, automated testing, and UI validation of the **Operations & Compliance** module group within the Macra Kitchen platform.
@@ -8,10 +9,12 @@ This comprehensive audit and verification report documents the full-stack databa
 ## 1. Executive Summary
 
 The **Operations & Compliance** module group is now fully integrated with **100% database-backed operations** across both submodules:
+
 1. **Kitchen Issues** ([`KitchenIssuesScreen.js`](file:///c:/Macra/Macra_Frontend/src/screens/KitchenIssuesScreen.js))
 2. **SOPs & Checklists** ([`SOPsChecklistsScreen.js`](file:///c:/Macra/Macra_Frontend/src/screens/SOPsChecklistsScreen.js))
 
 All runtime records are queried from and written directly to the real Neon PostgreSQL database via Prisma ORM and Express API services.
+
 - **Zero mock data:** No simulated items, hardcoded percentages, or fabricated checklist items exist anywhere in the code.
 - **Dynamic badging:** The sidebar badge dynamically derives from genuine un-resolved issues (`resolutionStatus: "OPEN"`).
 - **Automated verification:** All 10 backend integration tests passed (`10/10`), and `npx expo export -p web` completed with 0 errors.
@@ -50,9 +53,9 @@ model KitchenIssue {
 }
 ```
 
-* **Enums Verified:**
-  * `IssueType`: `SHORTAGE`, `QUALITY`, `SUBSTITUTION`, `EQUIPMENT`, `OTHER`
-  * `ResolutionStatus`: `OPEN`, `IN_PROGRESS`, `RESOLVED`
+- **Enums Verified:**
+  - `IssueType`: `SHORTAGE`, `QUALITY`, `SUBSTITUTION`, `EQUIPMENT`, `OTHER`
+  - `ResolutionStatus`: `OPEN`, `IN_PROGRESS`, `RESOLVED`
 
 ### 2.2 SOPs & Checklists Models
 
@@ -143,11 +146,11 @@ model KitchenSopTaskResult {
 }
 ```
 
-* **Enums Verified:**
-  * `SopCategory`: `OPENING`, `PREPARATION`, `QUALITY`, `PACKAGING`, `CLEANING`, `CLOSING`
-  * `StaffRole`: `MANAGER`, `CHEF`, `KITCHEN_STAFF`
-  * `TaskStatus`: `SCHEDULED`, `IN_PROGRESS`, `COMPLETED`, `SKIPPED`
-  * `ChecklistResultStatus`: `PASS`, `FAIL`, `NA`
+- **Enums Verified:**
+  - `SopCategory`: `OPENING`, `PREPARATION`, `QUALITY`, `PACKAGING`, `CLEANING`, `CLOSING`
+  - `StaffRole`: `MANAGER`, `CHEF`, `KITCHEN_STAFF`
+  - `TaskStatus`: `SCHEDULED`, `IN_PROGRESS`, `COMPLETED`, `SKIPPED`
+  - `ChecklistResultStatus`: `PASS`, `FAIL`, `NA`
 
 ---
 
@@ -157,32 +160,32 @@ All endpoints were audited and verified under the `authenticateKitchen` Bearer t
 
 ### 3.1 Kitchen Issues Endpoints (`/kitchen/issues`)
 
-| Method | Endpoint | Query / Body Parameters | Role Auth | Description |
-|---|---|---|---|---|
-| `GET` | `/kitchen/issues` | `?status=OPEN&storeId=1&issueType=SHORTAGE` | All Staff | Retrieves issues with relations (`store`, `item`, `reportedBy`, `resolvedBy`) |
-| `GET` | `/kitchen/issues/:id` | `:id` (BigInt) | All Staff | Retrieves single issue details with audit information |
-| `POST` | `/kitchen/issues` | `{ storeId, itemId?, reportedByStaffId?, issueType, description }` | All Staff | Creates a new issue, formats public code `KIxxxxxx`, defaults reporter from JWT if omitted |
-| `PATCH` | `/kitchen/issues/:id` | `{ resolutionStatus?, resolutionNotes?, resolvedByStaffId? }` | All Staff | Updates status to `IN_PROGRESS` or `RESOLVED`, sets `resolvedAt` and resolver staff |
+| Method  | Endpoint              | Query / Body Parameters                                            | Role Auth | Description                                                                                |
+| ------- | --------------------- | ------------------------------------------------------------------ | --------- | ------------------------------------------------------------------------------------------ |
+| `GET`   | `/kitchen/issues`     | `?status=OPEN&storeId=1&issueType=SHORTAGE`                        | All Staff | Retrieves issues with relations (`store`, `item`, `reportedBy`, `resolvedBy`)              |
+| `GET`   | `/kitchen/issues/:id` | `:id` (BigInt)                                                     | All Staff | Retrieves single issue details with audit information                                      |
+| `POST`  | `/kitchen/issues`     | `{ storeId, itemId?, reportedByStaffId?, issueType, description }` | All Staff | Creates a new issue, formats public code `KIxxxxxx`, defaults reporter from JWT if omitted |
+| `PATCH` | `/kitchen/issues/:id` | `{ resolutionStatus?, resolutionNotes?, resolvedByStaffId? }`      | All Staff | Updates status to `IN_PROGRESS` or `RESOLVED`, sets `resolvedAt` and resolver staff        |
 
 ### 3.2 SOPs & Versions Endpoints (`/kitchen/sops`)
 
-| Method | Endpoint | Query / Body Parameters | Role Auth | Description |
-|---|---|---|---|---|
-| `GET` | `/kitchen/sops` | `?category=OPENING&isActive=true&search=temp` | All Staff | Lists SOPs with latest version, checklist items, and version count |
-| `GET` | `/kitchen/sops/:id` | `:id` (BigInt) | All Staff | Retrieves full SOP with all historical versions and latest executions |
-| `POST` | `/kitchen/sops` | `{ title, purpose?, category, responsibleRole, instructions, checklistItems: [...] }` | `MANAGER`, `CHEF` | Creates SOP with version 1 and checklist items in a single transaction |
-| `POST` | `/kitchen/sops/:id/versions` | `{ instructions, checklistItems: [...] }` | `MANAGER`, `CHEF` | Creates an immutable new revision (e.g. v2) preserving previous history |
-| `PATCH` | `/kitchen/sops/:id/status` | `{ isActive: boolean }` | `MANAGER`, `CHEF` | Activates or archives an SOP |
+| Method  | Endpoint                     | Query / Body Parameters                                                               | Role Auth         | Description                                                             |
+| ------- | ---------------------------- | ------------------------------------------------------------------------------------- | ----------------- | ----------------------------------------------------------------------- |
+| `GET`   | `/kitchen/sops`              | `?category=OPENING&isActive=true&search=temp`                                         | All Staff         | Lists SOPs with latest version, checklist items, and version count      |
+| `GET`   | `/kitchen/sops/:id`          | `:id` (BigInt)                                                                        | All Staff         | Retrieves full SOP with all historical versions and latest executions   |
+| `POST`  | `/kitchen/sops`              | `{ title, purpose?, category, responsibleRole, instructions, checklistItems: [...] }` | `MANAGER`, `CHEF` | Creates SOP with version 1 and checklist items in a single transaction  |
+| `POST`  | `/kitchen/sops/:id/versions` | `{ instructions, checklistItems: [...] }`                                             | `MANAGER`, `CHEF` | Creates an immutable new revision (e.g. v2) preserving previous history |
+| `PATCH` | `/kitchen/sops/:id/status`   | `{ isActive: boolean }`                                                               | `MANAGER`, `CHEF` | Activates or archives an SOP                                            |
 
 ### 3.3 Checklist Task Execution Endpoints (`/kitchen/sop-tasks`)
 
-| Method | Endpoint | Query / Body Parameters | Role Auth | Description |
-|---|---|---|---|---|
-| `GET` | `/kitchen/sop-tasks` | `?storeId=1&taskStatus=IN_PROGRESS&sopId=2` | All Staff | Lists scheduled and executed checklist runs with progress and relations |
-| `GET` | `/kitchen/sop-tasks/:id` | `:id` (BigInt) | All Staff | Retrieves task with full checklist items and results breakdown |
-| `POST` | `/kitchen/sop-tasks` | `{ sopId, sopVersionId?, storeId, assignedStaffId, scheduledAt? }` | All Staff | Schedules a checklist run for a specific store and staff member |
-| `PATCH` | `/kitchen/sop-tasks/:id/status`| `{ taskStatus }` | All Staff | Explicit status transitions (`SCHEDULED`, `IN_PROGRESS`, `COMPLETED`, `SKIPPED`) |
-| `POST` | `/kitchen/sop-tasks/:id/results`| `{ checklistItemId, resultStatus: "PASS"|"FAIL"|"NA", notes?, evidenceUrl? }` | All Staff | Records item result; automatically transitions task to `IN_PROGRESS` and `COMPLETED` when all items are recorded |
+| Method  | Endpoint                         | Query / Body Parameters                                            | Role Auth | Description                                                                      |
+| ------- | -------------------------------- | ------------------------------------------------------------------ | --------- | -------------------------------------------------------------------------------- |
+| `GET`   | `/kitchen/sop-tasks`             | `?storeId=1&taskStatus=IN_PROGRESS&sopId=2`                        | All Staff | Lists scheduled and executed checklist runs with progress and relations          |
+| `GET`   | `/kitchen/sop-tasks/:id`         | `:id` (BigInt)                                                     | All Staff | Retrieves task with full checklist items and results breakdown                   |
+| `POST`  | `/kitchen/sop-tasks`             | `{ sopId, sopVersionId?, storeId, assignedStaffId, scheduledAt? }` | All Staff | Schedules a checklist run for a specific store and staff member                  |
+| `PATCH` | `/kitchen/sop-tasks/:id/status`  | `{ taskStatus }`                                                   | All Staff | Explicit status transitions (`SCHEDULED`, `IN_PROGRESS`, `COMPLETED`, `SKIPPED`) |
+| `POST`  | `/kitchen/sop-tasks/:id/results` | `{ checklistItemId, resultStatus: "PASS"                           | "FAIL"    | "NA", notes?, evidenceUrl? }`                                                    | All Staff | Records item result; automatically transitions task to `IN_PROGRESS` and `COMPLETED` when all items are recorded |
 
 ---
 
@@ -306,6 +309,7 @@ Exported: dist
 ## 6. Files Created & Modified
 
 ### Backend (`Macra_Backend`)
+
 - [`src/app.js`](file:///c:/Macra/Macra_Backend/src/app.js): Added CORS headers for Expo web development origins with credentials support.
 - [`src/lib/prisma.js`](file:///c:/Macra/Macra_Backend/src/lib/prisma.js): Configured global Prisma client `transactionOptions` (`maxWait: 20000`, `timeout: 30000`) and safe `dotenv` initialization.
 - [`src/modules/catalog/routes.js`](file:///c:/Macra/Macra_Backend/src/modules/catalog/routes.js): Allowed `reportedByStaffId` to be optional in Zod schema so it can be defaulted from JWT.
@@ -314,6 +318,7 @@ Exported: dist
 - [`test/operations_compliance.test.js`](file:///c:/Macra/Macra_Backend/test/operations_compliance.test.js): 10-step automated integration test suite.
 
 ### Frontend (`Macra_Frontend`)
+
 - [`src/config/api.js`](file:///c:/Macra/Macra_Frontend/src/config/api.js): Dynamic backend host resolution matching current browser hostname.
 - [`src/services/inventory.service.js`](file:///c:/Macra/Macra_Frontend/src/services/inventory.service.js): Exported `fetchInventoryItems` alias for consistent imports.
 - [`src/screens/KitchenIssuesScreen.js`](file:///c:/Macra/Macra_Frontend/src/screens/KitchenIssuesScreen.js): Fixed store ID extraction, dynamically bound staff ID from auth session, resolved state typing typos.

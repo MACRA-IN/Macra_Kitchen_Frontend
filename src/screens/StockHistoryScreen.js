@@ -111,8 +111,7 @@ export default function StockHistoryScreen({
       m.storeName.toLowerCase().includes(q) ||
       (m.reason && m.reason.toLowerCase().includes(q));
 
-    const matchesType =
-      typeFilter === "ALL" || m.movementType === typeFilter;
+    const matchesType = typeFilter === "ALL" || m.movementType === typeFilter;
 
     const matchesStore =
       storeFilter === "ALL" ||
@@ -156,13 +155,12 @@ export default function StockHistoryScreen({
             <View style={styles.accentDot} />
             <Text style={styles.eyebrow}>AUDIT TRAILS & INVENTORY LOGS</Text>
             <Text style={styles.divider}>·</Text>
-            <Text style={styles.location}>
-              {movements.length} Persisted Transactions
-            </Text>
+            <Text style={styles.location}>{movements.length} Persisted Transactions</Text>
           </View>
           <Text style={styles.title}>Stock Movement History</Text>
           <Text style={styles.subtitle}>
-            Immutable ledger records for supplier receipts, daily kitchen preparation consumption, spoilage wastage, and audits.
+            Immutable ledger records for supplier receipts, daily kitchen preparation consumption,
+            spoilage wastage, and audits.
           </Text>
         </View>
 
@@ -257,9 +255,7 @@ export default function StockHistoryScreen({
               render: (m) => (
                 <View>
                   <Text style={styles.tableCode}>{m.movementCode}</Text>
-                  <Text style={styles.tableDate}>
-                    {new Date(m.createdAt).toLocaleString()}
-                  </Text>
+                  <Text style={styles.tableDate}>{new Date(m.createdAt).toLocaleString()}</Text>
                 </View>
               ),
             },
@@ -272,13 +268,7 @@ export default function StockHistoryScreen({
                 const isWastage = m.movementType === "WASTAGE";
                 return (
                   <Badge
-                    variant={
-                      isPositive
-                        ? "success"
-                        : isWastage
-                        ? "danger"
-                        : "warning"
-                    }
+                    variant={isPositive ? "success" : isWastage ? "danger" : "warning"}
                     size="sm"
                   >
                     {m.movementType}
@@ -309,9 +299,7 @@ export default function StockHistoryScreen({
                     style={[
                       styles.tableDelta,
                       {
-                        color: isPositive
-                          ? COLORS.successText
-                          : COLORS.dangerText,
+                        color: isPositive ? COLORS.successText : COLORS.dangerText,
                       },
                     ]}
                   >
@@ -367,16 +355,10 @@ export default function StockHistoryScreen({
             const deltaNum = Number(m.quantityDelta);
             const isPositive = deltaNum > 0;
             return (
-              <Pressable
-                onPress={() => setActiveMovement(m)}
-                style={styles.mobileCard}
-              >
+              <Pressable onPress={() => setActiveMovement(m)} style={styles.mobileCard}>
                 <View style={styles.mobileTopRow}>
                   <Text style={styles.mobileCode}>{m.movementCode}</Text>
-                  <Badge
-                    variant={isPositive ? "success" : "danger"}
-                    size="sm"
-                  >
+                  <Badge variant={isPositive ? "success" : "danger"} size="sm">
                     {m.movementType}
                   </Badge>
                 </View>
@@ -389,9 +371,7 @@ export default function StockHistoryScreen({
                     style={[
                       styles.mobileDeltaText,
                       {
-                        color: isPositive
-                          ? COLORS.successText
-                          : COLORS.dangerText,
+                        color: isPositive ? COLORS.successText : COLORS.dangerText,
                       },
                     ]}
                   >
@@ -402,13 +382,9 @@ export default function StockHistoryScreen({
                   </Text>
                 </View>
 
-                {m.reason ? (
-                  <Text style={styles.mobileReasonText}>Reason: {m.reason}</Text>
-                ) : null}
+                {m.reason ? <Text style={styles.mobileReasonText}>Reason: {m.reason}</Text> : null}
 
-                <Text style={styles.mobileTimeText}>
-                  {new Date(m.createdAt).toLocaleString()}
-                </Text>
+                <Text style={styles.mobileTimeText}>{new Date(m.createdAt).toLocaleString()}</Text>
               </Pressable>
             );
           }}
@@ -469,9 +445,7 @@ export default function StockHistoryScreen({
             </View>
             <View style={styles.modalDetailRow}>
               <Text style={styles.modalLabel}>Business Reason:</Text>
-              <Text style={styles.modalValue}>
-                {activeMovement.reason || "None"}
-              </Text>
+              <Text style={styles.modalValue}>{activeMovement.reason || "None"}</Text>
             </View>
             <View style={styles.modalDetailRow}>
               <Text style={styles.modalLabel}>Idempotency Key:</Text>
