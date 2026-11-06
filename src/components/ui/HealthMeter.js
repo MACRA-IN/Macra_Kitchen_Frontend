@@ -1,7 +1,7 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text } from "react-native";
 import { COLORS } from "../../theme/colors";
-import { TYPOGRAPHY } from "../../theme/typography";
+import { styles } from "./HealthMeter.styles";
 
 export default function HealthMeter({
   percentage = 100,
@@ -43,34 +43,3 @@ export default function HealthMeter({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    width: "100%",
-  },
-  labelRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 4,
-  },
-  label: {
-    ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
-  },
-  percentage: {
-    fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 12,
-    fontWeight: "600",
-    fontVariant: ["tabular-nums"],
-  },
-  track: {
-    backgroundColor: COLORS.borderSubtle,
-    borderRadius: 4,
-    overflow: "hidden",
-    width: "100%",
-  },
-  fill: {
-    borderRadius: 4,
-  },
-});

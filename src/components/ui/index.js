@@ -15,3 +15,11 @@ export { default as Modal } from "./Modal";
 export { default as SectionHeading } from "./SectionHeading";
 export { default as SettingsModal } from "./SettingsModal";
 export { default as SummaryCard } from "./SummaryCard";
+
+// Layout & Typography Primitives
+export { default as Text } from "./Text";
+export { default as Input } from "./Input";
+export { default as Screen } from "./Screen";
+export { default as Container } from "./Container";
+export { default as Stack } from "./Stack";
+export { default as Row } from "./Row";

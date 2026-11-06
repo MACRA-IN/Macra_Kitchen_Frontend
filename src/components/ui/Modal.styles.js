@@ -1,0 +1,70 @@
+import { StyleSheet } from "react-native";
+import { COLORS, SHADOWS } from "../../theme/colors";
+import { TYPOGRAPHY } from "../../theme/typography";
+
+export const styles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    backgroundColor: COLORS.overlayModal,
+    backdropFilter: "blur(6px)",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 16,
+  },
+  backdrop: {
+    ...StyleSheet.absoluteFillObject,
+  },
+  dialog: {
+    width: "100%",
+    backgroundColor: COLORS.surface,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    overflow: "hidden",
+  },
+  header: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+    paddingHorizontal: 18,
+    paddingTop: 16,
+    paddingBottom: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.borderSubtle,
+  },
+  titleArea: {
+    flex: 1,
+    marginRight: 12,
+  },
+  title: {
+    ...TYPOGRAPHY.sectionTitle,
+    fontSize: 15,
+  },
+  subtitle: {
+    ...TYPOGRAPHY.caption,
+    marginTop: 2,
+    color: COLORS.textSecondary,
+  },
+  closeBtn: {
+    padding: 4,
+    borderRadius: 4,
+  },
+  body: {
+    padding: 18,
+  },
+  footer: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    gap: 8,
+    paddingHorizontal: 18,
+    paddingVertical: 12,
+    backgroundColor: COLORS.surfaceSubtle,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.borderSubtle,
+  },
+  actionBtn: {
+    minWidth: 84,
+  },
+});
+
+export { SHADOWS };

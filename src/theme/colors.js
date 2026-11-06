@@ -82,10 +82,10 @@ export const COLORS = {
   red300: "#FCA5A5",
 
   // Overlays & Alpha Scrims
-  overlayHeavy: "rgba(15,23,42,0.65)",
-  overlayModal: "rgba(15,23,42,0.45)",
-  whiteAlpha06: "rgba(255,255,255,0.06)",
-  whiteAlpha08: "rgba(255,255,255,0.08)",
+  overlayHeavy: "rgba(15, 23, 42, 0.65)",
+  overlayModal: "rgba(15, 23, 42, 0.45)",
+  whiteAlpha06: "rgba(255, 255, 255, 0.06)",
+  whiteAlpha08: "rgba(255, 255, 255, 0.08)",
 };
 
 export { SHADOWS } from "./shadows";

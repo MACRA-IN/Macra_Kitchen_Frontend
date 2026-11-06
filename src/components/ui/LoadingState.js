@@ -1,7 +1,7 @@
 import React from "react";
-import { View, Text, StyleSheet, ActivityIndicator } from "react-native";
+import { View, Text, ActivityIndicator } from "react-native";
 import { COLORS } from "../../theme/colors";
-import { TYPOGRAPHY } from "../../theme/typography";
+import { styles } from "./LoadingState.styles";
 
 export default function LoadingState({ message = "Loading operational metrics...", style }) {
   return (
@@ -11,17 +11,3 @@ export default function LoadingState({ message = "Loading operational metrics...
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    padding: 32,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  message: {
-    marginTop: 10,
-    ...TYPOGRAPHY.caption,
-    color: COLORS.textSecondary,
-    fontWeight: "500",
-  },
-});

@@ -1,0 +1,17 @@
+import { StyleSheet } from "react-native";
+import { COLORS } from "../../theme/colors";
+import { TYPOGRAPHY } from "../../theme/typography";
+
+export const styles = StyleSheet.create({
+  container: {
+    padding: 32,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  message: {
+    marginTop: 10,
+    ...TYPOGRAPHY.caption,
+    color: COLORS.textSecondary,
+    fontWeight: "500",
+  },
+});
