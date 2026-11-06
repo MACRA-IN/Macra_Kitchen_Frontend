@@ -13,11 +13,8 @@ import {
 } from "react-native";
 import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
-import Sidebar from "./Sidebar";
-import Header from "./Header";
-import MobileDrawer from "./MobileDrawer";
-import Modal from "../common/Modal";
-import Icon from "../common/Icon";
+import Modal from "../ui/Modal";
+import Icon from "../ui/Icon";
 import LoginScreen from "../../screens/LoginScreen";
 import DashboardScreen from "../../screens/DashboardScreen";
 import StoresScreen from "../../screens/StoresScreen";
@@ -44,6 +41,9 @@ import {
   subscribeAuth,
 } from "../../services/auth.service";
 import { injectGlobalWebStyles } from "../../theme/injectGlobalStyles";
+import MobileDrawer from "./MobileDrawer";
+import Header from "./Header";
+import Sidebar from "./Sidebar";
 
 export default function AppShell() {
   const { width } = useWindowDimensions();

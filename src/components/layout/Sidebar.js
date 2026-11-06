@@ -2,10 +2,10 @@ import React, { useState } from "react";
 import { View, Text, StyleSheet, ScrollView, Pressable } from "react-native";
 import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
-import Icon from "../common/Icon";
-import Badge from "../common/Badge";
-import SettingsModal from "../common/SettingsModal";
-import HelpModal from "../common/HelpModal";
+import Icon from "../ui/Icon";
+import Badge from "../ui/Badge";
+import SettingsModal from "../ui/SettingsModal";
+import HelpModal from "../ui/HelpModal";
 import { getNavigationModules } from "../../services/dashboard.service";
 import { getActiveStaffProfile } from "../../services/auth.service";
 

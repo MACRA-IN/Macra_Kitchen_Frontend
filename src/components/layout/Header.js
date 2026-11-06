@@ -2,8 +2,8 @@ import React from "react";
 import { View, Text, StyleSheet, Pressable, ScrollView } from "react-native";
 import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
-import Icon from "../common/Icon";
-import Button from "../common/Button";
+import Icon from "../ui/Icon";
+import Button from "../ui/Button";
 
 export default function Header({
   activeTitle = "Dashboard",
