@@ -1,0 +1,366 @@
+{
+  "#B91C1C": {
+    "canonical": "#B91C1C",
+    "rawVariants": ["#B91C1C"],
+    "occurrences": 1,
+    "files": ["src/components/common/Button.js"]
+  },
+  "#FBFDFB": {
+    "canonical": "#FBFDFB",
+    "rawVariants": ["#FBFDFB"],
+    "occurrences": 1,
+    "files": ["src/components/common/DataTable.js"]
+  },
+  "#F1F5F9": {
+    "canonical": "#F1F5F9",
+    "rawVariants": ["#F1F5F9"],
+    "occurrences": 9,
+    "files": [
+      "src/components/common/DataTable.js",
+      "src/components/common/SettingsModal.js",
+      "src/components/common/SummaryCard.js",
+      "src/components/layout/Sidebar.js",
+      "src/screens/LoginScreen.js"
+    ]
+  },
+  "#2563EB": {
+    "canonical": "#2563EB",
+    "rawVariants": ["#2563EB"],
+    "occurrences": 6,
+    "files": [
+      "src/components/common/HelpModal.js",
+      "src/components/common/SettingsModal.js",
+      "src/screens/StockOperationsScreen.js",
+      "src/services/dashboard.service.js"
+    ]
+  },
+  "#059669": {
+    "canonical": "#059669",
+    "rawVariants": ["#059669"],
+    "occurrences": 4,
+    "files": ["src/components/common/HelpModal.js", "src/screens/LoginScreen.js"]
+  },
+  "#D97706": {
+    "canonical": "#D97706",
+    "rawVariants": ["#D97706"],
+    "occurrences": 3,
+    "files": ["src/components/common/HelpModal.js", "src/services/dashboard.service.js"]
+  },
+  "#DC2626": {
+    "canonical": "#DC2626",
+    "rawVariants": ["#DC2626"],
+    "occurrences": 2,
+    "files": ["src/components/common/HelpModal.js", "src/services/dashboard.service.js"]
+  },
+  "#64748B": {
+    "canonical": "#64748B",
+    "rawVariants": ["#64748B"],
+    "occurrences": 44,
+    "files": [
+      "src/components/common/HelpModal.js",
+      "src/components/common/Icon.js",
+      "src/components/common/SettingsModal.js",
+      "src/components/common/SummaryCard.js",
+      "src/screens/LoginScreen.js"
+    ]
+  },
+  "#FFFFFF": {
+    "canonical": "#FFFFFF",
+    "rawVariants": ["#FFFFFF", "#FFF"],
+    "occurrences": 42,
+    "files": [
+      "src/components/common/HelpModal.js",
+      "src/components/common/SettingsModal.js",
+      "src/components/common/SummaryCard.js",
+      "src/components/layout/Sidebar.js",
+      "src/screens/LoginScreen.js",
+      "src/screens/PreparedComponentsScreen.js",
+      "src/screens/PurchasingScreen.js",
+      "src/screens/RecipesScreen.js",
+      "src/screens/SOPsChecklistsScreen.js",
+      "src/screens/StaffScreen.js",
+      "src/screens/SuppliersScreen.js"
+    ]
+  },
+  "#E2E8F0": {
+    "canonical": "#E2E8F0",
+    "rawVariants": ["#E2E8F0"],
+    "occurrences": 20,
+    "files": [
+      "src/components/common/HelpModal.js",
+      "src/components/common/SettingsModal.js",
+      "src/components/layout/Sidebar.js",
+      "src/screens/LoginScreen.js"
+    ]
+  },
+  "#0F172A": {
+    "canonical": "#0F172A",
+    "rawVariants": ["#0F172A"],
+    "occurrences": 26,
+    "files": [
+      "src/components/common/HelpModal.js",
+      "src/components/common/SettingsModal.js",
+      "src/components/common/SummaryCard.js",
+      "src/screens/LoginScreen.js"
+    ]
+  },
+  "#ECFDF5": {
+    "canonical": "#ECFDF5",
+    "rawVariants": ["#ECFDF5"],
+    "occurrences": 2,
+    "files": ["src/components/common/HelpModal.js", "src/screens/LoginScreen.js"]
+  },
+  "#F8FAFC": {
+    "canonical": "#F8FAFC",
+    "rawVariants": ["#F8FAFC"],
+    "occurrences": 16,
+    "files": [
+      "src/components/common/HelpModal.js",
+      "src/components/common/SettingsModal.js",
+      "src/components/layout/AppShell.js",
+      "src/screens/LoginScreen.js",
+      "src/screens/PreparedComponentsScreen.js",
+      "src/screens/RecipesScreen.js"
+    ]
+  },
+  "#475569": {
+    "canonical": "#475569",
+    "rawVariants": ["#475569"],
+    "occurrences": 5,
+    "files": [
+      "src/components/common/HelpModal.js",
+      "src/components/common/SettingsModal.js",
+      "src/components/layout/Sidebar.js",
+      "src/screens/LoginScreen.js"
+    ]
+  },
+  "#EFF6FF": {
+    "canonical": "#EFF6FF",
+    "rawVariants": ["#EFF6FF"],
+    "occurrences": 10,
+    "files": [
+      "src/components/common/HelpModal.js",
+      "src/components/common/SettingsModal.js",
+      "src/screens/LoginScreen.js",
+      "src/screens/PurchasingScreen.js",
+      "src/screens/StaffScreen.js",
+      "src/screens/StockOperationsScreen.js",
+      "src/services/dashboard.service.js"
+    ]
+  },
+  "#334155": {
+    "canonical": "#334155",
+    "rawVariants": ["#334155"],
+    "occurrences": 2,
+    "files": ["src/components/common/HelpModal.js", "src/components/common/SettingsModal.js"]
+  },
+  "#16A34A": {
+    "canonical": "#16A34A",
+    "rawVariants": ["#16A34A"],
+    "occurrences": 4,
+    "files": [
+      "src/components/common/HelpModal.js",
+      "src/components/common/SettingsModal.js",
+      "src/screens/LoginScreen.js"
+    ]
+  },
+  "#94A3B8": {
+    "canonical": "#94A3B8",
+    "rawVariants": ["#94A3B8"],
+    "occurrences": 15,
+    "files": [
+      "src/components/common/HelpModal.js",
+      "src/components/common/SettingsModal.js",
+      "src/components/common/SummaryCard.js",
+      "src/screens/LoginScreen.js"
+    ]
+  },
+  "rgba(15,23,42,0.65)": {
+    "canonical": "rgba(15,23,42,0.65)",
+    "rawVariants": ["rgba(15, 23, 42, 0.65)"],
+    "occurrences": 3,
+    "files": [
+      "src/components/common/HelpModal.js",
+      "src/components/common/SettingsModal.js",
+      "src/screens/LoginScreen.js"
+    ]
+  },
+  "rgba(15,23,42,0.45)": {
+    "canonical": "rgba(15,23,42,0.45)",
+    "rawVariants": ["rgba(15, 23, 42, 0.45)"],
+    "occurrences": 2,
+    "files": ["src/components/common/Modal.js", "src/components/layout/MobileDrawer.js"]
+  },
+  "#FEF2F2": {
+    "canonical": "#FEF2F2",
+    "rawVariants": ["#FEF2F2"],
+    "occurrences": 9,
+    "files": [
+      "src/components/common/SettingsModal.js",
+      "src/components/layout/AppShell.js",
+      "src/components/layout/Sidebar.js",
+      "src/screens/LoginScreen.js",
+      "src/screens/PurchasingScreen.js",
+      "src/screens/StaffScreen.js",
+      "src/screens/SuppliersScreen.js",
+      "src/services/dashboard.service.js"
+    ]
+  },
+  "#FECACA": {
+    "canonical": "#FECACA",
+    "rawVariants": ["#FECACA"],
+    "occurrences": 3,
+    "files": ["src/components/common/SettingsModal.js", "src/components/layout/Sidebar.js"]
+  },
+  "#F0FDF4": {
+    "canonical": "#F0FDF4",
+    "rawVariants": ["#F0FDF4"],
+    "occurrences": 7,
+    "files": [
+      "src/components/common/SettingsModal.js",
+      "src/screens/PurchasingScreen.js",
+      "src/screens/ReportsScreen.js",
+      "src/screens/StaffScreen.js",
+      "src/screens/SuppliersScreen.js"
+    ]
+  },
+  "#BBF7D0": {
+    "canonical": "#BBF7D0",
+    "rawVariants": ["#BBF7D0"],
+    "occurrences": 1,
+    "files": ["src/components/common/SettingsModal.js"]
+  },
+  "#CBD5E1": {
+    "canonical": "#CBD5E1",
+    "rawVariants": ["#CBD5E1"],
+    "occurrences": 6,
+    "files": ["src/components/common/SettingsModal.js", "src/screens/LoginScreen.js"]
+  },
+  "#000000": {
+    "canonical": "#000000",
+    "rawVariants": ["#000"],
+    "occurrences": 4,
+    "files": [
+      "src/components/common/SettingsModal.js",
+      "src/components/layout/MobileDrawer.js",
+      "src/screens/ReportsScreen.js"
+    ]
+  },
+  "#93C5FD": {
+    "canonical": "#93C5FD",
+    "rawVariants": ["#93C5FD"],
+    "occurrences": 1,
+    "files": ["src/components/common/SummaryCard.js"]
+  },
+  "#FCFDFE": {
+    "canonical": "#FCFDFE",
+    "rawVariants": ["#FCFDFE"],
+    "occurrences": 2,
+    "files": ["src/screens/KitchenIssuesScreen.js", "src/screens/SOPsChecklistsScreen.js"]
+  },
+  "#60A5FA": {
+    "canonical": "#60A5FA",
+    "rawVariants": ["#60A5FA"],
+    "occurrences": 1,
+    "files": ["src/screens/LoginScreen.js"]
+  },
+  "#34D399": {
+    "canonical": "#34D399",
+    "rawVariants": ["#34D399"],
+    "occurrences": 1,
+    "files": ["src/screens/LoginScreen.js"]
+  },
+  "#FBBF24": {
+    "canonical": "#FBBF24",
+    "rawVariants": ["#FBBF24"],
+    "occurrences": 1,
+    "files": ["src/screens/LoginScreen.js"]
+  },
+  "#0B1329": {
+    "canonical": "#0B1329",
+    "rawVariants": ["#0B1329"],
+    "occurrences": 1,
+    "files": ["src/screens/LoginScreen.js"]
+  },
+  "#1E293B": {
+    "canonical": "#1E293B",
+    "rawVariants": ["#1E293B"],
+    "occurrences": 2,
+    "files": ["src/screens/LoginScreen.js"]
+  },
+  "#10B981": {
+    "canonical": "#10B981",
+    "rawVariants": ["#10B981"],
+    "occurrences": 2,
+    "files": ["src/screens/LoginScreen.js"]
+  },
+  "#FCA5A5": {
+    "canonical": "#FCA5A5",
+    "rawVariants": ["#FCA5A5"],
+    "occurrences": 4,
+    "files": [
+      "src/screens/LoginScreen.js",
+      "src/screens/PurchasingScreen.js",
+      "src/screens/StaffScreen.js",
+      "src/screens/SuppliersScreen.js"
+    ]
+  },
+  "#BFDBFE": {
+    "canonical": "#BFDBFE",
+    "rawVariants": ["#BFDBFE"],
+    "occurrences": 1,
+    "files": ["src/screens/LoginScreen.js"]
+  },
+  "#A7F3D0": {
+    "canonical": "#A7F3D0",
+    "rawVariants": ["#A7F3D0"],
+    "occurrences": 1,
+    "files": ["src/screens/LoginScreen.js"]
+  },
+  "#DCFCE7": {
+    "canonical": "#DCFCE7",
+    "rawVariants": ["#DCFCE7"],
+    "occurrences": 2,
+    "files": ["src/screens/LoginScreen.js", "src/screens/ReportsScreen.js"]
+  },
+  "rgba(255,255,255,0.06)": {
+    "canonical": "rgba(255,255,255,0.06)",
+    "rawVariants": ["rgba(255, 255, 255, 0.06)"],
+    "occurrences": 1,
+    "files": ["src/screens/LoginScreen.js"]
+  },
+  "rgba(255,255,255,0.08)": {
+    "canonical": "rgba(255,255,255,0.08)",
+    "rawVariants": ["rgba(255, 255, 255, 0.08)"],
+    "occurrences": 2,
+    "files": ["src/screens/LoginScreen.js"]
+  },
+  "#86EFAC": {
+    "canonical": "#86EFAC",
+    "rawVariants": ["#86EFAC"],
+    "occurrences": 5,
+    "files": [
+      "src/screens/PurchasingScreen.js",
+      "src/screens/StaffScreen.js",
+      "src/screens/SuppliersScreen.js"
+    ]
+  },
+  "#166534": {
+    "canonical": "#166534",
+    "rawVariants": ["#166534"],
+    "occurrences": 1,
+    "files": ["src/screens/StaffScreen.js"]
+  },
+  "#15803D": {
+    "canonical": "#15803D",
+    "rawVariants": ["#15803D"],
+    "occurrences": 1,
+    "files": ["src/screens/StaffScreen.js"]
+  },
+  "#FFFBEB": {
+    "canonical": "#FFFBEB",
+    "rawVariants": ["#FFFBEB"],
+    "occurrences": 1,
+    "files": ["src/services/dashboard.service.js"]
+  }
+}

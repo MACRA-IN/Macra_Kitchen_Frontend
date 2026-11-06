@@ -58,29 +58,34 @@ export const COLORS = {
   neutralStatus: "#64748B",
   neutralStatusBg: "#F1F5F9",
   neutralStatusBorder: "#E2E8F0",
+
+  // Extended Enterprise Operational Palette (Exact-Value Tokens)
+  surfaceAlt: "#FBFDFB",
+  surfaceOffWhite: "#FCFDFE",
+  black: "#000000",
+  slate900: "#0F172A",
+  slate800: "#1E293B",
+  slate700: "#334155",
+  slate600: "#475569",
+  navy950: "#0B1329",
+  blue400: "#60A5FA",
+  blue300: "#93C5FD",
+  emerald600: "#059669",
+  emerald500: "#10B981",
+  emerald400: "#34D399",
+  emerald200: "#A7F3D0",
+  emerald50: "#ECFDF5",
+  green800: "#166534",
+  green300: "#86EFAC",
+  green100: "#DCFCE7",
+  amber400: "#FBBF24",
+  red300: "#FCA5A5",
+
+  // Overlays & Alpha Scrims
+  overlayHeavy: "rgba(15,23,42,0.65)",
+  overlayModal: "rgba(15,23,42,0.45)",
+  whiteAlpha06: "rgba(255,255,255,0.06)",
+  whiteAlpha08: "rgba(255,255,255,0.08)",
 };
 
-export const SHADOWS = {
-  none: {},
-  sm: {
-    shadowColor: "#0F172A",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.04,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  md: {
-    shadowColor: "#0F172A",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 5,
-    elevation: 2,
-  },
-  lg: {
-    shadowColor: "#0F172A",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    elevation: 4,
-  },
-};
+export { SHADOWS } from "./shadows";
