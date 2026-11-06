@@ -39,3 +39,27 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+
+PROJECT: Macra Kitchen Management System
+- Backend: macra_backend (Node, Express 5, Prisma 7 + PostgreSQL via
+  @prisma/adapter-pg, Zod, JWT, bcryptjs, node --test)
+- Frontend: macra_frontend (Expo / React Native Web, JavaScript, src/screens,
+  src/services, src/theme)
+- Built by 2-3 developers separately with AI assistance, so expect
+  inconsistent patterns, duplicated logic, mismatched API contracts, mock
+  data mixed with real API calls, and security gaps.
+- Goal: production-grade, secure, real-time (changes visible in ~1 second
+  across all connected users), consistent UI.
+
+WORKING RULES
+1. Work one phase at a time. After each phase: run tests and build, summarize
+   changes, list risks, and STOP until I say "continue".
+2. Never change behavior or delete data without telling me first. Preserve
+   existing features and database data. Prisma changes must be migrations,
+   never db push --accept-data-loss.
+3. Never hardcode secrets. Never read or print the real .env.
+4. Prefer small, reviewable changes. Commit-sized steps with clear summaries.
+5. If something is ambiguous, ask me before guessing.
+6. Every new feature needs a test. Every endpoint needs validation,
+   authentication, and server-side role checks.
