@@ -11,13 +11,13 @@ import {
 } from "react-native";
 import { COLORS } from "../theme/colors";
 import { TYPOGRAPHY } from "../theme/typography";
-import Icon from "../components/common/Icon";
-import Badge from "../components/common/Badge";
-import Button from "../components/common/Button";
-import Card from "../components/common/Card";
-import SummaryCard from "../components/common/SummaryCard";
-import EmptyState from "../components/common/EmptyState";
-import LoadingState from "../components/common/LoadingState";
+import Icon from "../components/ui/Icon";
+import Badge from "../components/ui/Badge";
+import Button from "../components/ui/Button";
+import Card from "../components/ui/Card";
+import SummaryCard from "../components/ui/SummaryCard";
+import EmptyState from "../components/ui/EmptyState";
+import LoadingState from "../components/ui/LoadingState";
 import {
   fetchReportsSummary,
   fetchWastageReport,

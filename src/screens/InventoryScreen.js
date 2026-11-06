@@ -11,15 +11,15 @@ import {
 } from "react-native";
 import { COLORS, SHADOWS } from "../theme/colors";
 import { TYPOGRAPHY } from "../theme/typography";
-import SectionHeading from "../components/common/SectionHeading";
-import Card from "../components/common/Card";
-import Badge from "../components/common/Badge";
-import Button from "../components/common/Button";
-import Icon from "../components/common/Icon";
-import Modal from "../components/common/Modal";
-import EmptyState from "../components/common/EmptyState";
-import LoadingState from "../components/common/LoadingState";
-import DataTable from "../components/common/DataTable";
+import SectionHeading from "../components/ui/SectionHeading";
+import Card from "../components/ui/Card";
+import Badge from "../components/ui/Badge";
+import Button from "../components/ui/Button";
+import Icon from "../components/ui/Icon";
+import Modal from "../components/ui/Modal";
+import EmptyState from "../components/ui/EmptyState";
+import LoadingState from "../components/ui/LoadingState";
+import DataTable from "../components/ui/DataTable";
 import {
   fetchItems,
   fetchItem,

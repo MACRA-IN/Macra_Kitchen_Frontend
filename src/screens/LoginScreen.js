@@ -13,7 +13,7 @@ import {
 } from "react-native";
 import { COLORS } from "../theme/colors";
 import { TYPOGRAPHY } from "../theme/typography";
-import Icon from "../components/common/Icon";
+import Icon from "../components/ui/Icon";
 import {
   loginWithPhoneAndPassword,
   requestStaffOtp,

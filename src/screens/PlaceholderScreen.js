@@ -2,10 +2,10 @@ import React from "react";
 import { View, Text, StyleSheet, ScrollView } from "react-native";
 import { COLORS, SHADOWS } from "../theme/colors";
 import { TYPOGRAPHY } from "../theme/typography";
-import Icon from "../components/common/Icon";
-import Badge from "../components/common/Badge";
-import Button from "../components/common/Button";
-import Card from "../components/common/Card";
+import Icon from "../components/ui/Icon";
+import Badge from "../components/ui/Badge";
+import Button from "../components/ui/Button";
+import Card from "../components/ui/Card";
 
 export default function PlaceholderScreen({ module, onBackToDashboard }) {
   if (!module) return null;

@@ -11,16 +11,16 @@ import {
 } from "react-native";
 import { COLORS, SHADOWS } from "../theme/colors";
 import { TYPOGRAPHY } from "../theme/typography";
-import SummaryCard from "../components/common/SummaryCard";
-import SectionHeading from "../components/common/SectionHeading";
-import Card from "../components/common/Card";
-import Badge from "../components/common/Badge";
-import Button from "../components/common/Button";
-import DataTable from "../components/common/DataTable";
-import Icon from "../components/common/Icon";
-import Modal from "../components/common/Modal";
-import LoadingState from "../components/common/LoadingState";
-import EmptyState from "../components/common/EmptyState";
+import SummaryCard from "../components/ui/SummaryCard";
+import SectionHeading from "../components/ui/SectionHeading";
+import Card from "../components/ui/Card";
+import Badge from "../components/ui/Badge";
+import Button from "../components/ui/Button";
+import DataTable from "../components/ui/DataTable";
+import Icon from "../components/ui/Icon";
+import Modal from "../components/ui/Modal";
+import LoadingState from "../components/ui/LoadingState";
+import EmptyState from "../components/ui/EmptyState";
 import { fetchStaff, createStaff, updateStaff, STAFF_ROLES } from "../services/staff.service";
 import {
   fetchAssignments,
