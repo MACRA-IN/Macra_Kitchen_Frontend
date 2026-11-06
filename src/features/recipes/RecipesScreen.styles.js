@@ -1,0 +1,428 @@
+import { StyleSheet, Platform } from "react-native";
+import { COLORS } from "../../theme/colors";
+import { TYPOGRAPHY } from "../../theme/typography";
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+  },
+  contentContainer: {
+    padding: 20,
+    paddingBottom: 40,
+  },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: 12,
+    marginBottom: 16,
+  },
+  titleArea: {
+    flex: 1,
+    minWidth: 260,
+  },
+  screenTitle: {
+    ...TYPOGRAPHY.pageTitle,
+    fontSize: 20,
+    color: COLORS.textPrimary,
+  },
+  screenSubtitle: {
+    ...TYPOGRAPHY.caption,
+    color: COLORS.textSecondary,
+    marginTop: 2,
+  },
+  headerActions: {
+    flexDirection: "row",
+    gap: 8,
+  },
+  filterCard: {
+    padding: 12,
+    marginBottom: 16,
+  },
+  filterBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: 12,
+  },
+  searchBox: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: COLORS.surfaceSubtle,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    paddingHorizontal: 10,
+    height: 36,
+    flex: 1,
+    minWidth: 220,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 13,
+    color: COLORS.textPrimary,
+    marginLeft: 8,
+    outlineWidth: 0,
+  },
+  statusButtons: {
+    flexDirection: "row",
+    gap: 6,
+  },
+  filterChip: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    backgroundColor: COLORS.surface,
+  },
+  filterChipSelected: {
+    backgroundColor: COLORS.primaryLight,
+    borderColor: COLORS.primaryBorder,
+  },
+  filterChipText: {
+    fontSize: 12,
+    color: COLORS.textSecondary,
+    fontWeight: "500",
+  },
+  filterChipTextSelected: {
+    color: COLORS.primary,
+    fontWeight: "600",
+  },
+  recipesGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 16,
+  },
+  recipeCard: {
+    flex: 1,
+    minWidth: 320,
+    maxWidth: 540,
+    padding: 16,
+    justifyContent: "space-between",
+  },
+  cardHeader: {
+    marginBottom: 12,
+  },
+  codeRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 6,
+  },
+  recipeCode: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: COLORS.textPrimary,
+    fontFamily: Platform.OS === "ios" ? "Menlo" : "monospace",
+  },
+  dishName: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: COLORS.textPrimary,
+    marginBottom: 2,
+  },
+  productCodeMeta: {
+    fontSize: 11,
+    color: COLORS.textMuted,
+  },
+  statsRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    backgroundColor: COLORS.surfaceSubtle,
+    borderRadius: 6,
+    padding: 10,
+    marginBottom: 12,
+  },
+  statItem: {
+    alignItems: "center",
+  },
+  statLabel: {
+    fontSize: 10,
+    color: COLORS.textSecondary,
+    marginBottom: 2,
+    textTransform: "uppercase",
+    fontWeight: "600",
+  },
+  statValue: {
+    fontSize: 12,
+    fontWeight: "700",
+    color: COLORS.textPrimary,
+  },
+  instructionsPreview: {
+    backgroundColor: "#F8FAFC",
+    borderLeftWidth: 3,
+    borderLeftColor: COLORS.primary,
+    padding: 8,
+    borderRadius: 4,
+    marginBottom: 12,
+  },
+  instructionsText: {
+    fontSize: 12,
+    color: COLORS.textSecondary,
+    lineHeight: 16,
+  },
+  cardFooter: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.borderSubtle,
+  },
+  errorCard: {
+    padding: 20,
+    alignItems: "center",
+  },
+  errorText: {
+    fontSize: 13,
+    color: COLORS.critical,
+    marginTop: 6,
+    textAlign: "center",
+  },
+
+  // Modal Styles
+  modalBody: {
+    gap: 12,
+  },
+  metaBadgeRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: 6,
+  },
+  metaAuthor: {
+    fontSize: 12,
+    color: COLORS.textSecondary,
+  },
+  detailStatsBar: {
+    flexDirection: "row",
+    gap: 8,
+    marginTop: 6,
+  },
+  detailStatBox: {
+    flex: 1,
+    backgroundColor: COLORS.surfaceSubtle,
+    padding: 10,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+  },
+  detailStatTitle: {
+    fontSize: 10,
+    color: COLORS.textSecondary,
+    textTransform: "uppercase",
+    fontWeight: "600",
+    marginBottom: 2,
+  },
+  detailStatNum: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: COLORS.textPrimary,
+  },
+  sectionHeaderTitle: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: COLORS.textPrimary,
+    marginBottom: 6,
+  },
+  instructionsSection: {
+    marginTop: 6,
+    backgroundColor: "#F8FAFC",
+    padding: 12,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+  },
+  fullInstructionsText: {
+    fontSize: 12,
+    color: COLORS.textPrimary,
+    lineHeight: 18,
+  },
+  ingredientsSection: {
+    marginTop: 6,
+  },
+  noIngredientsText: {
+    fontSize: 12,
+    color: COLORS.textMuted,
+    fontStyle: "italic",
+  },
+  tableBox: {
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 6,
+    overflow: "hidden",
+  },
+  tableHeaderRow: {
+    flexDirection: "row",
+    backgroundColor: COLORS.surfaceSubtle,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.border,
+  },
+  tableTh: {
+    fontSize: 11,
+    fontWeight: "700",
+    color: COLORS.textSecondary,
+    textTransform: "uppercase",
+  },
+  tableRow: {
+    flexDirection: "row",
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.borderSubtle,
+    backgroundColor: COLORS.surface,
+  },
+  tableTd: {
+    fontSize: 12,
+    color: COLORS.textPrimary,
+  },
+  codeFont: {
+    fontFamily: Platform.OS === "ios" ? "Menlo" : "monospace",
+    color: COLORS.primary,
+    fontWeight: "600",
+  },
+  historySection: {
+    marginTop: 8,
+  },
+  versionRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingVertical: 6,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.borderSubtle,
+  },
+  versionCode: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: COLORS.textPrimary,
+    fontFamily: Platform.OS === "ios" ? "Menlo" : "monospace",
+  },
+  versionDate: {
+    fontSize: 11,
+    color: COLORS.textMuted,
+  },
+
+  // Form Styles
+  formGroup: {
+    marginBottom: 12,
+  },
+  formRow: {
+    flexDirection: "row",
+    marginBottom: 12,
+  },
+  formLabel: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: COLORS.textPrimary,
+    marginBottom: 4,
+  },
+  formInput: {
+    height: 38,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    paddingHorizontal: 10,
+    fontSize: 13,
+    color: COLORS.textPrimary,
+    backgroundColor: COLORS.surface,
+    outlineWidth: 0,
+  },
+  formTextArea: {
+    height: 72,
+    textAlignVertical: "top",
+    paddingTop: 8,
+  },
+  toggleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginVertical: 8,
+  },
+  checkbox: {
+    width: 20,
+    height: 20,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: COLORS.borderStrong,
+    backgroundColor: COLORS.surface,
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 8,
+  },
+  checkboxActive: {
+    backgroundColor: COLORS.primary,
+    borderColor: COLORS.primary,
+  },
+  toggleText: {
+    fontSize: 13,
+    color: COLORS.textPrimary,
+    fontWeight: "500",
+  },
+  ingredientsBuilder: {
+    marginTop: 12,
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.borderSubtle,
+  },
+  builderHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 10,
+  },
+  builderTitle: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: COLORS.textPrimary,
+  },
+  ingredientRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 8,
+  },
+  deleteRowBtn: {
+    padding: 6,
+    borderRadius: 4,
+    backgroundColor: COLORS.dangerBg,
+  },
+  formAlertError: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: COLORS.dangerBg,
+    borderColor: COLORS.dangerBorder,
+    borderWidth: 1,
+    borderRadius: 6,
+    padding: 10,
+    marginBottom: 12,
+    gap: 8,
+  },
+  formAlertText: {
+    fontSize: 12,
+    color: COLORS.dangerText,
+    flex: 1,
+  },
+  formAlertSuccess: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: COLORS.successBg,
+    borderColor: COLORS.successBorder,
+    borderWidth: 1,
+    borderRadius: 6,
+    padding: 10,
+    marginBottom: 12,
+    gap: 8,
+  },
+  formAlertSuccessText: {
+    fontSize: 12,
+    color: COLORS.successText,
+    flex: 1,
+  },
+});
+
+export default styles;
