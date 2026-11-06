@@ -10,3 +10,21 @@ jest.mock("expo-secure-store", () => ({
 
 // Suppress known React Native Animated warnings in Node test environment
 global.__DEV__ = true;
+
+// Ensure deterministic Date formatting across environments & timezones
+process.env.TZ = "Asia/Kolkata";
+const origToLocaleString = Date.prototype.toLocaleString;
+Date.prototype.toLocaleString = function (locales, options) {
+  return origToLocaleString.call(this, locales || "en-IN", {
+    timeZone: "Asia/Kolkata",
+    ...options,
+  });
+};
+
+const origToLocaleDateString = Date.prototype.toLocaleDateString;
+Date.prototype.toLocaleDateString = function (locales, options) {
+  return origToLocaleDateString.call(this, locales || "en-IN", {
+    timeZone: "Asia/Kolkata",
+    ...options,
+  });
+};
