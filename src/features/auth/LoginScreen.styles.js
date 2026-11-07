@@ -1,6 +1,5 @@
 import { StyleSheet, Platform } from "react-native";
 import { COLORS } from "../../theme/colors";
-import { TYPOGRAPHY } from "../../theme/typography";
 
 const styles = StyleSheet.create({
   fullPageContainer: {
@@ -212,38 +211,6 @@ const styles = StyleSheet.create({
     marginTop: 6,
     lineHeight: 19,
   },
-  tabContainer: {
-    flexDirection: "row",
-    backgroundColor: "#F1F5F9",
-    borderRadius: 10,
-    padding: 4,
-    marginBottom: 22,
-  },
-  tabButton: {
-    flex: 1,
-    flexDirection: "row",
-    paddingVertical: 9,
-    justifyContent: "center",
-    alignItems: "center",
-    borderRadius: 8,
-  },
-  tabButtonActive: {
-    backgroundColor: "#FFFFFF",
-    shadowColor: "#0F172A",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 4,
-    elevation: 2,
-  },
-  tabButtonText: {
-    fontSize: 13,
-    fontWeight: "500",
-    color: "#64748B",
-  },
-  tabButtonTextActive: {
-    color: COLORS.primary,
-    fontWeight: "700",
-  },
   noticeBanner: {
     flexDirection: "row",
     alignItems: "center",
@@ -306,17 +273,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: "#059669",
   },
-  passwordLabelRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 7,
-  },
-  forgotLink: {
-    fontSize: 12,
-    color: COLORS.primary,
-    fontWeight: "600",
-  },
   inputWrapper: {
     flexDirection: "row",
     alignItems: "center",
@@ -326,7 +282,6 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     paddingHorizontal: 12,
     height: 48,
-    transition: "border-color 0.2s ease, box-shadow 0.2s ease",
   },
   inputWrapperFocused: {
     borderColor: COLORS.primary,
@@ -389,9 +344,6 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     flexShrink: 0,
   },
-  eyeButton: {
-    padding: 6,
-  },
   otpRow: {
     flexDirection: "row",
     gap: 8,
@@ -447,44 +399,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: "#94A3B8",
     textAlign: "center",
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: "rgba(15, 23, 42, 0.65)",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 16,
-  },
-  modalCard: {
-    width: "100%",
-    maxWidth: 440,
-    backgroundColor: "#FFFFFF",
-    borderRadius: 16,
-    padding: 28,
-    borderWidth: 1,
-    borderColor: "#E2E8F0",
-    shadowColor: "#0F172A",
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.1,
-    shadowRadius: 24,
-  },
-  modalHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-  modalTitle: {
-    fontSize: 18,
-    fontWeight: "800",
-    color: "#0F172A",
-    letterSpacing: -0.3,
-  },
-  modalSubtitle: {
-    fontSize: 13,
-    color: "#64748B",
-    marginBottom: 18,
-    lineHeight: 19,
   },
 });
 

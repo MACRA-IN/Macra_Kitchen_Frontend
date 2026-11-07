@@ -11849,157 +11849,6 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           <View
             style={
               {
-                "backgroundColor": "#F1F5F9",
-                "borderRadius": 10,
-                "flexDirection": "row",
-                "marginBottom": 22,
-                "padding": 4,
-              }
-            }
-          >
-            <View
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              onClick={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                {
-                  "alignItems": "center",
-                  "backgroundColor": "#FFFFFF",
-                  "borderRadius": 8,
-                  "elevation": 2,
-                  "flex": 1,
-                  "flexDirection": "row",
-                  "justifyContent": "center",
-                  "opacity": 1,
-                  "paddingVertical": 9,
-                  "shadowColor": "#0F172A",
-                  "shadowOffset": {
-                    "height": 2,
-                    "width": 0,
-                  },
-                  "shadowOpacity": 0.08,
-                  "shadowRadius": 4,
-                }
-              }
-            >
-              <View
-                accessibilityRole="image"
-                style={
-                  {
-                    "alignItems": "center",
-                    "flexShrink": 0,
-                    "height": 14,
-                    "justifyContent": "center",
-                    "marginRight": 6,
-                    "width": 14,
-                  }
-                }
-              />
-              <Text
-                style={
-                  {
-                    "color": "#2563EB",
-                    "fontSize": 13,
-                    "fontWeight": "700",
-                  }
-                }
-              >
-                Password Login
-              </Text>
-            </View>
-            <View
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              onClick={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                {
-                  "alignItems": "center",
-                  "borderRadius": 8,
-                  "flex": 1,
-                  "flexDirection": "row",
-                  "justifyContent": "center",
-                  "opacity": 1,
-                  "paddingVertical": 9,
-                }
-              }
-            >
-              <View
-                accessibilityRole="image"
-                style={
-                  {
-                    "alignItems": "center",
-                    "flexShrink": 0,
-                    "height": 14,
-                    "justifyContent": "center",
-                    "marginRight": 6,
-                    "width": 14,
-                  }
-                }
-              />
-              <Text
-                style={
-                  {
-                    "color": "#64748B",
-                    "fontSize": 13,
-                    "fontWeight": "500",
-                  }
-                }
-              >
-                Quick OTP Login
-              </Text>
-            </View>
-          </View>
-          <View
-            style={
-              {
                 "marginBottom": 18,
               }
             }
@@ -12048,7 +11897,6 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "flexDirection": "row",
                   "height": 48,
                   "paddingHorizontal": 12,
-                  "transition": "border-color 0.2s ease, box-shadow 0.2s ease",
                 }
               }
             >
@@ -12147,153 +11995,53 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   }
                 }
               >
-                Account Password
+                4-Digit Verification Code
               </Text>
               <View
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": undefined,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                hitSlop={
-                  {
-                    "bottom": 8,
-                    "left": 8,
-                    "right": 8,
-                    "top": 8,
-                  }
-                }
-                onClick={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
                 style={
                   {
-                    "opacity": 1,
+                    "backgroundColor": "#ECFDF5",
+                    "borderColor": "#A7F3D0",
+                    "borderRadius": 6,
+                    "borderWidth": 1,
+                    "paddingHorizontal": 7,
+                    "paddingVertical": 2,
                   }
                 }
               >
                 <Text
                   style={
                     {
-                      "color": "#2563EB",
-                      "fontSize": 12,
-                      "fontWeight": "600",
+                      "color": "#059669",
+                      "fontSize": 10,
+                      "fontWeight": "700",
                     }
                   }
                 >
-                  Forgot Password?
+                  Dev OTP: 0000
                 </Text>
               </View>
             </View>
             <View
               style={
                 {
-                  "alignItems": "center",
-                  "backgroundColor": "#FFFFFF",
-                  "borderColor": "#CBD5E1",
-                  "borderRadius": 10,
-                  "borderWidth": 1.5,
                   "flexDirection": "row",
-                  "height": 48,
-                  "paddingHorizontal": 12,
-                  "transition": "border-color 0.2s ease, box-shadow 0.2s ease",
+                  "gap": 8,
                 }
               }
             >
               <View
-                accessibilityRole="image"
                 style={
                   {
                     "alignItems": "center",
-                    "flexShrink": 0,
-                    "height": 17,
-                    "justifyContent": "center",
-                    "marginRight": 10,
-                    "width": 17,
-                  }
-                }
-              />
-              <TextInput
-                autoCapitalize="none"
-                onBlur={[Function]}
-                onChangeText={[Function]}
-                onFocus={[Function]}
-                placeholder="Enter your account password"
-                placeholderTextColor="#94A3B8"
-                secureTextEntry={true}
-                style={
-                  {
-                    "backgroundColor": "transparent",
-                    "borderWidth": 0,
-                    "color": "#0F172A",
+                    "backgroundColor": "#FFFFFF",
+                    "borderColor": "#CBD5E1",
+                    "borderRadius": 10,
+                    "borderWidth": 1.5,
                     "flex": 1,
-                    "fontSize": 14,
-                    "height": "100%",
-                    "paddingHorizontal": 0,
-                    "paddingVertical": 4,
-                  }
-                }
-                value=""
-              />
-              <View
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": undefined,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                hitSlop={
-                  {
-                    "bottom": 8,
-                    "left": 8,
-                    "right": 8,
-                    "top": 8,
-                  }
-                }
-                onClick={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
-                style={
-                  {
-                    "opacity": 1,
-                    "padding": 6,
+                    "flexDirection": "row",
+                    "height": 48,
+                    "paddingHorizontal": 12,
                   }
                 }
               >
@@ -12303,12 +12051,89 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     {
                       "alignItems": "center",
                       "flexShrink": 0,
-                      "height": 18,
+                      "height": 17,
                       "justifyContent": "center",
-                      "width": 18,
+                      "marginRight": 10,
+                      "width": 17,
                     }
                   }
                 />
+                <TextInput
+                  keyboardType="number-pad"
+                  maxLength={4}
+                  onBlur={[Function]}
+                  onChangeText={[Function]}
+                  onFocus={[Function]}
+                  placeholder="0000"
+                  placeholderTextColor="#CBD5E1"
+                  style={
+                    {
+                      "backgroundColor": "transparent",
+                      "borderWidth": 0,
+                      "color": "#0F172A",
+                      "flex": 1,
+                      "fontSize": 16,
+                      "fontWeight": "700",
+                      "height": "100%",
+                      "letterSpacing": 4,
+                      "paddingHorizontal": 0,
+                      "paddingVertical": 4,
+                    }
+                  }
+                  value=""
+                />
+              </View>
+              <View
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": false,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                onClick={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
+                style={
+                  {
+                    "backgroundColor": "#F1F5F9",
+                    "borderColor": "#CBD5E1",
+                    "borderRadius": 10,
+                    "borderWidth": 1.5,
+                    "justifyContent": "center",
+                    "opacity": 1,
+                    "paddingHorizontal": 16,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    {
+                      "color": "#2563EB",
+                      "fontSize": 13,
+                      "fontWeight": "700",
+                    }
+                  }
+                >
+                  Send Code
+                </Text>
               </View>
             </View>
           </View>
