@@ -3898,7 +3898,7 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on desk
                 }
               }
             >
-              + Add Item
+              Add Item
             </Text>
           </View>
         </View>
@@ -5441,7 +5441,7 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on mobi
                 }
               }
             >
-              + Add Item
+              Add Item
             </Text>
           </View>
         </View>

@@ -362,10 +362,10 @@ describe("Golden Screen States — Loading, Empty, Error & Modals", () => {
 
       render(<InventoryScreen {...defaultProps} />);
       await waitFor(() => {
-        expect(screen.getByText("+ Add Item")).toBeTruthy();
+        expect(screen.getByText("Add Item")).toBeTruthy();
       });
 
-      fireEvent.press(screen.getByText("+ Add Item"));
+      fireEvent.press(screen.getByText("Add Item"));
 
       await waitFor(() => {
         expect(screen.getByText("Add Inventory Item")).toBeTruthy();

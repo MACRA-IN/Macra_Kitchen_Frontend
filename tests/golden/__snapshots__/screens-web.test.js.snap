@@ -2289,7 +2289,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
                 }
               }
             >
-              + Add Item
+              Add Item
             </Text>
           </View>
         </View>

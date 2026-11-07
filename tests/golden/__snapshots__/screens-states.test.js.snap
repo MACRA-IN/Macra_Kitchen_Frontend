@@ -1927,7 +1927,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                 }
               }
             >
-              + Add Item
+              Add Item
             </Text>
           </View>
         </View>
@@ -9509,7 +9509,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 }
               }
             >
-              + Add Item
+              Add Item
             </Text>
           </View>
         </View>

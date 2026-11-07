@@ -36,13 +36,7 @@ export default function InventoryHeader({
       </_View>
 
       <_View style={styles.headerActionRow}>
-        <Button
-          title="+ Add Item"
-          variant="primary"
-          size="md"
-          iconLeft="plus"
-          onPress={onAddItem}
-        />
+        <Button title="Add Item" variant="primary" size="md" iconLeft="plus" onPress={onAddItem} />
         <Button
           title="Stock Operations"
           variant="secondary"
