@@ -10999,8 +10999,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 <View
                   style={
                     {
-                      "flex": 1,
                       "gap": 4,
+                      "maxWidth": 360,
+                      "width": "100%",
                     }
                   }
                 >
@@ -11076,48 +11077,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       }
                     }
                   >
-                    Defaults to today. Pick from calendar if entering stock from earlier.
-                  </Text>
-                </View>
-                <View
-                  style={
-                    {
-                      "alignItems": "center",
-                      "backgroundColor": "#EFF6FF",
-                      "borderColor": undefined,
-                      "borderRadius": 6,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "gap": 6,
-                      "paddingHorizontal": 12,
-                      "paddingVertical": 8,
-                    }
-                  }
-                >
-                  <View
-                    accessibilityRole="image"
-                    style={
-                      {
-                        "alignItems": "center",
-                        "flexShrink": 0,
-                        "height": 15,
-                        "justifyContent": "center",
-                        "width": 15,
-                      }
-                    }
-                  />
-                  <Text
-                    style={
-                      {
-                        "color": "#2563EB",
-                        "fontFamily": "System",
-                        "fontSize": 11,
-                        "fontWeight": "600",
-                        "lineHeight": 15,
-                      }
-                    }
-                  >
-                    Central Master Inventory
+                    Defaults to today. Click calendar to select date if stock arrived earlier.
                   </Text>
                 </View>
               </View>

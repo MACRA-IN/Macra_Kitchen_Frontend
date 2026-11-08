@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import {
   View as _View,
   Text as _Text,
@@ -49,6 +49,7 @@ export default function InventoryCreateModal({
 }) {
   const isBulk = createMode === "bulk";
   const filledBulkCount = bulkRows.filter((r) => r.itemName && r.itemName.trim().length > 0).length;
+  const dateInputRef = useRef(null);
 
   return (
     <Modal
@@ -96,30 +97,45 @@ export default function InventoryCreateModal({
           </_Pressable>
         </_View>
 
-        {/* Top-Level Inward Delivery Date (Editable, Defaults to Today, with Calendar Picker) */}
+        {/* Top-Level Inward Delivery Date (Editable, Defaults to Today, with Interactive Calendar Picker) */}
         <_View style={styles.inwardMetaRow}>
           <_View style={styles.inwardMetaCol}>
             <_Text style={styles.inwardMetaLabel}>Stock Received Date</_Text>
-            <_View style={styles.dateInputWrapper}>
-              <Icon name="calendar" size={15} color={COLORS.primary} />
-              <_TextInput
-                style={styles.dateInput}
-                value={inwardDate}
-                onChangeText={setInwardDate}
-                placeholder="YYYY-MM-DD"
-                placeholderTextColor={COLORS.textMuted}
-                editable={!isSubmitting}
-                {...(Platform.OS === "web" ? { type: "date" } : {})}
-              />
-            </_View>
+            {Platform.OS === "web" ? (
+              <_Pressable
+                style={styles.dateInputWrapper}
+                onPress={() => {
+                  if (dateInputRef.current?.showPicker) {
+                    dateInputRef.current.showPicker();
+                  }
+                }}
+              >
+                <Icon name="calendar" size={15} color={COLORS.primary} />
+                <input
+                  ref={dateInputRef}
+                  type="date"
+                  value={inwardDate}
+                  onChange={(e) => setInwardDate && setInwardDate(e.target.value)}
+                  disabled={isSubmitting}
+                  style={styles.nativeDateInput}
+                />
+              </_Pressable>
+            ) : (
+              <_View style={styles.dateInputWrapper}>
+                <Icon name="calendar" size={15} color={COLORS.primary} />
+                <_TextInput
+                  style={styles.dateInput}
+                  value={inwardDate}
+                  onChangeText={setInwardDate}
+                  placeholder="YYYY-MM-DD"
+                  placeholderTextColor={COLORS.textMuted}
+                  editable={!isSubmitting}
+                />
+              </_View>
+            )}
             <_Text style={styles.inwardMetaHint}>
-              Defaults to today. Pick from calendar if entering stock from earlier.
+              Defaults to today. Click calendar to select date if stock arrived earlier.
             </_Text>
-          </_View>
-
-          <_View style={styles.centralStoreBadgeBox}>
-            <Icon name="package" size={15} color={COLORS.primary} />
-            <_Text style={styles.centralStoreBadgeText}>Central Master Inventory</_Text>
           </_View>
         </_View>
 
@@ -265,17 +281,28 @@ export default function InventoryCreateModal({
 
                         {/* Expiry Date */}
                         <_View style={styles.bulkColExpiry}>
-                          <_TextInput
-                            style={styles.bulkTextInput}
-                            placeholder="YYYY-MM-DD"
-                            placeholderTextColor={COLORS.textMuted}
-                            value={row.expiryDate}
-                            onChangeText={(val) =>
-                              updateBulkRow && updateBulkRow(idx, "expiryDate", val)
-                            }
-                            editable={!isSubmitting}
-                            {...(Platform.OS === "web" ? { type: "date" } : {})}
-                          />
+                          {Platform.OS === "web" ? (
+                            <input
+                              type="date"
+                              value={row.expiryDate}
+                              onChange={(e) =>
+                                updateBulkRow && updateBulkRow(idx, "expiryDate", e.target.value)
+                              }
+                              disabled={isSubmitting}
+                              style={styles.nativeDateInputSmall}
+                            />
+                          ) : (
+                            <_TextInput
+                              style={styles.bulkTextInput}
+                              placeholder="YYYY-MM-DD"
+                              placeholderTextColor={COLORS.textMuted}
+                              value={row.expiryDate}
+                              onChangeText={(val) =>
+                                updateBulkRow && updateBulkRow(idx, "expiryDate", val)
+                              }
+                              editable={!isSubmitting}
+                            />
+                          )}
                         </_View>
 
                         {/* Perishable */}
@@ -460,18 +487,30 @@ export default function InventoryCreateModal({
 
               <_View style={styles.fieldCol}>
                 <_Text style={styles.inputLabel}>Product Expiry Date</_Text>
-                <_View style={styles.dateInputWrapper}>
-                  <Icon name="calendar" size={15} color={COLORS.textSecondary} />
-                  <_TextInput
-                    style={styles.dateInput}
-                    placeholder="YYYY-MM-DD"
-                    placeholderTextColor={COLORS.textMuted}
-                    value={formExpiryDate}
-                    onChangeText={setFormExpiryDate}
-                    editable={!isSubmitting}
-                    {...(Platform.OS === "web" ? { type: "date" } : {})}
-                  />
-                </_View>
+                {Platform.OS === "web" ? (
+                  <_View style={styles.dateInputWrapper}>
+                    <Icon name="calendar" size={15} color={COLORS.textSecondary} />
+                    <input
+                      type="date"
+                      value={formExpiryDate}
+                      onChange={(e) => setFormExpiryDate && setFormExpiryDate(e.target.value)}
+                      disabled={isSubmitting}
+                      style={styles.nativeDateInput}
+                    />
+                  </_View>
+                ) : (
+                  <_View style={styles.dateInputWrapper}>
+                    <Icon name="calendar" size={15} color={COLORS.textSecondary} />
+                    <_TextInput
+                      style={styles.dateInput}
+                      placeholder="YYYY-MM-DD"
+                      placeholderTextColor={COLORS.textMuted}
+                      value={formExpiryDate}
+                      onChangeText={setFormExpiryDate}
+                      editable={!isSubmitting}
+                    />
+                  </_View>
+                )}
               </_View>
             </_View>
 
