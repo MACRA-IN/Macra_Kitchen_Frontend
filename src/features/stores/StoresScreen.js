@@ -125,7 +125,7 @@ export default function StoresScreen({ selectedStore = "ALL", onSelectStore, onN
 
         <_View style={styles.headerActionRow}>
           <Button
-            title="+ Add Dark Store"
+            title="Add Dark Store"
             variant="primary"
             size="md"
             iconLeft="plus"

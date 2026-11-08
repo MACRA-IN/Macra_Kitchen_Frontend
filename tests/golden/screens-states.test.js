@@ -341,10 +341,10 @@ describe("Golden Screen States — Loading, Empty, Error & Modals", () => {
 
       render(<StoresScreen {...defaultProps} />);
       await waitFor(() => {
-        expect(screen.getByText("+ Add Dark Store")).toBeTruthy();
+        expect(screen.getByText("Add Dark Store")).toBeTruthy();
       });
 
-      fireEvent.press(screen.getByText("+ Add Dark Store"));
+      fireEvent.press(screen.getByText("Add Dark Store"));
 
       await waitFor(() => {
         expect(screen.getByText("Add New Dark Store")).toBeTruthy();

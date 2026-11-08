@@ -34,7 +34,7 @@ export default function StockHistoryHeader({
 
       <_View style={styles.headerActionRow}>
         <Button
-          title="+ New Operation"
+          title="New Operation"
           variant="primary"
           size="md"
           iconLeft="plus"

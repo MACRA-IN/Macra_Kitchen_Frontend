@@ -14869,7 +14869,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Stock
                 }
               }
             >
-              + New Operation
+              New Operation
             </Text>
           </View>
         </View>
@@ -17753,7 +17753,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Store
                 }
               }
             >
-              + Add Dark Store
+              Add Dark Store
             </Text>
           </View>
         </View>

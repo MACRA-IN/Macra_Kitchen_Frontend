@@ -29043,7 +29043,7 @@ exports[`Golden Screen Render Snapshots StockHistoryScreen renders snapshot on d
                 }
               }
             >
-              + New Operation
+              New Operation
             </Text>
           </View>
         </View>
@@ -30275,7 +30275,7 @@ exports[`Golden Screen Render Snapshots StockHistoryScreen renders snapshot on m
                 }
               }
             >
-              + New Operation
+              New Operation
             </Text>
           </View>
         </View>
@@ -34876,7 +34876,7 @@ exports[`Golden Screen Render Snapshots StoresScreen renders snapshot on desktop
                 }
               }
             >
-              + Add Dark Store
+              Add Dark Store
             </Text>
           </View>
         </View>
@@ -36524,7 +36524,7 @@ exports[`Golden Screen Render Snapshots StoresScreen renders snapshot on mobile 
                 }
               }
             >
-              + Add Dark Store
+              Add Dark Store
             </Text>
           </View>
         </View>
