@@ -316,4 +316,63 @@ export const styles = StyleSheet.create({
     color: COLORS.text,
     fontSize: 13,
   },
+  statusToggleBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 6,
+    borderWidth: 1,
+    backgroundColor: COLORS.surface,
+  },
+  statusToggleBtnActive: {
+    borderColor: "#86EFAC",
+    backgroundColor: "#F0FDF4",
+  },
+  statusToggleBtnInactive: {
+    borderColor: "#FECACA",
+    backgroundColor: "#FEF2F2",
+  },
+  statusTogglePill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  statusToggleText: {
+    ...TYPOGRAPHY.body,
+    fontSize: 13,
+    fontWeight: "600",
+  },
+  statusToggleTextActive: {
+    color: "#166534",
+  },
+  statusToggleTextInactive: {
+    color: "#991B1B",
+  },
+  toggleTrack: {
+    width: 40,
+    height: 22,
+    borderRadius: 11,
+    padding: 2,
+    justifyContent: "center",
+  },
+  toggleTrackActive: {
+    backgroundColor: "#22C55E",
+  },
+  toggleTrackInactive: {
+    backgroundColor: "#EF4444",
+  },
+  toggleThumb: {
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    backgroundColor: "#FFFFFF",
+  },
+  toggleThumbActive: {
+    transform: [{ translateX: 18 }],
+  },
+  toggleThumbInactive: {
+    transform: [{ translateX: 0 }],
+  },
 });

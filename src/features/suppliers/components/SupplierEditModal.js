@@ -1,4 +1,9 @@
-import { View as _View, Text as _Text, TextInput as _TextInput } from "react-native";
+import {
+  View as _View,
+  Text as _Text,
+  TextInput as _TextInput,
+  Pressable as _Pressable,
+} from "react-native";
 import { COLORS } from "../../../theme/colors";
 import Modal from "../../../components/ui/Modal";
 import Icon from "../../../components/ui/Icon";
@@ -38,6 +43,50 @@ export default function SupplierEditModal({
             <_Text style={styles.formAlertTextSuccess}>{formSuccess}</_Text>
           </_View>
         ) : null}
+
+        <_View style={styles.formField}>
+          <_Text style={styles.label}>Supplier Status</_Text>
+          <_Pressable
+            style={[
+              styles.statusToggleBtn,
+              formData.isActive ? styles.statusToggleBtnActive : styles.statusToggleBtnInactive,
+            ]}
+            onPress={() => setFormData((prev) => ({ ...prev, isActive: !prev.isActive }))}
+            accessibilityRole="switch"
+            accessibilityState={{ checked: !!formData.isActive }}
+          >
+            <_View style={styles.statusTogglePill}>
+              <Icon
+                name={formData.isActive ? "check-circle" : "close-circle"}
+                size={16}
+                color={formData.isActive ? "#166534" : "#991B1B"}
+              />
+              <_Text
+                style={[
+                  styles.statusToggleText,
+                  formData.isActive
+                    ? styles.statusToggleTextActive
+                    : styles.statusToggleTextInactive,
+                ]}
+              >
+                {formData.isActive ? "Active Vendor" : "Inactive / Suspended"}
+              </_Text>
+            </_View>
+            <_View
+              style={[
+                styles.toggleTrack,
+                formData.isActive ? styles.toggleTrackActive : styles.toggleTrackInactive,
+              ]}
+            >
+              <_View
+                style={[
+                  styles.toggleThumb,
+                  formData.isActive ? styles.toggleThumbActive : styles.toggleThumbInactive,
+                ]}
+              />
+            </_View>
+          </_Pressable>
+        </_View>
 
         <_View style={styles.formField}>
           <_Text style={styles.label}>Supplier Name</_Text>

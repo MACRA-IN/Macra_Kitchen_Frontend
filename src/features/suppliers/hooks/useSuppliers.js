@@ -32,6 +32,7 @@ export function useSuppliers() {
     phone: "",
     email: "",
     address: "",
+    isActive: true,
   });
   const [formSubmitting, setFormSubmitting] = useState(false);
   const [formError, setFormError] = useState(null);
@@ -102,6 +103,7 @@ export function useSuppliers() {
       phone: "",
       email: "",
       address: "",
+      isActive: true,
     });
     setFormError(null);
     setFormSuccess(null);
@@ -157,6 +159,7 @@ export function useSuppliers() {
       phone: sup.phone || "",
       email: sup.email || "",
       address: sup.address || "",
+      isActive: sup.isActive ?? true,
     });
     setFormError(null);
     setFormSuccess(null);
