@@ -92,6 +92,8 @@ export const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 12,
     marginBottom: 20,
+    position: "relative",
+    zIndex: 100,
   },
   searchBox: {
     flex: 1,
@@ -105,6 +107,11 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 12,
     height: 38,
     gap: 8,
+  },
+  dateFilterContainer: {
+    width: 190,
+    position: "relative",
+    zIndex: 1000,
   },
   dateFilterBox: {
     width: 190,

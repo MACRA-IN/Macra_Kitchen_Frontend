@@ -29562,6 +29562,8 @@ exports[`Golden Screen Render Snapshots StockHistoryScreen renders snapshot on d
           "gap": 12,
           "justifyContent": "space-between",
           "marginBottom": 20,
+          "position": "relative",
+          "zIndex": 100,
         }
       }
     >
@@ -29615,48 +29617,138 @@ exports[`Golden Screen Render Snapshots StockHistoryScreen renders snapshot on d
       <View
         style={
           {
-            "alignItems": "center",
-            "backgroundColor": "#FFFFFF",
-            "borderColor": "#E2E8F0",
-            "borderRadius": 6,
-            "borderWidth": 1,
-            "flexDirection": "row",
-            "gap": 6,
-            "height": 38,
-            "paddingHorizontal": 10,
+            "position": "relative",
             "width": 190,
+            "zIndex": 1000,
           }
         }
       >
         <View
-          accessibilityRole="image"
           style={
             {
-              "alignItems": "center",
-              "flexShrink": 0,
-              "height": 14,
-              "justifyContent": "center",
-              "width": 14,
+              "position": "relative",
+              "width": "100%",
+              "zIndex": 1000,
             }
           }
-        />
-        <TextInput
-          onChangeText={[Function]}
-          placeholder="Date: YYYY-MM-DD"
-          placeholderTextColor="#94A3B8"
-          style={
-            {
-              "color": "#172B4D",
-              "flex": 1,
-              "fontFamily": "System",
-              "fontSize": 12,
-              "fontWeight": "400",
-              "lineHeight": 16,
-              "outlineWidth": 0,
+        >
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
             }
-          }
-          value=""
-        />
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#E2E8F0",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "gap": 4,
+                "height": 36,
+                "paddingHorizontal": 8,
+              }
+            }
+          >
+            <TextInput
+              editable={true}
+              onChangeText={[Function]}
+              placeholder="Filter by Date"
+              placeholderTextColor="#94A3B8"
+              style={
+                {
+                  "backgroundColor": "transparent",
+                  "color": "#64748B",
+                  "flex": 1,
+                  "fontFamily": "System",
+                  "fontSize": 11,
+                  "fontWeight": "500",
+                  "lineHeight": 15,
+                  "paddingVertical": 0,
+                }
+              }
+              value=""
+            />
+            <View
+              accessibilityLabel="Open calendar date picker"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "padding": 4,
+                }
+              }
+            >
+              <View
+                accessibilityRole="image"
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexShrink": 0,
+                    "height": 14,
+                    "justifyContent": "center",
+                    "width": 14,
+                  }
+                }
+              />
+            </View>
+          </View>
+        </View>
       </View>
       <View
         style={
@@ -30840,6 +30932,8 @@ exports[`Golden Screen Render Snapshots StockHistoryScreen renders snapshot on m
           "gap": 12,
           "justifyContent": "space-between",
           "marginBottom": 20,
+          "position": "relative",
+          "zIndex": 100,
         }
       }
     >
@@ -30893,48 +30987,138 @@ exports[`Golden Screen Render Snapshots StockHistoryScreen renders snapshot on m
       <View
         style={
           {
-            "alignItems": "center",
-            "backgroundColor": "#FFFFFF",
-            "borderColor": "#E2E8F0",
-            "borderRadius": 6,
-            "borderWidth": 1,
-            "flexDirection": "row",
-            "gap": 6,
-            "height": 38,
-            "paddingHorizontal": 10,
+            "position": "relative",
             "width": 190,
+            "zIndex": 1000,
           }
         }
       >
         <View
-          accessibilityRole="image"
           style={
             {
-              "alignItems": "center",
-              "flexShrink": 0,
-              "height": 14,
-              "justifyContent": "center",
-              "width": 14,
+              "position": "relative",
+              "width": "100%",
+              "zIndex": 1000,
             }
           }
-        />
-        <TextInput
-          onChangeText={[Function]}
-          placeholder="Date: YYYY-MM-DD"
-          placeholderTextColor="#94A3B8"
-          style={
-            {
-              "color": "#172B4D",
-              "flex": 1,
-              "fontFamily": "System",
-              "fontSize": 12,
-              "fontWeight": "400",
-              "lineHeight": 16,
-              "outlineWidth": 0,
+        >
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": false,
+                "expanded": undefined,
+                "selected": undefined,
+              }
             }
-          }
-          value=""
-        />
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#E2E8F0",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "flexDirection": "row",
+                "gap": 4,
+                "height": 36,
+                "paddingHorizontal": 8,
+              }
+            }
+          >
+            <TextInput
+              editable={true}
+              onChangeText={[Function]}
+              placeholder="Filter by Date"
+              placeholderTextColor="#94A3B8"
+              style={
+                {
+                  "backgroundColor": "transparent",
+                  "color": "#64748B",
+                  "flex": 1,
+                  "fontFamily": "System",
+                  "fontSize": 11,
+                  "fontWeight": "500",
+                  "lineHeight": 15,
+                  "paddingVertical": 0,
+                }
+              }
+              value=""
+            />
+            <View
+              accessibilityLabel="Open calendar date picker"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "padding": 4,
+                }
+              }
+            >
+              <View
+                accessibilityRole="image"
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexShrink": 0,
+                    "height": 14,
+                    "justifyContent": "center",
+                    "width": 14,
+                  }
+                }
+              />
+            </View>
+          </View>
+        </View>
       </View>
       <View
         style={

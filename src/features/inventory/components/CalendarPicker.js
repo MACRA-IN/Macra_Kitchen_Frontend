@@ -55,6 +55,8 @@ export default function CalendarPicker({
   placeholder = "YYYY-MM-DD",
   disabled = false,
   compact = false,
+  allowClear = false,
+  style,
 }) {
   const today = new Date();
   const todayStr = formatDateString(today.getFullYear(), today.getMonth(), today.getDate());
@@ -113,7 +115,7 @@ export default function CalendarPicker({
   const days = Array.from({ length: daysInMonth }, (_, i) => i + 1);
 
   return (
-    <_View style={styles.container}>
+    <_View style={[styles.container, style]}>
       <_Pressable
         style={[
           styles.inputWrapper,
@@ -131,6 +133,19 @@ export default function CalendarPicker({
           placeholderTextColor={COLORS.textMuted}
           editable={!disabled}
         />
+
+        {allowClear && value && !disabled ? (
+          <_Pressable
+            style={styles.clearBtn}
+            onPress={(e) => {
+              if (e && e.stopPropagation) e.stopPropagation();
+              onChange && onChange("");
+            }}
+            accessibilityLabel="Clear date"
+          >
+            <Icon name="close" size={13} color={COLORS.textMuted} />
+          </_Pressable>
+        ) : null}
 
         <_Pressable
           onPress={() => !disabled && setIsOpen(!isOpen)}
@@ -264,6 +279,11 @@ const styles = StyleSheet.create({
   },
   inputWrapperFocused: {
     borderColor: COLORS.primary,
+  },
+  clearBtn: {
+    padding: 3,
+    alignItems: "center",
+    justifyContent: "center",
   },
   calendarIconBtn: {
     padding: 4,

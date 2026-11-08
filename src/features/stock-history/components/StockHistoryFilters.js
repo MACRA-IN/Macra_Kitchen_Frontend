@@ -6,6 +6,7 @@ import {
 } from "react-native";
 import { COLORS } from "../../../theme/colors";
 import Icon from "../../../components/ui/Icon";
+import CalendarPicker from "../../inventory/components/CalendarPicker";
 import { styles } from "../StockHistoryScreen.styles";
 
 const MOVEMENT_TYPES = ["ALL", "RECEIPT", "CONSUMPTION", "WASTAGE", "ADJUSTMENT"];
@@ -36,20 +37,14 @@ export default function StockHistoryFilters({
         ) : null}
       </_View>
 
-      <_View style={styles.dateFilterBox}>
-        <Icon name="calendar" size={14} color={COLORS.textMuted} />
-        <_TextInput
-          style={styles.dateFilterInput}
-          placeholder="Date: YYYY-MM-DD"
-          placeholderTextColor={COLORS.textMuted}
+      <_View style={styles.dateFilterContainer}>
+        <CalendarPicker
           value={dateFilter}
-          onChangeText={onDateFilterChange}
+          onChange={onDateFilterChange}
+          placeholder="Filter by Date"
+          allowClear
+          compact
         />
-        {dateFilter ? (
-          <_Pressable onPress={() => onDateFilterChange("")}>
-            <Icon name="close" size={13} color={COLORS.textMuted} />
-          </_Pressable>
-        ) : null}
       </_View>
 
       <_View style={styles.typeChips}>
