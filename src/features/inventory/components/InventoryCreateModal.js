@@ -419,7 +419,7 @@ export default function InventoryCreateModal({
             </_View>
 
             {/* Perishable Toggle & Product Expiry Date */}
-            <_View style={styles.fieldRow}>
+            <_View style={[styles.fieldRow, styles.expiryFieldRow]}>
               <_View style={styles.fieldCol}>
                 <_Text style={styles.inputLabel}>Perishable Good?</_Text>
                 <_Pressable
@@ -446,17 +446,6 @@ export default function InventoryCreateModal({
                   disabled={isSubmitting}
                 />
               </_View>
-            </_View>
-
-            {/* System Defaults Summary */}
-            <_View style={styles.systemDefaultsCard}>
-              <_View style={styles.systemDefaultsGroup}>
-                <_Text style={styles.systemDefaultsTitle}>System Inventory Defaults</_Text>
-                <_Text style={styles.systemDefaultsText}>
-                  Default Reorder Alert: 10 {formUnit || "units"} · Status: Active
-                </_Text>
-              </_View>
-              <_Text style={styles.systemDefaultsBadge}>SYSTEM DEFAULT</_Text>
             </_View>
           </_View>
         )}

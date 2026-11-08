@@ -10993,6 +10993,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     "gap": 12,
                     "marginBottom": 4,
                     "padding": 12,
+                    "position": "relative",
+                    "zIndex": 1000,
                   }
                 }
               >
@@ -11001,7 +11003,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     {
                       "gap": 4,
                       "maxWidth": 360,
+                      "position": "relative",
                       "width": "100%",
+                      "zIndex": 1000,
                     }
                   }
                 >
@@ -11023,7 +11027,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       {
                         "position": "relative",
                         "width": "100%",
-                        "zIndex": 10,
+                        "zIndex": 1000,
                       }
                     }
                   >
@@ -11637,6 +11641,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     {
                       "flexDirection": "row",
                       "gap": 12,
+                      "position": "relative",
+                      "zIndex": 500,
                     }
                   }
                 >
@@ -11758,7 +11764,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                         {
                           "position": "relative",
                           "width": "100%",
-                          "zIndex": 10,
+                          "zIndex": 1000,
                         }
                       }
                     >
@@ -11931,75 +11937,6 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       </View>
                     </View>
                   </View>
-                </View>
-                <View
-                  style={
-                    {
-                      "alignItems": "center",
-                      "backgroundColor": "#F8FAFC",
-                      "borderColor": "#F1F5F9",
-                      "borderRadius": 8,
-                      "borderWidth": 1,
-                      "flexDirection": "row",
-                      "justifyContent": "space-between",
-                      "marginTop": 4,
-                      "padding": 12,
-                    }
-                  }
-                >
-                  <View
-                    style={
-                      {
-                        "gap": 2,
-                      }
-                    }
-                  >
-                    <Text
-                      style={
-                        {
-                          "color": "#64748B",
-                          "fontFamily": "System",
-                          "fontSize": 10,
-                          "fontWeight": "600",
-                          "lineHeight": 13,
-                        }
-                      }
-                    >
-                      System Inventory Defaults
-                    </Text>
-                    <Text
-                      style={
-                        {
-                          "color": "#172B4D",
-                          "fontFamily": "System",
-                          "fontSize": 12,
-                          "fontWeight": "500",
-                          "lineHeight": 16,
-                        }
-                      }
-                    >
-                      Default Reorder Alert: 10 
-                      kg
-                       · Status: Active
-                    </Text>
-                  </View>
-                  <Text
-                    style={
-                      {
-                        "backgroundColor": "#EFF6FF",
-                        "borderRadius": 4,
-                        "color": "#2563EB",
-                        "fontFamily": "System",
-                        "fontSize": 10,
-                        "fontWeight": "600",
-                        "lineHeight": 13,
-                        "paddingHorizontal": 8,
-                        "paddingVertical": 4,
-                      }
-                    }
-                  >
-                    SYSTEM DEFAULT
-                  </Text>
                 </View>
               </View>
             </View>

@@ -150,7 +150,15 @@ export default function CalendarPicker({
       </_Pressable>
 
       {isOpen && (
-        <_View style={[styles.calendarPopover, SHADOWS.md]}>
+        <_Pressable
+          style={styles.backdrop}
+          onPress={() => setIsOpen(false)}
+          accessibilityLabel="Close calendar"
+        />
+      )}
+
+      {isOpen && (
+        <_View style={[styles.calendarPopover, SHADOWS.lg]}>
           {/* Calendar Header with Month/Year & Prev/Next buttons */}
           <_View style={styles.calendarHeader}>
             <_Pressable
@@ -238,7 +246,13 @@ const styles = StyleSheet.create({
   container: {
     position: "relative",
     width: "100%",
-    zIndex: 10,
+    zIndex: 1000,
+  },
+  backdrop: {
+    ...(Platform.OS === "web"
+      ? { position: "fixed", top: 0, left: 0, right: 0, bottom: 0 }
+      : { ...StyleSheet.absoluteFillObject }),
+    zIndex: 9998,
   },
   inputWrapper: {
     flexDirection: "row",
@@ -284,13 +298,20 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: 42,
     left: 0,
-    width: 280,
+    width: 285,
     backgroundColor: COLORS.surface,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: COLORS.border,
     padding: 12,
-    zIndex: 9999,
+    zIndex: 99999,
+    elevation: 20,
+    ...(Platform.OS === "web"
+      ? {
+          boxShadow:
+            "0 10px 25px -5px rgba(15, 23, 42, 0.18), 0 8px 10px -6px rgba(15, 23, 42, 0.12)",
+        }
+      : {}),
   },
   calendarHeader: {
     flexDirection: "row",

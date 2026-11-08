@@ -228,6 +228,10 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 12,
   },
+  expiryFieldRow: {
+    zIndex: 500,
+    position: "relative",
+  },
   fieldCol: {
     flex: 1,
     gap: 6,
@@ -242,6 +246,8 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.borderSubtle,
     marginBottom: 4,
+    position: "relative",
+    zIndex: 1000,
   },
   dateInputWrapper: {
     flexDirection: "row",
@@ -282,6 +288,8 @@ export const styles = StyleSheet.create({
     maxWidth: 360,
     width: "100%",
     gap: 4,
+    position: "relative",
+    zIndex: 1000,
   },
   nativeDateInput: {
     borderWidth: 0,
