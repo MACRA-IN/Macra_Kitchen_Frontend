@@ -51,6 +51,7 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
     role: "KITCHEN_STAFF",
     phone: "",
     email: "",
+    isActive: true,
   });
   const [assignmentForm, setAssignmentForm] = useState({
     staffId: "",
@@ -212,6 +213,7 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
       role: "KITCHEN_STAFF",
       phone: "",
       email: "",
+      isActive: true,
     });
     setFormError(null);
     setFormSuccess(null);
@@ -250,6 +252,7 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
       role: staff.role || "KITCHEN_STAFF",
       phone: staff.phone || "",
       email: staff.email || "",
+      isActive: staff.isActive ?? true,
     });
     setFormError(null);
     setFormSuccess(null);
@@ -287,19 +290,36 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
     setDetailStaffModalVisible(true);
   };
 
-  // Open Create Assignment Modal
+  // Open Create Assignment Modal with pre-selected current kitchen
   const handleOpenCreateAssignment = (defaultStaffId = "") => {
+    const targetStaffId = defaultStaffId
+      ? String(defaultStaffId)
+      : staffList[0]
+        ? String(staffList[0].id)
+        : "";
+    const assigned = targetStaffId ? staffAssignmentsMap.get(String(targetStaffId)) || [] : [];
+    const defaultStoreId =
+      assigned.length > 0 ? String(assigned[0].storeId) : stores[0] ? String(stores[0].id) : "";
+
     setAssignmentForm({
-      staffId: defaultStaffId
-        ? String(defaultStaffId)
-        : staffList[0]
-          ? String(staffList[0].id)
-          : "",
-      storeId: stores[0] ? String(stores[0].id) : "",
+      staffId: targetStaffId,
+      storeId: defaultStoreId,
     });
     setFormError(null);
     setFormSuccess(null);
     setCreateAssignmentModalVisible(true);
+  };
+
+  // Handle staff selection inside assignment modal (updates staff & defaults to current assigned store)
+  const handleSelectStaffForAssignment = (staffId) => {
+    const sId = String(staffId);
+    const assigned = staffAssignmentsMap.get(sId) || [];
+    const defaultStoreId =
+      assigned.length > 0 ? String(assigned[0].storeId) : stores[0] ? String(stores[0].id) : "";
+    setAssignmentForm({
+      staffId: sId,
+      storeId: defaultStoreId,
+    });
   };
 
   // Submit Create Assignment
@@ -434,6 +454,7 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
     handleUpdateStaff,
     handleOpenStaffDetail,
     handleOpenCreateAssignment,
+    handleSelectStaffForAssignment,
     handleCreateAssignment,
     handleRemoveAssignment,
     removingAssignmentId,
