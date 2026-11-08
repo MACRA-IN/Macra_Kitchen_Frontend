@@ -14,6 +14,8 @@ export default function Modal({
   primaryActionTitle,
   onPrimaryAction,
   secondaryActionTitle = "Cancel",
+  tertiaryActionTitle,
+  onTertiaryAction,
   maxWidth = 480,
 }) {
   const scaleAnim = useRef(new Animated.Value(0.94)).current;
@@ -77,6 +79,15 @@ export default function Modal({
               onPress={onClose}
               style={styles.actionBtn}
             />
+            {tertiaryActionTitle && onTertiaryAction ? (
+              <Button
+                title={tertiaryActionTitle}
+                variant="secondary"
+                size="md"
+                onPress={onTertiaryAction}
+                style={styles.actionBtn}
+              />
+            ) : null}
             {primaryActionTitle && onPrimaryAction ? (
               <Button
                 title={primaryActionTitle}

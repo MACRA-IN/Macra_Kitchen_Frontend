@@ -3982,6 +3982,90 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on desk
                 }
               }
             >
+              Bulk Add
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#FFFFFF",
+              "borderColor": "#E2E8F0",
+              "borderRadius": 6,
+              "borderWidth": 1,
+              "cursor": "pointer",
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "minHeight": 36,
+              "paddingHorizontal": 14,
+              "paddingVertical": 8,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "justifyContent": "center",
+              }
+            }
+          >
+            <View
+              accessibilityRole="image"
+              style={
+                {
+                  "alignItems": "center",
+                  "flexShrink": 0,
+                  "height": 16,
+                  "justifyContent": "center",
+                  "marginRight": 6,
+                  "width": 16,
+                }
+              }
+            />
+            <Text
+              style={
+                {
+                  "color": "#172B4D",
+                  "fontFamily": "System",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "letterSpacing": 0.1,
+                }
+              }
+            >
               Stock Operations
             </Text>
           </View>
@@ -5434,6 +5518,90 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on mobi
               }
             >
               Add Item
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#FFFFFF",
+              "borderColor": "#E2E8F0",
+              "borderRadius": 6,
+              "borderWidth": 1,
+              "cursor": "pointer",
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "minHeight": 36,
+              "paddingHorizontal": 14,
+              "paddingVertical": 8,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "justifyContent": "center",
+              }
+            }
+          >
+            <View
+              accessibilityRole="image"
+              style={
+                {
+                  "alignItems": "center",
+                  "flexShrink": 0,
+                  "height": 16,
+                  "justifyContent": "center",
+                  "marginRight": 6,
+                  "width": 16,
+                }
+              }
+            />
+            <Text
+              style={
+                {
+                  "color": "#172B4D",
+                  "fontFamily": "System",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "letterSpacing": 0.1,
+                }
+              }
+            >
+              Bulk Add
             </Text>
           </View>
         </View>

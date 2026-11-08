@@ -2011,6 +2011,90 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                 }
               }
             >
+              Bulk Add
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#FFFFFF",
+              "borderColor": "#E2E8F0",
+              "borderRadius": 6,
+              "borderWidth": 1,
+              "cursor": "pointer",
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "minHeight": 36,
+              "paddingHorizontal": 14,
+              "paddingVertical": 8,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "justifyContent": "center",
+              }
+            }
+          >
+            <View
+              accessibilityRole="image"
+              style={
+                {
+                  "alignItems": "center",
+                  "flexShrink": 0,
+                  "height": 16,
+                  "justifyContent": "center",
+                  "marginRight": 6,
+                  "width": 16,
+                }
+              }
+            />
+            <Text
+              style={
+                {
+                  "color": "#172B4D",
+                  "fontFamily": "System",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "letterSpacing": 0.1,
+                }
+              }
+            >
               Stock Operations
             </Text>
           </View>
@@ -9593,6 +9677,90 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 }
               }
             >
+              Bulk Add
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#FFFFFF",
+              "borderColor": "#E2E8F0",
+              "borderRadius": 6,
+              "borderWidth": 1,
+              "cursor": "pointer",
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "minHeight": 36,
+              "paddingHorizontal": 14,
+              "paddingVertical": 8,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "justifyContent": "center",
+              }
+            }
+          >
+            <View
+              accessibilityRole="image"
+              style={
+                {
+                  "alignItems": "center",
+                  "flexShrink": 0,
+                  "height": 16,
+                  "justifyContent": "center",
+                  "marginRight": 6,
+                  "width": 16,
+                }
+              }
+            />
+            <Text
+              style={
+                {
+                  "color": "#172B4D",
+                  "fontFamily": "System",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "letterSpacing": 0.1,
+                }
+              }
+            >
               Stock Operations
             </Text>
           </View>
@@ -10563,7 +10731,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "borderRadius": 8,
               "borderWidth": 1,
               "elevation": 4,
-              "maxWidth": 480,
+              "maxWidth": 520,
               "opacity": 0,
               "overflow": "hidden",
               "shadowColor": "#0F172A",
@@ -10700,69 +10868,16 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 }
               }
             >
-              <Text
-                style={
-                  {
-                    "color": "#172B4D",
-                    "fontFamily": "System",
-                    "fontSize": 11,
-                    "fontWeight": "500",
-                    "lineHeight": 15,
-                  }
-                }
-              >
-                Item Name 
-                <Text
-                  style={
-                    {
-                      "color": "#DC2626",
-                    }
-                  }
-                >
-                  *
-                </Text>
-              </Text>
-              <TextInput
-                editable={true}
-                onChangeText={[Function]}
-                placeholder="e.g. Basmati Rice, Olive Oil, Meal Box"
-                placeholderTextColor="#94A3B8"
-                style={
-                  {
-                    "backgroundColor": "#FFFFFF",
-                    "borderColor": "#E2E8F0",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "color": "#172B4D",
-                    "fontFamily": "System",
-                    "fontSize": 13,
-                    "fontWeight": "500",
-                    "lineHeight": 18,
-                    "outlineWidth": 0,
-                    "paddingHorizontal": 12,
-                    "paddingVertical": 8,
-                  }
-                }
-                value=""
-              />
-              <Text
-                style={
-                  {
-                    "color": "#172B4D",
-                    "fontFamily": "System",
-                    "fontSize": 11,
-                    "fontWeight": "500",
-                    "lineHeight": 15,
-                  }
-                }
-              >
-                Item Type
-              </Text>
               <View
                 style={
                   {
+                    "backgroundColor": "#F8FAFC",
+                    "borderColor": "#E2E8F0",
+                    "borderRadius": 8,
+                    "borderWidth": 1,
                     "flexDirection": "row",
-                    "gap": 8,
+                    "marginBottom": 16,
+                    "padding": 3,
                   }
                 }
               >
@@ -10771,7 +10886,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     {
                       "busy": undefined,
                       "checked": undefined,
-                      "disabled": undefined,
+                      "disabled": false,
                       "expanded": undefined,
                       "selected": undefined,
                     }
@@ -10799,12 +10914,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   style={
                     {
                       "alignItems": "center",
-                      "backgroundColor": "#EFF6FF",
-                      "borderColor": "#2563EB",
+                      "backgroundColor": "#FFFFFF",
+                      "borderColor": "#E2E8F0",
                       "borderRadius": 6,
                       "borderWidth": 1,
                       "flex": 1,
-                      "paddingVertical": 8,
+                      "justifyContent": "center",
+                      "paddingVertical": 7,
                     }
                   }
                 >
@@ -10819,7 +10935,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       }
                     }
                   >
-                    INGREDIENT
+                    Single Item Entry
                   </Text>
                 </View>
                 <View
@@ -10827,7 +10943,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     {
                       "busy": undefined,
                       "checked": undefined,
-                      "disabled": undefined,
+                      "disabled": false,
                       "expanded": undefined,
                       "selected": undefined,
                     }
@@ -10855,12 +10971,10 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   style={
                     {
                       "alignItems": "center",
-                      "backgroundColor": "#FFFFFF",
-                      "borderColor": "#E2E8F0",
                       "borderRadius": 6,
-                      "borderWidth": 1,
                       "flex": 1,
-                      "paddingVertical": 8,
+                      "justifyContent": "center",
+                      "paddingVertical": 7,
                     }
                   }
                 >
@@ -10875,189 +10989,139 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       }
                     }
                   >
-                    PACKAGING
-                  </Text>
-                </View>
-                <View
-                  accessibilityState={
-                    {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": undefined,
-                      "expanded": undefined,
-                      "selected": undefined,
-                    }
-                  }
-                  accessibilityValue={
-                    {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  collapsable={false}
-                  focusable={true}
-                  onBlur={[Function]}
-                  onClick={[Function]}
-                  onFocus={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
-                  style={
-                    {
-                      "alignItems": "center",
-                      "backgroundColor": "#FFFFFF",
-                      "borderColor": "#E2E8F0",
-                      "borderRadius": 6,
-                      "borderWidth": 1,
-                      "flex": 1,
-                      "paddingVertical": 8,
-                    }
-                  }
-                >
-                  <Text
-                    style={
-                      {
-                        "color": "#64748B",
-                        "fontFamily": "System",
-                        "fontSize": 11,
-                        "fontWeight": "500",
-                        "lineHeight": 15,
-                      }
-                    }
-                  >
-                    OTHER
+                    Bulk Add (Multiple Items)
                   </Text>
                 </View>
               </View>
-              <Text
-                style={
-                  {
-                    "color": "#172B4D",
-                    "fontFamily": "System",
-                    "fontSize": 11,
-                    "fontWeight": "500",
-                    "lineHeight": 15,
-                  }
-                }
-              >
-                Category (Optional)
-              </Text>
-              <TextInput
-                editable={true}
-                onChangeText={[Function]}
-                placeholder="e.g. Grains, Dairy, Packaging, Spices"
-                placeholderTextColor="#94A3B8"
-                style={
-                  {
-                    "backgroundColor": "#FFFFFF",
-                    "borderColor": "#E2E8F0",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "color": "#172B4D",
-                    "fontFamily": "System",
-                    "fontSize": 13,
-                    "fontWeight": "500",
-                    "lineHeight": 18,
-                    "outlineWidth": 0,
-                    "paddingHorizontal": 12,
-                    "paddingVertical": 8,
-                  }
-                }
-                value=""
-              />
-              <View
-                style={
-                  {
-                    "flexDirection": "row",
-                    "gap": 12,
-                  }
-                }
-              >
-                <View
+              <View>
+                <Text
                   style={
                     {
-                      "flex": 1,
+                      "color": "#172B4D",
+                      "fontFamily": "System",
+                      "fontSize": 11,
+                      "fontWeight": "500",
+                      "lineHeight": 15,
                     }
                   }
                 >
+                  Item Name 
                   <Text
                     style={
                       {
-                        "color": "#172B4D",
-                        "fontFamily": "System",
-                        "fontSize": 11,
-                        "fontWeight": "500",
-                        "lineHeight": 15,
+                        "color": "#DC2626",
                       }
                     }
                   >
-                    Stock Unit 
-                    <Text
-                      style={
-                        {
-                          "color": "#DC2626",
-                        }
-                      }
-                    >
-                      *
-                    </Text>
+                    *
                   </Text>
-                  <TextInput
-                    editable={true}
-                    onChangeText={[Function]}
-                    placeholder="kg, ltr, pcs, pack"
-                    placeholderTextColor="#94A3B8"
-                    style={
-                      {
-                        "backgroundColor": "#FFFFFF",
-                        "borderColor": "#E2E8F0",
-                        "borderRadius": 6,
-                        "borderWidth": 1,
-                        "color": "#172B4D",
-                        "fontFamily": "System",
-                        "fontSize": 13,
-                        "fontWeight": "500",
-                        "lineHeight": 18,
-                        "outlineWidth": 0,
-                        "paddingHorizontal": 12,
-                        "paddingVertical": 8,
-                      }
-                    }
-                    value="kg"
-                  />
-                </View>
-                <View
+                </Text>
+                <TextInput
+                  editable={true}
+                  onChangeText={[Function]}
+                  placeholder="e.g. Basmati Rice, Olive Oil, Meal Box"
+                  placeholderTextColor="#94A3B8"
                   style={
                     {
-                      "flex": 1,
+                      "backgroundColor": "#FFFFFF",
+                      "borderColor": "#E2E8F0",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "color": "#172B4D",
+                      "fontFamily": "System",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "lineHeight": 18,
+                      "outlineWidth": 0,
+                      "paddingHorizontal": 12,
+                      "paddingVertical": 8,
+                    }
+                  }
+                  value=""
+                />
+                <Text
+                  style={
+                    {
+                      "color": "#172B4D",
+                      "fontFamily": "System",
+                      "fontSize": 11,
+                      "fontWeight": "500",
+                      "lineHeight": 15,
                     }
                   }
                 >
-                  <Text
-                    style={
-                      {
-                        "color": "#172B4D",
-                        "fontFamily": "System",
-                        "fontSize": 11,
-                        "fontWeight": "500",
-                        "lineHeight": 15,
-                      }
+                  Item Type
+                </Text>
+                <View
+                  style={
+                    {
+                      "flexDirection": "row",
+                      "gap": 8,
                     }
-                  >
-                    Perishable Good?
-                  </Text>
+                  }
+                >
                   <View
                     accessibilityState={
                       {
                         "busy": undefined,
                         "checked": undefined,
-                        "disabled": undefined,
+                        "disabled": false,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      }
+                    }
+                    accessibilityValue={
+                      {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      }
+                    }
+                    accessible={true}
+                    collapsable={false}
+                    focusable={true}
+                    onBlur={[Function]}
+                    onClick={[Function]}
+                    onFocus={[Function]}
+                    onResponderGrant={[Function]}
+                    onResponderMove={[Function]}
+                    onResponderRelease={[Function]}
+                    onResponderTerminate={[Function]}
+                    onResponderTerminationRequest={[Function]}
+                    onStartShouldSetResponder={[Function]}
+                    style={
+                      {
+                        "alignItems": "center",
+                        "backgroundColor": "#EFF6FF",
+                        "borderColor": "#2563EB",
+                        "borderRadius": 6,
+                        "borderWidth": 1,
+                        "flex": 1,
+                        "paddingVertical": 8,
+                      }
+                    }
+                  >
+                    <Text
+                      style={
+                        {
+                          "color": "#2563EB",
+                          "fontFamily": "System",
+                          "fontSize": 11,
+                          "fontWeight": "600",
+                          "lineHeight": 15,
+                        }
+                      }
+                    >
+                      INGREDIENT
+                    </Text>
+                  </View>
+                  <View
+                    accessibilityState={
+                      {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": false,
                         "expanded": undefined,
                         "selected": undefined,
                       }
@@ -11089,25 +11153,11 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                         "borderColor": "#E2E8F0",
                         "borderRadius": 6,
                         "borderWidth": 1,
-                        "flexDirection": "row",
-                        "gap": 8,
-                        "height": 38,
-                        "paddingHorizontal": 12,
+                        "flex": 1,
+                        "paddingVertical": 8,
                       }
                     }
                   >
-                    <View
-                      accessibilityRole="image"
-                      style={
-                        {
-                          "alignItems": "center",
-                          "flexShrink": 0,
-                          "height": 14,
-                          "justifyContent": "center",
-                          "width": 14,
-                        }
-                      }
-                    />
                     <Text
                       style={
                         {
@@ -11119,8 +11169,253 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                         }
                       }
                     >
-                      No (Shelf-stable)
+                      PACKAGING
                     </Text>
+                  </View>
+                  <View
+                    accessibilityState={
+                      {
+                        "busy": undefined,
+                        "checked": undefined,
+                        "disabled": false,
+                        "expanded": undefined,
+                        "selected": undefined,
+                      }
+                    }
+                    accessibilityValue={
+                      {
+                        "max": undefined,
+                        "min": undefined,
+                        "now": undefined,
+                        "text": undefined,
+                      }
+                    }
+                    accessible={true}
+                    collapsable={false}
+                    focusable={true}
+                    onBlur={[Function]}
+                    onClick={[Function]}
+                    onFocus={[Function]}
+                    onResponderGrant={[Function]}
+                    onResponderMove={[Function]}
+                    onResponderRelease={[Function]}
+                    onResponderTerminate={[Function]}
+                    onResponderTerminationRequest={[Function]}
+                    onStartShouldSetResponder={[Function]}
+                    style={
+                      {
+                        "alignItems": "center",
+                        "backgroundColor": "#FFFFFF",
+                        "borderColor": "#E2E8F0",
+                        "borderRadius": 6,
+                        "borderWidth": 1,
+                        "flex": 1,
+                        "paddingVertical": 8,
+                      }
+                    }
+                  >
+                    <Text
+                      style={
+                        {
+                          "color": "#64748B",
+                          "fontFamily": "System",
+                          "fontSize": 11,
+                          "fontWeight": "500",
+                          "lineHeight": 15,
+                        }
+                      }
+                    >
+                      OTHER
+                    </Text>
+                  </View>
+                </View>
+                <Text
+                  style={
+                    {
+                      "color": "#172B4D",
+                      "fontFamily": "System",
+                      "fontSize": 11,
+                      "fontWeight": "500",
+                      "lineHeight": 15,
+                    }
+                  }
+                >
+                  Category (Optional)
+                </Text>
+                <TextInput
+                  editable={true}
+                  onChangeText={[Function]}
+                  placeholder="e.g. Grains, Dairy, Packaging, Spices"
+                  placeholderTextColor="#94A3B8"
+                  style={
+                    {
+                      "backgroundColor": "#FFFFFF",
+                      "borderColor": "#E2E8F0",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "color": "#172B4D",
+                      "fontFamily": "System",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "lineHeight": 18,
+                      "outlineWidth": 0,
+                      "paddingHorizontal": 12,
+                      "paddingVertical": 8,
+                    }
+                  }
+                  value=""
+                />
+                <View
+                  style={
+                    {
+                      "flexDirection": "row",
+                      "gap": 12,
+                    }
+                  }
+                >
+                  <View
+                    style={
+                      {
+                        "flex": 1,
+                      }
+                    }
+                  >
+                    <Text
+                      style={
+                        {
+                          "color": "#172B4D",
+                          "fontFamily": "System",
+                          "fontSize": 11,
+                          "fontWeight": "500",
+                          "lineHeight": 15,
+                        }
+                      }
+                    >
+                      Stock Unit 
+                      <Text
+                        style={
+                          {
+                            "color": "#DC2626",
+                          }
+                        }
+                      >
+                        *
+                      </Text>
+                    </Text>
+                    <TextInput
+                      editable={true}
+                      onChangeText={[Function]}
+                      placeholder="kg, ltr, pcs, pack"
+                      placeholderTextColor="#94A3B8"
+                      style={
+                        {
+                          "backgroundColor": "#FFFFFF",
+                          "borderColor": "#E2E8F0",
+                          "borderRadius": 6,
+                          "borderWidth": 1,
+                          "color": "#172B4D",
+                          "fontFamily": "System",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "lineHeight": 18,
+                          "outlineWidth": 0,
+                          "paddingHorizontal": 12,
+                          "paddingVertical": 8,
+                        }
+                      }
+                      value="kg"
+                    />
+                  </View>
+                  <View
+                    style={
+                      {
+                        "flex": 1,
+                      }
+                    }
+                  >
+                    <Text
+                      style={
+                        {
+                          "color": "#172B4D",
+                          "fontFamily": "System",
+                          "fontSize": 11,
+                          "fontWeight": "500",
+                          "lineHeight": 15,
+                        }
+                      }
+                    >
+                      Perishable Good?
+                    </Text>
+                    <View
+                      accessibilityState={
+                        {
+                          "busy": undefined,
+                          "checked": undefined,
+                          "disabled": false,
+                          "expanded": undefined,
+                          "selected": undefined,
+                        }
+                      }
+                      accessibilityValue={
+                        {
+                          "max": undefined,
+                          "min": undefined,
+                          "now": undefined,
+                          "text": undefined,
+                        }
+                      }
+                      accessible={true}
+                      collapsable={false}
+                      focusable={true}
+                      onBlur={[Function]}
+                      onClick={[Function]}
+                      onFocus={[Function]}
+                      onResponderGrant={[Function]}
+                      onResponderMove={[Function]}
+                      onResponderRelease={[Function]}
+                      onResponderTerminate={[Function]}
+                      onResponderTerminationRequest={[Function]}
+                      onStartShouldSetResponder={[Function]}
+                      style={
+                        {
+                          "alignItems": "center",
+                          "backgroundColor": "#FFFFFF",
+                          "borderColor": "#E2E8F0",
+                          "borderRadius": 6,
+                          "borderWidth": 1,
+                          "flexDirection": "row",
+                          "gap": 8,
+                          "height": 38,
+                          "paddingHorizontal": 12,
+                        }
+                      }
+                    >
+                      <View
+                        accessibilityRole="image"
+                        style={
+                          {
+                            "alignItems": "center",
+                            "flexShrink": 0,
+                            "height": 14,
+                            "justifyContent": "center",
+                            "width": 14,
+                          }
+                        }
+                      />
+                      <Text
+                        style={
+                          {
+                            "color": "#64748B",
+                            "fontFamily": "System",
+                            "fontSize": 11,
+                            "fontWeight": "500",
+                            "lineHeight": 15,
+                          }
+                        }
+                      >
+                        No (Shelf-stable)
+                      </Text>
+                    </View>
                   </View>
                 </View>
               </View>
@@ -11209,6 +11504,78 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   }
                 >
                   Cancel
+                </Text>
+              </View>
+            </View>
+            <View
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": false,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#FFFFFF",
+                  "borderColor": "#E2E8F0",
+                  "borderRadius": 6,
+                  "borderWidth": 1,
+                  "cursor": "pointer",
+                  "flexDirection": "row",
+                  "justifyContent": "center",
+                  "minHeight": 36,
+                  "minWidth": 84,
+                  "paddingHorizontal": 14,
+                  "paddingVertical": 8,
+                }
+              }
+            >
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "flexDirection": "row",
+                    "justifyContent": "center",
+                  }
+                }
+              >
+                <Text
+                  style={
+                    {
+                      "color": "#172B4D",
+                      "fontFamily": "System",
+                      "fontSize": 13,
+                      "fontWeight": "500",
+                      "letterSpacing": 0.1,
+                    }
+                  }
+                >
+                  + Save & Add Another
                 </Text>
               </View>
             </View>

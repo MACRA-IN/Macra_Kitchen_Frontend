@@ -58,6 +58,13 @@ export default function InventoryScreen({
     openCreateModal,
     openDetailModal,
     handleCreateSubmit,
+    handleBulkSubmit,
+    createMode,
+    setCreateMode,
+    bulkRows,
+    addBulkRow,
+    removeBulkRow,
+    updateBulkRow,
     filteredItems,
   } = useInventory({ selectedStore });
 
@@ -104,7 +111,8 @@ export default function InventoryScreen({
         selectedStore={selectedStore}
         refreshing={refreshing}
         onRefresh={handleRefresh}
-        onAddItem={openCreateModal}
+        onAddItem={() => openCreateModal("single")}
+        onBulkAdd={() => openCreateModal("bulk")}
         onStockOperations={() => onNavigateModule && onNavigateModule("stock-operations")}
       />
 
@@ -282,7 +290,15 @@ export default function InventoryScreen({
       <InventoryCreateModal
         visible={createModalOpen}
         onClose={() => setCreateModalOpen(false)}
-        onSubmit={handleCreateSubmit}
+        onSubmit={() => handleCreateSubmit(false)}
+        onSubmitAndAddAnother={() => handleCreateSubmit(true)}
+        onBulkSubmit={handleBulkSubmit}
+        createMode={createMode}
+        setCreateMode={setCreateMode}
+        bulkRows={bulkRows}
+        addBulkRow={addBulkRow}
+        removeBulkRow={removeBulkRow}
+        updateBulkRow={updateBulkRow}
         isSubmitting={isSubmitting}
         formName={formName}
         setFormName={setFormName}

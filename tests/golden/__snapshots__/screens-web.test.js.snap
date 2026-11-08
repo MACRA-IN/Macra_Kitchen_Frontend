@@ -2379,6 +2379,121 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
                 viewBox="0 0 24 24"
                 width={16}
               >
+                <line
+                  x1={12}
+                  x2={12}
+                  y1={5}
+                  y2={19}
+                />
+                <line
+                  x1={5}
+                  x2={19}
+                  y1={12}
+                  y2={12}
+                />
+              </svg>
+            </View>
+            <Text
+              style={
+                {
+                  "color": "#172B4D",
+                  "fontFamily": "System",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "letterSpacing": 0.1,
+                }
+              }
+            >
+              Bulk Add
+            </Text>
+          </View>
+        </View>
+        <View
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onMouseEnter={[Function]}
+          onMouseLeave={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#FFFFFF",
+              "borderColor": "#E2E8F0",
+              "borderRadius": 6,
+              "borderWidth": 1,
+              "cursor": "pointer",
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "minHeight": 36,
+              "paddingHorizontal": 14,
+              "paddingVertical": 8,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "justifyContent": "center",
+              }
+            }
+          >
+            <View
+              accessibilityRole="image"
+              style={
+                {
+                  "alignItems": "center",
+                  "flexShrink": 0,
+                  "height": 16,
+                  "justifyContent": "center",
+                  "marginRight": 6,
+                  "width": 16,
+                }
+              }
+            >
+              <svg
+                fill="none"
+                height={16}
+                stroke="#172B4D"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                style={
+                  {
+                    "display": "block",
+                  }
+                }
+                viewBox="0 0 24 24"
+                width={16}
+              >
                 <polyline
                   points="17 1 21 5 17 9"
                 />

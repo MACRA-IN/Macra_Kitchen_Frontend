@@ -29,6 +29,7 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
   const [loadingDetail, setLoadingDetail] = useState(false);
 
   // Create Form State
+  const [createMode, setCreateMode] = useState("single"); // "single" | "bulk"
   const [formName, setFormName] = useState("");
   const [formType, setFormType] = useState("INGREDIENT");
   const [formCategory, setFormCategory] = useState("");
@@ -36,6 +37,37 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
   const [formPerishable, setFormPerishable] = useState(false);
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Bulk Rows State
+  const createEmptyBulkRow = () => ({
+    id: String(Date.now()) + Math.random().toString(36).substring(2, 6),
+    itemName: "",
+    itemType: "INGREDIENT",
+    category: "",
+    stockUnit: "kg",
+    isPerishable: false,
+  });
+  const [bulkRows, setBulkRows] = useState([
+    createEmptyBulkRow(),
+    createEmptyBulkRow(),
+    createEmptyBulkRow(),
+  ]);
+
+  const addBulkRow = () => {
+    setBulkRows((prev) => [...prev, createEmptyBulkRow()]);
+  };
+
+  const removeBulkRow = (index) => {
+    setBulkRows((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== index) : prev));
+  };
+
+  const updateBulkRow = (index, field, value) => {
+    setBulkRows((prev) => {
+      const copy = [...prev];
+      copy[index] = { ...copy[index], [field]: value };
+      return copy;
+    });
+  };
 
   // Feedback Toast
   const [feedbackToast, setFeedbackToast] = useState(null);
@@ -99,13 +131,15 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
     setTimeout(() => setFeedbackToast(null), 4000);
   };
 
-  const openCreateModal = () => {
+  const openCreateModal = (mode = "single") => {
+    setCreateMode(mode);
     setFormName("");
     setFormType("INGREDIENT");
     setFormCategory("");
     setFormUnit("kg");
     setFormPerishable(false);
     setFormError("");
+    setBulkRows([createEmptyBulkRow(), createEmptyBulkRow(), createEmptyBulkRow()]);
     setCreateModalOpen(true);
   };
 
@@ -122,7 +156,7 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
     }
   };
 
-  const handleCreateSubmit = async () => {
+  const handleCreateSubmit = async (andAddAnother = false) => {
     if (!formName.trim()) {
       setFormError("Item name is required");
       return;
@@ -142,11 +176,59 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
         stockUnit: formUnit,
         isPerishable: formPerishable,
       });
-      setCreateModalOpen(false);
-      showToast(`Item "${formName}" created in catalog successfully`);
-      loadData();
+
+      if (andAddAnother) {
+        showToast(`Item "${formName}" added. Enter next item...`);
+        setFormName("");
+        setFormCategory("");
+        loadData();
+      } else {
+        setCreateModalOpen(false);
+        showToast(`Item "${formName}" created in catalog successfully`);
+        loadData();
+      }
     } catch (err) {
       setFormError(err.message || "Failed to create inventory item");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleBulkSubmit = async () => {
+    const validRows = bulkRows.filter((r) => r.itemName.trim().length > 0);
+    if (validRows.length === 0) {
+      setFormError("Please enter at least one item name in the table.");
+      return;
+    }
+
+    for (let i = 0; i < validRows.length; i++) {
+      if (!validRows[i].stockUnit.trim()) {
+        setFormError(
+          `Row #${i + 1} ("${validRows[i].itemName}") requires a stock unit (e.g. kg, pcs).`
+        );
+        return;
+      }
+    }
+
+    try {
+      setIsSubmitting(true);
+      setFormError("");
+
+      for (const r of validRows) {
+        await createItem({
+          itemName: r.itemName,
+          itemType: r.itemType,
+          category: r.category.trim() || undefined,
+          stockUnit: r.stockUnit.trim(),
+          isPerishable: r.isPerishable,
+        });
+      }
+
+      setCreateModalOpen(false);
+      showToast(`Successfully added ${validRows.length} items to the catalog!`);
+      loadData();
+    } catch (err) {
+      setFormError(err.message || "Failed to create inventory items in batch");
     } finally {
       setIsSubmitting(false);
     }
@@ -215,6 +297,13 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
     setDetailModalOpen,
     detailedItem,
     loadingDetail,
+    createMode,
+    setCreateMode,
+    bulkRows,
+    addBulkRow,
+    removeBulkRow,
+    updateBulkRow,
+    handleBulkSubmit,
     formName,
     setFormName,
     formType,

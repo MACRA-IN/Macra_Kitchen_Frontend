@@ -391,4 +391,99 @@ export const styles = StyleSheet.create({
     color: COLORS.textPrimary,
     flex: 1,
   },
+  createModeSwitcher: {
+    flexDirection: "row",
+    backgroundColor: COLORS.surfaceSubtle,
+    borderRadius: 8,
+    padding: 3,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
+  createModeTab: {
+    flex: 1,
+    paddingVertical: 7,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 6,
+  },
+  createModeTabActive: {
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
+  createModeTabText: {
+    ...TYPOGRAPHY.captionMedium,
+    color: COLORS.textSecondary,
+    fontWeight: "500",
+  },
+  createModeTabTextActive: {
+    color: COLORS.primary,
+    fontWeight: "600",
+  },
+  bulkContainer: {
+    gap: 12,
+  },
+  bulkHeaderHint: {
+    ...TYPOGRAPHY.captionMedium,
+    color: COLORS.textSecondary,
+    marginBottom: 8,
+  },
+  bulkRowCard: {
+    backgroundColor: COLORS.surfaceSubtle,
+    borderRadius: 6,
+    padding: 10,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+    gap: 8,
+  },
+  bulkRowTop: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  bulkRowIndexBadge: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.textSecondary,
+    fontWeight: "600",
+  },
+  bulkRowDeleteBtn: {
+    padding: 4,
+  },
+  bulkInputsRow: {
+    flexDirection: "row",
+    gap: 8,
+    flexWrap: "wrap",
+  },
+  bulkAddAnotherBtn: {
+    marginTop: 4,
+  },
+  bulkScrollView: {
+    maxHeight: 360,
+  },
+  bulkRowsWrapper: {
+    gap: 10,
+  },
+  bulkColCategory: {
+    flex: 1.2,
+    minWidth: 120,
+  },
+  bulkColUnit: {
+    flex: 1,
+    minWidth: 90,
+  },
+  bulkColType: {
+    flex: 1,
+    minWidth: 100,
+  },
+  bulkColPerishable: {
+    flex: 1,
+    minWidth: 100,
+  },
+  bulkToggleBtn: {
+    height: 38,
+  },
+  bulkPerishableText: {
+    fontSize: 11,
+  },
 });
