@@ -10188,6 +10188,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     "fontSize": 11,
                     "fontWeight": "600",
                     "letterSpacing": 0.5,
+                    "textAlign": "right",
                     "textTransform": "uppercase",
                   }
                 }
@@ -16314,8 +16315,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1,
                   "justifyContent": "center",
-                  "width": 110,
+                  "minWidth": 100,
                 }
               }
             >
@@ -16337,8 +16339,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 170,
+                  "minWidth": 160,
                 }
               }
             >
@@ -16360,8 +16363,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 130,
+                  "minWidth": 120,
                 }
               }
             >
@@ -16383,8 +16387,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.7,
                   "justifyContent": "center",
-                  "width": 160,
+                  "minWidth": 160,
                 }
               }
             >
@@ -16406,8 +16411,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 180,
+                  "minWidth": 170,
                 }
               }
             >
@@ -16429,8 +16435,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 0.9,
                   "justifyContent": "center",
-                  "width": 100,
+                  "minWidth": 90,
                 }
               }
             >
@@ -16453,9 +16460,10 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               style={
                 {
                   "alignItems": "flex-end",
+                  "flex": 1.9,
                   "justifyContent": "center",
+                  "minWidth": 200,
                   "textAlign": "right",
-                  "width": 210,
                 }
               }
             >
@@ -16467,6 +16475,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     "fontSize": 11,
                     "fontWeight": "600",
                     "letterSpacing": 0.5,
+                    "textAlign": "right",
                     "textTransform": "uppercase",
                   }
                 }
@@ -16520,8 +16529,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1,
                   "justifyContent": "center",
-                  "width": 110,
+                  "minWidth": 100,
                 }
               }
             >
@@ -16542,8 +16552,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 170,
+                  "minWidth": 160,
                 }
               }
             >
@@ -16581,8 +16592,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 130,
+                  "minWidth": 120,
                 }
               }
             >
@@ -16621,8 +16633,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.7,
                   "justifyContent": "center",
-                  "width": 160,
+                  "minWidth": 160,
                 }
               }
             >
@@ -16645,8 +16658,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 180,
+                  "minWidth": 170,
                 }
               }
             >
@@ -16668,8 +16682,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 0.9,
                   "justifyContent": "center",
-                  "width": 100,
+                  "minWidth": 90,
                 }
               }
             >
@@ -16709,9 +16724,10 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               style={
                 {
                   "alignItems": "flex-end",
+                  "flex": 1.9,
                   "justifyContent": "center",
+                  "minWidth": 200,
                   "textAlign": "right",
-                  "width": 210,
                 }
               }
             >
@@ -16722,6 +16738,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     "flexDirection": "row",
                     "gap": 8,
                     "justifyContent": "flex-end",
+                    "width": "100%",
                   }
                 }
               >
@@ -20572,6 +20589,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     "fontSize": 11,
                     "fontWeight": "600",
                     "letterSpacing": 0.5,
+                    "textAlign": "right",
                     "textTransform": "uppercase",
                   }
                 }

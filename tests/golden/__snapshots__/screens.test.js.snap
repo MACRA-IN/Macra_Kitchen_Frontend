@@ -4577,6 +4577,7 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on desk
                     "fontSize": 11,
                     "fontWeight": "600",
                     "letterSpacing": 0.5,
+                    "textAlign": "right",
                     "textTransform": "uppercase",
                   }
                 }
@@ -14949,6 +14950,7 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
                     "fontSize": 11,
                     "fontWeight": "600",
                     "letterSpacing": 0.5,
+                    "textAlign": "right",
                     "textTransform": "uppercase",
                   }
                 }
@@ -16615,6 +16617,7 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
                     "fontSize": 11,
                     "fontWeight": "600",
                     "letterSpacing": 0.5,
+                    "textAlign": "right",
                     "textTransform": "uppercase",
                   }
                 }
@@ -26401,8 +26404,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
             <View
               style={
                 {
+                  "flex": 1,
                   "justifyContent": "center",
-                  "width": 110,
+                  "minWidth": 100,
                 }
               }
             >
@@ -26424,8 +26428,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 170,
+                  "minWidth": 160,
                 }
               }
             >
@@ -26447,8 +26452,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
             <View
               style={
                 {
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 130,
+                  "minWidth": 120,
                 }
               }
             >
@@ -26470,8 +26476,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
             <View
               style={
                 {
+                  "flex": 1.7,
                   "justifyContent": "center",
-                  "width": 160,
+                  "minWidth": 160,
                 }
               }
             >
@@ -26493,8 +26500,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 180,
+                  "minWidth": 170,
                 }
               }
             >
@@ -26516,8 +26524,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
             <View
               style={
                 {
+                  "flex": 0.9,
                   "justifyContent": "center",
-                  "width": 100,
+                  "minWidth": 90,
                 }
               }
             >
@@ -26540,9 +26549,10 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
               style={
                 {
                   "alignItems": "flex-end",
+                  "flex": 1.9,
                   "justifyContent": "center",
+                  "minWidth": 200,
                   "textAlign": "right",
-                  "width": 210,
                 }
               }
             >
@@ -26554,6 +26564,7 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
                     "fontSize": 11,
                     "fontWeight": "600",
                     "letterSpacing": 0.5,
+                    "textAlign": "right",
                     "textTransform": "uppercase",
                   }
                 }
@@ -26607,8 +26618,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
             <View
               style={
                 {
+                  "flex": 1,
                   "justifyContent": "center",
-                  "width": 110,
+                  "minWidth": 100,
                 }
               }
             >
@@ -26629,8 +26641,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 170,
+                  "minWidth": 160,
                 }
               }
             >
@@ -26668,8 +26681,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
             <View
               style={
                 {
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 130,
+                  "minWidth": 120,
                 }
               }
             >
@@ -26708,8 +26722,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
             <View
               style={
                 {
+                  "flex": 1.7,
                   "justifyContent": "center",
-                  "width": 160,
+                  "minWidth": 160,
                 }
               }
             >
@@ -26732,8 +26747,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 180,
+                  "minWidth": 170,
                 }
               }
             >
@@ -26755,8 +26771,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
             <View
               style={
                 {
+                  "flex": 0.9,
                   "justifyContent": "center",
-                  "width": 100,
+                  "minWidth": 90,
                 }
               }
             >
@@ -26796,9 +26813,10 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
               style={
                 {
                   "alignItems": "flex-end",
+                  "flex": 1.9,
                   "justifyContent": "center",
+                  "minWidth": 200,
                   "textAlign": "right",
-                  "width": 210,
                 }
               }
             >
@@ -26809,6 +26827,7 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
                     "flexDirection": "row",
                     "gap": 8,
                     "justifyContent": "flex-end",
+                    "width": "100%",
                   }
                 }
               >
@@ -28696,8 +28715,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
             <View
               style={
                 {
+                  "flex": 1,
                   "justifyContent": "center",
-                  "width": 110,
+                  "minWidth": 100,
                 }
               }
             >
@@ -28719,8 +28739,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 170,
+                  "minWidth": 160,
                 }
               }
             >
@@ -28742,8 +28763,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
             <View
               style={
                 {
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 130,
+                  "minWidth": 120,
                 }
               }
             >
@@ -28765,8 +28787,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
             <View
               style={
                 {
+                  "flex": 1.7,
                   "justifyContent": "center",
-                  "width": 160,
+                  "minWidth": 160,
                 }
               }
             >
@@ -28788,8 +28811,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 180,
+                  "minWidth": 170,
                 }
               }
             >
@@ -28811,8 +28835,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
             <View
               style={
                 {
+                  "flex": 0.9,
                   "justifyContent": "center",
-                  "width": 100,
+                  "minWidth": 90,
                 }
               }
             >
@@ -28835,9 +28860,10 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
               style={
                 {
                   "alignItems": "flex-end",
+                  "flex": 1.9,
                   "justifyContent": "center",
+                  "minWidth": 200,
                   "textAlign": "right",
-                  "width": 210,
                 }
               }
             >
@@ -28849,6 +28875,7 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
                     "fontSize": 11,
                     "fontWeight": "600",
                     "letterSpacing": 0.5,
+                    "textAlign": "right",
                     "textTransform": "uppercase",
                   }
                 }
@@ -28902,8 +28929,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
             <View
               style={
                 {
+                  "flex": 1,
                   "justifyContent": "center",
-                  "width": 110,
+                  "minWidth": 100,
                 }
               }
             >
@@ -28924,8 +28952,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 170,
+                  "minWidth": 160,
                 }
               }
             >
@@ -28963,8 +28992,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
             <View
               style={
                 {
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 130,
+                  "minWidth": 120,
                 }
               }
             >
@@ -29003,8 +29033,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
             <View
               style={
                 {
+                  "flex": 1.7,
                   "justifyContent": "center",
-                  "width": 160,
+                  "minWidth": 160,
                 }
               }
             >
@@ -29027,8 +29058,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 180,
+                  "minWidth": 170,
                 }
               }
             >
@@ -29050,8 +29082,9 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
             <View
               style={
                 {
+                  "flex": 0.9,
                   "justifyContent": "center",
-                  "width": 100,
+                  "minWidth": 90,
                 }
               }
             >
@@ -29091,9 +29124,10 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
               style={
                 {
                   "alignItems": "flex-end",
+                  "flex": 1.9,
                   "justifyContent": "center",
+                  "minWidth": 200,
                   "textAlign": "right",
-                  "width": 210,
                 }
               }
             >
@@ -29104,6 +29138,7 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
                     "flexDirection": "row",
                     "gap": 8,
                     "justifyContent": "flex-end",
+                    "width": "100%",
                   }
                 }
               >
@@ -30332,6 +30367,7 @@ exports[`Golden Screen Render Snapshots StockHistoryScreen renders snapshot on d
                     "fontSize": 11,
                     "fontWeight": "600",
                     "letterSpacing": 0.5,
+                    "textAlign": "right",
                     "textTransform": "uppercase",
                   }
                 }
@@ -39873,6 +39909,7 @@ exports[`Golden Screen Render Snapshots SuppliersScreen renders snapshot on desk
                     "fontSize": 11,
                     "fontWeight": "600",
                     "letterSpacing": 0.5,
+                    "textAlign": "right",
                     "textTransform": "uppercase",
                   }
                 }
@@ -41470,6 +41507,7 @@ exports[`Golden Screen Render Snapshots SuppliersScreen renders snapshot on mobi
                     "fontSize": 11,
                     "fontWeight": "600",
                     "letterSpacing": 0.5,
+                    "textAlign": "right",
                     "textTransform": "uppercase",
                   }
                 }

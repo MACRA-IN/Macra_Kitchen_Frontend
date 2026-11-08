@@ -104,13 +104,15 @@ export default function StaffScreen(props) {
     {
       key: "code",
       title: "Staff Code",
-      width: 110,
+      flex: 1,
+      minWidth: 100,
       render: (row) => <_Text style={styles.codeText}>{row.staffCode || `#${row.id}`}</_Text>,
     },
     {
       key: "name",
       title: "Employee Name",
-      width: 170,
+      flex: 1.8,
+      minWidth: 160,
       render: (row) => (
         <_View>
           <_Text style={styles.cellPrimaryText}>{row.name}</_Text>
@@ -123,13 +125,15 @@ export default function StaffScreen(props) {
     {
       key: "role",
       title: "Role",
-      width: 130,
+      flex: 1.2,
+      minWidth: 120,
       render: (row) => renderRoleBadge(row.role),
     },
     {
       key: "contact",
       title: "Contact Info",
-      width: 160,
+      flex: 1.7,
+      minWidth: 160,
       render: (row) => (
         <_View>
           <_Text style={styles.contactText}>{row.phone ? `📞 ${row.phone}` : "No phone"}</_Text>
@@ -144,7 +148,8 @@ export default function StaffScreen(props) {
     {
       key: "stores",
       title: "Assigned Kitchens",
-      width: 180,
+      flex: 1.8,
+      minWidth: 170,
       render: (row) => {
         const assignedStores = staffAssignmentsMap.get(String(row.id)) || [];
         if (assignedStores.length === 0) {
@@ -166,7 +171,8 @@ export default function StaffScreen(props) {
     {
       key: "status",
       title: "Status",
-      width: 100,
+      flex: 0.9,
+      minWidth: 90,
       render: (row) => (
         <_Badge variant={row.isActive ? "success" : "danger"} size="sm">
           {row.isActive ? "Active" : "Inactive"}
@@ -176,7 +182,8 @@ export default function StaffScreen(props) {
     {
       key: "actions",
       title: "Actions",
-      width: 210,
+      flex: 1.9,
+      minWidth: 200,
       align: "right",
       render: (row) => (
         <_View style={styles.rowActions}>
@@ -211,13 +218,15 @@ export default function StaffScreen(props) {
     {
       key: "id",
       title: "Assignment ID",
-      width: 130,
+      flex: 1,
+      minWidth: 120,
       render: (row) => <_Text style={styles.codeText}>ASN-{row.id}</_Text>,
     },
     {
       key: "staff",
       title: "Staff Member",
-      width: 190,
+      flex: 1.8,
+      minWidth: 160,
       render: (row) => (
         <_View>
           <_Text style={styles.cellPrimaryText}>{row.staffName}</_Text>
@@ -230,7 +239,8 @@ export default function StaffScreen(props) {
     {
       key: "store",
       title: "Assigned Kitchen / Store",
-      width: 200,
+      flex: 1.8,
+      minWidth: 170,
       render: (row) => (
         <_View>
           <_Text style={styles.cellPrimaryText}>{row.storeName}</_Text>
@@ -241,7 +251,8 @@ export default function StaffScreen(props) {
     {
       key: "assignedFrom",
       title: "Assigned Date",
-      width: 140,
+      flex: 1.2,
+      minWidth: 120,
       render: (row) => (
         <_Text style={styles.dateText}>
           {new Date(row.assignedFrom || row.createdAt).toLocaleDateString()}
@@ -251,7 +262,9 @@ export default function StaffScreen(props) {
     {
       key: "status",
       title: "Assignment Status",
-      width: 130,
+      flex: 1,
+      minWidth: 120,
+      align: "right",
       render: (row) => (
         <_Badge variant={row.isOngoing ? "success" : "neutral"} size="sm">
           {row.isOngoing ? "Active Ongoing" : "Ended"}

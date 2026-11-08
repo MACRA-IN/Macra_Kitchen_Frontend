@@ -47,11 +47,15 @@ export default function DataTable({
             style={[
               styles.headerCell,
               col.flex ? { flex: col.flex } : { width: col.width || 120 },
+              col.minWidth ? { minWidth: col.minWidth } : null,
+              col.maxWidth ? { maxWidth: col.maxWidth } : null,
               col.align === "right" && styles.alignRight,
               col.align === "center" && styles.alignCenter,
             ]}
           >
-            <Text style={styles.headerText}>{col.title}</Text>
+            <Text style={[styles.headerText, col.align === "right" && { textAlign: "right" }]}>
+              {col.title}
+            </Text>
           </View>
         ))}
       </View>
@@ -75,6 +79,8 @@ export default function DataTable({
                 style={[
                   styles.cell,
                   col.flex ? { flex: col.flex } : { width: col.width || 120 },
+                  col.minWidth ? { minWidth: col.minWidth } : null,
+                  col.maxWidth ? { maxWidth: col.maxWidth } : null,
                   col.align === "right" && styles.alignRight,
                   col.align === "center" && styles.alignCenter,
                 ]}
@@ -82,7 +88,9 @@ export default function DataTable({
                 {col.render ? (
                   col.render(item, rowIdx)
                 ) : (
-                  <Text style={styles.cellText}>{item[col.dataIndex]}</Text>
+                  <Text style={[styles.cellText, col.align === "right" && { textAlign: "right" }]}>
+                    {item[col.dataIndex]}
+                  </Text>
                 )}
               </View>
             ))}
