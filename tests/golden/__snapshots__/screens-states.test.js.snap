@@ -11075,58 +11075,6 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                         }
                       }
                     >
-                      <View
-                        accessibilityLabel="Open calendar date picker"
-                        accessibilityState={
-                          {
-                            "busy": undefined,
-                            "checked": undefined,
-                            "disabled": undefined,
-                            "expanded": undefined,
-                            "selected": undefined,
-                          }
-                        }
-                        accessibilityValue={
-                          {
-                            "max": undefined,
-                            "min": undefined,
-                            "now": undefined,
-                            "text": undefined,
-                          }
-                        }
-                        accessible={true}
-                        collapsable={false}
-                        focusable={true}
-                        onBlur={[Function]}
-                        onClick={[Function]}
-                        onFocus={[Function]}
-                        onResponderGrant={[Function]}
-                        onResponderMove={[Function]}
-                        onResponderRelease={[Function]}
-                        onResponderTerminate={[Function]}
-                        onResponderTerminationRequest={[Function]}
-                        onStartShouldSetResponder={[Function]}
-                        style={
-                          {
-                            "alignItems": "center",
-                            "justifyContent": "center",
-                            "padding": 2,
-                          }
-                        }
-                      >
-                        <View
-                          accessibilityRole="image"
-                          style={
-                            {
-                              "alignItems": "center",
-                              "flexShrink": 0,
-                              "height": 15,
-                              "justifyContent": "center",
-                              "width": 15,
-                            }
-                          }
-                        />
-                      </View>
                       <TextInput
                         editable={true}
                         onChangeText={[Function]}
@@ -11147,6 +11095,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                         value="2026-11-08"
                       />
                       <View
+                        accessibilityLabel="Open calendar date picker"
                         accessibilityState={
                           {
                             "busy": undefined,
@@ -11190,9 +11139,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                             {
                               "alignItems": "center",
                               "flexShrink": 0,
-                              "height": 14,
+                              "height": 16,
                               "justifyContent": "center",
-                              "width": 14,
+                              "width": 16,
                             }
                           }
                         />
@@ -11812,58 +11761,6 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                           }
                         }
                       >
-                        <View
-                          accessibilityLabel="Open calendar date picker"
-                          accessibilityState={
-                            {
-                              "busy": undefined,
-                              "checked": undefined,
-                              "disabled": undefined,
-                              "expanded": undefined,
-                              "selected": undefined,
-                            }
-                          }
-                          accessibilityValue={
-                            {
-                              "max": undefined,
-                              "min": undefined,
-                              "now": undefined,
-                              "text": undefined,
-                            }
-                          }
-                          accessible={true}
-                          collapsable={false}
-                          focusable={true}
-                          onBlur={[Function]}
-                          onClick={[Function]}
-                          onFocus={[Function]}
-                          onResponderGrant={[Function]}
-                          onResponderMove={[Function]}
-                          onResponderRelease={[Function]}
-                          onResponderTerminate={[Function]}
-                          onResponderTerminationRequest={[Function]}
-                          onStartShouldSetResponder={[Function]}
-                          style={
-                            {
-                              "alignItems": "center",
-                              "justifyContent": "center",
-                              "padding": 2,
-                            }
-                          }
-                        >
-                          <View
-                            accessibilityRole="image"
-                            style={
-                              {
-                                "alignItems": "center",
-                                "flexShrink": 0,
-                                "height": 15,
-                                "justifyContent": "center",
-                                "width": 15,
-                              }
-                            }
-                          />
-                        </View>
                         <TextInput
                           editable={true}
                           onChangeText={[Function]}
@@ -11884,6 +11781,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                           value=""
                         />
                         <View
+                          accessibilityLabel="Open calendar date picker"
                           accessibilityState={
                             {
                               "busy": undefined,
@@ -11927,9 +11825,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                               {
                                 "alignItems": "center",
                                 "flexShrink": 0,
-                                "height": 14,
+                                "height": 16,
                                 "justifyContent": "center",
-                                "width": 14,
+                                "width": 16,
                               }
                             }
                           />

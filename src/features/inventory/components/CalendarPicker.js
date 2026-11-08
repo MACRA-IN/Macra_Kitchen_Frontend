@@ -123,14 +123,6 @@ export default function CalendarPicker({
         onPress={() => !disabled && setIsOpen(!isOpen)}
         disabled={disabled}
       >
-        <_Pressable
-          onPress={() => !disabled && setIsOpen(!isOpen)}
-          style={styles.iconPressable}
-          accessibilityLabel="Open calendar date picker"
-        >
-          <Icon name="calendar" size={compact ? 13 : 15} color={COLORS.primary} />
-        </_Pressable>
-
         <_TextInput
           style={[styles.textInput, compact && styles.textInputCompact]}
           value={value}
@@ -140,12 +132,12 @@ export default function CalendarPicker({
           editable={!disabled}
         />
 
-        <_Pressable onPress={() => !disabled && setIsOpen(!isOpen)} style={styles.chevronPressable}>
-          <Icon
-            name={isOpen ? "chevron-up" : "chevron-down"}
-            size={compact ? 12 : 14}
-            color={COLORS.textSecondary}
-          />
+        <_Pressable
+          onPress={() => !disabled && setIsOpen(!isOpen)}
+          style={styles.calendarIconBtn}
+          accessibilityLabel="Open calendar date picker"
+        >
+          <Icon name="calendar" size={compact ? 14 : 16} color={COLORS.primary} />
         </_Pressable>
       </_Pressable>
 
@@ -273,8 +265,8 @@ const styles = StyleSheet.create({
   inputWrapperFocused: {
     borderColor: COLORS.primary,
   },
-  iconPressable: {
-    padding: 2,
+  calendarIconBtn: {
+    padding: 4,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -288,11 +280,6 @@ const styles = StyleSheet.create({
   },
   textInputCompact: {
     ...TYPOGRAPHY.captionMedium,
-  },
-  chevronPressable: {
-    padding: 4,
-    alignItems: "center",
-    justifyContent: "center",
   },
   calendarPopover: {
     position: "absolute",
