@@ -176,30 +176,30 @@ export default function StaffScreen(props) {
     {
       key: "actions",
       title: "Actions",
-      width: 140,
+      width: 210,
       align: "right",
       render: (row) => (
         <_View style={styles.rowActions}>
           <_Pressable
-            style={styles.actionIconBtn}
+            style={[styles.actionBtn, styles.viewBtn]}
             onPress={() => handleOpenStaffDetail(row)}
-            accessibilityLabel="View staff details"
+            accessibilityLabel={`View ${row.name} details`}
           >
-            <_Icon name="eye" size={15} color={COLORS.textSecondary} />
+            <_Text style={styles.viewBtnText}>View</_Text>
           </_Pressable>
           <_Pressable
-            style={styles.actionIconBtn}
+            style={[styles.actionBtn, styles.editBtn]}
             onPress={() => handleOpenEditStaff(row)}
-            accessibilityLabel="Edit staff"
+            accessibilityLabel={`Edit ${row.name}`}
           >
-            <_Icon name="edit" size={15} color={COLORS.primary} />
+            <_Text style={styles.editBtnText}>Edit</_Text>
           </_Pressable>
           <_Pressable
-            style={styles.actionIconBtn}
+            style={[styles.actionBtn, styles.assignBtn]}
             onPress={() => handleOpenCreateAssignment(row.id)}
-            accessibilityLabel="Assign to store"
+            accessibilityLabel={`Assign ${row.name} to kitchen`}
           >
-            <_Icon name="plus" size={15} color={COLORS.success} />
+            <_Text style={styles.assignBtnText}>Assign</_Text>
           </_Pressable>
         </_View>
       ),
@@ -1010,7 +1010,12 @@ export default function StaffScreen(props) {
         onPrimaryAction={handleCreateAssignment}
         maxWidth={480}
       >
-        <_View style={styles.formContainer}>
+        <_ScrollView
+          style={styles.modalScrollBody}
+          contentContainerStyle={styles.formContainer}
+          nestedScrollEnabled={true}
+          showsVerticalScrollIndicator={true}
+        >
           {formError ? (
             <_View style={styles.formAlertDanger}>
               <_Icon name="alert-circle" size={16} color={COLORS.danger} />
@@ -1028,7 +1033,11 @@ export default function StaffScreen(props) {
             <_Text style={styles.label}>
               Select Staff Member <_Text style={styles.required}>*</_Text>
             </_Text>
-            <_View style={styles.selectionList}>
+            <_ScrollView
+              style={styles.selectionList}
+              nestedScrollEnabled={true}
+              showsVerticalScrollIndicator={true}
+            >
               {staffList.map((s) => (
                 <_Pressable
                   key={s.id}
@@ -1057,14 +1066,18 @@ export default function StaffScreen(props) {
                   ) : null}
                 </_Pressable>
               ))}
-            </_View>
+            </_ScrollView>
           </_View>
 
           <_View style={styles.formField}>
             <_Text style={styles.label}>
               Select Kitchen / Store <_Text style={styles.required}>*</_Text>
             </_Text>
-            <_View style={styles.selectionList}>
+            <_ScrollView
+              style={styles.selectionList}
+              nestedScrollEnabled={true}
+              showsVerticalScrollIndicator={true}
+            >
               {stores.map((st) => (
                 <_Pressable
                   key={st.id}
@@ -1093,9 +1106,9 @@ export default function StaffScreen(props) {
                   ) : null}
                 </_Pressable>
               ))}
-            </_View>
+            </_ScrollView>
           </_View>
-        </_View>
+        </_ScrollView>
       </_Modal>
 
       {/* MODAL 5: AUTHENTICATION / SESSION MODAL */}

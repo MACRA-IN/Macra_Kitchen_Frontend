@@ -26542,7 +26542,7 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
                   "alignItems": "flex-end",
                   "justifyContent": "center",
                   "textAlign": "right",
-                  "width": 140,
+                  "width": 210,
                 }
               }
             >
@@ -26798,7 +26798,7 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
                   "alignItems": "flex-end",
                   "justifyContent": "center",
                   "textAlign": "right",
-                  "width": 140,
+                  "width": 210,
                 }
               }
             >
@@ -26807,13 +26807,13 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
-                    "gap": 6,
+                    "gap": 8,
                     "justifyContent": "flex-end",
                   }
                 }
               >
                 <View
-                  accessibilityLabel="View staff details"
+                  accessibilityLabel="View Executive Chef details"
                   accessibilityState={
                     {
                       "busy": undefined,
@@ -26845,29 +26845,34 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
                   onStartShouldSetResponder={[Function]}
                   style={
                     {
+                      "alignItems": "center",
                       "backgroundColor": "#F8FAFC",
-                      "borderColor": "#F1F5F9",
-                      "borderRadius": 4,
+                      "borderColor": "#E2E8F0",
+                      "borderRadius": 5,
                       "borderWidth": 1,
-                      "padding": 6,
+                      "justifyContent": "center",
+                      "minWidth": 46,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
                     }
                   }
                 >
-                  <View
-                    accessibilityRole="image"
+                  <Text
                     style={
                       {
-                        "alignItems": "center",
-                        "flexShrink": 0,
-                        "height": 15,
-                        "justifyContent": "center",
-                        "width": 15,
+                        "color": "#64748B",
+                        "fontFamily": "System",
+                        "fontSize": 12,
+                        "fontWeight": "600",
+                        "lineHeight": 13,
                       }
                     }
-                  />
+                  >
+                    View
+                  </Text>
                 </View>
                 <View
-                  accessibilityLabel="Edit staff"
+                  accessibilityLabel="Edit Executive Chef"
                   accessibilityState={
                     {
                       "busy": undefined,
@@ -26899,29 +26904,34 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
                   onStartShouldSetResponder={[Function]}
                   style={
                     {
-                      "backgroundColor": "#F8FAFC",
-                      "borderColor": "#F1F5F9",
-                      "borderRadius": 4,
+                      "alignItems": "center",
+                      "backgroundColor": "#EFF6FF",
+                      "borderColor": "#BFDBFE",
+                      "borderRadius": 5,
                       "borderWidth": 1,
-                      "padding": 6,
+                      "justifyContent": "center",
+                      "minWidth": 46,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
                     }
                   }
                 >
-                  <View
-                    accessibilityRole="image"
+                  <Text
                     style={
                       {
-                        "alignItems": "center",
-                        "flexShrink": 0,
-                        "height": 15,
-                        "justifyContent": "center",
-                        "width": 15,
+                        "color": "#2563EB",
+                        "fontFamily": "System",
+                        "fontSize": 12,
+                        "fontWeight": "600",
+                        "lineHeight": 13,
                       }
                     }
-                  />
+                  >
+                    Edit
+                  </Text>
                 </View>
                 <View
-                  accessibilityLabel="Assign to store"
+                  accessibilityLabel="Assign Executive Chef to kitchen"
                   accessibilityState={
                     {
                       "busy": undefined,
@@ -26953,26 +26963,31 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on desktop 
                   onStartShouldSetResponder={[Function]}
                   style={
                     {
-                      "backgroundColor": "#F8FAFC",
-                      "borderColor": "#F1F5F9",
-                      "borderRadius": 4,
+                      "alignItems": "center",
+                      "backgroundColor": "#F0FDF4",
+                      "borderColor": "#BBF7D0",
+                      "borderRadius": 5,
                       "borderWidth": 1,
-                      "padding": 6,
+                      "justifyContent": "center",
+                      "minWidth": 46,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
                     }
                   }
                 >
-                  <View
-                    accessibilityRole="image"
+                  <Text
                     style={
                       {
-                        "alignItems": "center",
-                        "flexShrink": 0,
-                        "height": 15,
-                        "justifyContent": "center",
-                        "width": 15,
+                        "color": "#15803D",
+                        "fontFamily": "System",
+                        "fontSize": 12,
+                        "fontWeight": "600",
+                        "lineHeight": 13,
                       }
                     }
-                  />
+                  >
+                    Assign
+                  </Text>
                 </View>
               </View>
             </View>
@@ -28822,7 +28837,7 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
                   "alignItems": "flex-end",
                   "justifyContent": "center",
                   "textAlign": "right",
-                  "width": 140,
+                  "width": 210,
                 }
               }
             >
@@ -29078,7 +29093,7 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
                   "alignItems": "flex-end",
                   "justifyContent": "center",
                   "textAlign": "right",
-                  "width": 140,
+                  "width": 210,
                 }
               }
             >
@@ -29087,13 +29102,13 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
-                    "gap": 6,
+                    "gap": 8,
                     "justifyContent": "flex-end",
                   }
                 }
               >
                 <View
-                  accessibilityLabel="View staff details"
+                  accessibilityLabel="View Executive Chef details"
                   accessibilityState={
                     {
                       "busy": undefined,
@@ -29125,29 +29140,34 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
                   onStartShouldSetResponder={[Function]}
                   style={
                     {
+                      "alignItems": "center",
                       "backgroundColor": "#F8FAFC",
-                      "borderColor": "#F1F5F9",
-                      "borderRadius": 4,
+                      "borderColor": "#E2E8F0",
+                      "borderRadius": 5,
                       "borderWidth": 1,
-                      "padding": 6,
+                      "justifyContent": "center",
+                      "minWidth": 46,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
                     }
                   }
                 >
-                  <View
-                    accessibilityRole="image"
+                  <Text
                     style={
                       {
-                        "alignItems": "center",
-                        "flexShrink": 0,
-                        "height": 15,
-                        "justifyContent": "center",
-                        "width": 15,
+                        "color": "#64748B",
+                        "fontFamily": "System",
+                        "fontSize": 12,
+                        "fontWeight": "600",
+                        "lineHeight": 13,
                       }
                     }
-                  />
+                  >
+                    View
+                  </Text>
                 </View>
                 <View
-                  accessibilityLabel="Edit staff"
+                  accessibilityLabel="Edit Executive Chef"
                   accessibilityState={
                     {
                       "busy": undefined,
@@ -29179,29 +29199,34 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
                   onStartShouldSetResponder={[Function]}
                   style={
                     {
-                      "backgroundColor": "#F8FAFC",
-                      "borderColor": "#F1F5F9",
-                      "borderRadius": 4,
+                      "alignItems": "center",
+                      "backgroundColor": "#EFF6FF",
+                      "borderColor": "#BFDBFE",
+                      "borderRadius": 5,
                       "borderWidth": 1,
-                      "padding": 6,
+                      "justifyContent": "center",
+                      "minWidth": 46,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
                     }
                   }
                 >
-                  <View
-                    accessibilityRole="image"
+                  <Text
                     style={
                       {
-                        "alignItems": "center",
-                        "flexShrink": 0,
-                        "height": 15,
-                        "justifyContent": "center",
-                        "width": 15,
+                        "color": "#2563EB",
+                        "fontFamily": "System",
+                        "fontSize": 12,
+                        "fontWeight": "600",
+                        "lineHeight": 13,
                       }
                     }
-                  />
+                  >
+                    Edit
+                  </Text>
                 </View>
                 <View
-                  accessibilityLabel="Assign to store"
+                  accessibilityLabel="Assign Executive Chef to kitchen"
                   accessibilityState={
                     {
                       "busy": undefined,
@@ -29233,26 +29258,31 @@ exports[`Golden Screen Render Snapshots StaffScreen renders snapshot on mobile (
                   onStartShouldSetResponder={[Function]}
                   style={
                     {
-                      "backgroundColor": "#F8FAFC",
-                      "borderColor": "#F1F5F9",
-                      "borderRadius": 4,
+                      "alignItems": "center",
+                      "backgroundColor": "#F0FDF4",
+                      "borderColor": "#BBF7D0",
+                      "borderRadius": 5,
                       "borderWidth": 1,
-                      "padding": 6,
+                      "justifyContent": "center",
+                      "minWidth": 46,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
                     }
                   }
                 >
-                  <View
-                    accessibilityRole="image"
+                  <Text
                     style={
                       {
-                        "alignItems": "center",
-                        "flexShrink": 0,
-                        "height": 15,
-                        "justifyContent": "center",
-                        "width": 15,
+                        "color": "#15803D",
+                        "fontFamily": "System",
+                        "fontSize": 12,
+                        "fontWeight": "600",
+                        "lineHeight": 13,
                       }
                     }
-                  />
+                  >
+                    Assign
+                  </Text>
                 </View>
               </View>
             </View>

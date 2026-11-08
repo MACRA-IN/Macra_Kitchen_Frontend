@@ -220,7 +220,46 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "flex-end",
     alignItems: "center",
-    gap: 6,
+    gap: 8,
+  },
+  actionBtn: {
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 5,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    minWidth: 46,
+  },
+  viewBtn: {
+    backgroundColor: COLORS.surfaceSubtle,
+    borderColor: COLORS.border,
+  },
+  viewBtnText: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.textSecondary,
+    fontWeight: "600",
+    fontSize: 12,
+  },
+  editBtn: {
+    backgroundColor: COLORS.primaryLight,
+    borderColor: COLORS.primaryBorder,
+  },
+  editBtnText: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.primary,
+    fontWeight: "600",
+    fontSize: 12,
+  },
+  assignBtn: {
+    backgroundColor: COLORS.successBg,
+    borderColor: COLORS.successBorder,
+  },
+  assignBtnText: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.successText,
+    fontWeight: "600",
+    fontSize: 12,
   },
   actionIconBtn: {
     padding: 6,
@@ -374,12 +413,15 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
     marginTop: 2,
   },
+  modalScrollBody: {
+    maxHeight: 520,
+  },
   selectionList: {
     maxHeight: 180,
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: 6,
-    overflow: "hidden",
+    backgroundColor: COLORS.surface,
   },
   selectionItem: {
     flexDirection: "row",
