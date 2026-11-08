@@ -17,6 +17,7 @@ import InventoryHeader from "./components/InventoryHeader";
 import InventoryFilters from "./components/InventoryFilters";
 import InventoryCreateModal from "./components/InventoryCreateModal";
 import InventoryDetailModal from "./components/InventoryDetailModal";
+import InventoryAdjustModal from "./components/InventoryAdjustModal";
 import { styles } from "./InventoryScreen.styles";
 
 export default function InventoryScreen({
@@ -26,6 +27,7 @@ export default function InventoryScreen({
 }) {
   const {
     items,
+    stores,
     loading,
     refreshing,
     error,
@@ -39,6 +41,10 @@ export default function InventoryScreen({
     setDetailModalOpen,
     detailedItem,
     loadingDetail,
+    inwardDate,
+    setInwardDate,
+    inwardStoreId,
+    setInwardStoreId,
     formName,
     setFormName,
     formType,
@@ -47,10 +53,28 @@ export default function InventoryScreen({
     setFormCategory,
     formUnit,
     setFormUnit,
+    formQuantity,
+    setFormQuantity,
+    formExpiryDate,
+    setFormExpiryDate,
     formPerishable,
     setFormPerishable,
     formError,
     isSubmitting,
+    adjustModalOpen,
+    setAdjustModalOpen,
+    adjustItem,
+    adjustStoreId,
+    setAdjustStoreId,
+    adjustCurrentQuantity,
+    adjustActualQuantity,
+    setAdjustActualQuantity,
+    adjustReason,
+    setAdjustReason,
+    adjustSubmitting,
+    adjustError,
+    openAdjustModal,
+    handleAdjustSubmit,
     feedbackToast,
     setFeedbackToast,
     loadData,
@@ -112,7 +136,6 @@ export default function InventoryScreen({
         refreshing={refreshing}
         onRefresh={handleRefresh}
         onAddItem={() => openCreateModal("single")}
-        onBulkAdd={() => openCreateModal("bulk")}
         onStockOperations={() => onNavigateModule && onNavigateModule("stock-operations")}
       />
 
@@ -222,15 +245,23 @@ export default function InventoryScreen({
             {
               title: "Actions",
               dataIndex: "id",
-              flex: 1,
+              flex: 1.5,
               align: "right",
               render: (item) => (
-                <Button
-                  title="Inspect"
-                  variant="ghost"
-                  size="sm"
-                  onPress={() => openDetailModal(item.id)}
-                />
+                <_View style={styles.actionCellGroup}>
+                  <Button
+                    title="Inspect"
+                    variant="ghost"
+                    size="sm"
+                    onPress={() => openDetailModal(item.id)}
+                  />
+                  <Button
+                    title="Adjust"
+                    variant="secondary"
+                    size="sm"
+                    onPress={() => openAdjustModal(item)}
+                  />
+                </_View>
               ),
             },
           ]}
@@ -275,10 +306,10 @@ export default function InventoryScreen({
                   onPress={() => openDetailModal(item.id)}
                 />
                 <Button
-                  title="Receive Stock"
+                  title="Adjust Stock"
                   variant="secondary"
                   size="sm"
-                  onPress={() => onNavigateModule && onNavigateModule("stock-operations")}
+                  onPress={() => openAdjustModal(item)}
                 />
               </_View>
             </_View>
@@ -295,6 +326,11 @@ export default function InventoryScreen({
         onBulkSubmit={handleBulkSubmit}
         createMode={createMode}
         setCreateMode={setCreateMode}
+        inwardDate={inwardDate}
+        setInwardDate={setInwardDate}
+        inwardStoreId={inwardStoreId}
+        setInwardStoreId={setInwardStoreId}
+        stores={stores}
         bulkRows={bulkRows}
         addBulkRow={addBulkRow}
         removeBulkRow={removeBulkRow}
@@ -308,6 +344,10 @@ export default function InventoryScreen({
         setFormCategory={setFormCategory}
         formUnit={formUnit}
         setFormUnit={setFormUnit}
+        formQuantity={formQuantity}
+        setFormQuantity={setFormQuantity}
+        formExpiryDate={formExpiryDate}
+        setFormExpiryDate={setFormExpiryDate}
         formPerishable={formPerishable}
         setFormPerishable={setFormPerishable}
         formError={formError}
@@ -319,6 +359,28 @@ export default function InventoryScreen({
         detailedItem={detailedItem}
         loadingDetail={loadingDetail}
         onClose={() => setDetailModalOpen(false)}
+        onAdjust={(item) => {
+          setDetailModalOpen(false);
+          openAdjustModal(item);
+        }}
+      />
+
+      {/* ADJUST STOCK / TYPO CORRECTION MODAL */}
+      <InventoryAdjustModal
+        visible={adjustModalOpen}
+        item={adjustItem}
+        stores={stores}
+        storeId={adjustStoreId}
+        setStoreId={setAdjustStoreId}
+        currentQuantity={adjustCurrentQuantity}
+        actualQuantity={adjustActualQuantity}
+        setActualQuantity={setAdjustActualQuantity}
+        reason={adjustReason}
+        setReason={setAdjustReason}
+        isSubmitting={adjustSubmitting}
+        error={adjustError}
+        onClose={() => setAdjustModalOpen(false)}
+        onSubmit={handleAdjustSubmit}
       />
     </_ScrollView>
   );

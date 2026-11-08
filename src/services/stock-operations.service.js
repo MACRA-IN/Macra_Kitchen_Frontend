@@ -16,8 +16,11 @@ function formatPayload(data, operation) {
   return {
     storeId: String(data.storeId),
     itemId: String(data.itemId),
-    quantity: Number(data.quantity),
+    ...(data.quantity !== undefined ? { quantity: Number(data.quantity) } : {}),
+    ...(data.actualQuantity !== undefined ? { actualQuantity: Number(data.actualQuantity) } : {}),
     reason: String(data.reason || "").trim(),
+    ...(data.occurredAt ? { occurredAt: data.occurredAt } : {}),
+    ...(data.expiryAt ? { expiryAt: data.expiryAt } : {}),
     ...(data.staffId || staff?.id ? { staffId: String(data.staffId || staff.id) } : {}),
     idempotencyKey: data.idempotencyKey || generateIdempotencyKey(operation),
   };

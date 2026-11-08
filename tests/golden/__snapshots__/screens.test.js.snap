@@ -3982,90 +3982,6 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on desk
                 }
               }
             >
-              Bulk Add
-            </Text>
-          </View>
-        </View>
-        <View
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": false,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onBlur={[Function]}
-          onClick={[Function]}
-          onFocus={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "alignItems": "center",
-              "backgroundColor": "#FFFFFF",
-              "borderColor": "#E2E8F0",
-              "borderRadius": 6,
-              "borderWidth": 1,
-              "cursor": "pointer",
-              "flexDirection": "row",
-              "justifyContent": "center",
-              "minHeight": 36,
-              "paddingHorizontal": 14,
-              "paddingVertical": 8,
-            }
-          }
-        >
-          <View
-            style={
-              {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "center",
-              }
-            }
-          >
-            <View
-              accessibilityRole="image"
-              style={
-                {
-                  "alignItems": "center",
-                  "flexShrink": 0,
-                  "height": 16,
-                  "justifyContent": "center",
-                  "marginRight": 6,
-                  "width": 16,
-                }
-              }
-            />
-            <Text
-              style={
-                {
-                  "color": "#172B4D",
-                  "fontFamily": "System",
-                  "fontSize": 13,
-                  "fontWeight": "500",
-                  "letterSpacing": 0.1,
-                }
-              }
-            >
               Stock Operations
             </Text>
           </View>
@@ -4647,7 +4563,7 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on desk
               style={
                 {
                   "alignItems": "flex-end",
-                  "flex": 1,
+                  "flex": 1.5,
                   "justifyContent": "center",
                   "textAlign": "right",
                 }
@@ -4898,81 +4814,163 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on desk
               style={
                 {
                   "alignItems": "flex-end",
-                  "flex": 1,
+                  "flex": 1.5,
                   "justifyContent": "center",
                   "textAlign": "right",
                 }
               }
             >
               <View
-                accessibilityRole="button"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": false,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
                 style={
                   {
                     "alignItems": "center",
-                    "backgroundColor": "transparent",
-                    "borderColor": "transparent",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "cursor": "pointer",
                     "flexDirection": "row",
-                    "justifyContent": "center",
-                    "minHeight": 30,
-                    "paddingHorizontal": 10,
-                    "paddingVertical": 5,
+                    "gap": 6,
+                    "justifyContent": "flex-end",
                   }
                 }
               >
                 <View
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": false,
+                      "expanded": undefined,
+                      "selected": undefined,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
                   style={
                     {
                       "alignItems": "center",
+                      "backgroundColor": "transparent",
+                      "borderColor": "transparent",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "cursor": "pointer",
                       "flexDirection": "row",
                       "justifyContent": "center",
+                      "minHeight": 30,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
                     }
                   }
                 >
-                  <Text
+                  <View
                     style={
                       {
-                        "color": "#64748B",
-                        "fontFamily": "System",
-                        "fontSize": 12,
-                        "fontWeight": "500",
-                        "letterSpacing": 0.1,
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "justifyContent": "center",
                       }
                     }
                   >
-                    Inspect
-                  </Text>
+                    <Text
+                      style={
+                        {
+                          "color": "#64748B",
+                          "fontFamily": "System",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.1,
+                        }
+                      }
+                    >
+                      Inspect
+                    </Text>
+                  </View>
+                </View>
+                <View
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": false,
+                      "expanded": undefined,
+                      "selected": undefined,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    {
+                      "alignItems": "center",
+                      "backgroundColor": "#FFFFFF",
+                      "borderColor": "#E2E8F0",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "cursor": "pointer",
+                      "flexDirection": "row",
+                      "justifyContent": "center",
+                      "minHeight": 30,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
+                    }
+                  }
+                >
+                  <View
+                    style={
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "justifyContent": "center",
+                      }
+                    }
+                  >
+                    <Text
+                      style={
+                        {
+                          "color": "#172B4D",
+                          "fontFamily": "System",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.1,
+                        }
+                      }
+                    >
+                      Adjust
+                    </Text>
+                  </View>
                 </View>
               </View>
             </View>
@@ -5205,81 +5203,163 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on desk
               style={
                 {
                   "alignItems": "flex-end",
-                  "flex": 1,
+                  "flex": 1.5,
                   "justifyContent": "center",
                   "textAlign": "right",
                 }
               }
             >
               <View
-                accessibilityRole="button"
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": false,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                onBlur={[Function]}
-                onClick={[Function]}
-                onFocus={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
                 style={
                   {
                     "alignItems": "center",
-                    "backgroundColor": "transparent",
-                    "borderColor": "transparent",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "cursor": "pointer",
                     "flexDirection": "row",
-                    "justifyContent": "center",
-                    "minHeight": 30,
-                    "paddingHorizontal": 10,
-                    "paddingVertical": 5,
+                    "gap": 6,
+                    "justifyContent": "flex-end",
                   }
                 }
               >
                 <View
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": false,
+                      "expanded": undefined,
+                      "selected": undefined,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
                   style={
                     {
                       "alignItems": "center",
+                      "backgroundColor": "transparent",
+                      "borderColor": "transparent",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "cursor": "pointer",
                       "flexDirection": "row",
                       "justifyContent": "center",
+                      "minHeight": 30,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
                     }
                   }
                 >
-                  <Text
+                  <View
                     style={
                       {
-                        "color": "#64748B",
-                        "fontFamily": "System",
-                        "fontSize": 12,
-                        "fontWeight": "500",
-                        "letterSpacing": 0.1,
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "justifyContent": "center",
                       }
                     }
                   >
-                    Inspect
-                  </Text>
+                    <Text
+                      style={
+                        {
+                          "color": "#64748B",
+                          "fontFamily": "System",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.1,
+                        }
+                      }
+                    >
+                      Inspect
+                    </Text>
+                  </View>
+                </View>
+                <View
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": false,
+                      "expanded": undefined,
+                      "selected": undefined,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    {
+                      "alignItems": "center",
+                      "backgroundColor": "#FFFFFF",
+                      "borderColor": "#E2E8F0",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "cursor": "pointer",
+                      "flexDirection": "row",
+                      "justifyContent": "center",
+                      "minHeight": 30,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
+                    }
+                  }
+                >
+                  <View
+                    style={
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "justifyContent": "center",
+                      }
+                    }
+                  >
+                    <Text
+                      style={
+                        {
+                          "color": "#172B4D",
+                          "fontFamily": "System",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.1,
+                        }
+                      }
+                    >
+                      Adjust
+                    </Text>
+                  </View>
                 </View>
               </View>
             </View>
@@ -5518,90 +5598,6 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on mobi
               }
             >
               Add Item
-            </Text>
-          </View>
-        </View>
-        <View
-          accessibilityRole="button"
-          accessibilityState={
-            {
-              "busy": undefined,
-              "checked": undefined,
-              "disabled": false,
-              "expanded": undefined,
-              "selected": undefined,
-            }
-          }
-          accessibilityValue={
-            {
-              "max": undefined,
-              "min": undefined,
-              "now": undefined,
-              "text": undefined,
-            }
-          }
-          accessible={true}
-          collapsable={false}
-          focusable={true}
-          onBlur={[Function]}
-          onClick={[Function]}
-          onFocus={[Function]}
-          onResponderGrant={[Function]}
-          onResponderMove={[Function]}
-          onResponderRelease={[Function]}
-          onResponderTerminate={[Function]}
-          onResponderTerminationRequest={[Function]}
-          onStartShouldSetResponder={[Function]}
-          style={
-            {
-              "alignItems": "center",
-              "backgroundColor": "#FFFFFF",
-              "borderColor": "#E2E8F0",
-              "borderRadius": 6,
-              "borderWidth": 1,
-              "cursor": "pointer",
-              "flexDirection": "row",
-              "justifyContent": "center",
-              "minHeight": 36,
-              "paddingHorizontal": 14,
-              "paddingVertical": 8,
-            }
-          }
-        >
-          <View
-            style={
-              {
-                "alignItems": "center",
-                "flexDirection": "row",
-                "justifyContent": "center",
-              }
-            }
-          >
-            <View
-              accessibilityRole="image"
-              style={
-                {
-                  "alignItems": "center",
-                  "flexShrink": 0,
-                  "height": 16,
-                  "justifyContent": "center",
-                  "marginRight": 6,
-                  "width": 16,
-                }
-              }
-            />
-            <Text
-              style={
-                {
-                  "color": "#172B4D",
-                  "fontFamily": "System",
-                  "fontSize": 13,
-                  "fontWeight": "500",
-                  "letterSpacing": 0.1,
-                }
-              }
-            >
-              Bulk Add
             </Text>
           </View>
         </View>
@@ -6409,7 +6405,7 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on mobi
                         }
                       }
                     >
-                      Receive Stock
+                      Adjust Stock
                     </Text>
                   </View>
                 </View>
@@ -6694,7 +6690,7 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on mobi
                         }
                       }
                     >
-                      Receive Stock
+                      Adjust Stock
                     </Text>
                   </View>
                 </View>
@@ -29335,6 +29331,52 @@ exports[`Golden Screen Render Snapshots StockHistoryScreen renders snapshot on d
       <View
         style={
           {
+            "alignItems": "center",
+            "backgroundColor": "#FFFFFF",
+            "borderColor": "#E2E8F0",
+            "borderRadius": 6,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "gap": 6,
+            "height": 38,
+            "paddingHorizontal": 10,
+            "width": 190,
+          }
+        }
+      >
+        <View
+          accessibilityRole="image"
+          style={
+            {
+              "alignItems": "center",
+              "flexShrink": 0,
+              "height": 14,
+              "justifyContent": "center",
+              "width": 14,
+            }
+          }
+        />
+        <TextInput
+          onChangeText={[Function]}
+          placeholder="Date: YYYY-MM-DD"
+          placeholderTextColor="#94A3B8"
+          style={
+            {
+              "color": "#172B4D",
+              "flex": 1,
+              "fontFamily": "System",
+              "fontSize": 12,
+              "fontWeight": "400",
+              "lineHeight": 16,
+              "outlineWidth": 0,
+            }
+          }
+          value=""
+        />
+      </View>
+      <View
+        style={
+          {
             "flexDirection": "row",
             "flexWrap": "wrap",
             "gap": 6,
@@ -30558,6 +30600,52 @@ exports[`Golden Screen Render Snapshots StockHistoryScreen renders snapshot on m
               "fontSize": 13,
               "fontWeight": "500",
               "lineHeight": 18,
+              "outlineWidth": 0,
+            }
+          }
+          value=""
+        />
+      </View>
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "backgroundColor": "#FFFFFF",
+            "borderColor": "#E2E8F0",
+            "borderRadius": 6,
+            "borderWidth": 1,
+            "flexDirection": "row",
+            "gap": 6,
+            "height": 38,
+            "paddingHorizontal": 10,
+            "width": 190,
+          }
+        }
+      >
+        <View
+          accessibilityRole="image"
+          style={
+            {
+              "alignItems": "center",
+              "flexShrink": 0,
+              "height": 14,
+              "justifyContent": "center",
+              "width": 14,
+            }
+          }
+        />
+        <TextInput
+          onChangeText={[Function]}
+          placeholder="Date: YYYY-MM-DD"
+          placeholderTextColor="#94A3B8"
+          style={
+            {
+              "color": "#172B4D",
+              "flex": 1,
+              "fontFamily": "System",
+              "fontSize": 12,
+              "fontWeight": "400",
+              "lineHeight": 16,
               "outlineWidth": 0,
             }
           }

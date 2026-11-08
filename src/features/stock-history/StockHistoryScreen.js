@@ -34,6 +34,8 @@ export default function StockHistoryScreen({
     setTypeFilter,
     storeFilter,
     setStoreFilter,
+    dateFilter,
+    setDateFilter,
     activeMovement,
     setActiveMovement,
     loadData,
@@ -82,6 +84,8 @@ export default function StockHistoryScreen({
         onSearchChange={setSearchQuery}
         typeFilter={typeFilter}
         onTypeFilterChange={setTypeFilter}
+        dateFilter={dateFilter}
+        onDateFilterChange={setDateFilter}
       />
 
       {/* Movement Table */}

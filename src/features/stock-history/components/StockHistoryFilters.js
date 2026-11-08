@@ -15,6 +15,8 @@ export default function StockHistoryFilters({
   onSearchChange,
   typeFilter,
   onTypeFilterChange,
+  dateFilter,
+  onDateFilterChange,
 }) {
   return (
     <_View style={styles.filterBar}>
@@ -30,6 +32,22 @@ export default function StockHistoryFilters({
         {searchQuery ? (
           <_Pressable onPress={() => onSearchChange("")}>
             <Icon name="close" size={14} color={COLORS.textMuted} />
+          </_Pressable>
+        ) : null}
+      </_View>
+
+      <_View style={styles.dateFilterBox}>
+        <Icon name="calendar" size={14} color={COLORS.textMuted} />
+        <_TextInput
+          style={styles.dateFilterInput}
+          placeholder="Date: YYYY-MM-DD"
+          placeholderTextColor={COLORS.textMuted}
+          value={dateFilter}
+          onChangeText={onDateFilterChange}
+        />
+        {dateFilter ? (
+          <_Pressable onPress={() => onDateFilterChange("")}>
+            <Icon name="close" size={13} color={COLORS.textMuted} />
           </_Pressable>
         ) : null}
       </_View>

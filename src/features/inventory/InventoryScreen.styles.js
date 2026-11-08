@@ -138,6 +138,12 @@ export const styles = StyleSheet.create({
     color: COLORS.primary,
     fontWeight: "600",
   },
+  actionCellGroup: {
+    flexDirection: "row",
+    gap: 6,
+    justifyContent: "flex-end",
+    alignItems: "center",
+  },
   tableCard: {
     padding: 0,
     overflow: "hidden",
@@ -208,7 +214,155 @@ export const styles = StyleSheet.create({
     marginTop: 10,
   },
   modalForm: {
+    gap: 16,
+  },
+  formFieldGroup: {
+    gap: 6,
+  },
+  fieldRow: {
+    flexDirection: "row",
     gap: 12,
+  },
+  fieldCol: {
+    flex: 1,
+    gap: 6,
+  },
+  inwardMetaRow: {
+    flexDirection: "row",
+    gap: 12,
+    backgroundColor: COLORS.surfaceSubtle,
+    padding: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+    marginBottom: 4,
+  },
+  inwardMetaCol: {
+    flex: 1,
+    gap: 4,
+  },
+  inwardMetaLabel: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.textSecondary,
+    fontWeight: "600",
+  },
+  inwardMetaHint: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.textMuted,
+    fontSize: 10,
+  },
+  dropdownSelect: {
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    backgroundColor: COLORS.surface,
+    ...TYPOGRAPHY.bodyMedium,
+    color: COLORS.textPrimary,
+  },
+  selectNative: {
+    borderWidth: 0,
+    outlineWidth: 0,
+    backgroundColor: "transparent",
+    width: "100%",
+    color: COLORS.textPrimary,
+    ...TYPOGRAPHY.bodyMedium,
+  },
+  selectNativeSmall: {
+    borderWidth: 0,
+    outlineWidth: 0,
+    backgroundColor: "transparent",
+    width: "100%",
+    color: COLORS.textPrimary,
+    ...TYPOGRAPHY.captionMedium,
+  },
+  dropdownSelectSmall: {
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 7,
+    backgroundColor: COLORS.surface,
+    ...TYPOGRAPHY.captionMedium,
+    color: COLORS.textPrimary,
+    height: 38,
+  },
+  systemDefaultsCard: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: COLORS.surfaceSubtle,
+    padding: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+    marginTop: 4,
+  },
+  systemDefaultsGroup: {
+    gap: 2,
+  },
+  systemDefaultsTitle: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.textSecondary,
+    fontWeight: "600",
+  },
+  systemDefaultsText: {
+    ...TYPOGRAPHY.bodySmall,
+    color: COLORS.textPrimary,
+    fontWeight: "500",
+  },
+  systemDefaultsBadge: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.primary,
+    backgroundColor: COLORS.primaryLight,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+    fontWeight: "600",
+  },
+  bulkTableHeader: {
+    flexDirection: "row",
+    backgroundColor: COLORS.surfaceSubtle,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+    gap: 8,
+    marginBottom: 8,
+  },
+  bulkTableColHead: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.textSecondary,
+    fontWeight: "700",
+  },
+  adjustCard: {
+    backgroundColor: COLORS.surfaceSubtle,
+    padding: 14,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+    gap: 8,
+  },
+  adjustCurrentRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  adjustCurrentLabel: {
+    ...TYPOGRAPHY.bodySmall,
+    color: COLORS.textSecondary,
+  },
+  adjustCurrentVal: {
+    ...TYPOGRAPHY.bodyLarge,
+    fontWeight: "700",
+    color: COLORS.textPrimary,
+  },
+  adjustDiffText: {
+    ...TYPOGRAPHY.captionSmall,
+    fontWeight: "600",
+    marginTop: 2,
   },
   inputLabel: {
     ...TYPOGRAPHY.captionMedium,
@@ -301,6 +455,9 @@ export const styles = StyleSheet.create({
   },
   detailBody: {
     gap: 8,
+  },
+  detailLoadingBox: {
+    padding: 24,
   },
   detailRow: {
     flexDirection: "row",
@@ -464,17 +621,29 @@ export const styles = StyleSheet.create({
   bulkRowsWrapper: {
     gap: 10,
   },
+  bulkColName: {
+    flex: 2,
+    minWidth: 160,
+  },
+  bulkColQty: {
+    flex: 0.8,
+    minWidth: 70,
+  },
+  bulkColExpiry: {
+    flex: 1.1,
+    minWidth: 110,
+  },
   bulkColCategory: {
     flex: 1.2,
-    minWidth: 120,
+    minWidth: 110,
   },
   bulkColUnit: {
-    flex: 1,
-    minWidth: 90,
+    flex: 0.8,
+    minWidth: 70,
   },
   bulkColType: {
-    flex: 1,
-    minWidth: 100,
+    flex: 1.2,
+    minWidth: 110,
   },
   bulkColPerishable: {
     flex: 1,

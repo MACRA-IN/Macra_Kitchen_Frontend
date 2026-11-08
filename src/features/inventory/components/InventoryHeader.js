@@ -15,7 +15,6 @@ export default function InventoryHeader({
   refreshing = false,
   onRefresh,
   onAddItem,
-  onBulkAdd,
   onStockOperations,
 }) {
   return (
@@ -38,15 +37,6 @@ export default function InventoryHeader({
 
       <_View style={styles.headerActionRow}>
         <Button title="Add Item" variant="primary" size="md" iconLeft="plus" onPress={onAddItem} />
-        {onBulkAdd ? (
-          <Button
-            title="Bulk Add"
-            variant="secondary"
-            size="md"
-            iconLeft="plus"
-            onPress={onBulkAdd}
-          />
-        ) : null}
         <Button
           title="Stock Operations"
           variant="secondary"

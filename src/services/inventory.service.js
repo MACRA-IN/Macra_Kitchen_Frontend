@@ -33,6 +33,13 @@ export async function createItem(itemData) {
     category: itemData.category ? itemData.category.trim() : undefined,
     stockUnit: itemData.stockUnit.trim(),
     isPerishable: Boolean(itemData.isPerishable),
+    initialQuantity:
+      itemData.initialQuantity !== undefined && itemData.initialQuantity !== ""
+        ? Number(itemData.initialQuantity)
+        : undefined,
+    storeId: itemData.storeId || undefined,
+    receivedDate: itemData.receivedDate || undefined,
+    expiryDate: itemData.expiryDate || undefined,
   };
   return apiClient("/api/v1/inventory", {
     method: "POST",

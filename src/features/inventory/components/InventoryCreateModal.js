@@ -1,9 +1,11 @@
+import React from "react";
 import {
   View as _View,
   Text as _Text,
   TextInput as _TextInput,
   Pressable as _Pressable,
   ScrollView as _ScrollView,
+  Platform,
 } from "react-native";
 import { COLORS } from "../../../theme/colors";
 import Modal from "../../../components/ui/Modal";
@@ -19,6 +21,11 @@ export default function InventoryCreateModal({
   onBulkSubmit,
   createMode = "single",
   setCreateMode,
+  inwardDate,
+  setInwardDate,
+  inwardStoreId,
+  setInwardStoreId,
+  stores = [],
   bulkRows = [],
   addBulkRow,
   removeBulkRow,
@@ -32,6 +39,10 @@ export default function InventoryCreateModal({
   setFormCategory,
   formUnit,
   setFormUnit,
+  formQuantity,
+  setFormQuantity,
+  formExpiryDate,
+  setFormExpiryDate,
   formPerishable,
   setFormPerishable,
   formError,
@@ -46,8 +57,8 @@ export default function InventoryCreateModal({
       title={isBulk ? "Bulk Add Inventory Items" : "Add Inventory Item"}
       subtitle={
         isBulk
-          ? "Enter multiple items and add them all to the central catalog at once"
-          : "Register a new item or ingredient in the central catalog"
+          ? "Add multiple inventory items and inward delivery batches in a single operation"
+          : "Register a new catalog item and record incoming stock delivery"
       }
       primaryActionTitle={
         isSubmitting
@@ -60,7 +71,7 @@ export default function InventoryCreateModal({
       tertiaryActionTitle={!isBulk && !isSubmitting ? "+ Save & Add Another" : undefined}
       onTertiaryAction={!isBulk ? onSubmitAndAddAnother : undefined}
       secondaryActionTitle="Cancel"
-      maxWidth={isBulk ? 680 : 520}
+      maxWidth={isBulk ? 780 : 580}
     >
       <_View style={styles.modalForm}>
         {/* Mode Switcher */}
@@ -85,6 +96,54 @@ export default function InventoryCreateModal({
           </_Pressable>
         </_View>
 
+        {/* Top-Level Inward Delivery Date & Target Store (Editable, Defaults to Today) */}
+        <_View style={styles.inwardMetaRow}>
+          <_View style={styles.inwardMetaCol}>
+            <_Text style={styles.inwardMetaLabel}>Stock Received Date</_Text>
+            <_TextInput
+              style={styles.textInput}
+              value={inwardDate}
+              onChangeText={setInwardDate}
+              placeholder="YYYY-MM-DD"
+              placeholderTextColor={COLORS.textMuted}
+              editable={!isSubmitting}
+            />
+            <_Text style={styles.inwardMetaHint}>
+              Defaults to today. Adjust if recording a past delivery.
+            </_Text>
+          </_View>
+
+          {stores && stores.length > 0 ? (
+            <_View style={styles.inwardMetaCol}>
+              <_Text style={styles.inwardMetaLabel}>Receiving Store</_Text>
+              {Platform.OS === "web" ? (
+                <_View style={styles.dropdownSelect}>
+                  <select
+                    value={inwardStoreId}
+                    onChange={(e) => setInwardStoreId && setInwardStoreId(e.target.value)}
+                    disabled={isSubmitting}
+                    style={styles.selectNative}
+                  >
+                    {stores.map((s) => (
+                      <option key={s.id} value={String(s.id)}>
+                        {s.storeName} ({s.storeCode})
+                      </option>
+                    ))}
+                  </select>
+                </_View>
+              ) : (
+                <_TextInput
+                  style={styles.textInput}
+                  value={inwardStoreId}
+                  onChangeText={setInwardStoreId}
+                  editable={!isSubmitting}
+                />
+              )}
+              <_Text style={styles.inwardMetaHint}>Destination dark store</_Text>
+            </_View>
+          ) : null}
+        </_View>
+
         {formError ? (
           <_View style={styles.formErrorBox}>
             <Icon name="alert-triangle" size={14} color={COLORS.critical} />
@@ -96,8 +155,19 @@ export default function InventoryCreateModal({
           /* Bulk Add Mode */
           <_View style={styles.bulkContainer}>
             <_Text style={styles.bulkHeaderHint}>
-              Add your items below. Click &quot;+ Add Another Item&quot; to insert additional rows.
+              Add multiple items below. All rows receive the Inward Date set above.
             </_Text>
+
+            {/* Table Column Headings */}
+            <_View style={styles.bulkTableHeader}>
+              <_Text style={[styles.bulkTableColHead, styles.bulkColName]}>Item Name *</_Text>
+              <_Text style={[styles.bulkTableColHead, styles.bulkColType]}>Type</_Text>
+              <_Text style={[styles.bulkTableColHead, styles.bulkColCategory]}>Category</_Text>
+              <_Text style={[styles.bulkTableColHead, styles.bulkColUnit]}>Unit *</_Text>
+              <_Text style={[styles.bulkTableColHead, styles.bulkColQty]}>Qty</_Text>
+              <_Text style={[styles.bulkTableColHead, styles.bulkColExpiry]}>Expiry Date</_Text>
+              <_Text style={[styles.bulkTableColHead, styles.bulkColPerishable]}>Perishable?</_Text>
+            </_View>
 
             <_ScrollView style={styles.bulkScrollView} nestedScrollEnabled>
               <_View style={styles.bulkRowsWrapper}>
@@ -116,20 +186,65 @@ export default function InventoryCreateModal({
                       ) : null}
                     </_View>
 
-                    <_TextInput
-                      style={styles.textInput}
-                      placeholder={`Item #${idx + 1} Name (e.g. Basmati Rice, Olive Oil) *`}
-                      placeholderTextColor={COLORS.textMuted}
-                      value={row.itemName}
-                      onChangeText={(val) => updateBulkRow && updateBulkRow(idx, "itemName", val)}
-                      editable={!isSubmitting}
-                    />
-
                     <_View style={styles.bulkInputsRow}>
+                      {/* Name */}
+                      <_View style={styles.bulkColName}>
+                        <_TextInput
+                          style={styles.textInput}
+                          placeholder="Item Name *"
+                          placeholderTextColor={COLORS.textMuted}
+                          value={row.itemName}
+                          onChangeText={(val) =>
+                            updateBulkRow && updateBulkRow(idx, "itemName", val)
+                          }
+                          editable={!isSubmitting}
+                        />
+                      </_View>
+
+                      {/* Type Dropdown */}
+                      <_View style={styles.bulkColType}>
+                        {Platform.OS === "web" ? (
+                          <_View style={styles.dropdownSelectSmall}>
+                            <select
+                              value={row.itemType}
+                              onChange={(e) =>
+                                updateBulkRow && updateBulkRow(idx, "itemType", e.target.value)
+                              }
+                              disabled={isSubmitting}
+                              style={styles.selectNativeSmall}
+                            >
+                              <option value="INGREDIENT">Ingredient</option>
+                              <option value="PACKAGING">Packaging</option>
+                              <option value="OTHER">Other</option>
+                            </select>
+                          </_View>
+                        ) : (
+                          <_Pressable
+                            onPress={() =>
+                              updateBulkRow &&
+                              updateBulkRow(
+                                idx,
+                                "itemType",
+                                row.itemType === "INGREDIENT"
+                                  ? "PACKAGING"
+                                  : row.itemType === "PACKAGING"
+                                    ? "OTHER"
+                                    : "INGREDIENT"
+                              )
+                            }
+                            style={[styles.toggleBtn, styles.bulkToggleBtn]}
+                            disabled={isSubmitting}
+                          >
+                            <_Text style={styles.toggleText}>{row.itemType}</_Text>
+                          </_Pressable>
+                        )}
+                      </_View>
+
+                      {/* Category */}
                       <_View style={styles.bulkColCategory}>
                         <_TextInput
                           style={styles.textInput}
-                          placeholder="Category (e.g. Grains)"
+                          placeholder="Category"
                           placeholderTextColor={COLORS.textMuted}
                           value={row.category}
                           onChangeText={(val) =>
@@ -139,10 +254,11 @@ export default function InventoryCreateModal({
                         />
                       </_View>
 
+                      {/* Unit */}
                       <_View style={styles.bulkColUnit}>
                         <_TextInput
                           style={styles.textInput}
-                          placeholder="Unit (kg, ltr, pcs) *"
+                          placeholder="Unit *"
                           placeholderTextColor={COLORS.textMuted}
                           value={row.stockUnit}
                           onChangeText={(val) =>
@@ -152,27 +268,36 @@ export default function InventoryCreateModal({
                         />
                       </_View>
 
-                      <_View style={styles.bulkColType}>
-                        <_Pressable
-                          onPress={() =>
-                            updateBulkRow &&
-                            updateBulkRow(
-                              idx,
-                              "itemType",
-                              row.itemType === "INGREDIENT"
-                                ? "PACKAGING"
-                                : row.itemType === "PACKAGING"
-                                  ? "OTHER"
-                                  : "INGREDIENT"
-                            )
+                      {/* Qty */}
+                      <_View style={styles.bulkColQty}>
+                        <_TextInput
+                          style={styles.textInput}
+                          placeholder="Qty"
+                          placeholderTextColor={COLORS.textMuted}
+                          value={row.quantity}
+                          onChangeText={(val) =>
+                            updateBulkRow && updateBulkRow(idx, "quantity", val)
                           }
-                          style={[styles.toggleBtn, styles.bulkToggleBtn]}
-                          disabled={isSubmitting}
-                        >
-                          <_Text style={styles.toggleText}>{row.itemType}</_Text>
-                        </_Pressable>
+                          keyboardType="numeric"
+                          editable={!isSubmitting}
+                        />
                       </_View>
 
+                      {/* Expiry Date */}
+                      <_View style={styles.bulkColExpiry}>
+                        <_TextInput
+                          style={styles.textInput}
+                          placeholder="YYYY-MM-DD"
+                          placeholderTextColor={COLORS.textMuted}
+                          value={row.expiryDate}
+                          onChangeText={(val) =>
+                            updateBulkRow && updateBulkRow(idx, "expiryDate", val)
+                          }
+                          editable={!isSubmitting}
+                        />
+                      </_View>
+
+                      {/* Perishable */}
                       <_View style={styles.bulkColPerishable}>
                         <_Pressable
                           onPress={() =>
@@ -218,64 +343,109 @@ export default function InventoryCreateModal({
             />
           </_View>
         ) : (
-          /* Single Item Mode */
-          <_View>
-            <_Text style={styles.inputLabel}>
-              Item Name <_Text style={styles.requiredStar}>*</_Text>
-            </_Text>
-            <_TextInput
-              style={styles.textInput}
-              placeholder="e.g. Basmati Rice, Olive Oil, Meal Box"
-              placeholderTextColor={COLORS.textMuted}
-              value={formName}
-              onChangeText={setFormName}
-              editable={!isSubmitting}
-            />
-
-            <_Text style={styles.inputLabel}>Item Type</_Text>
-            <_View style={styles.typeSelector}>
-              {["INGREDIENT", "PACKAGING", "OTHER"].map((t) => (
-                <_Pressable
-                  key={t}
-                  onPress={() => setFormType(t)}
-                  style={[styles.typeOption, formType === t && styles.typeOptionSelected]}
-                  disabled={isSubmitting}
-                >
-                  <_Text
-                    style={[styles.typeOptionText, formType === t && styles.typeOptionTextSelected]}
-                  >
-                    {t}
-                  </_Text>
-                </_Pressable>
-              ))}
+          /* Single Item Mode (Spacious Layout) */
+          <_View style={styles.modalForm}>
+            {/* Item Name */}
+            <_View style={styles.formFieldGroup}>
+              <_Text style={styles.inputLabel}>
+                Item Name <_Text style={styles.requiredStar}>*</_Text>
+              </_Text>
+              <_TextInput
+                style={styles.textInput}
+                placeholder="e.g. Chicken Masala 100g, Basmati Rice, Olive Oil"
+                placeholderTextColor={COLORS.textMuted}
+                value={formName}
+                onChangeText={setFormName}
+                editable={!isSubmitting}
+              />
             </_View>
 
-            <_Text style={styles.inputLabel}>Category (Optional)</_Text>
-            <_TextInput
-              style={styles.textInput}
-              placeholder="e.g. Grains, Dairy, Packaging, Spices"
-              placeholderTextColor={COLORS.textMuted}
-              value={formCategory}
-              onChangeText={setFormCategory}
-              editable={!isSubmitting}
-            />
+            {/* Item Type (Dropdown) & Category */}
+            <_View style={styles.fieldRow}>
+              <_View style={styles.fieldCol}>
+                <_Text style={styles.inputLabel}>Item Type</_Text>
+                {Platform.OS === "web" ? (
+                  <_View style={styles.dropdownSelect}>
+                    <select
+                      value={formType}
+                      onChange={(e) => setFormType && setFormType(e.target.value)}
+                      disabled={isSubmitting}
+                      style={styles.selectNative}
+                    >
+                      <option value="INGREDIENT">INGREDIENT (Raw food / Prep)</option>
+                      <option value="PACKAGING">PACKAGING (Boxes, Wraps, Pouches)</option>
+                      <option value="OTHER">OTHER (Cleaning, Disposables)</option>
+                    </select>
+                  </_View>
+                ) : (
+                  <_View style={styles.typeSelector}>
+                    {["INGREDIENT", "PACKAGING", "OTHER"].map((t) => (
+                      <_Pressable
+                        key={t}
+                        onPress={() => setFormType(t)}
+                        style={[styles.typeOption, formType === t && styles.typeOptionSelected]}
+                        disabled={isSubmitting}
+                      >
+                        <_Text
+                          style={[
+                            styles.typeOptionText,
+                            formType === t && styles.typeOptionTextSelected,
+                          ]}
+                        >
+                          {t}
+                        </_Text>
+                      </_Pressable>
+                    ))}
+                  </_View>
+                )}
+              </_View>
 
-            <_View style={styles.unitRow}>
-              <_View style={styles.unitCol}>
+              <_View style={styles.fieldCol}>
+                <_Text style={styles.inputLabel}>Category (Optional)</_Text>
+                <_TextInput
+                  style={styles.textInput}
+                  placeholder="e.g. Spices & Masalas, Grains, Dairy"
+                  placeholderTextColor={COLORS.textMuted}
+                  value={formCategory}
+                  onChangeText={setFormCategory}
+                  editable={!isSubmitting}
+                />
+              </_View>
+            </_View>
+
+            {/* Quantity Received & Stock Unit */}
+            <_View style={styles.fieldRow}>
+              <_View style={styles.fieldCol}>
+                <_Text style={styles.inputLabel}>Initial Quantity Received</_Text>
+                <_TextInput
+                  style={styles.textInput}
+                  placeholder="e.g. 50 (or leave 0)"
+                  placeholderTextColor={COLORS.textMuted}
+                  value={formQuantity}
+                  onChangeText={setFormQuantity}
+                  keyboardType="numeric"
+                  editable={!isSubmitting}
+                />
+              </_View>
+
+              <_View style={styles.fieldCol}>
                 <_Text style={styles.inputLabel}>
                   Stock Unit <_Text style={styles.requiredStar}>*</_Text>
                 </_Text>
                 <_TextInput
                   style={styles.textInput}
-                  placeholder="kg, ltr, pcs, pack"
+                  placeholder="kg, ltr, pcs, packets"
                   placeholderTextColor={COLORS.textMuted}
                   value={formUnit}
                   onChangeText={setFormUnit}
                   editable={!isSubmitting}
                 />
               </_View>
+            </_View>
 
-              <_View style={styles.unitCol}>
+            {/* Perishable Toggle & Product Expiry Date */}
+            <_View style={styles.fieldRow}>
+              <_View style={styles.fieldCol}>
                 <_Text style={styles.inputLabel}>Perishable Good?</_Text>
                 <_Pressable
                   onPress={() => setFormPerishable(!formPerishable)}
@@ -288,10 +458,33 @@ export default function InventoryCreateModal({
                     color={formPerishable ? COLORS.successText : COLORS.textMuted}
                   />
                   <_Text style={[styles.toggleText, formPerishable && styles.toggleTextActive]}>
-                    {formPerishable ? "Yes (Perishable)" : "No (Shelf-stable)"}
+                    {formPerishable ? "Yes (3-5 days use)" : "No (Shelf-stable)"}
                   </_Text>
                 </_Pressable>
               </_View>
+
+              <_View style={styles.fieldCol}>
+                <_Text style={styles.inputLabel}>Product Expiry Date</_Text>
+                <_TextInput
+                  style={styles.textInput}
+                  placeholder="YYYY-MM-DD (e.g. 2027-06-30)"
+                  placeholderTextColor={COLORS.textMuted}
+                  value={formExpiryDate}
+                  onChangeText={setFormExpiryDate}
+                  editable={!isSubmitting}
+                />
+              </_View>
+            </_View>
+
+            {/* System Defaults Summary */}
+            <_View style={styles.systemDefaultsCard}>
+              <_View style={styles.systemDefaultsGroup}>
+                <_Text style={styles.systemDefaultsTitle}>System Inventory Defaults</_Text>
+                <_Text style={styles.systemDefaultsText}>
+                  Default Reorder Alert: 10 {formUnit || "units"} · Status: Active
+                </_Text>
+              </_View>
+              <_Text style={styles.systemDefaultsBadge}>SYSTEM DEFAULT</_Text>
             </_View>
           </_View>
         )}

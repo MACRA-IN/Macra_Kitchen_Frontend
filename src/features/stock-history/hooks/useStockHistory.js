@@ -16,6 +16,7 @@ export function useStockHistory({ selectedStore = "ALL" } = {}) {
   const [searchQuery, setSearchQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState("ALL"); // ALL, RECEIPT, CONSUMPTION, WASTAGE, ADJUSTMENT
   const [storeFilter, setStoreFilter] = useState(selectedStore || "ALL");
+  const [dateFilter, setDateFilter] = useState("");
 
   // Detail Modal
   const [activeMovement, setActiveMovement] = useState(null);
@@ -90,7 +91,10 @@ export function useStockHistory({ selectedStore = "ALL" } = {}) {
       String(m.storeId) === String(storeFilter) ||
       m.storeCode === storeFilter;
 
-    return matchesSearch && matchesType && matchesStore;
+    const movDate = m.occurredAt || m.createdAt;
+    const matchesDate = !dateFilter || (movDate && String(movDate).startsWith(dateFilter));
+
+    return matchesSearch && matchesType && matchesStore && matchesDate;
   });
 
   return {
@@ -106,6 +110,8 @@ export function useStockHistory({ selectedStore = "ALL" } = {}) {
     setTypeFilter,
     storeFilter,
     setStoreFilter,
+    dateFilter,
+    setDateFilter,
     activeMovement,
     setActiveMovement,
     loadData,

@@ -6,6 +6,7 @@ import {
   fetchStoreInventory,
 } from "../../../services/inventory.service";
 import { fetchStores } from "../../../services/stores.service";
+import { recordAdjustment } from "../../../services/stock-operations.service";
 import logger from "../../../utils/logger";
 
 export function useInventory({ selectedStore = "ALL" } = {}) {
@@ -28,12 +29,26 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
   const [detailedItem, setDetailedItem] = useState(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
 
+  // Stock Adjustment / Typo Correction Modal
+  const [adjustModalOpen, setAdjustModalOpen] = useState(false);
+  const [adjustItem, setAdjustItem] = useState(null);
+  const [adjustStoreId, setAdjustStoreId] = useState("");
+  const [adjustCurrentQuantity, setAdjustCurrentQuantity] = useState(0);
+  const [adjustActualQuantity, setAdjustActualQuantity] = useState("");
+  const [adjustReason, setAdjustReason] = useState("Typo correction / Data entry mistake");
+  const [adjustSubmitting, setAdjustSubmitting] = useState(false);
+  const [adjustError, setAdjustError] = useState("");
+
   // Create Form State
   const [createMode, setCreateMode] = useState("single"); // "single" | "bulk"
+  const [inwardDate, setInwardDate] = useState(() => new Date().toISOString().split("T")[0]);
+  const [inwardStoreId, setInwardStoreId] = useState("");
   const [formName, setFormName] = useState("");
   const [formType, setFormType] = useState("INGREDIENT");
   const [formCategory, setFormCategory] = useState("");
   const [formUnit, setFormUnit] = useState("kg");
+  const [formQuantity, setFormQuantity] = useState("");
+  const [formExpiryDate, setFormExpiryDate] = useState("");
   const [formPerishable, setFormPerishable] = useState(false);
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -45,6 +60,8 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
     itemType: "INGREDIENT",
     category: "",
     stockUnit: "kg",
+    quantity: "",
+    expiryDate: "",
     isPerishable: false,
   });
   const [bulkRows, setBulkRows] = useState([
@@ -80,6 +97,12 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
       setItems(Array.isArray(fetchedItems) ? fetchedItems : []);
       setStores(Array.isArray(fetchedStores) ? fetchedStores : []);
 
+      if (fetchedStores && fetchedStores.length > 0 && !inwardStoreId) {
+        setInwardStoreId(
+          selectedStore !== "ALL" ? String(selectedStore) : String(fetchedStores[0].id)
+        );
+      }
+
       // Determine which stores to load inventory for
       const isAll = !selectedStore || selectedStore === "ALL";
       const targetStores = isAll
@@ -103,19 +126,19 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
               });
             }
           } catch (err) {
-            logger.warn(`Could not load balance for store ${st.id}:`, err.message);
+            logger.warn(`Failed to fetch inventory for store ${st.id}:`, err.message);
           }
         })
       );
-
       setStoreInventories(allBalances);
     } catch (err) {
-      setError(err.message || "Failed to load inventory data");
+      logger.error("Failed to load inventory data:", err);
+      setError(err.message || "Failed to load inventory");
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [selectedStore]);
+  }, [selectedStore, inwardStoreId]);
 
   useEffect(() => {
     loadData();
@@ -128,7 +151,9 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
 
   const showToast = (message) => {
     setFeedbackToast(message);
-    setTimeout(() => setFeedbackToast(null), 4000);
+    setTimeout(() => {
+      setFeedbackToast(null);
+    }, 4000);
   };
 
   const openCreateModal = (mode = "single") => {
@@ -137,15 +162,23 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
     setFormType("INGREDIENT");
     setFormCategory("");
     setFormUnit("kg");
+    setFormQuantity("");
+    setFormExpiryDate("");
     setFormPerishable(false);
     setFormError("");
-    setBulkRows([createEmptyBulkRow(), createEmptyBulkRow(), createEmptyBulkRow()]);
+    setInwardDate(new Date().toISOString().split("T")[0]);
+    if (selectedStore !== "ALL") {
+      setInwardStoreId(String(selectedStore));
+    } else if (stores.length > 0) {
+      setInwardStoreId(String(stores[0].id));
+    }
     setCreateModalOpen(true);
   };
 
   const openDetailModal = async (itemId) => {
     setDetailModalOpen(true);
     setLoadingDetail(true);
+    setDetailedItem(null);
     try {
       const data = await fetchItem(itemId);
       setDetailedItem(data);
@@ -153,6 +186,67 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
       logger.warn("Failed to load item details:", err.message);
     } finally {
       setLoadingDetail(false);
+    }
+  };
+
+  const openAdjustModal = (item, storeInv = null) => {
+    setAdjustItem(item);
+    const storeIdToUse = storeInv
+      ? String(storeInv.storeId)
+      : selectedStore !== "ALL"
+        ? String(selectedStore)
+        : stores[0]?.id
+          ? String(stores[0].id)
+          : "";
+    setAdjustStoreId(storeIdToUse);
+
+    const initialQty = storeInv
+      ? Number(storeInv.quantityOnHand)
+      : item.balances && item.balances.length > 0
+        ? Number(item.balances[0].quantityOnHand)
+        : Number(item.totalOnHand || 0);
+
+    setAdjustCurrentQuantity(initialQty);
+    setAdjustActualQuantity(String(initialQty));
+    setAdjustReason("Typo correction / Data entry mistake");
+    setAdjustError("");
+    setAdjustModalOpen(true);
+  };
+
+  const handleAdjustSubmit = async () => {
+    if (!adjustItem) return;
+    if (!adjustStoreId) {
+      setAdjustError("Please select a target store for this adjustment.");
+      return;
+    }
+    if (adjustActualQuantity === "" || isNaN(Number(adjustActualQuantity))) {
+      setAdjustError("Please enter a valid actual physical count (e.g. 25).");
+      return;
+    }
+    if (Number(adjustActualQuantity) < 0) {
+      setAdjustError("Actual count cannot be negative.");
+      return;
+    }
+
+    try {
+      setAdjustSubmitting(true);
+      setAdjustError("");
+      await recordAdjustment({
+        storeId: adjustStoreId,
+        itemId: adjustItem.id,
+        actualQuantity: Number(adjustActualQuantity),
+        reason: adjustReason.trim() || "Typo correction / Data entry mistake",
+      });
+
+      setAdjustModalOpen(false);
+      showToast(
+        `Adjusted stock for "${adjustItem.itemName}" to ${adjustActualQuantity} ${adjustItem.stockUnit}`
+      );
+      loadData();
+    } catch (err) {
+      setAdjustError(err.message || "Failed to adjust stock");
+    } finally {
+      setAdjustSubmitting(false);
     }
   };
 
@@ -175,12 +269,19 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
         category: formCategory || undefined,
         stockUnit: formUnit,
         isPerishable: formPerishable,
+        initialQuantity: formQuantity !== "" ? Number(formQuantity) : undefined,
+        storeId: inwardStoreId || undefined,
+        receivedDate: inwardDate || undefined,
+        expiryDate: formExpiryDate || undefined,
       });
 
       if (andAddAnother) {
         showToast(`Item "${formName}" added. Enter next item...`);
         setFormName("");
         setFormCategory("");
+        setFormQuantity("");
+        setFormExpiryDate("");
+        setFormPerishable(false);
         loadData();
       } else {
         setCreateModalOpen(false);
@@ -221,6 +322,10 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
           category: r.category.trim() || undefined,
           stockUnit: r.stockUnit.trim(),
           isPerishable: r.isPerishable,
+          initialQuantity: r.quantity !== "" ? Number(r.quantity) : undefined,
+          storeId: inwardStoreId || undefined,
+          receivedDate: inwardDate || undefined,
+          expiryDate: r.expiryDate || undefined,
         });
       }
 
@@ -248,13 +353,12 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
     const balances = balanceMap.get(String(item.id)) || [];
     const totalOnHand = balances.reduce((sum, b) => sum + Number(b.quantityOnHand || 0), 0);
     const hasLowStock = balances.some((b) => Number(b.quantityOnHand) <= Number(b.reorderLevel));
-
     return {
       ...item,
       balances,
-      hasStockRecord: balances.length > 0,
       totalOnHand,
       isLowStock: hasLowStock,
+      hasStockRecord: balances.length > 0,
     };
   });
 
@@ -299,6 +403,10 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
     loadingDetail,
     createMode,
     setCreateMode,
+    inwardDate,
+    setInwardDate,
+    inwardStoreId,
+    setInwardStoreId,
     bulkRows,
     addBulkRow,
     removeBulkRow,
@@ -312,10 +420,28 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
     setFormCategory,
     formUnit,
     setFormUnit,
+    formQuantity,
+    setFormQuantity,
+    formExpiryDate,
+    setFormExpiryDate,
     formPerishable,
     setFormPerishable,
     formError,
     isSubmitting,
+    adjustModalOpen,
+    setAdjustModalOpen,
+    adjustItem,
+    adjustStoreId,
+    setAdjustStoreId,
+    adjustCurrentQuantity,
+    adjustActualQuantity,
+    setAdjustActualQuantity,
+    adjustReason,
+    setAdjustReason,
+    adjustSubmitting,
+    adjustError,
+    openAdjustModal,
+    handleAdjustSubmit,
     feedbackToast,
     setFeedbackToast,
     loadData,

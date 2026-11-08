@@ -7,7 +7,13 @@ import { COLORS } from "../../../theme/colors";
 import Modal from "../../../components/ui/Modal";
 import { styles } from "../InventoryScreen.styles";
 
-export default function InventoryDetailModal({ visible, detailedItem, loadingDetail, onClose }) {
+export default function InventoryDetailModal({
+  visible,
+  detailedItem,
+  loadingDetail,
+  onClose,
+  onAdjust,
+}) {
   return (
     <Modal
       visible={visible}
@@ -16,9 +22,11 @@ export default function InventoryDetailModal({ visible, detailedItem, loadingDet
       subtitle={detailedItem ? `SKU: ${detailedItem.itemCode}` : "Loading..."}
       primaryActionTitle="Close"
       onPrimaryAction={onClose}
+      secondaryActionTitle={onAdjust && detailedItem ? "Adjust Stock" : undefined}
+      onSecondaryAction={onAdjust && detailedItem ? () => onAdjust(detailedItem) : undefined}
     >
       {loadingDetail ? (
-        <_ActivityIndicator size="large" color={COLORS.primary} style={{ padding: 24 }} />
+        <_ActivityIndicator size="large" color={COLORS.primary} style={styles.detailLoadingBox} />
       ) : detailedItem ? (
         <_View style={styles.detailBody}>
           <_View style={styles.detailRow}>
