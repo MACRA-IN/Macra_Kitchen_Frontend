@@ -23,6 +23,7 @@ export function useStores() {
   const [formAddress, setFormAddress] = useState("");
   const [formLat, setFormLat] = useState("");
   const [formLng, setFormLng] = useState("");
+  const [formIsActive, setFormIsActive] = useState(true);
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -71,6 +72,7 @@ export function useStores() {
     setFormAddress(store.address || "");
     setFormLat(store.latitude != null ? String(store.latitude) : "");
     setFormLng(store.longitude != null ? String(store.longitude) : "");
+    setFormIsActive(store.isActive !== false);
     setFormError("");
     setEditModalOpen(true);
   };
@@ -128,6 +130,7 @@ export function useStores() {
         address: formAddress,
         latitude: formLat ? Number(formLat) : undefined,
         longitude: formLng ? Number(formLng) : undefined,
+        isActive: formIsActive,
       });
       setEditModalOpen(false);
       showToast(`Dark store "${formName}" updated successfully`);
@@ -180,6 +183,8 @@ export function useStores() {
     setFormLat,
     formLng,
     setFormLng,
+    formIsActive,
+    setFormIsActive,
     formError,
     isSubmitting,
     feedbackToast,

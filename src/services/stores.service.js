@@ -40,6 +40,7 @@ export async function updateStore(id, storeData) {
   if (storeData.address !== undefined) payload.address = storeData.address.trim();
   if (storeData.latitude !== undefined) payload.latitude = Number(storeData.latitude);
   if (storeData.longitude !== undefined) payload.longitude = Number(storeData.longitude);
+  if (storeData.isActive !== undefined) payload.isActive = Boolean(storeData.isActive);
 
   return apiClient(`/kitchen/stores/${id}`, {
     method: "PATCH",

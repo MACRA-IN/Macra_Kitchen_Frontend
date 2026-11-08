@@ -1,4 +1,9 @@
-import { View as _View, Text as _Text, TextInput as _TextInput } from "react-native";
+import {
+  View as _View,
+  Text as _Text,
+  TextInput as _TextInput,
+  Pressable as _Pressable,
+} from "react-native";
 import { COLORS } from "../../../theme/colors";
 import Modal from "../../../components/ui/Modal";
 import Icon from "../../../components/ui/Icon";
@@ -18,6 +23,8 @@ export default function StoreEditModal({
   setFormLat,
   formLng,
   setFormLng,
+  formIsActive,
+  setFormIsActive,
   formError,
 }) {
   return (
@@ -81,6 +88,26 @@ export default function StoreEditModal({
               editable={!isSubmitting}
             />
           </_View>
+        </_View>
+
+        <_Text style={styles.inputLabel}>Store Operational Status</_Text>
+        <_View style={styles.statusChips}>
+          <_Pressable
+            style={[styles.statusChip, formIsActive && styles.statusChipSelectedActive]}
+            onPress={() => !isSubmitting && setFormIsActive(true)}
+          >
+            <_Text style={[styles.statusChipText, formIsActive && styles.statusChipTextActive]}>
+              ● Operational (Active)
+            </_Text>
+          </_Pressable>
+          <_Pressable
+            style={[styles.statusChip, !formIsActive && styles.statusChipSelectedInactive]}
+            onPress={() => !isSubmitting && setFormIsActive(false)}
+          >
+            <_Text style={[styles.statusChipText, !formIsActive && styles.statusChipTextInactive]}>
+              ○ Inactive (Closed)
+            </_Text>
+          </_Pressable>
         </_View>
       </_View>
     </Modal>

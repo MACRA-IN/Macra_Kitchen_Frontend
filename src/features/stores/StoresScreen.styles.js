@@ -128,6 +128,22 @@ export const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryLight,
     borderColor: COLORS.primaryBorder,
   },
+  statusChipSelectedActive: {
+    backgroundColor: COLORS.successBg,
+    borderColor: COLORS.successBorder,
+  },
+  statusChipTextActive: {
+    color: COLORS.successText,
+    fontWeight: "600",
+  },
+  statusChipSelectedInactive: {
+    backgroundColor: COLORS.surfaceSubtle,
+    borderColor: COLORS.border,
+  },
+  statusChipTextInactive: {
+    color: COLORS.textMuted,
+    fontWeight: "600",
+  },
   statusChipText: {
     ...TYPOGRAPHY.captionMedium,
     color: COLORS.textSecondary,

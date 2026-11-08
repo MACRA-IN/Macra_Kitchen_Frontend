@@ -51,6 +51,8 @@ export default function StoresScreen({ selectedStore = "ALL", onSelectStore, onN
     setFormLat,
     formLng,
     setFormLng,
+    formIsActive,
+    setFormIsActive,
     formError,
     isSubmitting,
     feedbackToast,
@@ -264,6 +266,8 @@ export default function StoresScreen({ selectedStore = "ALL", onSelectStore, onN
         setFormLat={setFormLat}
         formLng={formLng}
         setFormLng={setFormLng}
+        formIsActive={formIsActive}
+        setFormIsActive={setFormIsActive}
         formError={formError}
       />
 
