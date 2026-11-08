@@ -147,18 +147,27 @@ export default function PurchasingScreen({
     },
     {
       key: "actions",
-      title: "Actions",
-      width: 100,
+      title: "ACTIONS",
+      width: 140,
       align: "right",
       render: (row) => (
-        <_View style={styles.rowActions}>
+        <_View style={styles.actionBtnGroup}>
           <_Pressable
-            style={styles.actionIconBtn}
+            style={styles.actionTextBtn}
             onPress={() => openOrderDetails(row)}
-            accessibilityLabel="View order details"
+            accessibilityLabel={`View ${row.purchaseOrderCode}`}
           >
-            <_Icon name="eye" size={16} color={COLORS.primary} />
+            <_Text style={styles.actionTextBtnLabel}>View</_Text>
           </_Pressable>
+          {row.status === "DRAFT" ? (
+            <_Pressable
+              style={styles.actionDeleteBtn}
+              onPress={() => handleCancelOrder(row.id)}
+              accessibilityLabel={`Cancel ${row.purchaseOrderCode}`}
+            >
+              <_Text style={styles.actionDeleteBtnLabel}>Cancel</_Text>
+            </_Pressable>
+          ) : null}
         </_View>
       ),
     },
@@ -380,59 +389,42 @@ export default function PurchasingScreen({
                 <_Text style={styles.label}>
                   Destination Dark Store <_Text style={styles.required}>*</_Text>
                 </_Text>
-                <_View style={styles.selectionList}>
-                  {stores.map((st) => (
-                    <_Pressable
-                      key={st.id}
-                      style={[
-                        styles.selectionItem,
-                        dockForm.storeId === String(st.id) && styles.selectionItemSelected,
-                      ]}
-                      onPress={() => setDockForm({ ...dockForm, storeId: String(st.id) })}
-                    >
-                      <_Text
-                        style={[
-                          styles.selectionItemTitle,
-                          dockForm.storeId === String(st.id) && styles.selectionItemTitleSelected,
-                        ]}
-                      >
+                <_View style={styles.dropdownSelect}>
+                  <select
+                    value={dockForm.storeId}
+                    onChange={(e) => setDockForm({ ...dockForm, storeId: e.target.value })}
+                    style={styles.selectNative}
+                  >
+                    <option value="" disabled>
+                      -- Select Destination Kitchen --
+                    </option>
+                    {stores.map((st) => (
+                      <option key={st.id} value={String(st.id)}>
                         {st.storeName} ({st.storeCode})
-                      </_Text>
-                      {dockForm.storeId === String(st.id) ? (
-                        <_Icon name="check-circle" size={15} color={COLORS.primary} />
-                      ) : null}
-                    </_Pressable>
-                  ))}
+                      </option>
+                    ))}
+                  </select>
                 </_View>
               </_View>
 
               {/* Vendor / Supplier */}
               <_View style={[styles.formField, { flex: 1 }]}>
                 <_Text style={styles.label}>Delivering Supplier</_Text>
-                <_View style={styles.selectionList}>
-                  {suppliers.map((sup) => (
-                    <_Pressable
-                      key={sup.id}
-                      style={[
-                        styles.selectionItem,
-                        dockForm.supplierId === String(sup.id) && styles.selectionItemSelected,
-                      ]}
-                      onPress={() => setDockForm({ ...dockForm, supplierId: String(sup.id) })}
-                    >
-                      <_Text
-                        style={[
-                          styles.selectionItemTitle,
-                          dockForm.supplierId === String(sup.id) &&
-                            styles.selectionItemTitleSelected,
-                        ]}
-                      >
+                <_View style={styles.dropdownSelect}>
+                  <select
+                    value={dockForm.supplierId}
+                    onChange={(e) => setDockForm({ ...dockForm, supplierId: e.target.value })}
+                    style={styles.selectNative}
+                  >
+                    <option value="" disabled>
+                      -- Select Delivering Supplier --
+                    </option>
+                    {suppliers.map((sup) => (
+                      <option key={sup.id} value={String(sup.id)}>
                         {sup.supplierName} ({sup.supplierCode})
-                      </_Text>
-                      {dockForm.supplierId === String(sup.id) ? (
-                        <_Icon name="check-circle" size={15} color={COLORS.primary} />
-                      ) : null}
-                    </_Pressable>
-                  ))}
+                      </option>
+                    ))}
+                  </select>
                 </_View>
               </_View>
             </_View>
@@ -443,29 +435,21 @@ export default function PurchasingScreen({
                 <_Text style={styles.label}>
                   Delivered Item <_Text style={styles.required}>*</_Text>
                 </_Text>
-                <_View style={styles.selectionList}>
-                  {items.map((it) => (
-                    <_Pressable
-                      key={it.id}
-                      style={[
-                        styles.selectionItem,
-                        dockForm.itemId === String(it.id) && styles.selectionItemSelected,
-                      ]}
-                      onPress={() => setDockForm({ ...dockForm, itemId: String(it.id) })}
-                    >
-                      <_Text
-                        style={[
-                          styles.selectionItemTitle,
-                          dockForm.itemId === String(it.id) && styles.selectionItemTitleSelected,
-                        ]}
-                      >
+                <_View style={styles.dropdownSelect}>
+                  <select
+                    value={dockForm.itemId}
+                    onChange={(e) => setDockForm({ ...dockForm, itemId: e.target.value })}
+                    style={styles.selectNative}
+                  >
+                    <option value="" disabled>
+                      -- Select Delivered Item --
+                    </option>
+                    {items.map((it) => (
+                      <option key={it.id} value={String(it.id)}>
                         {it.itemName} ({it.stockUnit})
-                      </_Text>
-                      {dockForm.itemId === String(it.id) ? (
-                        <_Icon name="check-circle" size={15} color={COLORS.primary} />
-                      ) : null}
-                    </_Pressable>
-                  ))}
+                      </option>
+                    ))}
+                  </select>
                 </_View>
               </_View>
 
@@ -538,66 +522,49 @@ export default function PurchasingScreen({
           ) : null}
 
           <_View style={styles.formRowTwo}>
-            {/* Supplier */}
+            {/* Supplier Dropdown */}
             <_View style={[styles.formField, { flex: 1 }]}>
               <_Text style={styles.label}>
                 Select Supplier <_Text style={styles.required}>*</_Text>
               </_Text>
-              <_View style={styles.selectionList}>
-                {suppliers.map((sup) => (
-                  <_Pressable
-                    key={sup.id}
-                    style={[
-                      styles.selectionItem,
-                      newPoForm.supplierId === String(sup.id) && styles.selectionItemSelected,
-                    ]}
-                    onPress={() => setNewPoForm({ ...newPoForm, supplierId: String(sup.id) })}
-                  >
-                    <_Text
-                      style={[
-                        styles.selectionItemTitle,
-                        newPoForm.supplierId === String(sup.id) &&
-                          styles.selectionItemTitleSelected,
-                      ]}
-                    >
+              <_View style={styles.dropdownSelect}>
+                <select
+                  value={newPoForm.supplierId}
+                  onChange={(e) => setNewPoForm({ ...newPoForm, supplierId: e.target.value })}
+                  style={styles.selectNative}
+                >
+                  <option value="" disabled>
+                    -- Select Supplier / Vendor --
+                  </option>
+                  {suppliers.map((sup) => (
+                    <option key={sup.id} value={String(sup.id)}>
                       {sup.supplierName} ({sup.supplierCode})
-                    </_Text>
-                    {newPoForm.supplierId === String(sup.id) ? (
-                      <_Icon name="check-circle" size={15} color={COLORS.primary} />
-                    ) : null}
-                  </_Pressable>
-                ))}
+                    </option>
+                  ))}
+                </select>
               </_View>
             </_View>
 
-            {/* Destination Store */}
+            {/* Destination Store Dropdown */}
             <_View style={[styles.formField, { flex: 1 }]}>
               <_Text style={styles.label}>
                 Destination Kitchen / Store <_Text style={styles.required}>*</_Text>
               </_Text>
-              <_View style={styles.selectionList}>
-                {stores.map((st) => (
-                  <_Pressable
-                    key={st.id}
-                    style={[
-                      styles.selectionItem,
-                      newPoForm.storeId === String(st.id) && styles.selectionItemSelected,
-                    ]}
-                    onPress={() => setNewPoForm({ ...newPoForm, storeId: String(st.id) })}
-                  >
-                    <_Text
-                      style={[
-                        styles.selectionItemTitle,
-                        newPoForm.storeId === String(st.id) && styles.selectionItemTitleSelected,
-                      ]}
-                    >
+              <_View style={styles.dropdownSelect}>
+                <select
+                  value={newPoForm.storeId}
+                  onChange={(e) => setNewPoForm({ ...newPoForm, storeId: e.target.value })}
+                  style={styles.selectNative}
+                >
+                  <option value="" disabled>
+                    -- Select Destination Kitchen --
+                  </option>
+                  {stores.map((st) => (
+                    <option key={st.id} value={String(st.id)}>
                       {st.storeName} ({st.storeCode})
-                    </_Text>
-                    {newPoForm.storeId === String(st.id) ? (
-                      <_Icon name="check-circle" size={15} color={COLORS.primary} />
-                    ) : null}
-                  </_Pressable>
-                ))}
+                    </option>
+                  ))}
+                </select>
               </_View>
             </_View>
           </_View>
@@ -621,27 +588,21 @@ export default function PurchasingScreen({
             <_View style={styles.addItemRow}>
               <_View style={{ flex: 2 }}>
                 <_Text style={styles.miniLabel}>Catalog SKU</_Text>
-                <_View style={styles.selectionListMini}>
-                  {items.map((it) => (
-                    <_Pressable
-                      key={it.id}
-                      style={[
-                        styles.selectionItemMini,
-                        itemToAdd.itemId === String(it.id) && styles.selectionItemSelected,
-                      ]}
-                      onPress={() => setItemToAdd({ ...itemToAdd, itemId: String(it.id) })}
-                    >
-                      <_Text
-                        style={[
-                          styles.selectionItemTitle,
-                          itemToAdd.itemId === String(it.id) && styles.selectionItemTitleSelected,
-                        ]}
-                        numberOfLines={1}
-                      >
+                <_View style={styles.dropdownSelect}>
+                  <select
+                    value={itemToAdd.itemId}
+                    onChange={(e) => setItemToAdd({ ...itemToAdd, itemId: e.target.value })}
+                    style={styles.selectNative}
+                  >
+                    <option value="" disabled>
+                      -- Select Item / Raw Material --
+                    </option>
+                    {items.map((it) => (
+                      <option key={it.id} value={String(it.id)}>
                         {it.itemName} ({it.stockUnit})
-                      </_Text>
-                    </_Pressable>
-                  ))}
+                      </option>
+                    ))}
+                  </select>
                 </_View>
               </_View>
 

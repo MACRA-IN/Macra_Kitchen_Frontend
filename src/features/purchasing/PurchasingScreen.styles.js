@@ -474,6 +474,58 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
     marginBottom: 14,
   },
+  actionBtnGroup: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    gap: 8,
+  },
+  actionTextBtn: {
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    backgroundColor: "transparent",
+  },
+  actionTextBtnLabel: {
+    ...TYPOGRAPHY.caption,
+    color: COLORS.primary,
+    fontWeight: "600",
+  },
+  actionDeleteBtn: {
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: COLORS.danger,
+    backgroundColor: "transparent",
+  },
+  actionDeleteBtnLabel: {
+    ...TYPOGRAPHY.caption,
+    color: COLORS.danger,
+    fontWeight: "600",
+  },
+  dropdownSelect: {
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 6,
+    backgroundColor: COLORS.surface,
+    height: 40,
+    justifyContent: "center",
+    paddingHorizontal: 10,
+  },
+  selectNative: {
+    borderWidth: 0,
+    outlineWidth: 0,
+    backgroundColor: "transparent",
+    width: "100%",
+    height: "100%",
+    color: COLORS.text,
+    ...TYPOGRAPHY.body,
+    fontSize: 14,
+    cursor: "pointer",
+  },
 });
 
 export default styles;
