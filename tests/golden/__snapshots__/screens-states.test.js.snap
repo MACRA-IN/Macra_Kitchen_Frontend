@@ -10716,7 +10716,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "borderRadius": 8,
               "borderWidth": 1,
               "elevation": 4,
-              "maxWidth": 580,
+              "maxHeight": "92%",
+              "maxWidth": 560,
               "opacity": 0,
               "overflow": "hidden",
               "shadowColor": "#0F172A",
@@ -10842,6 +10843,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           <View
             style={
               {
+                "flexShrink": 1,
+                "overflow": "auto",
                 "padding": 18,
               }
             }
@@ -13900,6 +13903,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "borderRadius": 8,
               "borderWidth": 1,
               "elevation": 4,
+              "maxHeight": "92%",
               "maxWidth": 640,
               "opacity": 0,
               "overflow": "hidden",
@@ -14026,6 +14030,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           <View
             style={
               {
+                "flexShrink": 1,
+                "overflow": "auto",
                 "padding": 18,
               }
             }
@@ -16965,6 +16971,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "borderRadius": 8,
               "borderWidth": 1,
               "elevation": 4,
+              "maxHeight": "92%",
               "maxWidth": 500,
               "opacity": 0,
               "overflow": "hidden",
@@ -17091,6 +17098,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           <View
             style={
               {
+                "flexShrink": 1,
+                "overflow": "auto",
                 "padding": 18,
               }
             }
@@ -18828,6 +18837,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "borderRadius": 8,
               "borderWidth": 1,
               "elevation": 4,
+              "maxHeight": "92%",
               "maxWidth": 480,
               "opacity": 0,
               "overflow": "hidden",
@@ -18954,6 +18964,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           <View
             style={
               {
+                "flexShrink": 1,
+                "overflow": "auto",
                 "padding": 18,
               }
             }
@@ -20978,6 +20990,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "borderRadius": 8,
               "borderWidth": 1,
               "elevation": 4,
+              "maxHeight": "92%",
               "maxWidth": 480,
               "opacity": 0,
               "overflow": "hidden",
@@ -21104,6 +21117,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           <View
             style={
               {
+                "flexShrink": 1,
+                "overflow": "auto",
                 "padding": 18,
               }
             }

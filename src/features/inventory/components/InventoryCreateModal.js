@@ -71,7 +71,7 @@ export default function InventoryCreateModal({
       tertiaryActionTitle={!isBulk && !isSubmitting ? "+ Save & Add Another" : undefined}
       onTertiaryAction={!isBulk ? onSubmitAndAddAnother : undefined}
       secondaryActionTitle="Cancel"
-      maxWidth={isBulk ? 780 : 580}
+      maxWidth={isBulk ? 1040 : 560}
     >
       <_View style={styles.modalForm}>
         {/* Mode Switcher */}
@@ -137,178 +137,193 @@ export default function InventoryCreateModal({
               Add multiple items below. All rows receive the Inward Date set above.
             </_Text>
 
-            {/* Table Column Headings */}
-            <_View style={styles.bulkTableHeader}>
-              <_Text style={[styles.bulkTableColHead, styles.bulkColName]}>Item Name *</_Text>
-              <_Text style={[styles.bulkTableColHead, styles.bulkColType]}>Type</_Text>
-              <_Text style={[styles.bulkTableColHead, styles.bulkColCategory]}>Category</_Text>
-              <_Text style={[styles.bulkTableColHead, styles.bulkColUnit]}>Unit *</_Text>
-              <_Text style={[styles.bulkTableColHead, styles.bulkColQty]}>Qty</_Text>
-              <_Text style={[styles.bulkTableColHead, styles.bulkColExpiry]}>Expiry Date</_Text>
-              <_Text style={[styles.bulkTableColHead, styles.bulkColPerishable]}>Perishable?</_Text>
-            </_View>
+            <_ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              style={styles.bulkTableScrollContainer}
+            >
+              <_View style={styles.bulkTableInner}>
+                {/* Table Column Headings */}
+                <_View style={styles.bulkTableHeader}>
+                  <_Text style={[styles.bulkTableColHead, styles.bulkColIdx]}>#</_Text>
+                  <_Text style={[styles.bulkTableColHead, styles.bulkColName]}>Item Name *</_Text>
+                  <_Text style={[styles.bulkTableColHead, styles.bulkColType]}>Type</_Text>
+                  <_Text style={[styles.bulkTableColHead, styles.bulkColCategory]}>Category</_Text>
+                  <_Text style={[styles.bulkTableColHead, styles.bulkColUnit]}>Unit *</_Text>
+                  <_Text style={[styles.bulkTableColHead, styles.bulkColQty]}>Qty</_Text>
+                  <_Text style={[styles.bulkTableColHead, styles.bulkColExpiry]}>Expiry Date</_Text>
+                  <_Text style={[styles.bulkTableColHead, styles.bulkColPerishable]}>
+                    Perishable?
+                  </_Text>
+                  <_View style={styles.bulkColDelete} />
+                </_View>
 
-            <_ScrollView style={styles.bulkScrollView} nestedScrollEnabled>
-              <_View style={styles.bulkRowsWrapper}>
-                {bulkRows.map((row, idx) => (
-                  <_View key={row.id || idx} style={styles.bulkRowCard}>
-                    <_View style={styles.bulkRowTop}>
-                      <_Text style={styles.bulkRowIndexBadge}>Item #{idx + 1}</_Text>
-                      {bulkRows.length > 1 ? (
-                        <_Pressable
-                          style={styles.bulkRowDeleteBtn}
-                          onPress={() => removeBulkRow && removeBulkRow(idx)}
-                          disabled={isSubmitting}
-                        >
-                          <Icon name="close" size={14} color={COLORS.dangerText} />
-                        </_Pressable>
-                      ) : null}
-                    </_View>
+                <_ScrollView style={styles.bulkScrollView} nestedScrollEnabled>
+                  <_View style={styles.bulkRowsWrapper}>
+                    {bulkRows.map((row, idx) => (
+                      <_View key={row.id || idx} style={styles.bulkRow}>
+                        {/* Index */}
+                        <_View style={styles.bulkColIdx}>
+                          <_Text style={styles.bulkRowIdxText}>{idx + 1}</_Text>
+                        </_View>
 
-                    <_View style={styles.bulkInputsRow}>
-                      {/* Name */}
-                      <_View style={styles.bulkColName}>
-                        <_TextInput
-                          style={styles.textInput}
-                          placeholder="Item Name *"
-                          placeholderTextColor={COLORS.textMuted}
-                          value={row.itemName}
-                          onChangeText={(val) =>
-                            updateBulkRow && updateBulkRow(idx, "itemName", val)
-                          }
-                          editable={!isSubmitting}
-                        />
-                      </_View>
+                        {/* Name */}
+                        <_View style={styles.bulkColName}>
+                          <_TextInput
+                            style={styles.bulkTextInput}
+                            placeholder="Item Name *"
+                            placeholderTextColor={COLORS.textMuted}
+                            value={row.itemName}
+                            onChangeText={(val) =>
+                              updateBulkRow && updateBulkRow(idx, "itemName", val)
+                            }
+                            editable={!isSubmitting}
+                          />
+                        </_View>
 
-                      {/* Type Dropdown */}
-                      <_View style={styles.bulkColType}>
-                        {Platform.OS === "web" ? (
-                          <_View style={styles.dropdownSelectSmall}>
-                            <select
-                              value={row.itemType}
-                              onChange={(e) =>
-                                updateBulkRow && updateBulkRow(idx, "itemType", e.target.value)
+                        {/* Type Dropdown */}
+                        <_View style={styles.bulkColType}>
+                          {Platform.OS === "web" ? (
+                            <_View style={styles.dropdownSelectSmall}>
+                              <select
+                                value={row.itemType}
+                                onChange={(e) =>
+                                  updateBulkRow && updateBulkRow(idx, "itemType", e.target.value)
+                                }
+                                disabled={isSubmitting}
+                                style={styles.selectNativeSmall}
+                              >
+                                <option value="INGREDIENT">Ingredient</option>
+                                <option value="PACKAGING">Packaging</option>
+                                <option value="OTHER">Other</option>
+                              </select>
+                            </_View>
+                          ) : (
+                            <_Pressable
+                              onPress={() =>
+                                updateBulkRow &&
+                                updateBulkRow(
+                                  idx,
+                                  "itemType",
+                                  row.itemType === "INGREDIENT"
+                                    ? "PACKAGING"
+                                    : row.itemType === "PACKAGING"
+                                      ? "OTHER"
+                                      : "INGREDIENT"
+                                )
                               }
+                              style={[styles.toggleBtn, styles.bulkToggleBtn]}
                               disabled={isSubmitting}
-                              style={styles.selectNativeSmall}
                             >
-                              <option value="INGREDIENT">Ingredient</option>
-                              <option value="PACKAGING">Packaging</option>
-                              <option value="OTHER">Other</option>
-                            </select>
-                          </_View>
-                        ) : (
+                              <_Text style={styles.toggleText}>{row.itemType}</_Text>
+                            </_Pressable>
+                          )}
+                        </_View>
+
+                        {/* Category */}
+                        <_View style={styles.bulkColCategory}>
+                          <_TextInput
+                            style={styles.bulkTextInput}
+                            placeholder="Category"
+                            placeholderTextColor={COLORS.textMuted}
+                            value={row.category}
+                            onChangeText={(val) =>
+                              updateBulkRow && updateBulkRow(idx, "category", val)
+                            }
+                            editable={!isSubmitting}
+                          />
+                        </_View>
+
+                        {/* Unit */}
+                        <_View style={styles.bulkColUnit}>
+                          <_TextInput
+                            style={styles.bulkTextInput}
+                            placeholder="Unit *"
+                            placeholderTextColor={COLORS.textMuted}
+                            value={row.stockUnit}
+                            onChangeText={(val) =>
+                              updateBulkRow && updateBulkRow(idx, "stockUnit", val)
+                            }
+                            editable={!isSubmitting}
+                          />
+                        </_View>
+
+                        {/* Qty */}
+                        <_View style={styles.bulkColQty}>
+                          <_TextInput
+                            style={styles.bulkTextInput}
+                            placeholder="Qty"
+                            placeholderTextColor={COLORS.textMuted}
+                            value={row.quantity}
+                            onChangeText={(val) =>
+                              updateBulkRow && updateBulkRow(idx, "quantity", val)
+                            }
+                            keyboardType="numeric"
+                            editable={!isSubmitting}
+                          />
+                        </_View>
+
+                        {/* Expiry Date */}
+                        <_View style={styles.bulkColExpiry}>
+                          <_TextInput
+                            style={styles.bulkTextInput}
+                            placeholder="YYYY-MM-DD"
+                            placeholderTextColor={COLORS.textMuted}
+                            value={row.expiryDate}
+                            onChangeText={(val) =>
+                              updateBulkRow && updateBulkRow(idx, "expiryDate", val)
+                            }
+                            editable={!isSubmitting}
+                            {...(Platform.OS === "web" ? { type: "date" } : {})}
+                          />
+                        </_View>
+
+                        {/* Perishable */}
+                        <_View style={styles.bulkColPerishable}>
                           <_Pressable
                             onPress={() =>
-                              updateBulkRow &&
-                              updateBulkRow(
-                                idx,
-                                "itemType",
-                                row.itemType === "INGREDIENT"
-                                  ? "PACKAGING"
-                                  : row.itemType === "PACKAGING"
-                                    ? "OTHER"
-                                    : "INGREDIENT"
-                              )
+                              updateBulkRow && updateBulkRow(idx, "isPerishable", !row.isPerishable)
                             }
-                            style={[styles.toggleBtn, styles.bulkToggleBtn]}
+                            style={[
+                              styles.bulkToggleBtn,
+                              row.isPerishable && styles.bulkToggleBtnActive,
+                            ]}
                             disabled={isSubmitting}
                           >
-                            <_Text style={styles.toggleText}>{row.itemType}</_Text>
+                            <Icon
+                              name={row.isPerishable ? "check" : "close"}
+                              size={11}
+                              color={row.isPerishable ? COLORS.warningText : COLORS.textMuted}
+                            />
+                            <_Text
+                              style={[
+                                styles.bulkPerishableText,
+                                row.isPerishable && styles.bulkPerishableTextActive,
+                              ]}
+                              numberOfLines={1}
+                            >
+                              {row.isPerishable ? "Perishable" : "Shelf-stable"}
+                            </_Text>
                           </_Pressable>
-                        )}
-                      </_View>
+                        </_View>
 
-                      {/* Category */}
-                      <_View style={styles.bulkColCategory}>
-                        <_TextInput
-                          style={styles.textInput}
-                          placeholder="Category"
-                          placeholderTextColor={COLORS.textMuted}
-                          value={row.category}
-                          onChangeText={(val) =>
-                            updateBulkRow && updateBulkRow(idx, "category", val)
-                          }
-                          editable={!isSubmitting}
-                        />
+                        {/* Delete action */}
+                        <_View style={styles.bulkColDelete}>
+                          {bulkRows.length > 1 ? (
+                            <_Pressable
+                              style={styles.bulkRowDeleteBtn}
+                              onPress={() => removeBulkRow && removeBulkRow(idx)}
+                              disabled={isSubmitting}
+                              accessibilityLabel={`Remove item ${idx + 1}`}
+                            >
+                              <Icon name="close" size={14} color={COLORS.dangerText} />
+                            </_Pressable>
+                          ) : null}
+                        </_View>
                       </_View>
-
-                      {/* Unit */}
-                      <_View style={styles.bulkColUnit}>
-                        <_TextInput
-                          style={styles.textInput}
-                          placeholder="Unit *"
-                          placeholderTextColor={COLORS.textMuted}
-                          value={row.stockUnit}
-                          onChangeText={(val) =>
-                            updateBulkRow && updateBulkRow(idx, "stockUnit", val)
-                          }
-                          editable={!isSubmitting}
-                        />
-                      </_View>
-
-                      {/* Qty */}
-                      <_View style={styles.bulkColQty}>
-                        <_TextInput
-                          style={styles.textInput}
-                          placeholder="Qty"
-                          placeholderTextColor={COLORS.textMuted}
-                          value={row.quantity}
-                          onChangeText={(val) =>
-                            updateBulkRow && updateBulkRow(idx, "quantity", val)
-                          }
-                          keyboardType="numeric"
-                          editable={!isSubmitting}
-                        />
-                      </_View>
-
-                      {/* Expiry Date */}
-                      <_View style={styles.bulkColExpiry}>
-                        <_TextInput
-                          style={styles.textInput}
-                          placeholder="YYYY-MM-DD"
-                          placeholderTextColor={COLORS.textMuted}
-                          value={row.expiryDate}
-                          onChangeText={(val) =>
-                            updateBulkRow && updateBulkRow(idx, "expiryDate", val)
-                          }
-                          editable={!isSubmitting}
-                          {...(Platform.OS === "web" ? { type: "date" } : {})}
-                        />
-                      </_View>
-
-                      {/* Perishable */}
-                      <_View style={styles.bulkColPerishable}>
-                        <_Pressable
-                          onPress={() =>
-                            updateBulkRow && updateBulkRow(idx, "isPerishable", !row.isPerishable)
-                          }
-                          style={[
-                            styles.toggleBtn,
-                            row.isPerishable && styles.toggleBtnActive,
-                            styles.bulkToggleBtn,
-                          ]}
-                          disabled={isSubmitting}
-                        >
-                          <Icon
-                            name={row.isPerishable ? "check" : "close"}
-                            size={12}
-                            color={row.isPerishable ? COLORS.warningText : COLORS.textMuted}
-                          />
-                          <_Text
-                            style={[
-                              styles.toggleText,
-                              row.isPerishable && styles.toggleTextActive,
-                              styles.bulkPerishableText,
-                            ]}
-                          >
-                            {row.isPerishable ? "Perishable" : "Shelf-stable"}
-                          </_Text>
-                        </_Pressable>
-                      </_View>
-                    </_View>
+                    ))}
                   </_View>
-                ))}
+                </_ScrollView>
               </_View>
             </_ScrollView>
 

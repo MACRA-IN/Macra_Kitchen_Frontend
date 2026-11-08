@@ -21,6 +21,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
     overflow: "hidden",
+    maxHeight: "92%",
   },
   header: {
     flexDirection: "row",
@@ -51,6 +52,8 @@ export const styles = StyleSheet.create({
   },
   body: {
     padding: 18,
+    flexShrink: 1,
+    overflow: "auto",
   },
   footer: {
     flexDirection: "row",

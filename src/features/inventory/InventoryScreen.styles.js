@@ -365,13 +365,14 @@ export const styles = StyleSheet.create({
   bulkTableHeader: {
     flexDirection: "row",
     backgroundColor: COLORS.surfaceSubtle,
-    paddingHorizontal: 12,
+    paddingHorizontal: 8,
     paddingVertical: 8,
     borderRadius: 6,
     borderWidth: 1,
     borderColor: COLORS.borderSubtle,
-    gap: 8,
-    marginBottom: 8,
+    gap: 6,
+    alignItems: "center",
+    marginBottom: 6,
   },
   bulkTableColHead: {
     ...TYPOGRAPHY.captionSmall,
@@ -620,80 +621,118 @@ export const styles = StyleSheet.create({
     fontWeight: "600",
   },
   bulkContainer: {
-    gap: 12,
+    gap: 8,
   },
   bulkHeaderHint: {
     ...TYPOGRAPHY.captionMedium,
     color: COLORS.textSecondary,
-    marginBottom: 8,
+    marginBottom: 4,
   },
-  bulkRowCard: {
-    backgroundColor: COLORS.surfaceSubtle,
-    borderRadius: 6,
-    padding: 10,
-    borderWidth: 1,
-    borderColor: COLORS.borderSubtle,
-    gap: 8,
+  bulkTableScrollContainer: {
+    width: "100%",
   },
-  bulkRowTop: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  bulkRowIndexBadge: {
-    ...TYPOGRAPHY.captionSmall,
-    color: COLORS.textSecondary,
-    fontWeight: "600",
-  },
-  bulkRowDeleteBtn: {
-    padding: 4,
-  },
-  bulkInputsRow: {
-    flexDirection: "row",
-    gap: 8,
-    flexWrap: "wrap",
-  },
-  bulkAddAnotherBtn: {
-    marginTop: 4,
+  bulkTableInner: {
+    minWidth: 880,
+    width: "100%",
   },
   bulkScrollView: {
-    maxHeight: 360,
+    maxHeight: 250,
   },
   bulkRowsWrapper: {
-    gap: 10,
+    gap: 6,
+  },
+  bulkRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: COLORS.surface,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+    gap: 6,
+  },
+  bulkColIdx: {
+    width: 24,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  bulkRowIdxText: {
+    ...TYPOGRAPHY.captionSmall,
+    color: COLORS.textMuted,
+    fontWeight: "600",
   },
   bulkColName: {
-    flex: 2,
-    minWidth: 160,
+    flex: 2.2,
+    minWidth: 140,
   },
-  bulkColQty: {
-    flex: 0.8,
-    minWidth: 70,
-  },
-  bulkColExpiry: {
-    flex: 1.1,
-    minWidth: 110,
+  bulkColType: {
+    flex: 1.3,
+    minWidth: 115,
   },
   bulkColCategory: {
     flex: 1.2,
-    minWidth: 110,
+    minWidth: 105,
   },
   bulkColUnit: {
     flex: 0.8,
-    minWidth: 70,
+    minWidth: 65,
   },
-  bulkColType: {
+  bulkColQty: {
+    flex: 0.8,
+    minWidth: 65,
+  },
+  bulkColExpiry: {
+    flex: 1.3,
+    minWidth: 125,
+  },
+  bulkColPerishable: {
     flex: 1.2,
     minWidth: 110,
   },
-  bulkColPerishable: {
-    flex: 1,
-    minWidth: 100,
+  bulkColDelete: {
+    width: 26,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  bulkTextInput: {
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+    ...TYPOGRAPHY.captionMedium,
+    color: COLORS.textPrimary,
+    backgroundColor: COLORS.surface,
+    height: 36,
   },
   bulkToggleBtn: {
-    height: 38,
+    height: 36,
+    paddingHorizontal: 6,
+    gap: 4,
+    justifyContent: "center",
+    alignItems: "center",
+    flexDirection: "row",
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 6,
+    backgroundColor: COLORS.surface,
+  },
+  bulkToggleBtnActive: {
+    backgroundColor: COLORS.warningBg,
+    borderColor: COLORS.warning,
   },
   bulkPerishableText: {
-    fontSize: 11,
+    fontSize: 10,
+    color: COLORS.textSecondary,
+  },
+  bulkRowDeleteBtn: {
+    padding: 4,
+    borderRadius: 4,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  bulkAddAnotherBtn: {
+    marginTop: 6,
   },
 });
