@@ -114,6 +114,22 @@ export function useSuppliers() {
       setFormError("Supplier business name is required.");
       return;
     }
+    if (formData.phone && formData.phone.trim()) {
+      const cleanPhone = formData.phone.trim().replace(/[^0-9]/g, "");
+      if (cleanPhone.length !== 10) {
+        setFormError("Mobile number must be exactly 10 digits.");
+        return;
+      }
+    }
+    if (formData.email && formData.email.trim()) {
+      const cleanEmail = formData.email.trim();
+      if (!cleanEmail.includes("@") || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        setFormError(
+          "Email address must contain '@' and a valid domain (e.g. orders@freshfarm.in)."
+        );
+        return;
+      }
+    }
 
     setFormSubmitting(true);
     setFormError(null);
@@ -153,6 +169,22 @@ export function useSuppliers() {
     if (!formData.supplierName.trim()) {
       setFormError("Supplier business name is required.");
       return;
+    }
+    if (formData.phone && formData.phone.trim()) {
+      const cleanPhone = formData.phone.trim().replace(/[^0-9]/g, "");
+      if (cleanPhone.length !== 10) {
+        setFormError("Mobile number must be exactly 10 digits.");
+        return;
+      }
+    }
+    if (formData.email && formData.email.trim()) {
+      const cleanEmail = formData.email.trim();
+      if (!cleanEmail.includes("@") || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        setFormError(
+          "Email address must contain '@' and a valid domain (e.g. orders@freshfarm.in)."
+        );
+        return;
+      }
     }
 
     setFormSubmitting(true);

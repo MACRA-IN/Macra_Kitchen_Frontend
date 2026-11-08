@@ -813,8 +813,14 @@ export default function StaffScreen(props) {
               placeholder="e.g. 9876543210"
               placeholderTextColor={COLORS.textMuted}
               keyboardType="phone-pad"
+              maxLength={10}
               value={staffForm.phone}
-              onChangeText={(text) => setStaffForm({ ...staffForm, phone: text })}
+              onChangeText={(text) =>
+                setStaffForm({
+                  ...staffForm,
+                  phone: text.replace(/[^0-9]/g, "").slice(0, 10),
+                })
+              }
             />
           </_View>
 
@@ -946,9 +952,17 @@ export default function StaffScreen(props) {
             <_Text style={styles.label}>Phone Number</_Text>
             <_TextInput
               style={styles.input}
+              placeholder="e.g. 9876543210"
+              placeholderTextColor={COLORS.textMuted}
               value={staffForm.phone}
               keyboardType="phone-pad"
-              onChangeText={(text) => setStaffForm({ ...staffForm, phone: text })}
+              maxLength={10}
+              onChangeText={(text) =>
+                setStaffForm({
+                  ...staffForm,
+                  phone: text.replace(/[^0-9]/g, "").slice(0, 10),
+                })
+              }
             />
           </_View>
 
@@ -956,6 +970,8 @@ export default function StaffScreen(props) {
             <_Text style={styles.label}>Email Address</_Text>
             <_TextInput
               style={styles.input}
+              placeholder="e.g. ramesh@macrakitchen.com"
+              placeholderTextColor={COLORS.textMuted}
               value={staffForm.email}
               keyboardType="email-address"
               autoCapitalize="none"

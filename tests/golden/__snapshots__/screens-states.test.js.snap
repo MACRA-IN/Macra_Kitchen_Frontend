@@ -17549,6 +17549,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 </Text>
                 <TextInput
                   keyboardType="phone-pad"
+                  maxLength={10}
                   onChangeText={[Function]}
                   placeholder="e.g. 9876543210"
                   placeholderTextColor="#94A3B8"
@@ -21499,6 +21500,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 </Text>
                 <TextInput
                   keyboardType="phone-pad"
+                  maxLength={10}
                   onChangeText={[Function]}
                   placeholder="e.g. 9849012345"
                   placeholderTextColor="#94A3B8"

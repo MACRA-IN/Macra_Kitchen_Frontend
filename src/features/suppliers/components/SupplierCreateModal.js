@@ -69,8 +69,14 @@ export default function SupplierCreateModal({
             placeholder="e.g. 9849012345"
             placeholderTextColor={COLORS.textMuted}
             keyboardType="phone-pad"
+            maxLength={10}
             value={formData.phone}
-            onChangeText={(text) => setFormData({ ...formData, phone: text })}
+            onChangeText={(text) =>
+              setFormData({
+                ...formData,
+                phone: text.replace(/[^0-9]/g, "").slice(0, 10),
+              })
+            }
           />
         </_View>
 

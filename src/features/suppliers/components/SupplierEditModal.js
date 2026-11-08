@@ -61,9 +61,17 @@ export default function SupplierEditModal({
           <_Text style={styles.label}>Phone Number</_Text>
           <_TextInput
             style={styles.input}
+            placeholder="e.g. 9849012345"
+            placeholderTextColor={COLORS.textMuted}
             value={formData.phone}
             keyboardType="phone-pad"
-            onChangeText={(text) => setFormData({ ...formData, phone: text })}
+            maxLength={10}
+            onChangeText={(text) =>
+              setFormData({
+                ...formData,
+                phone: text.replace(/[^0-9]/g, "").slice(0, 10),
+              })
+            }
           />
         </_View>
 
@@ -71,6 +79,8 @@ export default function SupplierEditModal({
           <_Text style={styles.label}>Email Address</_Text>
           <_TextInput
             style={styles.input}
+            placeholder="e.g. orders@freshfarm.in"
+            placeholderTextColor={COLORS.textMuted}
             value={formData.email}
             keyboardType="email-address"
             autoCapitalize="none"

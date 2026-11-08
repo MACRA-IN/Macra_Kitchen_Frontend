@@ -228,6 +228,20 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
       setFormError("Employee name is required.");
       return;
     }
+    if (staffForm.phone && staffForm.phone.trim()) {
+      const cleanPhone = staffForm.phone.trim().replace(/[^0-9]/g, "");
+      if (cleanPhone.length !== 10) {
+        setFormError("Mobile number must be exactly 10 digits.");
+        return;
+      }
+    }
+    if (staffForm.email && staffForm.email.trim()) {
+      const cleanEmail = staffForm.email.trim();
+      if (!cleanEmail.includes("@") || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        setFormError("Email address must contain '@' and a valid domain (e.g. name@gmail.com).");
+        return;
+      }
+    }
 
     setFormSubmitting(true);
     setFormError(null);
@@ -271,6 +285,20 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
     if (!staffForm.name.trim()) {
       setFormError("Employee name is required.");
       return;
+    }
+    if (staffForm.phone && staffForm.phone.trim()) {
+      const cleanPhone = staffForm.phone.trim().replace(/[^0-9]/g, "");
+      if (cleanPhone.length !== 10) {
+        setFormError("Mobile number must be exactly 10 digits.");
+        return;
+      }
+    }
+    if (staffForm.email && staffForm.email.trim()) {
+      const cleanEmail = staffForm.email.trim();
+      if (!cleanEmail.includes("@") || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        setFormError("Email address must contain '@' and a valid domain (e.g. name@gmail.com).");
+        return;
+      }
     }
 
     setFormSubmitting(true);
