@@ -20,7 +20,7 @@ export default function StoreCard({
       title={store.storeName}
       subtitle={store.address}
       rightAction={
-        <Badge variant={store.isActive ? "success" : "neutral"} size="sm">
+        <Badge variant={store.isActive ? "success" : "danger"} size="sm">
           {store.isActive ? "Operational" : "Inactive"}
         </Badge>
       }

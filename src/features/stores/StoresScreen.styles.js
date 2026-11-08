@@ -137,11 +137,11 @@ export const styles = StyleSheet.create({
     fontWeight: "600",
   },
   statusChipSelectedInactive: {
-    backgroundColor: COLORS.surfaceSubtle,
-    borderColor: COLORS.border,
+    backgroundColor: COLORS.dangerBg,
+    borderColor: COLORS.dangerBorder,
   },
   statusChipTextInactive: {
-    color: COLORS.textMuted,
+    color: COLORS.dangerText,
     fontWeight: "600",
   },
   statusChipText: {
