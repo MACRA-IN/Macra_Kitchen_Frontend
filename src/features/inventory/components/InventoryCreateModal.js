@@ -69,8 +69,6 @@ export default function InventoryCreateModal({
             : "Add to Catalog"
       }
       onPrimaryAction={isBulk ? onBulkSubmit : onSubmit}
-      tertiaryActionTitle={!isBulk && !isSubmitting ? "+ Save & Add Another" : undefined}
-      onTertiaryAction={!isBulk ? onSubmitAndAddAnother : undefined}
       secondaryActionTitle="Cancel"
       maxWidth={isBulk ? 1040 : 560}
     >
