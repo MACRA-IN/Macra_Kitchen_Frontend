@@ -3022,10 +3022,8 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
             <View
               style={
                 {
-                  "alignItems": "flex-end",
                   "flex": 1.2,
                   "justifyContent": "center",
-                  "textAlign": "right",
                 }
               }
             >
@@ -3259,10 +3257,8 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
             <View
               style={
                 {
-                  "alignItems": "flex-end",
                   "flex": 1.2,
                   "justifyContent": "center",
-                  "textAlign": "right",
                 }
               }
             >

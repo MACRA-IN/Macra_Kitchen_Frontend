@@ -186,14 +186,9 @@ export default function InventoryScreen({
                   return <_Text style={styles.noStockText}>No stock record</_Text>;
                 }
                 return (
-                  <_View>
-                    <_Text style={styles.qtyVal}>
-                      {item.totalOnHand} {item.stockUnit}
-                    </_Text>
-                    {item.totalReserved > 0 ? (
-                      <_Text style={styles.reservedVal}>({item.totalReserved} reserved)</_Text>
-                    ) : null}
-                  </_View>
+                  <_Text style={styles.qtyVal}>
+                    {item.totalOnHand} {item.stockUnit}
+                  </_Text>
                 );
               },
             },
@@ -201,7 +196,6 @@ export default function InventoryScreen({
               title: "Stock Status",
               dataIndex: "isLowStock",
               flex: 1.2,
-              align: "right",
               render: (item) => {
                 if (!item.hasStockRecord) {
                   return (

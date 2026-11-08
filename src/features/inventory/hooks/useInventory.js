@@ -165,7 +165,6 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
   const enrichedItems = items.map((item) => {
     const balances = balanceMap.get(String(item.id)) || [];
     const totalOnHand = balances.reduce((sum, b) => sum + Number(b.quantityOnHand || 0), 0);
-    const totalReserved = balances.reduce((sum, b) => sum + Number(b.quantityReserved || 0), 0);
     const hasLowStock = balances.some((b) => Number(b.quantityOnHand) <= Number(b.reorderLevel));
 
     return {
@@ -173,7 +172,6 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
       balances,
       hasStockRecord: balances.length > 0,
       totalOnHand,
-      totalReserved,
       isLowStock: hasLowStock,
     };
   });

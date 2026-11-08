@@ -10150,10 +10150,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
-                  "alignItems": "flex-end",
                   "flex": 1.2,
                   "justifyContent": "center",
-                  "textAlign": "right",
                 }
               }
             >
@@ -10383,10 +10381,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
-                  "alignItems": "flex-end",
                   "flex": 1.2,
                   "justifyContent": "center",
-                  "textAlign": "right",
                 }
               }
             >
