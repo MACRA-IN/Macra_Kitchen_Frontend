@@ -128,6 +128,14 @@ export const styles = StyleSheet.create({
     gap: 16,
     marginBottom: 12,
   },
+  formRowTop: {
+    zIndex: 20,
+    position: "relative",
+  },
+  formRowBottom: {
+    zIndex: 10,
+    position: "relative",
+  },
   formCol: {
     flex: 1,
     minWidth: 280,

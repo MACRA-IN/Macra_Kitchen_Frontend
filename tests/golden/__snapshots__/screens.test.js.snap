@@ -32591,6 +32591,8 @@ exports[`Golden Screen Render Snapshots StockOperationsScreen renders snapshot o
               "flexWrap": "wrap",
               "gap": 16,
               "marginBottom": 12,
+              "position": "relative",
+              "zIndex": 20,
             }
           }
         >
@@ -32795,135 +32797,100 @@ exports[`Golden Screen Render Snapshots StockOperationsScreen renders snapshot o
             <View
               style={
                 {
-                  "justifyContent": "center",
-                  "minHeight": 40,
+                  "position": "relative",
+                  "width": "100%",
                 }
               }
             >
               <View
+                accessibilityRole="button"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": false,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
                 style={
                   {
+                    "alignItems": "center",
+                    "backgroundColor": "#FFFFFF",
+                    "borderColor": "#E2E8F0",
+                    "borderRadius": 6,
+                    "borderWidth": 1,
                     "flexDirection": "row",
-                    "flexWrap": "wrap",
-                    "gap": 6,
+                    "height": 42,
+                    "justifyContent": "space-between",
+                    "paddingHorizontal": 12,
                   }
                 }
               >
                 <View
-                  accessibilityState={
-                    {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": undefined,
-                      "expanded": undefined,
-                      "selected": undefined,
-                    }
-                  }
-                  accessibilityValue={
-                    {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  collapsable={false}
-                  focusable={true}
-                  onBlur={[Function]}
-                  onClick={[Function]}
-                  onFocus={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
                   style={
                     {
-                      "backgroundColor": "#EFF6FF",
-                      "borderColor": "#2563EB",
-                      "borderRadius": 6,
-                      "borderWidth": 1,
-                      "paddingHorizontal": 10,
-                      "paddingVertical": 6,
+                      "flex": 1,
+                      "marginRight": 8,
                     }
                   }
                 >
                   <Text
+                    numberOfLines={1}
                     style={
                       {
-                        "color": "#2563EB",
+                        "color": "#172B4D",
                         "fontFamily": "System",
-                        "fontSize": 11,
-                        "fontWeight": "600",
-                        "lineHeight": 15,
+                        "fontSize": 13,
+                        "fontWeight": "500",
+                        "lineHeight": 18,
                       }
                     }
                   >
-                    Red Onions
-                     (
-                    KG
-                    )
+                    Red Onions (KG)
                   </Text>
                 </View>
                 <View
-                  accessibilityState={
-                    {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": undefined,
-                      "expanded": undefined,
-                      "selected": undefined,
-                    }
-                  }
-                  accessibilityValue={
-                    {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  collapsable={false}
-                  focusable={true}
-                  onBlur={[Function]}
-                  onClick={[Function]}
-                  onFocus={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
                   style={
                     {
-                      "backgroundColor": "#F8FAFC",
-                      "borderColor": "#E2E8F0",
-                      "borderRadius": 6,
-                      "borderWidth": 1,
-                      "paddingHorizontal": 10,
-                      "paddingVertical": 6,
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 8,
                     }
                   }
                 >
-                  <Text
+                  <View
+                    accessibilityRole="image"
                     style={
                       {
-                        "color": "#64748B",
-                        "fontFamily": "System",
-                        "fontSize": 11,
-                        "fontWeight": "500",
-                        "lineHeight": 15,
+                        "alignItems": "center",
+                        "flexShrink": 0,
+                        "height": 16,
+                        "justifyContent": "center",
+                        "width": 16,
                       }
                     }
-                  >
-                    Olive Oil
-                     (
-                    L
-                    )
-                  </Text>
+                  />
                 </View>
               </View>
             </View>
@@ -33012,6 +32979,8 @@ exports[`Golden Screen Render Snapshots StockOperationsScreen renders snapshot o
               "flexWrap": "wrap",
               "gap": 16,
               "marginBottom": 12,
+              "position": "relative",
+              "zIndex": 10,
             }
           }
         >
@@ -34425,6 +34394,8 @@ exports[`Golden Screen Render Snapshots StockOperationsScreen renders snapshot o
               "flexWrap": "wrap",
               "gap": 16,
               "marginBottom": 12,
+              "position": "relative",
+              "zIndex": 20,
             }
           }
         >
@@ -34629,135 +34600,100 @@ exports[`Golden Screen Render Snapshots StockOperationsScreen renders snapshot o
             <View
               style={
                 {
-                  "justifyContent": "center",
-                  "minHeight": 40,
+                  "position": "relative",
+                  "width": "100%",
                 }
               }
             >
               <View
+                accessibilityRole="button"
+                accessibilityState={
+                  {
+                    "busy": undefined,
+                    "checked": undefined,
+                    "disabled": false,
+                    "expanded": undefined,
+                    "selected": undefined,
+                  }
+                }
+                accessibilityValue={
+                  {
+                    "max": undefined,
+                    "min": undefined,
+                    "now": undefined,
+                    "text": undefined,
+                  }
+                }
+                accessible={true}
+                collapsable={false}
+                focusable={true}
+                onBlur={[Function]}
+                onClick={[Function]}
+                onFocus={[Function]}
+                onResponderGrant={[Function]}
+                onResponderMove={[Function]}
+                onResponderRelease={[Function]}
+                onResponderTerminate={[Function]}
+                onResponderTerminationRequest={[Function]}
+                onStartShouldSetResponder={[Function]}
                 style={
                   {
+                    "alignItems": "center",
+                    "backgroundColor": "#FFFFFF",
+                    "borderColor": "#E2E8F0",
+                    "borderRadius": 6,
+                    "borderWidth": 1,
                     "flexDirection": "row",
-                    "flexWrap": "wrap",
-                    "gap": 6,
+                    "height": 42,
+                    "justifyContent": "space-between",
+                    "paddingHorizontal": 12,
                   }
                 }
               >
                 <View
-                  accessibilityState={
-                    {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": undefined,
-                      "expanded": undefined,
-                      "selected": undefined,
-                    }
-                  }
-                  accessibilityValue={
-                    {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  collapsable={false}
-                  focusable={true}
-                  onBlur={[Function]}
-                  onClick={[Function]}
-                  onFocus={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
                   style={
                     {
-                      "backgroundColor": "#EFF6FF",
-                      "borderColor": "#2563EB",
-                      "borderRadius": 6,
-                      "borderWidth": 1,
-                      "paddingHorizontal": 10,
-                      "paddingVertical": 6,
+                      "flex": 1,
+                      "marginRight": 8,
                     }
                   }
                 >
                   <Text
+                    numberOfLines={1}
                     style={
                       {
-                        "color": "#2563EB",
+                        "color": "#172B4D",
                         "fontFamily": "System",
-                        "fontSize": 11,
-                        "fontWeight": "600",
-                        "lineHeight": 15,
+                        "fontSize": 13,
+                        "fontWeight": "500",
+                        "lineHeight": 18,
                       }
                     }
                   >
-                    Red Onions
-                     (
-                    KG
-                    )
+                    Red Onions (KG)
                   </Text>
                 </View>
                 <View
-                  accessibilityState={
-                    {
-                      "busy": undefined,
-                      "checked": undefined,
-                      "disabled": undefined,
-                      "expanded": undefined,
-                      "selected": undefined,
-                    }
-                  }
-                  accessibilityValue={
-                    {
-                      "max": undefined,
-                      "min": undefined,
-                      "now": undefined,
-                      "text": undefined,
-                    }
-                  }
-                  accessible={true}
-                  collapsable={false}
-                  focusable={true}
-                  onBlur={[Function]}
-                  onClick={[Function]}
-                  onFocus={[Function]}
-                  onResponderGrant={[Function]}
-                  onResponderMove={[Function]}
-                  onResponderRelease={[Function]}
-                  onResponderTerminate={[Function]}
-                  onResponderTerminationRequest={[Function]}
-                  onStartShouldSetResponder={[Function]}
                   style={
                     {
-                      "backgroundColor": "#F8FAFC",
-                      "borderColor": "#E2E8F0",
-                      "borderRadius": 6,
-                      "borderWidth": 1,
-                      "paddingHorizontal": 10,
-                      "paddingVertical": 6,
+                      "alignItems": "center",
+                      "flexDirection": "row",
+                      "gap": 8,
                     }
                   }
                 >
-                  <Text
+                  <View
+                    accessibilityRole="image"
                     style={
                       {
-                        "color": "#64748B",
-                        "fontFamily": "System",
-                        "fontSize": 11,
-                        "fontWeight": "500",
-                        "lineHeight": 15,
+                        "alignItems": "center",
+                        "flexShrink": 0,
+                        "height": 16,
+                        "justifyContent": "center",
+                        "width": 16,
                       }
                     }
-                  >
-                    Olive Oil
-                     (
-                    L
-                    )
-                  </Text>
+                  />
                 </View>
               </View>
             </View>
@@ -34846,6 +34782,8 @@ exports[`Golden Screen Render Snapshots StockOperationsScreen renders snapshot o
               "flexWrap": "wrap",
               "gap": 16,
               "marginBottom": 12,
+              "position": "relative",
+              "zIndex": 10,
             }
           }
         >

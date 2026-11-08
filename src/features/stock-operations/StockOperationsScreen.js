@@ -16,6 +16,7 @@ import { useStockOperations, OPERATIONS } from "./hooks/useStockOperations";
 import OperationsHeader from "./components/OperationsHeader";
 import OperationTypeSelector from "./components/OperationTypeSelector";
 import OperationConfirmModal from "./components/OperationConfirmModal";
+import SearchableDropdown from "./components/SearchableDropdown";
 import { styles } from "./StockOperationsScreen.styles";
 
 export default function StockOperationsScreen({
@@ -140,7 +141,7 @@ export default function StockOperationsScreen({
           </_View>
         ) : null}
 
-        <_View style={styles.formRow}>
+        <_View style={[styles.formRow, styles.formRowTop]}>
           {/* Target Dark Store */}
           <_View style={styles.formCol}>
             <_Text style={styles.fieldLabel}>
@@ -177,30 +178,20 @@ export default function StockOperationsScreen({
             <_Text style={styles.fieldLabel}>
               Catalog Item <_Text style={styles.requiredStar}>*</_Text>
             </_Text>
-            <_View style={styles.pickerBox}>
-              {items.length === 0 ? (
-                <_Text style={styles.pickerEmpty}>No catalog items found</_Text>
-              ) : (
-                <_View style={styles.chipsRow}>
-                  {items.map((it) => {
-                    const isSel = String(formItemId) === String(it.id);
-                    return (
-                      <_Pressable
-                        key={it.id}
-                        onPress={() => setFormItemId(String(it.id))}
-                        style={[styles.selectPill, isSel && styles.selectPillSelected]}
-                      >
-                        <_Text
-                          style={[styles.selectPillText, isSel && styles.selectPillTextSelected]}
-                        >
-                          {it.itemName} ({it.stockUnit})
-                        </_Text>
-                      </_Pressable>
-                    );
-                  })}
-                </_View>
-              )}
-            </_View>
+            <SearchableDropdown
+              value={formItemId}
+              onSelect={(val) => setFormItemId(val)}
+              items={items}
+              placeholder="Select catalog item..."
+              searchPlaceholder="Search items by name, category, SKU..."
+              disabled={isSubmitting}
+              getItemKey={(it) => it.id}
+              getItemLabel={(it) => `${it.itemName} (${it.stockUnit})`}
+              getItemSublabel={(it) =>
+                `${it.category || it.itemType || "Item"} · SKU: ${it.itemCode}`
+              }
+              emptyText="No matching catalog items found"
+            />
           </_View>
         </_View>
 
@@ -225,7 +216,7 @@ export default function StockOperationsScreen({
           </_View>
         ) : null}
 
-        <_View style={styles.formRow}>
+        <_View style={[styles.formRow, styles.formRowBottom]}>
           {/* Quantity */}
           <_View style={styles.formCol}>
             <_Text style={styles.fieldLabel}>
@@ -252,24 +243,21 @@ export default function StockOperationsScreen({
           <_View style={styles.formCol}>
             <_Text style={styles.fieldLabel}>Authorized Staff (Optional)</_Text>
             {staffList.length > 0 ? (
-              <_View style={styles.chipsRow}>
-                {staffList.map((stf) => {
-                  const isSel = String(formStaffId) === String(stf.id);
-                  return (
-                    <_Pressable
-                      key={stf.id}
-                      onPress={() => setFormStaffId(String(stf.id))}
-                      style={[styles.selectPill, isSel && styles.selectPillSelected]}
-                    >
-                      <_Text
-                        style={[styles.selectPillText, isSel && styles.selectPillTextSelected]}
-                      >
-                        {stf.name} ({stf.role})
-                      </_Text>
-                    </_Pressable>
-                  );
-                })}
-              </_View>
+              <SearchableDropdown
+                value={formStaffId}
+                onSelect={(val) => setFormStaffId(val)}
+                items={staffList}
+                placeholder="Select authorized staff (optional)..."
+                searchPlaceholder="Search staff by name or role..."
+                allowClear
+                disabled={isSubmitting}
+                getItemKey={(stf) => stf.id}
+                getItemLabel={(stf) => `${stf.name} (${stf.role})`}
+                getItemSublabel={(stf) =>
+                  stf.email ? `${stf.email} · Staff #${stf.id}` : `Staff #${stf.id}`
+                }
+                emptyText="No matching staff found"
+              />
             ) : (
               <_TextInput
                 style={styles.textInput}
