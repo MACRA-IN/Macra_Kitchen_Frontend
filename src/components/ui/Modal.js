@@ -51,7 +51,11 @@ export default function Modal({
           style={[
             styles.dialog,
             SHADOWS.lg,
-            { maxWidth, opacity: fadeAnim, transform: [{ scale: scaleAnim }] },
+            {
+              maxWidth,
+              opacity: fadeAnim,
+              ...(Platform.OS === "web" ? {} : { transform: [{ scale: scaleAnim }] }),
+            },
           ]}
         >
           <View style={styles.header}>
