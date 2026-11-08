@@ -10910,6 +10910,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               <View
                 style={
                   {
+                    "alignItems": "center",
                     "backgroundColor": "#F8FAFC",
                     "borderColor": "#F1F5F9",
                     "borderRadius": 8,
@@ -10942,29 +10943,54 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   >
                     Stock Received Date
                   </Text>
-                  <TextInput
-                    editable={true}
-                    onChangeText={[Function]}
-                    placeholder="YYYY-MM-DD"
-                    placeholderTextColor="#94A3B8"
+                  <View
                     style={
                       {
+                        "alignItems": "center",
                         "backgroundColor": "#FFFFFF",
                         "borderColor": "#E2E8F0",
                         "borderRadius": 6,
                         "borderWidth": 1,
-                        "color": "#172B4D",
-                        "fontFamily": "System",
-                        "fontSize": 13,
-                        "fontWeight": "500",
-                        "lineHeight": 18,
-                        "outlineWidth": 0,
-                        "paddingHorizontal": 12,
-                        "paddingVertical": 8,
+                        "flexDirection": "row",
+                        "gap": 8,
+                        "height": 38,
+                        "paddingHorizontal": 10,
                       }
                     }
-                    value="2026-11-08"
-                  />
+                  >
+                    <View
+                      accessibilityRole="image"
+                      style={
+                        {
+                          "alignItems": "center",
+                          "flexShrink": 0,
+                          "height": 15,
+                          "justifyContent": "center",
+                          "width": 15,
+                        }
+                      }
+                    />
+                    <TextInput
+                      editable={true}
+                      onChangeText={[Function]}
+                      placeholder="YYYY-MM-DD"
+                      placeholderTextColor="#94A3B8"
+                      style={
+                        {
+                          "backgroundColor": "transparent",
+                          "borderWidth": 0,
+                          "color": "#172B4D",
+                          "flex": 1,
+                          "fontFamily": "System",
+                          "fontSize": 13,
+                          "fontWeight": "500",
+                          "lineHeight": 18,
+                          "outlineWidth": 0,
+                        }
+                      }
+                      value="2026-11-08"
+                    />
+                  </View>
                   <Text
                     style={
                       {
@@ -10976,7 +11002,48 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       }
                     }
                   >
-                    Defaults to today. Adjust if recording a past delivery.
+                    Defaults to today. Pick from calendar if entering stock from earlier.
+                  </Text>
+                </View>
+                <View
+                  style={
+                    {
+                      "alignItems": "center",
+                      "backgroundColor": "#EFF6FF",
+                      "borderColor": undefined,
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "flexDirection": "row",
+                      "gap": 6,
+                      "paddingHorizontal": 12,
+                      "paddingVertical": 8,
+                    }
+                  }
+                >
+                  <View
+                    accessibilityRole="image"
+                    style={
+                      {
+                        "alignItems": "center",
+                        "flexShrink": 0,
+                        "height": 15,
+                        "justifyContent": "center",
+                        "width": 15,
+                      }
+                    }
+                  />
+                  <Text
+                    style={
+                      {
+                        "color": "#2563EB",
+                        "fontFamily": "System",
+                        "fontSize": 11,
+                        "fontWeight": "600",
+                        "lineHeight": 15,
+                      }
+                    }
+                  >
+                    Central Master Inventory
                   </Text>
                 </View>
               </View>
@@ -11523,29 +11590,54 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     >
                       Product Expiry Date
                     </Text>
-                    <TextInput
-                      editable={true}
-                      onChangeText={[Function]}
-                      placeholder="YYYY-MM-DD (e.g. 2027-06-30)"
-                      placeholderTextColor="#94A3B8"
+                    <View
                       style={
                         {
+                          "alignItems": "center",
                           "backgroundColor": "#FFFFFF",
                           "borderColor": "#E2E8F0",
                           "borderRadius": 6,
                           "borderWidth": 1,
-                          "color": "#172B4D",
-                          "fontFamily": "System",
-                          "fontSize": 13,
-                          "fontWeight": "500",
-                          "lineHeight": 18,
-                          "outlineWidth": 0,
-                          "paddingHorizontal": 12,
-                          "paddingVertical": 8,
+                          "flexDirection": "row",
+                          "gap": 8,
+                          "height": 38,
+                          "paddingHorizontal": 10,
                         }
                       }
-                      value=""
-                    />
+                    >
+                      <View
+                        accessibilityRole="image"
+                        style={
+                          {
+                            "alignItems": "center",
+                            "flexShrink": 0,
+                            "height": 15,
+                            "justifyContent": "center",
+                            "width": 15,
+                          }
+                        }
+                      />
+                      <TextInput
+                        editable={true}
+                        onChangeText={[Function]}
+                        placeholder="YYYY-MM-DD"
+                        placeholderTextColor="#94A3B8"
+                        style={
+                          {
+                            "backgroundColor": "transparent",
+                            "borderWidth": 0,
+                            "color": "#172B4D",
+                            "flex": 1,
+                            "fontFamily": "System",
+                            "fontSize": 13,
+                            "fontWeight": "500",
+                            "lineHeight": 18,
+                            "outlineWidth": 0,
+                          }
+                        }
+                        value=""
+                      />
+                    </View>
                   </View>
                 </View>
                 <View
