@@ -356,6 +356,11 @@
   },
   {
     "service": "suppliers.service.js",
+    "method": "DELETE",
+    "url": "/kitchen/suppliers/${id}"
+  },
+  {
+    "service": "suppliers.service.js",
     "method": "GET",
     "url": "/api/v1/suppliers"
   },

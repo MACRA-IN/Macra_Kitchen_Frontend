@@ -82,3 +82,17 @@ export async function updateSupplier(id, updates) {
     body: JSON.stringify(payload),
   });
 }
+
+/**
+ * Delete a supplier from the database.
+ * Backend endpoint: DELETE /kitchen/suppliers/:id
+ */
+export async function deleteSupplier(id) {
+  if (!id) {
+    throw new Error("Supplier ID is required for deletion.");
+  }
+
+  return apiClient(`/kitchen/suppliers/${id}`, {
+    method: "DELETE",
+  });
+}

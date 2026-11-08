@@ -14,6 +14,7 @@ import DataTable from "../../components/ui/DataTable";
 import Icon from "../../components/ui/Icon";
 import LoadingState from "../../components/ui/LoadingState";
 import EmptyState from "../../components/ui/EmptyState";
+import Modal from "../../components/ui/Modal";
 import { useSuppliers } from "./hooks/useSuppliers";
 import SupplierCreateModal from "./components/SupplierCreateModal";
 import SupplierEditModal from "./components/SupplierEditModal";
@@ -52,6 +53,10 @@ export default function SuppliersScreen({ onNavigateModule: _onNavigateModule })
     handleOpenEdit,
     handleUpdateSupplier,
     handleOpenDetail,
+    handleDeleteSupplier,
+    deleteConfirmSupplier,
+    setDeleteConfirmSupplier,
+    deletingSupplierId,
   } = useSuppliers();
 
   // Data Table Columns
@@ -59,13 +64,15 @@ export default function SuppliersScreen({ onNavigateModule: _onNavigateModule })
     {
       key: "code",
       title: "Vendor Code",
-      width: 120,
+      flex: 1,
+      minWidth: 110,
       render: (row) => <_Text style={styles.codeText}>{row.supplierCode || `#${row.id}`}</_Text>,
     },
     {
       key: "name",
       title: "Supplier Name",
-      width: 200,
+      flex: 1.8,
+      minWidth: 170,
       render: (row) => (
         <_View>
           <_Text style={styles.cellPrimaryText}>{row.supplierName}</_Text>
@@ -78,7 +85,8 @@ export default function SuppliersScreen({ onNavigateModule: _onNavigateModule })
     {
       key: "contact",
       title: "Contact Person",
-      width: 160,
+      flex: 1.2,
+      minWidth: 130,
       render: (row) => (
         <_Text style={styles.contactNameText}>
           {row.contactName ? row.contactName : "Direct Vendor"}
@@ -88,7 +96,8 @@ export default function SuppliersScreen({ onNavigateModule: _onNavigateModule })
     {
       key: "communication",
       title: "Contact Details",
-      width: 180,
+      flex: 1.5,
+      minWidth: 160,
       render: (row) => (
         <_View>
           {row.phone ? <_Text style={styles.phoneText}>📞 {row.phone}</_Text> : null}
@@ -106,7 +115,8 @@ export default function SuppliersScreen({ onNavigateModule: _onNavigateModule })
     {
       key: "address",
       title: "Location / Address",
-      width: 170,
+      flex: 1.4,
+      minWidth: 140,
       render: (row) => (
         <_Text style={styles.addressText} numberOfLines={2}>
           {row.address || "Unspecified"}
@@ -116,7 +126,8 @@ export default function SuppliersScreen({ onNavigateModule: _onNavigateModule })
     {
       key: "status",
       title: "Status",
-      width: 100,
+      flex: 0.8,
+      minWidth: 80,
       render: (row) => (
         <Badge variant={row.isActive ? "success" : "danger"} size="sm">
           {row.isActive ? "Active" : "Inactive"}
@@ -125,24 +136,35 @@ export default function SuppliersScreen({ onNavigateModule: _onNavigateModule })
     },
     {
       key: "actions",
-      title: "Actions",
-      width: 100,
+      title: "ACTIONS",
       align: "right",
+      flex: 1.8,
+      minWidth: 190,
       render: (row) => (
-        <_View style={styles.rowActions}>
+        <_View style={styles.actionBtnGroup}>
           <_Pressable
-            style={styles.actionIconBtn}
+            style={styles.actionTextBtn}
             onPress={() => handleOpenDetail(row)}
-            accessibilityLabel="View supplier details"
+            accessibilityLabel={`View ${row.supplierName}`}
           >
-            <Icon name="eye" size={15} color={COLORS.textSecondary} />
+            <_Text style={styles.actionTextBtnLabel}>View</_Text>
           </_Pressable>
           <_Pressable
-            style={styles.actionIconBtn}
+            style={styles.actionTextBtn}
             onPress={() => handleOpenEdit(row)}
-            accessibilityLabel="Edit supplier"
+            accessibilityLabel={`Edit ${row.supplierName}`}
           >
-            <Icon name="edit" size={15} color={COLORS.primary} />
+            <_Text style={styles.actionTextBtnLabel}>Edit</_Text>
+          </_Pressable>
+          <_Pressable
+            style={styles.actionDeleteBtn}
+            onPress={() => setDeleteConfirmSupplier(row)}
+            accessibilityLabel={`Delete ${row.supplierName}`}
+            disabled={deletingSupplierId === row.id}
+          >
+            <_Text style={styles.actionDeleteBtnLabel}>
+              {deletingSupplierId === row.id ? "..." : "Delete"}
+            </_Text>
           </_Pressable>
         </_View>
       ),
@@ -330,6 +352,34 @@ export default function SuppliersScreen({ onNavigateModule: _onNavigateModule })
         onClose={() => setDetailModalVisible(false)}
         onEdit={handleOpenEdit}
       />
+
+      {/* MODAL 4: CONFIRM DELETE SUPPLIER */}
+      {deleteConfirmSupplier ? (
+        <Modal
+          visible={!!deleteConfirmSupplier}
+          onClose={() => setDeleteConfirmSupplier(null)}
+          title="Delete Supplier"
+          subtitle={`Confirmation for ${deleteConfirmSupplier.supplierName}`}
+          primaryActionTitle={deletingSupplierId ? "Deleting..." : "Confirm Delete"}
+          primaryActionVariant="danger"
+          onPrimaryAction={() => handleDeleteSupplier(deleteConfirmSupplier.id)}
+          secondaryActionTitle="Cancel"
+          onSecondaryAction={() => setDeleteConfirmSupplier(null)}
+          maxWidth={460}
+        >
+          <_View style={styles.confirmModalBody}>
+            <_Text style={styles.confirmModalText}>
+              Are you sure you want to remove{" "}
+              <_Text style={{ fontWeight: "700" }}>{deleteConfirmSupplier.supplierName}</_Text> (
+              {deleteConfirmSupplier.supplierCode || `#${deleteConfirmSupplier.id}`})?
+            </_Text>
+            <_Text style={styles.confirmModalSubtext}>
+              If this vendor has linked procurement items or purchase orders in PostgreSQL, their
+              status will be deactivated to maintain financial compliance and historical accuracy.
+            </_Text>
+          </_View>
+        </Modal>
+      ) : null}
     </_ScrollView>
   );
 }

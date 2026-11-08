@@ -20546,8 +20546,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1,
                   "justifyContent": "center",
-                  "width": 120,
+                  "minWidth": 110,
                 }
               }
             >
@@ -20569,8 +20570,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 200,
+                  "minWidth": 170,
                 }
               }
             >
@@ -20592,8 +20594,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 160,
+                  "minWidth": 130,
                 }
               }
             >
@@ -20615,8 +20618,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.5,
                   "justifyContent": "center",
-                  "width": 180,
+                  "minWidth": 160,
                 }
               }
             >
@@ -20638,8 +20642,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.4,
                   "justifyContent": "center",
-                  "width": 170,
+                  "minWidth": 140,
                 }
               }
             >
@@ -20661,8 +20666,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 0.8,
                   "justifyContent": "center",
-                  "width": 100,
+                  "minWidth": 80,
                 }
               }
             >
@@ -20685,9 +20691,10 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               style={
                 {
                   "alignItems": "flex-end",
+                  "flex": 1.8,
                   "justifyContent": "center",
+                  "minWidth": 190,
                   "textAlign": "right",
-                  "width": 100,
                 }
               }
             >
@@ -20704,7 +20711,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   }
                 }
               >
-                Actions
+                ACTIONS
               </Text>
             </View>
           </View>
@@ -20753,8 +20760,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1,
                   "justifyContent": "center",
-                  "width": 120,
+                  "minWidth": 110,
                 }
               }
             >
@@ -20775,8 +20783,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 200,
+                  "minWidth": 170,
                 }
               }
             >
@@ -20814,8 +20823,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 160,
+                  "minWidth": 130,
                 }
               }
             >
@@ -20836,8 +20846,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.5,
                   "justifyContent": "center",
-                  "width": 180,
+                  "minWidth": 160,
                 }
               }
             >
@@ -20861,8 +20872,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 1.4,
                   "justifyContent": "center",
-                  "width": 170,
+                  "minWidth": 140,
                 }
               }
             >
@@ -20884,8 +20896,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             <View
               style={
                 {
+                  "flex": 0.8,
                   "justifyContent": "center",
-                  "width": 100,
+                  "minWidth": 80,
                 }
               }
             >
@@ -20925,9 +20938,10 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               style={
                 {
                   "alignItems": "flex-end",
+                  "flex": 1.8,
                   "justifyContent": "center",
+                  "minWidth": 190,
                   "textAlign": "right",
-                  "width": 100,
                 }
               }
             >
@@ -20942,7 +20956,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 }
               >
                 <View
-                  accessibilityLabel="View supplier details"
+                  accessibilityLabel="View Fresh Produce Ltd"
                   accessibilityState={
                     {
                       "busy": undefined,
@@ -20978,25 +20992,27 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "borderColor": "#F1F5F9",
                       "borderRadius": 4,
                       "borderWidth": 1,
-                      "padding": 6,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
                     }
                   }
                 >
-                  <View
-                    accessibilityRole="image"
+                  <Text
                     style={
                       {
-                        "alignItems": "center",
-                        "flexShrink": 0,
-                        "height": 15,
-                        "justifyContent": "center",
-                        "width": 15,
+                        "color": "#2563EB",
+                        "fontFamily": "System",
+                        "fontSize": 12,
+                        "fontWeight": "600",
+                        "lineHeight": 14,
                       }
                     }
-                  />
+                  >
+                    View
+                  </Text>
                 </View>
                 <View
-                  accessibilityLabel="Edit supplier"
+                  accessibilityLabel="Edit Fresh Produce Ltd"
                   accessibilityState={
                     {
                       "busy": undefined,
@@ -21032,22 +21048,80 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "borderColor": "#F1F5F9",
                       "borderRadius": 4,
                       "borderWidth": 1,
-                      "padding": 6,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
                     }
                   }
                 >
-                  <View
-                    accessibilityRole="image"
+                  <Text
                     style={
                       {
-                        "alignItems": "center",
-                        "flexShrink": 0,
-                        "height": 15,
-                        "justifyContent": "center",
-                        "width": 15,
+                        "color": "#2563EB",
+                        "fontFamily": "System",
+                        "fontSize": 12,
+                        "fontWeight": "600",
+                        "lineHeight": 14,
                       }
                     }
-                  />
+                  >
+                    Edit
+                  </Text>
+                </View>
+                <View
+                  accessibilityLabel="Delete Fresh Produce Ltd"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": false,
+                      "expanded": undefined,
+                      "selected": undefined,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    {
+                      "backgroundColor": "#FEF2F2",
+                      "borderColor": "#FECACA",
+                      "borderRadius": 4,
+                      "borderWidth": 1,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      {
+                        "color": "#DC2626",
+                        "fontFamily": "System",
+                        "fontSize": 12,
+                        "fontWeight": "600",
+                        "lineHeight": 14,
+                      }
+                    }
+                  >
+                    Delete
+                  </Text>
                 </View>
               </View>
             </View>

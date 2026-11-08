@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useMemo } from "react";
 import {
   View as _View,
   Text as _Text,
@@ -82,6 +82,21 @@ export default function StaffScreen(props) {
     handleVerifyAuth,
     handleLogout,
   } = useStaff(props);
+
+  // Search filter for Staff Assignment Modal
+  const [assignStaffSearch, setAssignStaffSearch] = useState("");
+
+  const filteredStaffForAssignment = useMemo(() => {
+    if (!assignStaffSearch.trim()) return staffList;
+    const q = assignStaffSearch.toLowerCase().trim();
+    return staffList.filter(
+      (s) =>
+        (s.name && s.name.toLowerCase().includes(q)) ||
+        (s.staffCode && s.staffCode.toLowerCase().includes(q)) ||
+        (s.role && s.role.toLowerCase().includes(q)) ||
+        (s.phone && s.phone.includes(q))
+    );
+  }, [staffList, assignStaffSearch]);
 
   // Format badge for role
   const renderRoleBadge = (role) => {
@@ -1094,7 +1109,10 @@ export default function StaffScreen(props) {
       {/* MODAL 4: CREATE STORE ASSIGNMENT */}
       <_Modal
         visible={createAssignmentModalVisible}
-        onClose={() => setCreateAssignmentModalVisible(false)}
+        onClose={() => {
+          setCreateAssignmentModalVisible(false);
+          setAssignStaffSearch("");
+        }}
         title="Assign Staff to Kitchen / Store"
         subtitle="Links a staff member to an operational dark store in PostgreSQL"
         primaryActionTitle={formSubmitting ? "Assigning..." : "Confirm Assignment"}
@@ -1124,39 +1142,64 @@ export default function StaffScreen(props) {
             <_Text style={styles.label}>
               Select Staff Member <_Text style={styles.required}>*</_Text>
             </_Text>
+            <_View style={styles.modalSearchBox}>
+              <_Icon name="search" size={15} color={COLORS.textMuted} />
+              <_TextInput
+                style={styles.modalSearchInput}
+                placeholder="Search staff by name, code, or role..."
+                placeholderTextColor={COLORS.textMuted}
+                value={assignStaffSearch}
+                onChangeText={setAssignStaffSearch}
+              />
+              {assignStaffSearch ? (
+                <_Pressable
+                  onPress={() => setAssignStaffSearch("")}
+                  style={styles.modalSearchClearBtn}
+                  accessibilityLabel="Clear search"
+                >
+                  <_Icon name="close" size={13} color={COLORS.textMuted} />
+                </_Pressable>
+              ) : null}
+            </_View>
             <_ScrollView
-              style={styles.selectionList}
+              style={styles.selectionList3Items}
               nestedScrollEnabled={true}
               showsVerticalScrollIndicator={true}
             >
-              {staffList.map((s) => (
-                <_Pressable
-                  key={s.id}
-                  style={[
-                    styles.selectionItem,
-                    assignmentForm.staffId === String(s.id) && styles.selectionItemSelected,
-                  ]}
-                  onPress={() => handleSelectStaffForAssignment(s.id)}
-                >
-                  <_View>
-                    <_Text
-                      style={[
-                        styles.selectionItemTitle,
-                        assignmentForm.staffId === String(s.id) &&
-                          styles.selectionItemTitleSelected,
-                      ]}
-                    >
-                      {s.name}
-                    </_Text>
-                    <_Text style={styles.selectionItemSub}>
-                      {s.staffCode} • {s.role}
-                    </_Text>
-                  </_View>
-                  {assignmentForm.staffId === String(s.id) ? (
-                    <_Icon name="check-circle" size={16} color={COLORS.primary} />
-                  ) : null}
-                </_Pressable>
-              ))}
+              {filteredStaffForAssignment.length === 0 ? (
+                <_View style={styles.emptySearchItem}>
+                  <_Text style={styles.emptySearchText}>No matching staff members found</_Text>
+                </_View>
+              ) : (
+                filteredStaffForAssignment.map((s) => (
+                  <_Pressable
+                    key={s.id}
+                    style={[
+                      styles.selectionItem,
+                      assignmentForm.staffId === String(s.id) && styles.selectionItemSelected,
+                    ]}
+                    onPress={() => handleSelectStaffForAssignment(s.id)}
+                  >
+                    <_View>
+                      <_Text
+                        style={[
+                          styles.selectionItemTitle,
+                          assignmentForm.staffId === String(s.id) &&
+                            styles.selectionItemTitleSelected,
+                        ]}
+                      >
+                        {s.name}
+                      </_Text>
+                      <_Text style={styles.selectionItemSub}>
+                        {s.staffCode} • {s.role}
+                      </_Text>
+                    </_View>
+                    {assignmentForm.staffId === String(s.id) ? (
+                      <_Icon name="check-circle" size={16} color={COLORS.primary} />
+                    ) : null}
+                  </_Pressable>
+                ))
+              )}
             </_ScrollView>
           </_View>
 

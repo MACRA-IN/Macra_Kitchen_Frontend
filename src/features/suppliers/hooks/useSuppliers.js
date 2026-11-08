@@ -3,6 +3,7 @@ import {
   fetchSuppliers,
   createSupplier,
   updateSupplier,
+  deleteSupplier,
 } from "../../../services/suppliers.service";
 import logger from "../../../utils/logger";
 
@@ -20,6 +21,8 @@ export function useSuppliers() {
   const [createModalVisible, setCreateModalVisible] = useState(false);
   const [editModalVisible, setEditModalVisible] = useState(false);
   const [detailModalVisible, setDetailModalVisible] = useState(false);
+  const [deleteConfirmSupplier, setDeleteConfirmSupplier] = useState(null);
+  const [deletingSupplierId, setDeletingSupplierId] = useState(null);
   const [selectedSupplier, setSelectedSupplier] = useState(null);
 
   // Form states
@@ -175,6 +178,24 @@ export function useSuppliers() {
     setDetailModalVisible(true);
   };
 
+  // Submit Delete Supplier
+  const handleDeleteSupplier = async (supplierId) => {
+    const targetId = supplierId || (deleteConfirmSupplier ? deleteConfirmSupplier.id : null);
+    if (!targetId) return;
+
+    setDeletingSupplierId(targetId);
+    setFormError(null);
+    try {
+      await deleteSupplier(targetId);
+      setDeleteConfirmSupplier(null);
+      await loadSuppliers();
+    } catch (err) {
+      setFormError(err.message || "Failed to delete supplier.");
+    } finally {
+      setDeletingSupplierId(null);
+    }
+  };
+
   return {
     suppliers,
     isLoading,
@@ -189,6 +210,9 @@ export function useSuppliers() {
     setEditModalVisible,
     detailModalVisible,
     setDetailModalVisible,
+    deleteConfirmSupplier,
+    setDeleteConfirmSupplier,
+    deletingSupplierId,
     selectedSupplier,
     formData,
     setFormData,
@@ -206,5 +230,6 @@ export function useSuppliers() {
     handleOpenEdit,
     handleUpdateSupplier,
     handleOpenDetail,
+    handleDeleteSupplier,
   };
 }

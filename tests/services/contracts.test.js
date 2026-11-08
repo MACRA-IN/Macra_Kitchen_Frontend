@@ -668,5 +668,13 @@ describe("Service API Contracts", () => {
         expect.objectContaining({ method: "PATCH" })
       );
     });
+
+    it("deleteSupplier calls DELETE /kitchen/suppliers/:id", async () => {
+      await suppliersService.deleteSupplier("sup-1");
+      expect(global.fetch).toHaveBeenCalledWith(
+        expect.stringContaining("/kitchen/suppliers/sup-1"),
+        expect.objectContaining({ method: "DELETE" })
+      );
+    });
   });
 });
