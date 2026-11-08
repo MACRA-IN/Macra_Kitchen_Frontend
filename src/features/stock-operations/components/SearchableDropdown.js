@@ -178,13 +178,6 @@ export default function SearchableDropdown({
               })
             )}
           </_ScrollView>
-
-          {/* Footer showing item counts */}
-          <_View style={styles.footerRow}>
-            <_Text style={styles.footerText}>
-              Showing {filteredItems.length} of {items.length} items (scroll for more)
-            </_Text>
-          </_View>
         </_View>
       )}
     </_View>
@@ -334,17 +327,5 @@ const styles = StyleSheet.create({
   emptyText: {
     ...TYPOGRAPHY.captionMedium,
     color: COLORS.textMuted,
-  },
-  footerRow: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.border,
-    backgroundColor: COLORS.surfaceSubtle,
-  },
-  footerText: {
-    ...TYPOGRAPHY.captionSmall,
-    color: COLORS.textSecondary,
-    fontSize: 11,
   },
 });
