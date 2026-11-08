@@ -3,6 +3,7 @@ import {
   fetchItems,
   fetchItem,
   createItem,
+  deleteItem,
   fetchStoreInventory,
 } from "../../../services/inventory.service";
 import { fetchStores } from "../../../services/stores.service";
@@ -38,6 +39,11 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
   const [adjustReason, setAdjustReason] = useState("Typo correction / Data entry mistake");
   const [adjustSubmitting, setAdjustSubmitting] = useState(false);
   const [adjustError, setAdjustError] = useState("");
+
+  // Delete Item Confirmation Modal
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [itemToDelete, setItemToDelete] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   // Create Form State
   const [createMode, setCreateMode] = useState("single"); // "single" | "bulk"
@@ -250,6 +256,27 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
     }
   };
 
+  const openDeleteModal = (item) => {
+    setItemToDelete(item);
+    setDeleteConfirmOpen(true);
+  };
+
+  const handleDeleteConfirm = async () => {
+    if (!itemToDelete) return;
+    try {
+      setIsDeleting(true);
+      await deleteItem(itemToDelete.id);
+      showToast(`Item "${itemToDelete.itemName}" deleted successfully`);
+      setDeleteConfirmOpen(false);
+      setItemToDelete(null);
+      loadData();
+    } catch (err) {
+      showToast(err.message || "Failed to delete inventory item");
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
   const handleCreateSubmit = async (andAddAnother = false) => {
     if (!formName.trim()) {
       setFormError("Item name is required");
@@ -442,6 +469,12 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
     adjustError,
     openAdjustModal,
     handleAdjustSubmit,
+    deleteConfirmOpen,
+    setDeleteConfirmOpen,
+    itemToDelete,
+    isDeleting,
+    openDeleteModal,
+    handleDeleteConfirm,
     feedbackToast,
     setFeedbackToast,
     loadData,

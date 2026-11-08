@@ -54,3 +54,11 @@ export async function createItem(itemData) {
 export async function fetchStoreInventory(storeId) {
   return apiClient(`/kitchen/inventory/stores/${storeId}`, { method: "GET" });
 }
+
+/**
+ * Delete or deactivate an inventory catalog item
+ * @param {string|number} id - Item ID
+ */
+export async function deleteItem(id) {
+  return apiClient(`/kitchen/inventory/${id}`, { method: "DELETE" });
+}

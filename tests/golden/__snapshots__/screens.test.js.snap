@@ -4563,7 +4563,7 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on desk
               style={
                 {
                   "alignItems": "flex-end",
-                  "flex": 1.5,
+                  "flex": 2.2,
                   "justifyContent": "center",
                   "textAlign": "right",
                 }
@@ -4814,7 +4814,7 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on desk
               style={
                 {
                   "alignItems": "flex-end",
-                  "flex": 1.5,
+                  "flex": 2.2,
                   "justifyContent": "center",
                   "textAlign": "right",
                 }
@@ -4969,6 +4969,77 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on desk
                       }
                     >
                       Adjust
+                    </Text>
+                  </View>
+                </View>
+                <View
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": false,
+                      "expanded": undefined,
+                      "selected": undefined,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    {
+                      "alignItems": "center",
+                      "backgroundColor": "#DC2626",
+                      "borderColor": "transparent",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "cursor": "pointer",
+                      "flexDirection": "row",
+                      "justifyContent": "center",
+                      "minHeight": 30,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
+                    }
+                  }
+                >
+                  <View
+                    style={
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "justifyContent": "center",
+                      }
+                    }
+                  >
+                    <Text
+                      style={
+                        {
+                          "color": "#FFFFFF",
+                          "fontFamily": "System",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.1,
+                        }
+                      }
+                    >
+                      Delete
                     </Text>
                   </View>
                 </View>
@@ -5203,7 +5274,7 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on desk
               style={
                 {
                   "alignItems": "flex-end",
-                  "flex": 1.5,
+                  "flex": 2.2,
                   "justifyContent": "center",
                   "textAlign": "right",
                 }
@@ -5358,6 +5429,77 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on desk
                       }
                     >
                       Adjust
+                    </Text>
+                  </View>
+                </View>
+                <View
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": false,
+                      "expanded": undefined,
+                      "selected": undefined,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    {
+                      "alignItems": "center",
+                      "backgroundColor": "#DC2626",
+                      "borderColor": "transparent",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "cursor": "pointer",
+                      "flexDirection": "row",
+                      "justifyContent": "center",
+                      "minHeight": 30,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
+                    }
+                  }
+                >
+                  <View
+                    style={
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "justifyContent": "center",
+                      }
+                    }
+                  >
+                    <Text
+                      style={
+                        {
+                          "color": "#FFFFFF",
+                          "fontFamily": "System",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.1,
+                        }
+                      }
+                    >
+                      Delete
                     </Text>
                   </View>
                 </View>
@@ -6409,6 +6551,77 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on mobi
                     </Text>
                   </View>
                 </View>
+                <View
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": false,
+                      "expanded": undefined,
+                      "selected": undefined,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    {
+                      "alignItems": "center",
+                      "backgroundColor": "#DC2626",
+                      "borderColor": "transparent",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "cursor": "pointer",
+                      "flexDirection": "row",
+                      "justifyContent": "center",
+                      "minHeight": 30,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
+                    }
+                  }
+                >
+                  <View
+                    style={
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "justifyContent": "center",
+                      }
+                    }
+                  >
+                    <Text
+                      style={
+                        {
+                          "color": "#FFFFFF",
+                          "fontFamily": "System",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.1,
+                        }
+                      }
+                    >
+                      Delete
+                    </Text>
+                  </View>
+                </View>
               </View>
             </View>
           </View>
@@ -6691,6 +6904,77 @@ exports[`Golden Screen Render Snapshots InventoryScreen renders snapshot on mobi
                       }
                     >
                       Adjust Stock
+                    </Text>
+                  </View>
+                </View>
+                <View
+                  accessibilityRole="button"
+                  accessibilityState={
+                    {
+                      "busy": undefined,
+                      "checked": undefined,
+                      "disabled": false,
+                      "expanded": undefined,
+                      "selected": undefined,
+                    }
+                  }
+                  accessibilityValue={
+                    {
+                      "max": undefined,
+                      "min": undefined,
+                      "now": undefined,
+                      "text": undefined,
+                    }
+                  }
+                  accessible={true}
+                  collapsable={false}
+                  focusable={true}
+                  onBlur={[Function]}
+                  onClick={[Function]}
+                  onFocus={[Function]}
+                  onResponderGrant={[Function]}
+                  onResponderMove={[Function]}
+                  onResponderRelease={[Function]}
+                  onResponderTerminate={[Function]}
+                  onResponderTerminationRequest={[Function]}
+                  onStartShouldSetResponder={[Function]}
+                  style={
+                    {
+                      "alignItems": "center",
+                      "backgroundColor": "#DC2626",
+                      "borderColor": "transparent",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "cursor": "pointer",
+                      "flexDirection": "row",
+                      "justifyContent": "center",
+                      "minHeight": 30,
+                      "paddingHorizontal": 10,
+                      "paddingVertical": 5,
+                    }
+                  }
+                >
+                  <View
+                    style={
+                      {
+                        "alignItems": "center",
+                        "flexDirection": "row",
+                        "justifyContent": "center",
+                      }
+                    }
+                  >
+                    <Text
+                      style={
+                        {
+                          "color": "#FFFFFF",
+                          "fontFamily": "System",
+                          "fontSize": 12,
+                          "fontWeight": "500",
+                          "letterSpacing": 0.1,
+                        }
+                      }
+                    >
+                      Delete
                     </Text>
                   </View>
                 </View>

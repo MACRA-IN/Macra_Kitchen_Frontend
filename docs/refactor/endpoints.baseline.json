@@ -61,6 +61,11 @@
   },
   {
     "service": "inventory.service.js",
+    "method": "DELETE",
+    "url": "/kitchen/inventory/${id}"
+  },
+  {
+    "service": "inventory.service.js",
     "method": "GET",
     "url": "/api/v1/inventory"
   },

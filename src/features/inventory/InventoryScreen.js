@@ -12,6 +12,7 @@ import Button from "../../components/ui/Button";
 import Icon from "../../components/ui/Icon";
 import LoadingState from "../../components/ui/LoadingState";
 import DataTable from "../../components/ui/DataTable";
+import Modal from "../../components/ui/Modal";
 import { useInventory } from "./hooks/useInventory";
 import InventoryHeader from "./components/InventoryHeader";
 import InventoryFilters from "./components/InventoryFilters";
@@ -75,6 +76,12 @@ export default function InventoryScreen({
     adjustError,
     openAdjustModal,
     handleAdjustSubmit,
+    deleteConfirmOpen,
+    setDeleteConfirmOpen,
+    itemToDelete,
+    isDeleting,
+    openDeleteModal,
+    handleDeleteConfirm,
     feedbackToast,
     setFeedbackToast,
     loadData,
@@ -245,7 +252,7 @@ export default function InventoryScreen({
             {
               title: "Actions",
               dataIndex: "id",
-              flex: 1.5,
+              flex: 2.2,
               align: "right",
               render: (item) => (
                 <_View style={styles.actionCellGroup}>
@@ -260,6 +267,12 @@ export default function InventoryScreen({
                     variant="secondary"
                     size="sm"
                     onPress={() => openAdjustModal(item)}
+                  />
+                  <Button
+                    title="Delete"
+                    variant="danger"
+                    size="sm"
+                    onPress={() => openDeleteModal(item)}
                   />
                 </_View>
               ),
@@ -310,6 +323,12 @@ export default function InventoryScreen({
                   variant="secondary"
                   size="sm"
                   onPress={() => openAdjustModal(item)}
+                />
+                <Button
+                  title="Delete"
+                  variant="danger"
+                  size="sm"
+                  onPress={() => openDeleteModal(item)}
                 />
               </_View>
             </_View>
@@ -382,6 +401,27 @@ export default function InventoryScreen({
         onClose={() => setAdjustModalOpen(false)}
         onSubmit={handleAdjustSubmit}
       />
+
+      {/* DELETE CONFIRMATION MODAL */}
+      <Modal
+        visible={deleteConfirmOpen}
+        onClose={() => !isDeleting && setDeleteConfirmOpen(false)}
+        title="Delete Inventory Item"
+        subtitle={`Are you sure you want to remove "${itemToDelete?.itemName}" (${itemToDelete?.itemCode}) from the catalog?`}
+        primaryActionTitle={isDeleting ? "Deleting..." : "Delete Item"}
+        primaryActionVariant="danger"
+        onPrimaryAction={handleDeleteConfirm}
+        secondaryActionTitle="Cancel"
+        maxWidth={460}
+      >
+        <_View style={styles.modalForm}>
+          <_Text style={styles.deleteConfirmText}>
+            This will permanently remove the item from the active inventory catalog. If stock
+            transactions already exist, the historical movement audit records will be securely
+            archived.
+          </_Text>
+        </_View>
+      </Modal>
     </_ScrollView>
   );
 }

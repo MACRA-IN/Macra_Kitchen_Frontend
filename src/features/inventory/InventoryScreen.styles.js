@@ -144,6 +144,11 @@ export const styles = StyleSheet.create({
     justifyContent: "flex-end",
     alignItems: "center",
   },
+  deleteConfirmText: {
+    ...TYPOGRAPHY.bodyMedium,
+    color: COLORS.textSecondary,
+    lineHeight: 20,
+  },
   tableCard: {
     padding: 0,
     overflow: "hidden",
