@@ -54,6 +54,14 @@ describe("Service API Contracts", () => {
         expect.objectContaining({ method: "POST" })
       );
     });
+
+    it("removeAssignment calls DELETE /api/v1/assignments/:id", async () => {
+      await assignmentsService.removeAssignment("15");
+      expect(global.fetch).toHaveBeenCalledWith(
+        expect.stringContaining("/api/v1/assignments/15"),
+        expect.objectContaining({ method: "DELETE" })
+      );
+    });
   });
 
   describe("auth.service", () => {

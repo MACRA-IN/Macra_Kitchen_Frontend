@@ -1,6 +1,11 @@
 [
   {
     "service": "assignments.service.js",
+    "method": "DELETE",
+    "url": "/api/v1/assignments/${encodeURIComponent(assignmentId)}"
+  },
+  {
+    "service": "assignments.service.js",
     "method": "GET",
     "url": "/kitchen/assignments${query}"
   },

@@ -45,6 +45,19 @@ export async function createAssignment({ staffId, storeId }) {
 }
 
 /**
+ * Remove / unassign a staff member from a store / kitchen.
+ * Backend endpoint: DELETE /api/v1/assignments/:id
+ */
+export async function removeAssignment(assignmentId) {
+  if (!assignmentId) {
+    throw new Error("Assignment ID is required to remove assignment.");
+  }
+  return apiClient(`/api/v1/assignments/${encodeURIComponent(assignmentId)}`, {
+    method: "DELETE",
+  });
+}
+
+/**
  * Helper to fetch assignments joined with their corresponding Staff and Store details.
  */
 export async function fetchEnrichedAssignments(storeId = null) {

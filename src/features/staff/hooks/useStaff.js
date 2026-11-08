@@ -4,6 +4,7 @@ import { fetchStaff, createStaff, updateStaff, STAFF_ROLES } from "../../../serv
 import {
   fetchAssignments,
   createAssignment,
+  removeAssignment,
   fetchEnrichedAssignments,
 } from "../../../services/assignments.service";
 import { fetchStores } from "../../../services/stores.service";
@@ -99,19 +100,27 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
     setAssignmentStoreFilter(selectedStore);
   }, [selectedStore]);
 
-  // Map staff IDs to their assigned store names
+  // Map staff IDs to their active assigned store names (deduplicated by storeId)
   const staffAssignmentsMap = useMemo(() => {
     const map = new Map();
     assignments.forEach((as) => {
+      // Only include active / ongoing assignments
+      if (as.isOngoing === false) return;
       const staffIdStr = String(as.staffId);
       if (!map.has(staffIdStr)) {
         map.set(staffIdStr, []);
       }
-      map.get(staffIdStr).push({
-        storeId: as.storeId,
-        storeName: as.storeName,
-        storeCode: as.storeCode,
-      });
+      const list = map.get(staffIdStr);
+      // Deduplicate so same store never appears multiple times
+      if (!list.some((st) => String(st.storeId) === String(as.storeId))) {
+        list.push({
+          assignmentId: as.id,
+          storeId: as.storeId,
+          storeName: as.storeName,
+          storeCode: as.storeCode,
+          isOngoing: true,
+        });
+      }
     });
     return map;
   }, [assignments]);
@@ -119,8 +128,18 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
   // Filtered staff list
   const filteredStaff = useMemo(() => {
     return staffList.filter((s) => {
-      // Role filter
-      if (roleFilter !== "ALL" && s.role !== roleFilter) return false;
+      // Role filter with aliases
+      if (roleFilter !== "ALL") {
+        if (roleFilter === "MANAGER" || roleFilter === "KITCHEN_MANAGER") {
+          if (s.role !== "MANAGER" && s.role !== "KITCHEN_MANAGER") return false;
+        } else if (roleFilter === "STAFF" || roleFilter === "KITCHEN_STAFF") {
+          if (s.role !== "KITCHEN_STAFF" && s.role !== "INVENTORY_STAFF") return false;
+        } else if (roleFilter === "ADMIN") {
+          if (s.role !== "SUPER_ADMIN" && s.role !== "ORGANIZATION_ADMIN") return false;
+        } else if (s.role !== roleFilter) {
+          return false;
+        }
+      }
 
       // Status filter
       if (statusFilter === "ACTIVE" && !s.isActive) return false;
@@ -311,6 +330,23 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
     }
   };
 
+  const [removingAssignmentId, setRemovingAssignmentId] = useState(null);
+
+  // Remove an assignment (unassign from kitchen)
+  const handleRemoveAssignment = async (assignmentId) => {
+    if (!assignmentId) return;
+    setRemovingAssignmentId(assignmentId);
+    setFormError(null);
+    try {
+      await removeAssignment(assignmentId);
+      await loadData();
+    } catch (err) {
+      setFormError(err.message || "Failed to remove kitchen assignment.");
+    } finally {
+      setRemovingAssignmentId(null);
+    }
+  };
+
   // Handle OTP Auth Flow
   const handleVerifyAuth = async () => {
     if (!authForm.identifier.trim()) {
@@ -399,6 +435,8 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
     handleOpenStaffDetail,
     handleOpenCreateAssignment,
     handleCreateAssignment,
+    handleRemoveAssignment,
+    removingAssignmentId,
     handleVerifyAuth,
     handleLogout,
   };

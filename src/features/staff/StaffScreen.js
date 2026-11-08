@@ -76,6 +76,8 @@ export default function StaffScreen(props) {
     handleOpenStaffDetail,
     handleOpenCreateAssignment,
     handleCreateAssignment,
+    handleRemoveAssignment,
+    removingAssignmentId,
     handleVerifyAuth,
     handleLogout,
   } = useStaff(props);
@@ -431,19 +433,25 @@ export default function StaffScreen(props) {
             <_View style={styles.filterGroup}>
               {/* Role filter */}
               <_View style={styles.roleFilterRow}>
-                {["ALL", "MANAGER", "CHEF", "KITCHEN_STAFF"].map((r) => (
+                {[
+                  { label: "All Roles", value: "ALL" },
+                  { label: "Managers", value: "MANAGER" },
+                  { label: "Chefs", value: "CHEF" },
+                  { label: "Staff", value: "STAFF" },
+                  { label: "Admins", value: "ADMIN" },
+                ].map((r) => (
                   <_Pressable
-                    key={r}
-                    style={[styles.filterPill, roleFilter === r && styles.filterPillActive]}
-                    onPress={() => setRoleFilter(r)}
+                    key={r.value}
+                    style={[styles.filterPill, roleFilter === r.value && styles.filterPillActive]}
+                    onPress={() => setRoleFilter(r.value)}
                   >
                     <_Text
                       style={[
                         styles.filterPillText,
-                        roleFilter === r && styles.filterPillTextActive,
+                        roleFilter === r.value && styles.filterPillTextActive,
                       ]}
                     >
-                      {r === "ALL" ? "All Roles" : r === "KITCHEN_STAFF" ? "Staff" : r}
+                      {r.label}
                     </_Text>
                   </_Pressable>
                 ))}
@@ -889,6 +897,44 @@ export default function StaffScreen(props) {
               onChangeText={(text) => setStaffForm({ ...staffForm, email: text })}
             />
           </_View>
+
+          <_View style={styles.formField}>
+            <_Text style={styles.label}>Assigned Kitchens / Stores</_Text>
+            {selectedStaff &&
+            (staffAssignmentsMap.get(String(selectedStaff.id)) || []).length > 0 ? (
+              <_View style={styles.editAssignedStoreWrap}>
+                {(staffAssignmentsMap.get(String(selectedStaff.id)) || []).map((st) => (
+                  <_View key={st.storeId} style={styles.editAssignedStoreChip}>
+                    <_Icon name="store" size={14} color={COLORS.primary} />
+                    <_Text style={styles.editAssignedStoreChipText}>
+                      {st.storeName.replace(/^Macra\s+/i, "")}
+                    </_Text>
+                    <_Pressable
+                      style={styles.removeStoreBtn}
+                      onPress={() => handleRemoveAssignment(st.assignmentId)}
+                      accessibilityLabel={`Remove from ${st.storeName}`}
+                      disabled={removingAssignmentId === st.assignmentId}
+                    >
+                      <_Icon name="close" size={12} color={COLORS.danger} />
+                    </_Pressable>
+                  </_View>
+                ))}
+              </_View>
+            ) : (
+              <_Text style={styles.unassignedText}>No kitchens currently assigned</_Text>
+            )}
+            <_Button
+              title="+ Assign to Kitchen"
+              variant="secondary"
+              size="sm"
+              icon="plus"
+              onPress={() => {
+                setEditStaffModalVisible(false);
+                handleOpenCreateAssignment(selectedStaff.id);
+              }}
+              style={{ marginTop: 8, alignSelf: "flex-start" }}
+            />
+          </_View>
         </_View>
       </_Modal>
 
@@ -1004,8 +1050,27 @@ export default function StaffScreen(props) {
                       <_Badge variant="success" size="sm">
                         Active
                       </_Badge>
+                      <_Pressable
+                        style={styles.removeStoreBtnRound}
+                        onPress={() => handleRemoveAssignment(st.assignmentId)}
+                        accessibilityLabel={`Remove from ${st.storeName}`}
+                        disabled={removingAssignmentId === st.assignmentId}
+                      >
+                        <_Icon name="close" size={14} color={COLORS.danger} />
+                      </_Pressable>
                     </_View>
                   ))}
+                  <_Button
+                    title="+ Assign to Another Kitchen"
+                    variant="secondary"
+                    size="sm"
+                    icon="plus"
+                    onPress={() => {
+                      setDetailStaffModalVisible(false);
+                      handleOpenCreateAssignment(selectedStaff.id);
+                    }}
+                    style={{ marginTop: 10, alignSelf: "flex-start" }}
+                  />
                 </_View>
               );
             })()}
