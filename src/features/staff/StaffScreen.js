@@ -830,6 +830,19 @@ export default function StaffScreen(props) {
               onChangeText={(text) => setStaffForm({ ...staffForm, email: text })}
             />
           </_View>
+
+          <_View style={styles.formField}>
+            <_Text style={styles.label}>Date of Birth</_Text>
+            <_View style={styles.dateInputWrap}>
+              <input
+                type="date"
+                value={staffForm.dateOfBirth ? staffForm.dateOfBirth.slice(0, 10) : ""}
+                max={new Date().toISOString().split("T")[0]}
+                onChange={(e) => setStaffForm({ ...staffForm, dateOfBirth: e.target.value })}
+                style={styles.datePickerNative}
+              />
+            </_View>
+          </_View>
         </_View>
       </_Modal>
 
@@ -951,6 +964,19 @@ export default function StaffScreen(props) {
           </_View>
 
           <_View style={styles.formField}>
+            <_Text style={styles.label}>Date of Birth</_Text>
+            <_View style={styles.dateInputWrap}>
+              <input
+                type="date"
+                value={staffForm.dateOfBirth ? staffForm.dateOfBirth.slice(0, 10) : ""}
+                max={new Date().toISOString().split("T")[0]}
+                onChange={(e) => setStaffForm({ ...staffForm, dateOfBirth: e.target.value })}
+                style={styles.datePickerNative}
+              />
+            </_View>
+          </_View>
+
+          <_View style={styles.formField}>
             <_View style={styles.sectionHeaderRow}>
               <_Text style={styles.label}>Assigned Kitchens / Stores</_Text>
               <_Button
@@ -1055,6 +1081,14 @@ export default function StaffScreen(props) {
                 <_Text style={styles.detailFieldLabel}>Email</_Text>
                 <_Text style={styles.detailFieldValue}>
                   {selectedStaff.email || "Not recorded"}
+                </_Text>
+              </_View>
+              <_View style={styles.detailFieldItem}>
+                <_Text style={styles.detailFieldLabel}>Date of Birth</_Text>
+                <_Text style={styles.detailFieldValue}>
+                  {selectedStaff.dateOfBirth
+                    ? new Date(selectedStaff.dateOfBirth).toLocaleDateString()
+                    : "Not recorded"}
                 </_Text>
               </_View>
               <_View style={styles.detailFieldItem}>

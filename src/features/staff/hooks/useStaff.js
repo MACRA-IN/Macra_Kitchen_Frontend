@@ -51,6 +51,7 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
     role: "KITCHEN_STAFF",
     phone: "",
     email: "",
+    dateOfBirth: "",
     isActive: true,
   });
   const [assignmentForm, setAssignmentForm] = useState({
@@ -213,6 +214,7 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
       role: "KITCHEN_STAFF",
       phone: "",
       email: "",
+      dateOfBirth: "",
       isActive: true,
     });
     setFormError(null);
@@ -247,11 +249,15 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
   // Open Edit Staff Modal
   const handleOpenEditStaff = (staff) => {
     setSelectedStaff(staff);
+    const dobFormatted = staff.dateOfBirth
+      ? new Date(staff.dateOfBirth).toISOString().split("T")[0]
+      : "";
     setStaffForm({
       name: staff.name || "",
       role: staff.role || "KITCHEN_STAFF",
       phone: staff.phone || "",
       email: staff.email || "",
+      dateOfBirth: dobFormatted,
       isActive: staff.isActive ?? true,
     });
     setFormError(null);

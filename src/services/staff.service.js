@@ -90,7 +90,7 @@ export async function fetchStaffById(id) {
  * Create a new staff member.
  * Backend endpoint: POST /kitchen/staff
  */
-export async function createStaff({ name, role, phone, email, password, storeId }) {
+export async function createStaff({ name, role, phone, email, password, storeId, dateOfBirth }) {
   if (!name || !name.trim()) {
     throw new Error("Staff member name is required.");
   }
@@ -105,6 +105,7 @@ export async function createStaff({ name, role, phone, email, password, storeId 
     ...(email && email.trim() ? { email: email.trim().toLowerCase() } : {}),
     ...(password && password.trim() ? { password: password.trim() } : {}),
     ...(storeId ? { storeId: String(storeId) } : {}),
+    ...(dateOfBirth ? { dateOfBirth } : {}),
   };
 
   return apiClient("/api/v1/staff", {
@@ -137,6 +138,9 @@ export async function updateStaff(id, updates) {
   }
   if (updates.isActive !== undefined) {
     payload.isActive = Boolean(updates.isActive);
+  }
+  if (updates.dateOfBirth !== undefined) {
+    payload.dateOfBirth = updates.dateOfBirth ? updates.dateOfBirth : null;
   }
 
   return apiClient(`/kitchen/staff/${id}`, {

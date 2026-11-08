@@ -17614,6 +17614,62 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   value=""
                 />
               </View>
+              <View
+                style={
+                  {
+                    "gap": 6,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    {
+                      "color": undefined,
+                      "fontFamily": "System",
+                      "fontSize": 11,
+                      "fontWeight": "600",
+                      "lineHeight": 14,
+                    }
+                  }
+                >
+                  Date of Birth
+                </Text>
+                <View
+                  style={
+                    {
+                      "backgroundColor": "#FFFFFF",
+                      "borderColor": "#E2E8F0",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "height": 40,
+                      "justifyContent": "center",
+                      "paddingHorizontal": 10,
+                    }
+                  }
+                >
+                  <input
+                    max="2026-11-08"
+                    onChange={[Function]}
+                    style={
+                      {
+                        "backgroundColor": "transparent",
+                        "borderWidth": 0,
+                        "color": undefined,
+                        "cursor": "pointer",
+                        "fontFamily": "System",
+                        "fontSize": 14,
+                        "fontWeight": "400",
+                        "height": "100%",
+                        "lineHeight": 18,
+                        "outlineWidth": 0,
+                        "width": "100%",
+                      }
+                    }
+                    type="date"
+                    value=""
+                  />
+                </View>
+              </View>
             </View>
           </View>
           <View
