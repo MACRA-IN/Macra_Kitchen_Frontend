@@ -3,32 +3,44 @@ import {
   fetchRecipes,
   getRecipe,
   createRecipe,
+  updateRecipe,
+  deleteRecipe,
   toggleRecipeStatus,
 } from "../../../services/recipes.service";
 import { fetchItems } from "../../../services/inventory.service";
 import { fetchStores } from "../../../services/stores.service";
 
-export default function useRecipes({ selectedStore = "ALL", onSelectStore } = {}) {
+export default function useRecipes({ selectedStore = "ALL", onSelectStore: _onSelectStore } = {}) {
   // Data states
   const [loading, setLoading] = useState(true);
   const [recipes, setRecipes] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
-  const [scopeFilter, setScopeFilter] = useState("ALL"); // "ALL" | "COMMON"
   const [errorMessage, setErrorMessage] = useState(null);
 
   // Available inventory items & stores
   const [inventoryItems, setInventoryItems] = useState([]);
   const [stores, setStores] = useState([]);
 
-  // Detail Modal state
+  // Detail Modal state (Read/View)
   const [selectedRecipe, setSelectedRecipe] = useState(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailModalOpen, setDetailModalOpen] = useState(false);
 
-  // Create Modal state
+  // Create Modal state (Create)
   const [createModalOpen, setCreateModalOpen] = useState(false);
+
+  // Edit Modal state (Update)
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  const [editingRecipe, setEditingRecipe] = useState(null);
+
+  // Delete Modal state (Delete)
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [deletingRecipe, setDeletingRecipe] = useState(null);
+  const [deleteLoading, setDeleteLoading] = useState(false);
+
+  // Form Submission feedback
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState(null);
   const [formSuccess, setFormSuccess] = useState(null);
@@ -53,7 +65,7 @@ export default function useRecipes({ selectedStore = "ALL", onSelectStore } = {}
   }, [selectedStore]);
 
   // Effective storeId for querying backend
-  const effectiveStoreId = scopeFilter === "COMMON" ? "COMMON" : selectedStore || "ALL";
+  const effectiveStoreId = selectedStore || "ALL";
 
   // Load recipes from live backend database
   const loadRecipes = useCallback(async () => {
@@ -89,7 +101,7 @@ export default function useRecipes({ selectedStore = "ALL", onSelectStore } = {}
     );
   }, []);
 
-  // View Recipe Details
+  // View Recipe Details (READ)
   const handleViewRecipe = async (recipeId) => {
     try {
       setDetailLoading(true);
@@ -119,7 +131,7 @@ export default function useRecipes({ selectedStore = "ALL", onSelectStore } = {}
     }
   };
 
-  // Add / Remove ingredient row in create form
+  // Add / Remove ingredient row in form
   const addIngredientRow = () => {
     setFormData((prev) => ({
       ...prev,
@@ -142,7 +154,25 @@ export default function useRecipes({ selectedStore = "ALL", onSelectStore } = {}
     });
   };
 
-  // Submit new recipe formulation
+  // Open Create Modal
+  const handleOpenCreate = () => {
+    setFormError(null);
+    setFormSuccess(null);
+    setFormData({
+      productName: "",
+      storeId:
+        selectedStore !== "ALL" ? String(selectedStore) : stores[0]?.id ? String(stores[0].id) : "",
+      portionSize: "1",
+      preparationTimeMinutes: "",
+      estimatedFoodCost: "",
+      preparationInstructions: "",
+      isActive: true,
+      ingredients: [{ itemId: "", quantityRequired: "", unit: "kg" }],
+    });
+    setCreateModalOpen(true);
+  };
+
+  // Submit new recipe formulation (CREATE)
   const handleCreateSubmit = async () => {
     setFormError(null);
     setFormSuccess(null);
@@ -152,13 +182,18 @@ export default function useRecipes({ selectedStore = "ALL", onSelectStore } = {}
       return;
     }
 
+    if (!formData.storeId) {
+      setFormError("Kitchen store assignment is mandatory. Please select a kitchen.");
+      return;
+    }
+
     const validIngredients = formData.ingredients.filter(
       (ing) => ing.itemId && Number(ing.quantityRequired) > 0
     );
 
     const payload = {
       productName: formData.productName.trim(),
-      storeId: formData.storeId ? formData.storeId : null,
+      storeId: formData.storeId,
       portionSize: Number(formData.portionSize) || 1,
       preparationTimeMinutes: formData.preparationTimeMinutes
         ? Number(formData.preparationTimeMinutes)
@@ -178,26 +213,134 @@ export default function useRecipes({ selectedStore = "ALL", onSelectStore } = {}
     try {
       setSubmitting(true);
       await createRecipe(payload);
-      setFormSuccess("Recipe formulated and saved to PostgreSQL successfully!");
+      setFormSuccess("Recipe formulated and saved to kitchen successfully!");
       setTimeout(() => {
         setCreateModalOpen(false);
         setFormSuccess(null);
-        setFormData({
-          productName: "",
-          storeId: selectedStore !== "ALL" ? String(selectedStore) : "",
-          portionSize: "1",
-          preparationTimeMinutes: "",
-          estimatedFoodCost: "",
-          preparationInstructions: "",
-          isActive: true,
-          ingredients: [{ itemId: "", quantityRequired: "", unit: "kg" }],
-        });
         loadRecipes();
       }, 700);
     } catch (err) {
       setFormError(err.message || "Failed to create recipe formulation");
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  // Open Edit Modal (UPDATE)
+  const handleOpenEdit = async (recipe) => {
+    try {
+      setFormError(null);
+      setFormSuccess(null);
+      let full = recipe;
+      if (!recipe.ingredients || recipe.ingredients.length === 0) {
+        full = await getRecipe(recipe.id);
+      }
+      setEditingRecipe(full);
+      setFormData({
+        productName: full.productName || full.product?.name || "",
+        storeId: full.storeId ? String(full.storeId) : "",
+        portionSize: full.portionSize ? String(full.portionSize) : "1",
+        preparationTimeMinutes: full.preparationTimeMinutes
+          ? String(full.preparationTimeMinutes)
+          : "",
+        estimatedFoodCost: full.estimatedFoodCost ? String(full.estimatedFoodCost) : "",
+        preparationInstructions: full.preparationInstructions || "",
+        isActive: full.isActive !== undefined ? full.isActive : true,
+        ingredients:
+          full.ingredients && full.ingredients.length > 0
+            ? full.ingredients.map((ing) => ({
+                itemId: String(ing.itemId),
+                quantityRequired: String(ing.quantityRequired),
+                unit: ing.unit || "kg",
+              }))
+            : [{ itemId: "", quantityRequired: "", unit: "kg" }],
+      });
+      setEditModalOpen(true);
+    } catch (err) {
+      alert("Error preparing recipe for edit: " + err.message);
+    }
+  };
+
+  // Submit recipe edit (UPDATE)
+  const handleEditSubmit = async () => {
+    if (!editingRecipe) return;
+    setFormError(null);
+    setFormSuccess(null);
+
+    if (!formData.productName.trim()) {
+      setFormError("Please enter a product / recipe name.");
+      return;
+    }
+
+    if (!formData.storeId) {
+      setFormError("Kitchen store assignment is mandatory. Please select a kitchen.");
+      return;
+    }
+
+    const validIngredients = formData.ingredients.filter(
+      (ing) => ing.itemId && Number(ing.quantityRequired) > 0
+    );
+
+    const payload = {
+      productName: formData.productName.trim(),
+      storeId: formData.storeId,
+      portionSize: Number(formData.portionSize) || 1,
+      preparationTimeMinutes: formData.preparationTimeMinutes
+        ? Number(formData.preparationTimeMinutes)
+        : null,
+      estimatedFoodCost: formData.estimatedFoodCost ? Number(formData.estimatedFoodCost) : null,
+      preparationInstructions: formData.preparationInstructions.trim() || null,
+      isActive: formData.isActive,
+      ingredients: validIngredients.map((i) => ({
+        itemId: i.itemId,
+        quantityRequired: Number(i.quantityRequired),
+        unit: i.unit.trim() || "kg",
+      })),
+    };
+
+    try {
+      setSubmitting(true);
+      const updated = await updateRecipe(editingRecipe.id, payload);
+      setFormSuccess("Recipe updated successfully!");
+      if (selectedRecipe && selectedRecipe.id === editingRecipe.id) {
+        setSelectedRecipe(updated);
+      }
+      setTimeout(() => {
+        setEditModalOpen(false);
+        setFormSuccess(null);
+        setEditingRecipe(null);
+        loadRecipes();
+      }, 700);
+    } catch (err) {
+      setFormError(err.message || "Failed to update recipe");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  // Open Delete Confirmation Modal (DELETE)
+  const handleOpenDelete = (recipe) => {
+    setDeletingRecipe(recipe);
+    setDeleteModalOpen(true);
+  };
+
+  // Confirm Delete (DELETE)
+  const handleConfirmDelete = async () => {
+    if (!deletingRecipe) return;
+    try {
+      setDeleteLoading(true);
+      await deleteRecipe(deletingRecipe.id);
+      setDeleteModalOpen(false);
+      setDeletingRecipe(null);
+      if (selectedRecipe && selectedRecipe.id === deletingRecipe.id) {
+        setDetailModalOpen(false);
+        setSelectedRecipe(null);
+      }
+      loadRecipes();
+    } catch (err) {
+      alert("Failed to delete recipe: " + err.message);
+    } finally {
+      setDeleteLoading(false);
     }
   };
 
@@ -209,8 +352,6 @@ export default function useRecipes({ selectedStore = "ALL", onSelectStore } = {}
     setSearch,
     statusFilter,
     setStatusFilter,
-    scopeFilter,
-    setScopeFilter,
     stores,
     errorMessage,
     inventoryItems,
@@ -220,6 +361,13 @@ export default function useRecipes({ selectedStore = "ALL", onSelectStore } = {}
     setDetailModalOpen,
     createModalOpen,
     setCreateModalOpen,
+    editModalOpen,
+    setEditModalOpen,
+    editingRecipe,
+    deleteModalOpen,
+    setDeleteModalOpen,
+    deletingRecipe,
+    deleteLoading,
     submitting,
     formError,
     formSuccess,
@@ -228,6 +376,11 @@ export default function useRecipes({ selectedStore = "ALL", onSelectStore } = {}
     loadRecipes,
     handleViewRecipe,
     handleToggleStatus,
+    handleOpenCreate,
+    handleOpenEdit,
+    handleEditSubmit,
+    handleOpenDelete,
+    handleConfirmDelete,
     addIngredientRow,
     removeIngredientRow,
     updateIngredientRow,

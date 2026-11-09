@@ -8,7 +8,7 @@ import { apiClient } from "./api-client";
 
 /**
  * Fetch recipes from the backend API.
- * Supports search, status filter ("ALL", "ACTIVE", "DRAFT"), and storeId filter ("ALL", "COMMON", or numeric store ID).
+ * Supports search, status filter ("ALL", "ACTIVE", "DRAFT"), and storeId filter ("ALL", or numeric store ID).
  */
 export async function fetchRecipes({
   search = "",
@@ -49,6 +49,25 @@ export async function createRecipe(payload) {
   return apiClient("/api/v1/recipes", {
     method: "POST",
     body: JSON.stringify(payload),
+  });
+}
+
+/**
+ * Update an existing standardized recipe formulation and ingredients.
+ */
+export async function updateRecipe(id, payload) {
+  return apiClient(`/kitchen/recipes/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
+/**
+ * Delete a recipe formulation.
+ */
+export async function deleteRecipe(id) {
+  return apiClient(`/kitchen/recipes/${id}`, {
+    method: "DELETE",
   });
 }
 

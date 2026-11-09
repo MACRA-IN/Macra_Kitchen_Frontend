@@ -191,6 +191,11 @@
   },
   {
     "service": "recipes.service.js",
+    "method": "DELETE",
+    "url": "/kitchen/recipes/${id}"
+  },
+  {
+    "service": "recipes.service.js",
     "method": "GET",
     "url": "/kitchen/recipes/${id}"
   },
@@ -208,6 +213,11 @@
     "service": "recipes.service.js",
     "method": "POST",
     "url": "/api/v1/recipes"
+  },
+  {
+    "service": "recipes.service.js",
+    "method": "PUT",
+    "url": "/kitchen/recipes/${id}"
   },
   {
     "service": "reports.service.js",

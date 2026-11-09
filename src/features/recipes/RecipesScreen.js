@@ -30,8 +30,6 @@ export default function RecipesScreen({
     setSearch,
     statusFilter,
     setStatusFilter,
-    scopeFilter,
-    setScopeFilter,
     stores,
     errorMessage,
     inventoryItems,
@@ -41,6 +39,13 @@ export default function RecipesScreen({
     setDetailModalOpen,
     createModalOpen,
     setCreateModalOpen,
+    editModalOpen,
+    setEditModalOpen,
+    editingRecipe,
+    deleteModalOpen,
+    setDeleteModalOpen,
+    deletingRecipe,
+    deleteLoading,
     submitting,
     formError,
     formSuccess,
@@ -49,6 +54,11 @@ export default function RecipesScreen({
     loadRecipes,
     handleViewRecipe,
     handleToggleStatus,
+    handleOpenCreate,
+    handleOpenEdit,
+    handleEditSubmit,
+    handleOpenDelete,
+    handleConfirmDelete,
     addIngredientRow,
     removeIngredientRow,
     updateIngredientRow,
@@ -62,7 +72,7 @@ export default function RecipesScreen({
         <_View style={styles.titleArea}>
           <_Text style={styles.screenTitle}>Standardized Recipes & Formulations</_Text>
           <_Text style={styles.screenSubtitle}>
-            Master recipe bills of materials, versioned instructions, yields, and database-backed
+            Master recipe bills of materials, versioned instructions, yields, and kitchen-assigned
             food costing.
           </_Text>
         </_View>
@@ -73,9 +83,7 @@ export default function RecipesScreen({
             variant="primary"
             size="md"
             icon="plus"
-            onPress={() => {
-              setCreateModalOpen(true);
-            }}
+            onPress={handleOpenCreate}
           />
         </_View>
       </_View>
@@ -87,7 +95,7 @@ export default function RecipesScreen({
             <_Icon name="search" size={16} color={COLORS.textSecondary} />
             <_TextInput
               style={styles.searchInput}
-              placeholder="Search recipes by code, dish name..."
+              placeholder="Search recipes by code, dish name, or store..."
               placeholderTextColor={COLORS.textMuted}
               value={search}
               onChangeText={setSearch}
@@ -99,7 +107,7 @@ export default function RecipesScreen({
             ) : null}
           </_View>
 
-          {/* Status & Scope Filter Buttons */}
+          {/* Status Filter Buttons */}
           <_View style={styles.statusButtons}>
             {[
               { id: "ALL", label: "All Formulations" },
@@ -119,21 +127,6 @@ export default function RecipesScreen({
                 </_Pressable>
               );
             })}
-
-            {/* Scope Filter Pill */}
-            <_Pressable
-              style={[styles.filterChip, scopeFilter === "COMMON" && styles.filterChipSelected]}
-              onPress={() => setScopeFilter((prev) => (prev === "COMMON" ? "ALL" : "COMMON"))}
-            >
-              <_Text
-                style={[
-                  styles.filterChipText,
-                  scopeFilter === "COMMON" && styles.filterChipTextSelected,
-                ]}
-              >
-                {scopeFilter === "COMMON" ? "All Stores Common" : "All Stores Common"}
-              </_Text>
-            </_Pressable>
           </_View>
         </_View>
       </_Card>
@@ -157,9 +150,9 @@ export default function RecipesScreen({
         <_EmptyState
           icon="book-open"
           title="No Master Recipes Found"
-          subtitle="There are no standardized recipes recorded for this scope. Formulate your recipe using verified inventory catalog ingredients."
+          subtitle="There are no standardized recipes recorded for this kitchen store. Formulate your recipe using verified inventory catalog ingredients."
           actionTitle="+ Formulate Recipe"
-          onAction={() => setCreateModalOpen(true)}
+          onAction={handleOpenCreate}
         />
       ) : (
         <_View style={styles.recipesGrid}>
@@ -167,8 +160,7 @@ export default function RecipesScreen({
             const ingCount = r.ingredients ? r.ingredients.length : 0;
             const productName = r.productName || r.product?.name || "Unnamed Formulation";
             const productCode = r.product?.productCode || "-";
-            const isCommon = !r.storeId;
-            const storeLabel = isCommon ? "All Stores Common" : r.storeName || "Store Specific";
+            const storeLabel = r.storeName || r.store?.storeName || `Kitchen #${r.storeId}`;
 
             return (
               <_Card key={r.id} style={styles.recipeCard}>
@@ -189,7 +181,7 @@ export default function RecipesScreen({
                     />
                     <_Badge
                       label={storeLabel}
-                      variant={isCommon ? "info" : "primary"}
+                      variant="primary"
                       size="sm"
                       style={styles.badgeSpacing}
                     />
@@ -240,15 +232,31 @@ export default function RecipesScreen({
                   </_View>
                 ) : null}
 
-                {/* Card Footer Actions */}
+                {/* Card Footer Actions: View (Read), Edit (Update), Delete, Toggle Status */}
                 <_View style={styles.cardFooter}>
-                  <_Button
-                    title="View Ingredients"
-                    variant="secondary"
-                    size="sm"
-                    icon="book-open"
-                    onPress={() => handleViewRecipe(r.id)}
-                  />
+                  <_View style={styles.cardFooterActions}>
+                    <_Button
+                      title="View"
+                      variant="secondary"
+                      size="sm"
+                      icon="book-open"
+                      onPress={() => handleViewRecipe(r.id)}
+                    />
+                    <_Button
+                      title="Edit"
+                      variant="secondary"
+                      size="sm"
+                      icon="edit"
+                      onPress={() => handleOpenEdit(r)}
+                    />
+                    <_Button
+                      title="Delete"
+                      variant="danger"
+                      size="sm"
+                      icon="trash"
+                      onPress={() => handleOpenDelete(r)}
+                    />
+                  </_View>
                   <_Button
                     title={r.isActive ? "Deactivate" : "Activate"}
                     variant={r.isActive ? "neutral" : "primary"}
@@ -262,13 +270,13 @@ export default function RecipesScreen({
         </_View>
       )}
 
-      {/* ================= RECIPE DETAILS MODAL ================= */}
+      {/* ================= 1. VIEW RECIPE DETAILS MODAL (READ) ================= */}
       <_Modal
         visible={detailModalOpen}
         onClose={() => setDetailModalOpen(false)}
         title={selectedRecipe?.productName || selectedRecipe?.product?.name || "Recipe Details"}
         subtitle={`Recipe Code: ${selectedRecipe?.recipeCode || ""} • Version ${selectedRecipe?.versionNumber || 1}`}
-        maxWidth={620}
+        maxWidth={640}
         secondaryActionTitle="Close"
       >
         {detailLoading || !selectedRecipe ? (
@@ -282,12 +290,8 @@ export default function RecipesScreen({
                 variant={selectedRecipe.isActive ? "success" : "neutral"}
               />
               <_Badge
-                label={
-                  selectedRecipe.storeId
-                    ? `Store: ${selectedRecipe.storeName || selectedRecipe.store?.storeName || "Store Specific"}`
-                    : "Scope: All Stores Common (Central)"
-                }
-                variant={selectedRecipe.storeId ? "primary" : "info"}
+                label={`Assigned Kitchen: ${selectedRecipe.storeName || selectedRecipe.store?.storeName || `Store #${selectedRecipe.storeId}`}`}
+                variant="primary"
               />
               <_Text style={styles.metaAuthor}>
                 Formulated by:{" "}
@@ -369,37 +373,46 @@ export default function RecipesScreen({
               )}
             </_View>
 
-            {/* Version History if available */}
-            {selectedRecipe.product?.recipes && selectedRecipe.product.recipes.length > 1 ? (
-              <_View style={styles.historySection}>
-                <_Text style={styles.sectionHeaderTitle}>Formulation Revision History</_Text>
-                {selectedRecipe.product.recipes.map((v) => (
-                  <_View key={v.id} style={styles.versionRow}>
-                    <_Text style={styles.versionCode}>
-                      {v.recipeCode} (v{v.versionNumber})
-                    </_Text>
-                    <_Badge
-                      label={v.isActive ? "CURRENT ACTIVE" : "ARCHIVED"}
-                      variant={v.isActive ? "success" : "neutral"}
-                      size="sm"
-                    />
-                    <_Text style={styles.versionDate}>
-                      {new Date(v.createdAt).toLocaleDateString()}
-                    </_Text>
-                  </_View>
-                ))}
+            {/* Modal Actions */}
+            <_View style={styles.detailModalFooter}>
+              <_View style={styles.detailFooterLeft}>
+                <_Button
+                  title="Edit Formulation"
+                  variant="secondary"
+                  size="sm"
+                  icon="edit"
+                  onPress={() => {
+                    setDetailModalOpen(false);
+                    handleOpenEdit(selectedRecipe);
+                  }}
+                />
+                <_Button
+                  title="Delete"
+                  variant="danger"
+                  size="sm"
+                  icon="trash"
+                  onPress={() => {
+                    handleOpenDelete(selectedRecipe);
+                  }}
+                />
               </_View>
-            ) : null}
+              <_Button
+                title={selectedRecipe.isActive ? "Deactivate" : "Activate"}
+                variant={selectedRecipe.isActive ? "neutral" : "primary"}
+                size="sm"
+                onPress={() => handleToggleStatus(selectedRecipe)}
+              />
+            </_View>
           </_View>
         )}
       </_Modal>
 
-      {/* ================= CREATE RECIPE MODAL ================= */}
+      {/* ================= 2. CREATE RECIPE MODAL (CREATE) ================= */}
       <_Modal
         visible={createModalOpen}
         onClose={() => setCreateModalOpen(false)}
         title="Formulate Standard Recipe"
-        subtitle="Define yield, instructions, and map real catalog ingredients."
+        subtitle="Assign mandatory kitchen store, define yield, and map real catalog ingredients."
         maxWidth={640}
         primaryActionTitle={submitting ? "Saving..." : "Save Formulation"}
         onPrimaryAction={handleCreateSubmit}
@@ -432,16 +445,16 @@ export default function RecipesScreen({
             />
           </_View>
 
-          {/* Kitchen Store Scope Picker */}
+          {/* Mandatory Kitchen Store Picker */}
           <_View style={styles.formGroup}>
-            <_Text style={styles.formLabel}>Kitchen Store Scope</_Text>
+            <_Text style={styles.formLabel}>Assigned Kitchen Store * (Mandatory)</_Text>
             {Platform.OS === "web" ? (
               <select
                 style={styles.webSelect}
                 value={formData.storeId}
                 onChange={(e) => setFormData((p) => ({ ...p, storeId: e.target.value }))}
               >
-                <option value="">-- All Stores (Common Commissary Recipe) --</option>
+                <option value="">-- Choose Assigned Kitchen Store * --</option>
                 {stores.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.storeName} ({s.storeCode})
@@ -451,7 +464,7 @@ export default function RecipesScreen({
             ) : (
               <_TextInput
                 style={styles.formInput}
-                placeholder="Store ID (blank for common)"
+                placeholder="Store ID *"
                 value={formData.storeId}
                 onChangeText={(val) => setFormData((p) => ({ ...p, storeId: val }))}
               />
@@ -596,6 +609,238 @@ export default function RecipesScreen({
             ))}
           </_View>
         </_ScrollView>
+      </_Modal>
+
+      {/* ================= 3. EDIT RECIPE MODAL (UPDATE) ================= */}
+      <_Modal
+        visible={editModalOpen}
+        onClose={() => setEditModalOpen(false)}
+        title={`Edit Formulation - ${editingRecipe?.recipeCode || ""}`}
+        subtitle="Modify formulation yield, assigned kitchen, SOP, and ingredient ratios."
+        maxWidth={640}
+        primaryActionTitle={submitting ? "Updating..." : "Update Formulation"}
+        onPrimaryAction={handleEditSubmit}
+        secondaryActionTitle="Cancel"
+      >
+        <_ScrollView style={styles.modalScroll} showsVerticalScrollIndicator={false}>
+          {formError ? (
+            <_View style={styles.formAlertError}>
+              <_Icon name="alert-triangle" size={16} color={COLORS.critical} />
+              <_Text style={styles.formAlertText}>{formError}</_Text>
+            </_View>
+          ) : null}
+
+          {formSuccess ? (
+            <_View style={styles.formAlertSuccess}>
+              <_Icon name="check-square" size={16} color={COLORS.success} />
+              <_Text style={styles.formAlertSuccessText}>{formSuccess}</_Text>
+            </_View>
+          ) : null}
+
+          {/* Product Name */}
+          <_View style={styles.formGroup}>
+            <_Text style={styles.formLabel}>Dish / Product Name *</_Text>
+            <_TextInput
+              style={styles.formInput}
+              placeholder="e.g. Hyderabad Special Brown Rice Bowl"
+              placeholderTextColor={COLORS.textMuted}
+              value={formData.productName}
+              onChangeText={(text) => setFormData((p) => ({ ...p, productName: text }))}
+            />
+          </_View>
+
+          {/* Mandatory Kitchen Store Picker */}
+          <_View style={styles.formGroup}>
+            <_Text style={styles.formLabel}>Assigned Kitchen Store * (Mandatory)</_Text>
+            {Platform.OS === "web" ? (
+              <select
+                style={styles.webSelect}
+                value={formData.storeId}
+                onChange={(e) => setFormData((p) => ({ ...p, storeId: e.target.value }))}
+              >
+                <option value="">-- Choose Assigned Kitchen Store * --</option>
+                {stores.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.storeName} ({s.storeCode})
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <_TextInput
+                style={styles.formInput}
+                placeholder="Store ID *"
+                value={formData.storeId}
+                onChangeText={(val) => setFormData((p) => ({ ...p, storeId: val }))}
+              />
+            )}
+          </_View>
+
+          {/* Portion Size, Prep Time & Cost Row */}
+          <_View style={styles.formRow}>
+            <_View style={[styles.formGroup, styles.formColThird]}>
+              <_Text style={styles.formLabel}>Portion Yield *</_Text>
+              <_TextInput
+                style={styles.formInput}
+                keyboardType="numeric"
+                placeholder="1"
+                placeholderTextColor={COLORS.textMuted}
+                value={formData.portionSize}
+                onChangeText={(text) => setFormData((p) => ({ ...p, portionSize: text }))}
+              />
+            </_View>
+
+            <_View style={[styles.formGroup, styles.formColThird]}>
+              <_Text style={styles.formLabel}>Prep Time (mins)</_Text>
+              <_TextInput
+                style={styles.formInput}
+                keyboardType="numeric"
+                placeholder="e.g. 25"
+                placeholderTextColor={COLORS.textMuted}
+                value={formData.preparationTimeMinutes}
+                onChangeText={(text) =>
+                  setFormData((p) => ({ ...p, preparationTimeMinutes: text }))
+                }
+              />
+            </_View>
+
+            <_View style={[styles.formGroup, styles.formColThirdLast]}>
+              <_Text style={styles.formLabel}>Est. Food Cost (₹)</_Text>
+              <_TextInput
+                style={styles.formInput}
+                keyboardType="numeric"
+                placeholder="e.g. 45.00"
+                placeholderTextColor={COLORS.textMuted}
+                value={formData.estimatedFoodCost}
+                onChangeText={(text) => setFormData((p) => ({ ...p, estimatedFoodCost: text }))}
+              />
+            </_View>
+          </_View>
+
+          {/* Instructions */}
+          <_View style={styles.formGroup}>
+            <_Text style={styles.formLabel}>Preparation Instructions & Standard Procedure</_Text>
+            <_TextInput
+              style={[styles.formInput, styles.formTextArea]}
+              multiline
+              numberOfLines={3}
+              placeholder="Step-by-step SOP: Rinse grains, cook for 20 mins at medium flame..."
+              placeholderTextColor={COLORS.textMuted}
+              value={formData.preparationInstructions}
+              onChangeText={(text) => setFormData((p) => ({ ...p, preparationInstructions: text }))}
+            />
+          </_View>
+
+          {/* Active Status Switch */}
+          <_Pressable
+            style={styles.toggleRow}
+            onPress={() => setFormData((p) => ({ ...p, isActive: !p.isActive }))}
+          >
+            <_View style={[styles.checkbox, formData.isActive && styles.checkboxActive]}>
+              {formData.isActive ? <_Icon name="check-square" size={14} color="#FFF" /> : null}
+            </_View>
+            <_Text style={styles.toggleText}>Set as Active Master Formulation for Kitchens</_Text>
+          </_Pressable>
+
+          {/* Ingredients Builder */}
+          <_View style={styles.ingredientsBuilder}>
+            <_View style={styles.builderHeader}>
+              <_Text style={styles.builderTitle}>Ingredient Bill of Materials</_Text>
+              <_Button
+                title="+ Add Item"
+                variant="secondary"
+                size="sm"
+                onPress={addIngredientRow}
+              />
+            </_View>
+
+            {formData.ingredients.map((ing, idx) => (
+              <_View key={idx} style={styles.ingredientRow}>
+                {/* Item Select Dropdown */}
+                <_View style={styles.ingredientItemCol}>
+                  {Platform.OS === "web" ? (
+                    <select
+                      style={styles.webSelect}
+                      value={ing.itemId}
+                      onChange={(e) => updateIngredientRow(idx, "itemId", e.target.value)}
+                    >
+                      <option value="">-- Select Master Ingredient --</option>
+                      {inventoryItems.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.itemName} ({item.itemCode}) [{item.stockUnit}]
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <_TextInput
+                      style={styles.formInput}
+                      placeholder="Item ID"
+                      value={ing.itemId}
+                      onChangeText={(val) => updateIngredientRow(idx, "itemId", val)}
+                    />
+                  )}
+                </_View>
+
+                {/* Quantity */}
+                <_View style={styles.ingredientQtyCol}>
+                  <_TextInput
+                    style={styles.formInput}
+                    placeholder="Qty"
+                    keyboardType="numeric"
+                    placeholderTextColor={COLORS.textMuted}
+                    value={ing.quantityRequired}
+                    onChangeText={(val) => updateIngredientRow(idx, "quantityRequired", val)}
+                  />
+                </_View>
+
+                {/* Unit */}
+                <_View style={styles.ingredientUnitCol}>
+                  <_TextInput
+                    style={styles.formInput}
+                    placeholder="Unit"
+                    placeholderTextColor={COLORS.textMuted}
+                    value={ing.unit}
+                    onChangeText={(val) => updateIngredientRow(idx, "unit", val)}
+                  />
+                </_View>
+
+                {/* Delete row */}
+                {formData.ingredients.length > 1 ? (
+                  <_Pressable style={styles.deleteRowBtn} onPress={() => removeIngredientRow(idx)}>
+                    <_Icon name="close" size={14} color={COLORS.critical} />
+                  </_Pressable>
+                ) : null}
+              </_View>
+            ))}
+          </_View>
+        </_ScrollView>
+      </_Modal>
+
+      {/* ================= 4. DELETE CONFIRMATION MODAL (DELETE) ================= */}
+      <_Modal
+        visible={deleteModalOpen}
+        onClose={() => setDeleteModalOpen(false)}
+        title="Delete Recipe Formulation"
+        subtitle={`Permanently remove recipe formulation ${deletingRecipe?.recipeCode || ""}`}
+        maxWidth={460}
+        primaryActionTitle={deleteLoading ? "Deleting..." : "Delete Permanently"}
+        primaryActionVariant="danger"
+        onPrimaryAction={handleConfirmDelete}
+        secondaryActionTitle="Cancel"
+      >
+        <_View style={styles.modalBody}>
+          <_Text style={styles.deleteConfirmText}>
+            Are you sure you want to permanently delete recipe{" "}
+            <_Text style={styles.codeFont}>{deletingRecipe?.recipeCode}</_Text> (
+            <_Text style={styles.textBold}>
+              {deletingRecipe?.productName || deletingRecipe?.product?.name}
+            </_Text>
+            ) assigned to <_Text style={styles.textSemibold}>{deletingRecipe?.storeName}</_Text>?
+          </_Text>
+          <_Text style={styles.deleteConfirmWarning}>
+            ⚠️ This will permanently remove its bill of materials and preparation instructions from
+            the PostgreSQL database.
+          </_Text>
+        </_View>
       </_Modal>
     </_ScrollView>
   );

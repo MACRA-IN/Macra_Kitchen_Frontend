@@ -197,6 +197,47 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     borderTopWidth: 1,
     borderTopColor: COLORS.borderSubtle,
+    flexWrap: "wrap",
+    gap: 8,
+  },
+  cardFooterActions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+  },
+  deleteConfirmText: {
+    fontSize: 13,
+    color: COLORS.textPrimary,
+    lineHeight: 20,
+    marginBottom: 8,
+  },
+  deleteConfirmWarning: {
+    fontSize: 12,
+    color: COLORS.critical,
+    fontWeight: "500",
+    marginBottom: 12,
+  },
+  detailModalFooter: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 16,
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.borderSubtle,
+    flexWrap: "wrap",
+    gap: 8,
+  },
+  detailFooterLeft: {
+    flexDirection: "row",
+    gap: 8,
+    alignItems: "center",
+  },
+  textBold: {
+    fontWeight: "700",
+  },
+  textSemibold: {
+    fontWeight: "600",
   },
   errorCard: {
     padding: 20,

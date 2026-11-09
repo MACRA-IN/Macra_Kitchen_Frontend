@@ -398,6 +398,22 @@ describe("Service API Contracts", () => {
         expect.objectContaining({ method: "PATCH" })
       );
     });
+
+    it("updateRecipe calls PUT /kitchen/recipes/:id", async () => {
+      await recipesService.updateRecipe("rec-1", { productName: "Salad v2" });
+      expect(global.fetch).toHaveBeenCalledWith(
+        expect.stringContaining("/kitchen/recipes/rec-1"),
+        expect.objectContaining({ method: "PUT" })
+      );
+    });
+
+    it("deleteRecipe calls DELETE /kitchen/recipes/:id", async () => {
+      await recipesService.deleteRecipe("rec-1");
+      expect(global.fetch).toHaveBeenCalledWith(
+        expect.stringContaining("/kitchen/recipes/rec-1"),
+        expect.objectContaining({ method: "DELETE" })
+      );
+    });
   });
 
   describe("reports.service", () => {
