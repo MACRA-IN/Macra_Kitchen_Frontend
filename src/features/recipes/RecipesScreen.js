@@ -26,6 +26,9 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
     setSearch,
     statusFilter,
     setStatusFilter,
+    storeFilter,
+    setStoreFilter,
+    stores,
     errorMessage,
     inventoryItems,
     selectedRecipe,
@@ -114,6 +117,51 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
             })}
           </_View>
         </_View>
+
+        {/* Store Scope Tabs: All Kitchens, All Stores Common, and specific Dark Stores */}
+        <_View style={styles.storeFilterBar}>
+          <_Text style={styles.storeFilterLabel}>Store Scope:</_Text>
+          <_Pressable
+            style={[styles.filterChip, storeFilter === "ALL" && styles.filterChipSelected]}
+            onPress={() => setStoreFilter("ALL")}
+          >
+            <_Text
+              style={[
+                styles.filterChipText,
+                storeFilter === "ALL" && styles.filterChipTextSelected,
+              ]}
+            >
+              All Kitchens
+            </_Text>
+          </_Pressable>
+          <_Pressable
+            style={[styles.filterChip, storeFilter === "COMMON" && styles.filterChipSelected]}
+            onPress={() => setStoreFilter("COMMON")}
+          >
+            <_Text
+              style={[
+                styles.filterChipText,
+                storeFilter === "COMMON" && styles.filterChipTextSelected,
+              ]}
+            >
+              All Stores Common
+            </_Text>
+          </_Pressable>
+          {stores.map((store) => {
+            const isSelected = storeFilter === store.id.toString();
+            return (
+              <_Pressable
+                key={store.id}
+                style={[styles.filterChip, isSelected && styles.filterChipSelected]}
+                onPress={() => setStoreFilter(store.id.toString())}
+              >
+                <_Text style={[styles.filterChipText, isSelected && styles.filterChipTextSelected]}>
+                  {store.storeName}
+                </_Text>
+              </_Pressable>
+            );
+          })}
+        </_View>
       </_Card>
 
       {/* Content Rendering: Loading, Error, Empty, or Recipes List */}
@@ -128,23 +176,25 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
             variant="secondary"
             size="sm"
             onPress={loadRecipes}
-            style={{ marginTop: 8 }}
+            style={styles.retryBtn}
           />
         </_Card>
       ) : recipes.length === 0 ? (
         <_EmptyState
           icon="book-open"
           title="No Master Recipes Found"
-          subtitle="There are no standardized recipes recorded in the database yet. Formulate your first recipe using verified inventory catalog ingredients."
-          actionTitle="+ Formulate First Recipe"
+          subtitle="There are no standardized recipes recorded for this scope. Formulate your recipe using verified inventory catalog ingredients."
+          actionTitle="+ Formulate Recipe"
           onAction={() => setCreateModalOpen(true)}
         />
       ) : (
         <_View style={styles.recipesGrid}>
           {recipes.map((r) => {
             const ingCount = r.ingredients ? r.ingredients.length : 0;
-            const productName = r.product ? r.product.name : "Unnamed Formulation";
-            const productCode = r.product ? r.product.productCode : "-";
+            const productName = r.productName || r.product?.name || "Unnamed Formulation";
+            const productCode = r.product?.productCode || "-";
+            const isCommon = !r.storeId;
+            const storeLabel = isCommon ? "All Stores Common" : r.storeName || "Store Specific";
 
             return (
               <_Card key={r.id} style={styles.recipeCard}>
@@ -155,13 +205,19 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
                       label={`v${r.versionNumber}`}
                       variant="info"
                       size="sm"
-                      style={{ marginLeft: 6 }}
+                      style={styles.badgeSpacing}
                     />
                     <_Badge
                       label={r.isActive ? "ACTIVE" : "INACTIVE"}
                       variant={r.isActive ? "success" : "neutral"}
                       size="sm"
-                      style={{ marginLeft: 6 }}
+                      style={styles.badgeSpacing}
+                    />
+                    <_Badge
+                      label={storeLabel}
+                      variant={isCommon ? "info" : "primary"}
+                      size="sm"
+                      style={styles.badgeSpacing}
                     />
                   </_View>
                   <_Text style={styles.dishName} numberOfLines={1}>
@@ -236,13 +292,13 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
       <_Modal
         visible={detailModalOpen}
         onClose={() => setDetailModalOpen(false)}
-        title={selectedRecipe?.product?.name || "Recipe Details"}
+        title={selectedRecipe?.productName || selectedRecipe?.product?.name || "Recipe Details"}
         subtitle={`Recipe Code: ${selectedRecipe?.recipeCode || ""} • Version ${selectedRecipe?.versionNumber || 1}`}
         maxWidth={620}
         secondaryActionTitle="Close"
       >
         {detailLoading || !selectedRecipe ? (
-          <_ActivityIndicator size="small" color={COLORS.primary} style={{ marginVertical: 24 }} />
+          <_ActivityIndicator size="small" color={COLORS.primary} style={styles.indicatorSpacing} />
         ) : (
           <_View style={styles.modalBody}>
             {/* Meta Row */}
@@ -251,9 +307,17 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
                 label={selectedRecipe.isActive ? "ACTIVE MASTER RECIPE" : "INACTIVE FORMULATION"}
                 variant={selectedRecipe.isActive ? "success" : "neutral"}
               />
-              {/* prettier-ignore */}
+              <_Badge
+                label={
+                  selectedRecipe.storeId
+                    ? `Store: ${selectedRecipe.storeName || selectedRecipe.store?.storeName || "Store Specific"}`
+                    : "Scope: All Stores Common (Central)"
+                }
+                variant={selectedRecipe.storeId ? "primary" : "info"}
+              />
               <_Text style={styles.metaAuthor}>
-                Formulated by: {selectedRecipe.createdBy?.name || "Kitchen Chef"} (
+                Formulated by:{" "}
+                {selectedRecipe.staffName || selectedRecipe.createdBy?.name || "Kitchen Chef"} (
                 {selectedRecipe.createdBy?.role || "CHEF"})
               </_Text>
             </_View>
@@ -307,36 +371,24 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
               ) : (
                 <_View style={styles.tableBox}>
                   <_View style={styles.tableHeaderRow}>
-                    <_Text style={[styles.tableTh, { flex: 1.2 }]}>Item Code</_Text>
-                    <_Text style={[styles.tableTh, { flex: 2 }]}>Ingredient Name</_Text>
-                    <_Text style={[styles.tableTh, { flex: 1, textAlign: "right" }]}>
-                      Quantity
-                    </_Text>
-                    <_Text style={[styles.tableTh, { flex: 0.8, textAlign: "right" }]}>Unit</_Text>
+                    <_Text style={[styles.tableTh, styles.colCode]}>Item Code</_Text>
+                    <_Text style={[styles.tableTh, styles.colName]}>Ingredient Name</_Text>
+                    <_Text style={[styles.tableTh, styles.colQty]}>Quantity</_Text>
+                    <_Text style={[styles.tableTh, styles.colUnit]}>Unit</_Text>
                   </_View>
 
                   {selectedRecipe.ingredients.map((ing) => (
                     <_View key={ing.id} style={styles.tableRow}>
-                      <_Text style={[styles.tableTd, styles.codeFont, { flex: 1.2 }]}>
+                      <_Text style={[styles.tableTd, styles.codeFont, styles.colCode]}>
                         {ing.item?.itemCode || `IT${ing.itemId}`}
                       </_Text>
-                      <_Text
-                        style={[styles.tableTd, { flex: 2, fontWeight: "500" }]}
-                        numberOfLines={1}
-                      >
-                        {ing.item?.itemName || `Item #${ing.itemId}`}
+                      <_Text style={[styles.tableTdBold, styles.colName]} numberOfLines={1}>
+                        {ing.itemName || ing.item?.itemName || `Item #${ing.itemId}`}
                       </_Text>
-                      <_Text style={[styles.tableTd, { flex: 1, textAlign: "right" }]}>
+                      <_Text style={[styles.tableTd, styles.colQty]}>
                         {Number(ing.quantityRequired).toFixed(3)}
                       </_Text>
-                      <_Text
-                        style={[
-                          styles.tableTd,
-                          { flex: 0.8, textAlign: "right", color: COLORS.textSecondary },
-                        ]}
-                      >
-                        {ing.unit}
-                      </_Text>
+                      <_Text style={[styles.tableTdMuted, styles.colUnit]}>{ing.unit}</_Text>
                     </_View>
                   ))}
                 </_View>
@@ -379,7 +431,7 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
         onPrimaryAction={handleCreateSubmit}
         secondaryActionTitle="Cancel"
       >
-        <_ScrollView style={{ maxHeight: 480 }} showsVerticalScrollIndicator={false}>
+        <_ScrollView style={styles.modalScroll} showsVerticalScrollIndicator={false}>
           {formError ? (
             <_View style={styles.formAlertError}>
               <_Icon name="alert-triangle" size={16} color={COLORS.critical} />
@@ -406,9 +458,35 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
             />
           </_View>
 
+          {/* Kitchen Store Scope Picker */}
+          <_View style={styles.formGroup}>
+            <_Text style={styles.formLabel}>Kitchen Store Scope</_Text>
+            {Platform.OS === "web" ? (
+              <select
+                style={styles.webSelect}
+                value={formData.storeId}
+                onChange={(e) => setFormData((p) => ({ ...p, storeId: e.target.value }))}
+              >
+                <option value="">-- All Stores (Common Commissary Recipe) --</option>
+                {stores.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.storeName} ({s.storeCode})
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <_TextInput
+                style={styles.formInput}
+                placeholder="Store ID (blank for common)"
+                value={formData.storeId}
+                onChangeText={(val) => setFormData((p) => ({ ...p, storeId: val }))}
+              />
+            )}
+          </_View>
+
           {/* Portion Size, Prep Time & Cost Row */}
           <_View style={styles.formRow}>
-            <_View style={[styles.formGroup, { flex: 1, marginRight: 8 }]}>
+            <_View style={[styles.formGroup, styles.formColThird]}>
               <_Text style={styles.formLabel}>Portion Yield *</_Text>
               <_TextInput
                 style={styles.formInput}
@@ -420,7 +498,7 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
               />
             </_View>
 
-            <_View style={[styles.formGroup, { flex: 1, marginRight: 8 }]}>
+            <_View style={[styles.formGroup, styles.formColThird]}>
               <_Text style={styles.formLabel}>Prep Time (mins)</_Text>
               <_TextInput
                 style={styles.formInput}
@@ -434,7 +512,7 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
               />
             </_View>
 
-            <_View style={[styles.formGroup, { flex: 1 }]}>
+            <_View style={[styles.formGroup, styles.formColThirdLast]}>
               <_Text style={styles.formLabel}>Est. Food Cost (₹)</_Text>
               <_TextInput
                 style={styles.formInput}
@@ -486,20 +564,11 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
 
             {formData.ingredients.map((ing, idx) => (
               <_View key={idx} style={styles.ingredientRow}>
-                {/* Item Select Dropdown (Native select / clickable list) */}
-                <_View style={{ flex: 2, marginRight: 6 }}>
+                {/* Item Select Dropdown */}
+                <_View style={styles.ingredientItemCol}>
                   {Platform.OS === "web" ? (
                     <select
-                      style={{
-                        height: 38,
-                        borderRadius: 6,
-                        borderColor: COLORS.border,
-                        borderWidth: 1,
-                        paddingHorizontal: 8,
-                        fontSize: 13,
-                        color: COLORS.textPrimary,
-                        backgroundColor: COLORS.surface,
-                      }}
+                      style={styles.webSelect}
                       value={ing.itemId}
                       onChange={(e) => updateIngredientRow(idx, "itemId", e.target.value)}
                     >
@@ -521,7 +590,7 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
                 </_View>
 
                 {/* Quantity */}
-                <_View style={{ flex: 1, marginRight: 6 }}>
+                <_View style={styles.ingredientQtyCol}>
                   <_TextInput
                     style={styles.formInput}
                     placeholder="Qty"
@@ -533,7 +602,7 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
                 </_View>
 
                 {/* Unit */}
-                <_View style={{ flex: 0.8, marginRight: 6 }}>
+                <_View style={styles.ingredientUnitCol}>
                   <_TextInput
                     style={styles.formInput}
                     placeholder="Unit"

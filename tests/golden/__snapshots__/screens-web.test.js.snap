@@ -9201,6 +9201,198 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Recip
             </View>
           </View>
         </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "borderTopColor": "#F1F5F9",
+              "borderTopWidth": 1,
+              "flexDirection": "row",
+              "flexWrap": "wrap",
+              "gap": 6,
+              "marginTop": 10,
+              "paddingTop": 10,
+            }
+          }
+        >
+          <Text
+            style={
+              {
+                "color": "#64748B",
+                "fontSize": 11,
+                "fontWeight": "600",
+                "marginRight": 4,
+              }
+            }
+          >
+            Store Scope:
+          </Text>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onMouseEnter={[Function]}
+            onMouseLeave={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#EFF6FF",
+                "borderColor": "#BFDBFE",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#2563EB",
+                  "fontSize": 12,
+                  "fontWeight": "600",
+                }
+              }
+            >
+              All Kitchens
+            </Text>
+          </View>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onMouseEnter={[Function]}
+            onMouseLeave={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#E2E8F0",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#64748B",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                }
+              }
+            >
+              All Stores Common
+            </Text>
+          </View>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onMouseEnter={[Function]}
+            onMouseLeave={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#E2E8F0",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#64748B",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                }
+              }
+            >
+              Koramangala Kitchen
+            </Text>
+          </View>
+        </View>
       </View>
     </View>
     <View
@@ -9295,7 +9487,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Recip
           }
         }
       >
-        There are no standardized recipes recorded in the database yet. Formulate your first recipe using verified inventory catalog ingredients.
+        There are no standardized recipes recorded for this scope. Formulate your recipe using verified inventory catalog ingredients.
       </Text>
       <View
         accessibilityRole="button"
@@ -9367,7 +9559,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Recip
               }
             }
           >
-            + Formulate First Recipe
+            + Formulate Recipe
           </Text>
         </View>
       </View>

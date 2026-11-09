@@ -8,12 +8,19 @@ import { apiClient } from "./api-client";
 
 /**
  * Fetch recipes from the backend API.
- * Supports search and status filter ("ALL", "ACTIVE", "DRAFT").
+ * Supports search, status filter ("ALL", "ACTIVE", "DRAFT"), and storeId filter ("ALL", "COMMON", or numeric store ID).
  */
-export async function fetchRecipes({ search = "", status = "ALL", limit = 50, offset = 0 } = {}) {
+export async function fetchRecipes({
+  search = "",
+  status = "ALL",
+  storeId = "ALL",
+  limit = 50,
+  offset = 0,
+} = {}) {
   const params = new URLSearchParams();
   if (search && search.trim()) params.append("search", search.trim());
   if (status && status !== "ALL") params.append("status", status);
+  if (storeId && storeId !== "ALL") params.append("storeId", storeId);
   if (limit) params.append("limit", limit);
   if (offset) params.append("offset", offset);
 
@@ -36,7 +43,7 @@ export async function getRecipe(id) {
 /**
  * Create a new standardized recipe.
  * Automatically resolves or creates the product and assigns next version number.
- * @param {object} payload - { productName, portionSize, preparationInstructions, preparationTimeMinutes, estimatedFoodCost, isActive, ingredients: [{ itemId, quantityRequired, unit }] }
+ * @param {object} payload - { productName, storeId, portionSize, preparationInstructions, preparationTimeMinutes, estimatedFoodCost, isActive, ingredients: [{ itemId, quantityRequired, unit }] }
  */
 export async function createRecipe(payload) {
   return apiClient("/api/v1/recipes", {

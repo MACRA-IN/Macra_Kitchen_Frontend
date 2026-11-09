@@ -71,6 +71,22 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 6,
   },
+  storeFilterBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: 6,
+    marginTop: 10,
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.borderSubtle,
+  },
+  storeFilterLabel: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: COLORS.textSecondary,
+    marginRight: 4,
+  },
   filterChip: {
     paddingHorizontal: 12,
     paddingVertical: 6,
@@ -118,6 +134,9 @@ const styles = StyleSheet.create({
     color: COLORS.textPrimary,
     fontFamily: Platform.OS === "ios" ? "Menlo" : "monospace",
   },
+  badgeSpacing: {
+    marginLeft: 6,
+  },
   dishName: {
     fontSize: 16,
     fontWeight: "600",
@@ -127,6 +146,13 @@ const styles = StyleSheet.create({
   productCodeMeta: {
     fontSize: 11,
     color: COLORS.textMuted,
+    marginBottom: 6,
+  },
+  storeScopeRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 2,
+    marginBottom: 6,
   },
   statsRow: {
     flexDirection: "row",
@@ -152,7 +178,7 @@ const styles = StyleSheet.create({
     color: COLORS.textPrimary,
   },
   instructionsPreview: {
-    backgroundColor: "#F8FAFC",
+    backgroundColor: COLORS.surfaceSubtle,
     borderLeftWidth: 3,
     borderLeftColor: COLORS.primary,
     padding: 8,
@@ -182,6 +208,12 @@ const styles = StyleSheet.create({
     marginTop: 6,
     textAlign: "center",
   },
+  retryBtn: {
+    marginTop: 8,
+  },
+  indicatorSpacing: {
+    marginVertical: 24,
+  },
 
   // Modal Styles
   modalBody: {
@@ -197,6 +229,29 @@ const styles = StyleSheet.create({
   metaAuthor: {
     fontSize: 12,
     color: COLORS.textSecondary,
+  },
+  detailStoreBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: COLORS.surfaceSubtle,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: COLORS.borderSubtle,
+    gap: 8,
+    marginTop: 4,
+  },
+  detailStoreLabel: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: COLORS.textSecondary,
+    textTransform: "uppercase",
+  },
+  detailStoreValue: {
+    fontSize: 13,
+    fontWeight: "700",
+    color: COLORS.textPrimary,
   },
   detailStatsBar: {
     flexDirection: "row",
@@ -231,7 +286,7 @@ const styles = StyleSheet.create({
   },
   instructionsSection: {
     marginTop: 6,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: COLORS.surfaceSubtle,
     padding: 12,
     borderRadius: 6,
     borderWidth: 1,
@@ -270,6 +325,20 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
     textTransform: "uppercase",
   },
+  colCode: {
+    flex: 1.2,
+  },
+  colName: {
+    flex: 2,
+  },
+  colQty: {
+    flex: 1,
+    textAlign: "right",
+  },
+  colUnit: {
+    flex: 0.8,
+    textAlign: "right",
+  },
   tableRow: {
     flexDirection: "row",
     paddingHorizontal: 10,
@@ -281,6 +350,16 @@ const styles = StyleSheet.create({
   tableTd: {
     fontSize: 12,
     color: COLORS.textPrimary,
+  },
+  tableTdBold: {
+    fontSize: 12,
+    color: COLORS.textPrimary,
+    fontWeight: "500",
+  },
+  tableTdMuted: {
+    fontSize: 12,
+    color: COLORS.textSecondary,
+    textAlign: "right",
   },
   codeFont: {
     fontFamily: Platform.OS === "ios" ? "Menlo" : "monospace",
@@ -310,12 +389,22 @@ const styles = StyleSheet.create({
   },
 
   // Form Styles
+  modalScroll: {
+    maxHeight: 480,
+  },
   formGroup: {
     marginBottom: 12,
   },
   formRow: {
     flexDirection: "row",
     marginBottom: 12,
+  },
+  formColThird: {
+    flex: 1,
+    marginRight: 8,
+  },
+  formColThirdLast: {
+    flex: 1,
   },
   formLabel: {
     fontSize: 12,
@@ -386,6 +475,18 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 8,
   },
+  ingredientItemCol: {
+    flex: 2,
+    marginRight: 6,
+  },
+  ingredientQtyCol: {
+    flex: 1,
+    marginRight: 6,
+  },
+  ingredientUnitCol: {
+    flex: 0.8,
+    marginRight: 6,
+  },
   deleteRowBtn: {
     padding: 6,
     borderRadius: 4,
@@ -422,6 +523,17 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: COLORS.successText,
     flex: 1,
+  },
+  webSelect: {
+    height: 38,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    paddingHorizontal: 8,
+    fontSize: 13,
+    color: COLORS.textPrimary,
+    backgroundColor: COLORS.surface,
+    width: "100%",
   },
 });
 

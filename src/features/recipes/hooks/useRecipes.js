@@ -6,6 +6,7 @@ import {
   toggleRecipeStatus,
 } from "../../../services/recipes.service";
 import { fetchItems } from "../../../services/inventory.service";
+import { fetchStores } from "../../../services/stores.service";
 
 export default function useRecipes() {
   // Data states
@@ -14,10 +15,12 @@ export default function useRecipes() {
   const [totalCount, setTotalCount] = useState(0);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
+  const [storeFilter, setStoreFilter] = useState("ALL");
   const [errorMessage, setErrorMessage] = useState(null);
 
-  // Available inventory items for ingredient selection
+  // Available inventory items & stores
   const [inventoryItems, setInventoryItems] = useState([]);
+  const [stores, setStores] = useState([]);
 
   // Detail Modal state
   const [selectedRecipe, setSelectedRecipe] = useState(null);
@@ -33,6 +36,7 @@ export default function useRecipes() {
   // Form Fields
   const [formData, setFormData] = useState({
     productName: "",
+    storeId: "",
     portionSize: "1",
     preparationTimeMinutes: "",
     estimatedFoodCost: "",
@@ -46,7 +50,11 @@ export default function useRecipes() {
     try {
       setLoading(true);
       setErrorMessage(null);
-      const res = await fetchRecipes({ search, status: statusFilter });
+      const res = await fetchRecipes({
+        search,
+        status: statusFilter,
+        storeId: storeFilter,
+      });
       setRecipes(res.recipes || []);
       setTotalCount(res.total || 0);
     } catch (err) {
@@ -55,19 +63,20 @@ export default function useRecipes() {
     } finally {
       setLoading(false);
     }
-  }, [search, statusFilter]);
+  }, [search, statusFilter, storeFilter]);
 
   useEffect(() => {
     loadRecipes();
   }, [loadRecipes]);
 
-  // Load inventory catalog for ingredient picker
+  // Load stores and inventory catalog
   useEffect(() => {
-    fetchItems()
-      .then((data) => {
-        if (Array.isArray(data)) setInventoryItems(data);
-      })
-      .catch((err) => console.warn("Failed to load inventory items:", err.message));
+    Promise.all([fetchStores().catch(() => []), fetchItems().catch(() => [])]).then(
+      ([fetchedStores, fetchedItems]) => {
+        if (Array.isArray(fetchedStores)) setStores(fetchedStores);
+        if (Array.isArray(fetchedItems)) setInventoryItems(fetchedItems);
+      }
+    );
   }, []);
 
   // View Recipe Details
@@ -139,6 +148,7 @@ export default function useRecipes() {
 
     const payload = {
       productName: formData.productName.trim(),
+      storeId: formData.storeId ? formData.storeId : null,
       portionSize: Number(formData.portionSize) || 1,
       preparationTimeMinutes: formData.preparationTimeMinutes
         ? Number(formData.preparationTimeMinutes)
@@ -164,6 +174,7 @@ export default function useRecipes() {
         setFormSuccess(null);
         setFormData({
           productName: "",
+          storeId: "",
           portionSize: "1",
           preparationTimeMinutes: "",
           estimatedFoodCost: "",
@@ -188,6 +199,9 @@ export default function useRecipes() {
     setSearch,
     statusFilter,
     setStatusFilter,
+    storeFilter,
+    setStoreFilter,
+    stores,
     errorMessage,
     inventoryItems,
     selectedRecipe,

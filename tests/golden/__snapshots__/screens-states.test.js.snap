@@ -1706,6 +1706,139 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
             </View>
           </View>
         </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "borderTopColor": "#F1F5F9",
+              "borderTopWidth": 1,
+              "flexDirection": "row",
+              "flexWrap": "wrap",
+              "gap": 6,
+              "marginTop": 10,
+              "paddingTop": 10,
+            }
+          }
+        >
+          <Text
+            style={
+              {
+                "color": "#64748B",
+                "fontSize": 11,
+                "fontWeight": "600",
+                "marginRight": 4,
+              }
+            }
+          >
+            Store Scope:
+          </Text>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#EFF6FF",
+                "borderColor": "#BFDBFE",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#2563EB",
+                  "fontSize": 12,
+                  "fontWeight": "600",
+                }
+              }
+            >
+              All Kitchens
+            </Text>
+          </View>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#E2E8F0",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#64748B",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                }
+              }
+            >
+              All Stores Common
+            </Text>
+          </View>
+        </View>
       </View>
     </View>
     <View
@@ -5685,6 +5818,139 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
             </View>
           </View>
         </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "borderTopColor": "#F1F5F9",
+              "borderTopWidth": 1,
+              "flexDirection": "row",
+              "flexWrap": "wrap",
+              "gap": 6,
+              "marginTop": 10,
+              "paddingTop": 10,
+            }
+          }
+        >
+          <Text
+            style={
+              {
+                "color": "#64748B",
+                "fontSize": 11,
+                "fontWeight": "600",
+                "marginRight": 4,
+              }
+            }
+          >
+            Store Scope:
+          </Text>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#EFF6FF",
+                "borderColor": "#BFDBFE",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#2563EB",
+                  "fontSize": 12,
+                  "fontWeight": "600",
+                }
+              }
+            >
+              All Kitchens
+            </Text>
+          </View>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#E2E8F0",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#64748B",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                }
+              }
+            >
+              All Stores Common
+            </Text>
+          </View>
+        </View>
       </View>
     </View>
     <View
@@ -5756,7 +6022,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
           }
         }
       >
-        There are no standardized recipes recorded in the database yet. Formulate your first recipe using verified inventory catalog ingredients.
+        There are no standardized recipes recorded for this scope. Formulate your recipe using verified inventory catalog ingredients.
       </Text>
       <View
         accessibilityRole="button"
@@ -5826,7 +6092,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               }
             }
           >
-            + Formulate First Recipe
+            + Formulate Recipe
           </Text>
         </View>
       </View>
@@ -9213,6 +9479,139 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
                 Inactive / Draft
               </Text>
             </View>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "borderTopColor": "#F1F5F9",
+              "borderTopWidth": 1,
+              "flexDirection": "row",
+              "flexWrap": "wrap",
+              "gap": 6,
+              "marginTop": 10,
+              "paddingTop": 10,
+            }
+          }
+        >
+          <Text
+            style={
+              {
+                "color": "#64748B",
+                "fontSize": 11,
+                "fontWeight": "600",
+                "marginRight": 4,
+              }
+            }
+          >
+            Store Scope:
+          </Text>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#EFF6FF",
+                "borderColor": "#BFDBFE",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#2563EB",
+                  "fontSize": 12,
+                  "fontWeight": "600",
+                }
+              }
+            >
+              All Kitchens
+            </Text>
+          </View>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#E2E8F0",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#64748B",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                }
+              }
+            >
+              All Stores Common
+            </Text>
           </View>
         </View>
       </View>
@@ -13586,6 +13985,139 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             </View>
           </View>
         </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "borderTopColor": "#F1F5F9",
+              "borderTopWidth": 1,
+              "flexDirection": "row",
+              "flexWrap": "wrap",
+              "gap": 6,
+              "marginTop": 10,
+              "paddingTop": 10,
+            }
+          }
+        >
+          <Text
+            style={
+              {
+                "color": "#64748B",
+                "fontSize": 11,
+                "fontWeight": "600",
+                "marginRight": 4,
+              }
+            }
+          >
+            Store Scope:
+          </Text>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#EFF6FF",
+                "borderColor": "#BFDBFE",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#2563EB",
+                  "fontSize": 12,
+                  "fontWeight": "600",
+                }
+              }
+            >
+              All Kitchens
+            </Text>
+          </View>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#E2E8F0",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#64748B",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                }
+              }
+            >
+              All Stores Common
+            </Text>
+          </View>
+        </View>
       </View>
     </View>
     <View
@@ -13715,6 +14247,36 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   }
                 />
               </View>
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "alignSelf": "flex-start",
+                    "backgroundColor": "#EFF6FF",
+                    "borderColor": "#BFDBFE",
+                    "borderRadius": 6,
+                    "borderWidth": 1,
+                    "flexDirection": "row",
+                    "justifyContent": "center",
+                    "marginLeft": 6,
+                    "paddingHorizontal": 6,
+                    "paddingVertical": 2,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    {
+                      "color": "#1D4ED8",
+                      "fontFamily": "System",
+                      "fontSize": 11,
+                      "fontWeight": "600",
+                      "letterSpacing": 0.1,
+                      "lineHeight": 14,
+                    }
+                  }
+                />
+              </View>
             </View>
             <Text
               numberOfLines={1}
@@ -13734,6 +14296,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 {
                   "color": "#94A3B8",
                   "fontSize": 11,
+                  "marginBottom": 6,
                 }
               }
             >
@@ -14265,6 +14828,44 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     onChangeText={[Function]}
                     placeholder="e.g. Hyderabad Special Brown Rice Bowl"
                     placeholderTextColor="#94A3B8"
+                    style={
+                      {
+                        "backgroundColor": "#FFFFFF",
+                        "borderColor": "#E2E8F0",
+                        "borderRadius": 6,
+                        "borderWidth": 1,
+                        "color": "#172B4D",
+                        "fontSize": 13,
+                        "height": 38,
+                        "outlineWidth": 0,
+                        "paddingHorizontal": 10,
+                      }
+                    }
+                    value=""
+                  />
+                </View>
+                <View
+                  style={
+                    {
+                      "marginBottom": 12,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      {
+                        "color": "#172B4D",
+                        "fontSize": 12,
+                        "fontWeight": "600",
+                        "marginBottom": 4,
+                      }
+                    }
+                  >
+                    Kitchen Store Scope
+                  </Text>
+                  <TextInput
+                    onChangeText={[Function]}
+                    placeholder="Store ID (blank for common)"
                     style={
                       {
                         "backgroundColor": "#FFFFFF",

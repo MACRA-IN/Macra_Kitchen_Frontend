@@ -17675,6 +17675,245 @@ exports[`Golden Screen Render Snapshots RecipesScreen renders snapshot on deskto
             </View>
           </View>
         </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "borderTopColor": "#F1F5F9",
+              "borderTopWidth": 1,
+              "flexDirection": "row",
+              "flexWrap": "wrap",
+              "gap": 6,
+              "marginTop": 10,
+              "paddingTop": 10,
+            }
+          }
+        >
+          <Text
+            style={
+              {
+                "color": "#64748B",
+                "fontSize": 11,
+                "fontWeight": "600",
+                "marginRight": 4,
+              }
+            }
+          >
+            Store Scope:
+          </Text>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#EFF6FF",
+                "borderColor": "#BFDBFE",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#2563EB",
+                  "fontSize": 12,
+                  "fontWeight": "600",
+                }
+              }
+            >
+              All Kitchens
+            </Text>
+          </View>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#E2E8F0",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#64748B",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                }
+              }
+            >
+              All Stores Common
+            </Text>
+          </View>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#E2E8F0",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#64748B",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                }
+              }
+            >
+              Koramangala Kitchen
+            </Text>
+          </View>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#E2E8F0",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#64748B",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                }
+              }
+            >
+              Indiranagar Kitchen
+            </Text>
+          </View>
+        </View>
       </View>
     </View>
     <View
@@ -17804,6 +18043,36 @@ exports[`Golden Screen Render Snapshots RecipesScreen renders snapshot on deskto
                   }
                 />
               </View>
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "alignSelf": "flex-start",
+                    "backgroundColor": "#EFF6FF",
+                    "borderColor": "#BFDBFE",
+                    "borderRadius": 6,
+                    "borderWidth": 1,
+                    "flexDirection": "row",
+                    "justifyContent": "center",
+                    "marginLeft": 6,
+                    "paddingHorizontal": 6,
+                    "paddingVertical": 2,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    {
+                      "color": "#1D4ED8",
+                      "fontFamily": "System",
+                      "fontSize": 11,
+                      "fontWeight": "600",
+                      "letterSpacing": 0.1,
+                      "lineHeight": 14,
+                    }
+                  }
+                />
+              </View>
             </View>
             <Text
               numberOfLines={1}
@@ -17823,6 +18092,7 @@ exports[`Golden Screen Render Snapshots RecipesScreen renders snapshot on deskto
                 {
                   "color": "#94A3B8",
                   "fontSize": 11,
+                  "marginBottom": 6,
                 }
               }
             >
@@ -18532,6 +18802,245 @@ exports[`Golden Screen Render Snapshots RecipesScreen renders snapshot on mobile
             </View>
           </View>
         </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "borderTopColor": "#F1F5F9",
+              "borderTopWidth": 1,
+              "flexDirection": "row",
+              "flexWrap": "wrap",
+              "gap": 6,
+              "marginTop": 10,
+              "paddingTop": 10,
+            }
+          }
+        >
+          <Text
+            style={
+              {
+                "color": "#64748B",
+                "fontSize": 11,
+                "fontWeight": "600",
+                "marginRight": 4,
+              }
+            }
+          >
+            Store Scope:
+          </Text>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#EFF6FF",
+                "borderColor": "#BFDBFE",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#2563EB",
+                  "fontSize": 12,
+                  "fontWeight": "600",
+                }
+              }
+            >
+              All Kitchens
+            </Text>
+          </View>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#E2E8F0",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#64748B",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                }
+              }
+            >
+              All Stores Common
+            </Text>
+          </View>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#E2E8F0",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#64748B",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                }
+              }
+            >
+              Koramangala Kitchen
+            </Text>
+          </View>
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderColor": "#E2E8F0",
+                "borderRadius": 6,
+                "borderWidth": 1,
+                "paddingHorizontal": 12,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#64748B",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                }
+              }
+            >
+              Indiranagar Kitchen
+            </Text>
+          </View>
+        </View>
       </View>
     </View>
     <View
@@ -18661,6 +19170,36 @@ exports[`Golden Screen Render Snapshots RecipesScreen renders snapshot on mobile
                   }
                 />
               </View>
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "alignSelf": "flex-start",
+                    "backgroundColor": "#EFF6FF",
+                    "borderColor": "#BFDBFE",
+                    "borderRadius": 6,
+                    "borderWidth": 1,
+                    "flexDirection": "row",
+                    "justifyContent": "center",
+                    "marginLeft": 6,
+                    "paddingHorizontal": 6,
+                    "paddingVertical": 2,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    {
+                      "color": "#1D4ED8",
+                      "fontFamily": "System",
+                      "fontSize": 11,
+                      "fontWeight": "600",
+                      "letterSpacing": 0.1,
+                      "lineHeight": 14,
+                    }
+                  }
+                />
+              </View>
             </View>
             <Text
               numberOfLines={1}
@@ -18680,6 +19219,7 @@ exports[`Golden Screen Render Snapshots RecipesScreen renders snapshot on mobile
                 {
                   "color": "#94A3B8",
                   "fontSize": 11,
+                  "marginBottom": 6,
                 }
               }
             >
