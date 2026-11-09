@@ -82,6 +82,13 @@ export default function PurchasingScreen({
     handleDockReceive,
     totalCalculatedDraft,
     recentInwardMovements,
+    receiptsList,
+    receiptModalVisible,
+    setReceiptModalVisible,
+    selectedReceipt,
+    handleViewReceipt,
+    handleDownloadReceipt,
+    handleDownloadReceiptJson,
   } = usePurchasing({ selectedStore });
 
   const [confirmCancelOrder, setConfirmCancelOrder] = useState(null);
@@ -162,8 +169,8 @@ export default function PurchasingScreen({
     {
       key: "actions",
       title: "ACTIONS",
-      flex: 1.4,
-      minWidth: 140,
+      flex: 1.6,
+      minWidth: 160,
       align: "right",
       render: (row) => (
         <_View style={styles.actionBtnGroup}>
@@ -174,6 +181,18 @@ export default function PurchasingScreen({
           >
             <_Text style={styles.actionTextBtnLabel}>View</_Text>
           </_Pressable>
+          {row.status === "RECEIVED" ||
+          row.status === "PARTIALLY_RECEIVED" ||
+          (row._count && row._count.receipts > 0) ? (
+            <_Pressable
+              style={styles.actionReceiptBtn}
+              onPress={() => openOrderDetails(row)}
+              accessibilityLabel={`View Receipts for ${row.purchaseOrderCode}`}
+            >
+              <_Icon name="file-text" size={13} color={COLORS.success} />
+              <_Text style={styles.actionReceiptBtnLabel}>Receipts</_Text>
+            </_Pressable>
+          ) : null}
           {row.status === "DRAFT" ||
           (row.status === "ORDERED" &&
             (!row.summary || row.summary.totalQuantityReceived === 0)) ? (
@@ -245,6 +264,128 @@ export default function PurchasingScreen({
         <_Text style={styles.dateTextRight}>
           {new Date(m.occurredAt || m.createdAt).toLocaleString()}
         </_Text>
+      ),
+    },
+    {
+      key: "actions",
+      title: "RECEIPT SLIP",
+      flex: 1.2,
+      minWidth: 120,
+      align: "center",
+      render: (m) => {
+        const matchedReceipt = (receiptsList || []).find(
+          (r) => m.reason && m.reason.includes(r.receiptKey)
+        );
+        if (matchedReceipt) {
+          return (
+            <_Pressable
+              style={styles.receiptSmallBtn}
+              onPress={() => handleViewReceipt(matchedReceipt, matchedReceipt.purchaseOrder)}
+              accessibilityLabel={`View GRN for ${matchedReceipt.receiptKey}`}
+            >
+              <_Icon name="file-text" size={12} color={COLORS.primary} />
+              <_Text style={styles.receiptSmallBtnLabel}>View Slip</_Text>
+            </_Pressable>
+          );
+        }
+        return <_Text style={styles.cellSubText}>—</_Text>;
+      },
+    },
+  ];
+
+  const goodsReceiptColumns = [
+    {
+      key: "receiptKey",
+      title: "GRN Number",
+      flex: 1.8,
+      minWidth: 180,
+      render: (r) => (
+        <_View>
+          <_Text style={styles.codeText}>{r.receiptKey}</_Text>
+          <_Text style={styles.cellSubText}>
+            PO: {r.purchaseOrder?.purchaseOrderCode || `PO #${r.purchaseOrderId}`}
+          </_Text>
+        </_View>
+      ),
+    },
+    {
+      key: "store",
+      title: "Destination Kitchen",
+      flex: 1.4,
+      minWidth: 140,
+      render: (r) => (
+        <_Text style={styles.cellSubText}>
+          {r.purchaseOrder?.storeName || r.purchaseOrder?.store?.name || "Macra Kitchen"}
+        </_Text>
+      ),
+    },
+    {
+      key: "supplier",
+      title: "Supplier / Vendor",
+      flex: 1.6,
+      minWidth: 150,
+      render: (r) => (
+        <_Text style={styles.cellPrimaryText}>
+          {r.purchaseOrder?.supplierName ||
+            r.purchaseOrder?.supplier?.supplierName ||
+            "Direct Vendor"}
+        </_Text>
+      ),
+    },
+    {
+      key: "items",
+      title: "Items Received",
+      flex: 2.2,
+      minWidth: 200,
+      render: (r) => (
+        <_View>
+          {(r.lines || []).map((l, i) => (
+            <_Text key={l.id || i} style={styles.cellSubText} numberOfLines={1}>
+              {l.purchaseOrderItem?.item?.itemName || l.purchaseOrderItem?.itemName || "Item"}:{" "}
+              <_Text style={styles.inwardAmountText}>
+                +{Number(l.acceptedQuantity)} {l.purchaseOrderItem?.item?.stockUnit || "units"}
+              </_Text>
+            </_Text>
+          ))}
+        </_View>
+      ),
+    },
+    {
+      key: "date",
+      title: "Received At",
+      flex: 1.4,
+      minWidth: 140,
+      align: "center",
+      render: (r) => (
+        <_Text style={styles.dateText}>
+          {new Date(r.receivedAt || r.createdAt).toLocaleString()}
+        </_Text>
+      ),
+    },
+    {
+      key: "actions",
+      title: "ACTIONS",
+      flex: 1.8,
+      minWidth: 180,
+      align: "right",
+      render: (r) => (
+        <_View style={styles.actionBtnGroup}>
+          <_Pressable
+            style={styles.actionTextBtn}
+            onPress={() => handleViewReceipt(r, r.purchaseOrder)}
+            accessibilityLabel={`View GRN ${r.receiptKey}`}
+          >
+            <_Text style={styles.actionTextBtnLabel}>View</_Text>
+          </_Pressable>
+          <_Pressable
+            style={styles.actionReceiptBtn}
+            onPress={() => handleDownloadReceipt(r, r.purchaseOrder)}
+            accessibilityLabel={`Print GRN ${r.receiptKey}`}
+          >
+            <_Icon name="printer" size={13} color={COLORS.success} />
+            <_Text style={styles.actionReceiptBtnLabel}>Print / PDF</_Text>
+          </_Pressable>
+        </_View>
       ),
     },
   ];
@@ -350,6 +491,20 @@ export default function PurchasingScreen({
           />
           <_Text style={[styles.tabBtnText, activeTab === "receive" && styles.tabBtnTextActive]}>
             Direct Inward Dock
+          </_Text>
+        </_Pressable>
+
+        <_Pressable
+          style={[styles.tabBtn, activeTab === "receipts" && styles.tabBtnActive]}
+          onPress={() => setActiveTab("receipts")}
+        >
+          <_Icon
+            name="file-text"
+            size={16}
+            color={activeTab === "receipts" ? COLORS.primary : COLORS.textSecondary}
+          />
+          <_Text style={[styles.tabBtnText, activeTab === "receipts" && styles.tabBtnTextActive]}>
+            Goods Receipts (GRN) ({receiptsList.length})
           </_Text>
         </_Pressable>
       </_View>
@@ -590,6 +745,24 @@ export default function PurchasingScreen({
             />
           </_Card>
         </>
+      ) : null}
+
+      {/* TAB 3: GOODS RECEIPTS (GRN) */}
+      {activeTab === "receipts" ? (
+        <_Card style={styles.tableCard}>
+          <_View style={styles.filterBar}>
+            <_SectionHeading
+              title="Goods Receipt Notes (GRN)"
+              subtitle={`Verified dock delivery intake slips (${receiptsList.length} receipts in database ledger)`}
+            />
+          </_View>
+          <_DataTable
+            columns={goodsReceiptColumns}
+            data={receiptsList}
+            emptyTitle="No Goods Receipt Notes Found"
+            emptySubtitle="Goods receipts will be automatically generated whenever inward stock is verified against a purchase order."
+          />
+        </_Card>
       ) : null}
 
       {/* CREATE PURCHASE ORDER MODAL */}
@@ -999,6 +1172,32 @@ export default function PurchasingScreen({
                         </_Text>
                       </_View>
                     ))}
+                    <_View style={styles.receiptCardFooter}>
+                      <_Pressable
+                        style={styles.receiptSmallBtn}
+                        onPress={() => handleViewReceipt(rcpt, selectedOrder)}
+                        accessibilityLabel={`View GRN ${rcpt.receiptKey}`}
+                      >
+                        <_Icon name="eye" size={12} color={COLORS.primary} />
+                        <_Text style={styles.receiptSmallBtnLabel}>View Slip</_Text>
+                      </_Pressable>
+                      <_Pressable
+                        style={styles.actionReceiptBtn}
+                        onPress={() => handleDownloadReceipt(rcpt, selectedOrder)}
+                        accessibilityLabel={`Print GRN ${rcpt.receiptKey}`}
+                      >
+                        <_Icon name="printer" size={12} color={COLORS.success} />
+                        <_Text style={styles.actionReceiptBtnLabel}>Print / PDF</_Text>
+                      </_Pressable>
+                      <_Pressable
+                        style={styles.receiptSecondaryBtn}
+                        onPress={() => handleDownloadReceiptJson(rcpt, selectedOrder)}
+                        accessibilityLabel={`Download JSON ${rcpt.receiptKey}`}
+                      >
+                        <_Icon name="download" size={12} color={COLORS.textSecondary} />
+                        <_Text style={styles.receiptSecondaryBtnLabel}>JSON</_Text>
+                      </_Pressable>
+                    </_View>
                   </_View>
                 ))}
               </_View>
@@ -1021,7 +1220,7 @@ export default function PurchasingScreen({
         onSecondaryAction={() => setReceivePoModalVisible(false)}
         maxWidth={620}
       >
-        <_ScrollView style={{ maxHeight: 480 }} showsVerticalScrollIndicator={false}>
+        <_ScrollView style={styles.scrollableModalContainer} showsVerticalScrollIndicator={false}>
           {actionError ? (
             <_View style={styles.formAlertDanger}>
               <_Icon name="alert-circle" size={16} color={COLORS.danger} />
@@ -1036,13 +1235,9 @@ export default function PurchasingScreen({
 
           <_View style={styles.linesTable}>
             <_View style={styles.linesHeader}>
-              <_Text style={[styles.lineHeadCol, { flex: 3 }]}>Item</_Text>
-              <_Text style={[styles.lineHeadCol, { flex: 1.5, textAlign: "right" }]}>
-                Remaining
-              </_Text>
-              <_Text style={[styles.lineHeadCol, { flex: 2, textAlign: "right" }]}>
-                Accepted Qty
-              </_Text>
+              <_Text style={[styles.lineHeadCol, styles.receiptLineFlex]}>Item</_Text>
+              <_Text style={styles.lineHeadColRight}>Remaining</_Text>
+              <_Text style={styles.lineHeadColRight}>Accepted Qty</_Text>
             </_View>
 
             {(selectedOrder?.items || []).map((it) => {
@@ -1054,20 +1249,20 @@ export default function PurchasingScreen({
 
               return (
                 <_View key={it.id} style={styles.linesRow}>
-                  <_View style={{ flex: 3 }}>
+                  <_View style={styles.receiptLineFlex}>
                     <_Text style={styles.lineCellBold}>{it.item?.itemName}</_Text>
                     <_Text style={styles.unitTag}>
                       Ordered: {it.quantityOrdered} | Received: {it.quantityReceived || 0}
                     </_Text>
                   </_View>
 
-                  <_Text style={[styles.lineCell, { flex: 1.5, textAlign: "right" }]}>
+                  <_Text style={styles.lineCellRight}>
                     {remaining} {it.item?.stockUnit}
                   </_Text>
 
-                  <_View style={{ flex: 2, alignItems: "flex-end" }}>
+                  <_View style={styles.inputCellAlign}>
                     <_TextInput
-                      style={[styles.input, { width: 90, textAlign: "right" }]}
+                      style={[styles.input, styles.receiptInputCell]}
                       keyboardType="numeric"
                       value={currentInput}
                       onChangeText={(val) => {
@@ -1088,6 +1283,143 @@ export default function PurchasingScreen({
             })}
           </_View>
         </_ScrollView>
+      </_Modal>
+
+      {/* GOODS RECEIPT NOTE (GRN) DETAILS & DOWNLOAD MODAL */}
+      <_Modal
+        visible={receiptModalVisible}
+        onClose={() => setReceiptModalVisible(false)}
+        title="Goods Receipt Note (GRN)"
+        subtitle={selectedReceipt?.receiptKey || "Inward Verification Slip"}
+        primaryActionTitle="Print / Save PDF"
+        onPrimaryAction={() =>
+          handleDownloadReceipt(selectedReceipt, selectedReceipt?.purchaseOrder)
+        }
+        secondaryActionTitle="Close"
+        onSecondaryAction={() => setReceiptModalVisible(false)}
+        maxWidth={640}
+      >
+        {selectedReceipt ? (
+          <_ScrollView style={styles.grnModalContainer} showsVerticalScrollIndicator={false}>
+            <_View style={styles.grnBanner}>
+              <_View style={styles.grnBannerHeader}>
+                <_View>
+                  <_Text style={styles.grnTitle}>MACRA KITCHEN</_Text>
+                  <_Text style={styles.helperText}>Dock Inward Quality Verification Slip</_Text>
+                </_View>
+                <_View style={styles.grnBadgeWrap}>
+                  <_Text style={styles.grnBadgeText}>VERIFIED GRN</_Text>
+                </_View>
+              </_View>
+
+              <_View style={styles.grnMetaGrid}>
+                <_View style={styles.grnMetaItem}>
+                  <_Text style={styles.grnMetaLabel}>GRN Number:</_Text>
+                  <_Text style={styles.codeText}>{selectedReceipt.receiptKey}</_Text>
+                </_View>
+                <_View style={styles.grnMetaItem}>
+                  <_Text style={styles.grnMetaLabel}>Purchase Order:</_Text>
+                  <_Text style={styles.grnMetaValue}>
+                    {selectedReceipt.purchaseOrder?.purchaseOrderCode ||
+                      `PO #${selectedReceipt.purchaseOrderId}`}
+                  </_Text>
+                </_View>
+                <_View style={styles.grnMetaItem}>
+                  <_Text style={styles.grnMetaLabel}>Destination Store:</_Text>
+                  <_Text style={styles.grnMetaValue}>
+                    {selectedReceipt.purchaseOrder?.storeName ||
+                      selectedReceipt.purchaseOrder?.store?.name ||
+                      "Macra Kitchen"}
+                  </_Text>
+                </_View>
+                <_View style={styles.grnMetaItem}>
+                  <_Text style={styles.grnMetaLabel}>Supplier / Vendor:</_Text>
+                  <_Text style={styles.grnMetaValue}>
+                    {selectedReceipt.purchaseOrder?.supplierName ||
+                      selectedReceipt.purchaseOrder?.supplier?.supplierName ||
+                      "Direct Vendor"}
+                  </_Text>
+                </_View>
+                <_View style={styles.grnMetaItem}>
+                  <_Text style={styles.grnMetaLabel}>Received Date & Time:</_Text>
+                  <_Text style={styles.grnMetaValue}>
+                    {new Date(
+                      selectedReceipt.receivedAt || selectedReceipt.createdAt
+                    ).toLocaleString()}
+                  </_Text>
+                </_View>
+                <_View style={styles.grnMetaItem}>
+                  <_Text style={styles.grnMetaLabel}>Receiving Officer:</_Text>
+                  <_Text style={styles.grnMetaValue}>
+                    {selectedReceipt.purchaseOrder?.staffName ||
+                      selectedReceipt.purchaseOrder?.createdBy?.name ||
+                      "Dock Staff"}
+                  </_Text>
+                </_View>
+              </_View>
+
+              <_View style={styles.grnVerificationBox}>
+                <_Icon name="check-circle" size={18} color={COLORS.success} />
+                <_Text style={styles.grnVerificationText}>
+                  Goods have been physically inspected, counted at the receiving dock, and logged
+                  into the permanent store inventory ledger.
+                </_Text>
+              </_View>
+            </_View>
+
+            <_View style={styles.grnTableCard}>
+              <_View style={styles.grnTableHeader}>
+                <_Text style={styles.grnThCol1}>Item Description</_Text>
+                <_Text style={styles.grnThCol2}>Accepted</_Text>
+                <_Text style={styles.grnThCol3}>Rejected</_Text>
+                <_Text style={styles.grnThCol4}>QC Status</_Text>
+              </_View>
+              {(selectedReceipt.lines || []).map((line, idx) => (
+                <_View key={line.id || idx} style={styles.grnTableRow}>
+                  <_Text style={styles.grnTdCol1}>
+                    {line.purchaseOrderItem?.item?.itemName ||
+                      line.purchaseOrderItem?.itemName ||
+                      `Line Item #${line.purchaseOrderItemId}`}
+                  </_Text>
+                  <_Text style={styles.grnTdCol2}>
+                    +{Number(line.acceptedQuantity)}{" "}
+                    {line.purchaseOrderItem?.item?.stockUnit || "units"}
+                  </_Text>
+                  <_Text style={styles.grnTdCol3}>
+                    {Number(line.rejectedQuantity)}{" "}
+                    {line.purchaseOrderItem?.item?.stockUnit || "units"}
+                  </_Text>
+                  <_Text style={styles.grnTdCol4}>
+                    <_Badge variant="success">PASSED</_Badge>
+                  </_Text>
+                </_View>
+              ))}
+            </_View>
+
+            <_View style={styles.grnModalActions}>
+              <_Pressable
+                style={styles.receiptSecondaryBtn}
+                onPress={() =>
+                  handleDownloadReceiptJson(selectedReceipt, selectedReceipt?.purchaseOrder)
+                }
+                accessibilityLabel="Download Receipt JSON"
+              >
+                <_Icon name="download" size={14} color={COLORS.textSecondary} />
+                <_Text style={styles.receiptSecondaryBtnLabel}>Download JSON</_Text>
+              </_Pressable>
+              <_Pressable
+                style={styles.actionReceiptBtn}
+                onPress={() =>
+                  handleDownloadReceipt(selectedReceipt, selectedReceipt?.purchaseOrder)
+                }
+                accessibilityLabel="Print GRN Slip"
+              >
+                <_Icon name="printer" size={14} color={COLORS.success} />
+                <_Text style={styles.actionReceiptBtnLabel}>Print / Save PDF</_Text>
+              </_Pressable>
+            </_View>
+          </_ScrollView>
+        ) : null}
       </_Modal>
 
       {/* CANCEL CONFIRMATION MODAL */}

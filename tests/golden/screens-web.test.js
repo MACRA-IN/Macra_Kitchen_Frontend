@@ -97,6 +97,10 @@ jest.mock("../../src/services/purchasing.service", () => ({
   PURCHASE_ORDER_STATUSES: [{ value: "DRAFT", label: "Draft", variant: "neutral" }],
   fetchPurchaseOrders: jest.fn().mockResolvedValue([]),
   getPurchaseOrder: jest.fn().mockResolvedValue({ id: "po-1", items: [] }),
+  fetchAllPurchaseOrderReceipts: jest.fn().mockResolvedValue([]),
+  downloadReceiptSlip: jest.fn(),
+  downloadReceiptJson: jest.fn(),
+  generateReceiptHtml: jest.fn(),
 }));
 
 jest.mock("../../src/services/recipes.service", () => ({

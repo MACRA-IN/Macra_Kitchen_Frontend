@@ -157,6 +157,11 @@
   {
     "service": "purchasing.service.js",
     "method": "GET",
+    "url": "/kitchen/purchasing/receipts/all"
+  },
+  {
+    "service": "purchasing.service.js",
+    "method": "GET",
     "url": "/kitchen/purchasing${qs}"
   },
   {

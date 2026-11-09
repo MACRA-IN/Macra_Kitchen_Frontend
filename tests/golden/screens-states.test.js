@@ -70,6 +70,10 @@ jest.mock("../../src/services/purchasing.service", () => ({
   placePurchaseOrder: jest.fn(),
   cancelPurchaseOrder: jest.fn(),
   fetchOrderReceipts: jest.fn().mockResolvedValue([]),
+  fetchAllPurchaseOrderReceipts: jest.fn().mockResolvedValue([]),
+  downloadReceiptSlip: jest.fn(),
+  downloadReceiptJson: jest.fn(),
+  generateReceiptHtml: jest.fn(),
   recordOrderReceipt: jest.fn(),
 }));
 

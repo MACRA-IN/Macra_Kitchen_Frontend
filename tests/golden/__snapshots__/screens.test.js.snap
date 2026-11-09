@@ -14529,6 +14529,76 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
           Direct Inward Dock
         </Text>
       </View>
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "borderBottomColor": "transparent",
+            "borderBottomWidth": 2,
+            "flexDirection": "row",
+            "gap": 8,
+            "paddingHorizontal": 14,
+            "paddingVertical": 10,
+          }
+        }
+      >
+        <View
+          accessibilityRole="image"
+          style={
+            {
+              "alignItems": "center",
+              "flexShrink": 0,
+              "height": 16,
+              "justifyContent": "center",
+              "width": 16,
+            }
+          }
+        />
+        <Text
+          style={
+            {
+              "color": "#64748B",
+              "fontFamily": "System",
+              "fontSize": 13,
+              "fontWeight": "500",
+              "lineHeight": 18,
+            }
+          }
+        >
+          Goods Receipts (GRN) (
+          0
+          )
+        </Text>
+      </View>
     </View>
     <View
       style={
@@ -14973,9 +15043,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
               style={
                 {
                   "alignItems": "flex-end",
-                  "flex": 1.4,
+                  "flex": 1.6,
                   "justifyContent": "center",
-                  "minWidth": 140,
+                  "minWidth": 160,
                   "paddingHorizontal": 10,
                   "textAlign": "right",
                 }
@@ -15219,9 +15289,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
               style={
                 {
                   "alignItems": "flex-end",
-                  "flex": 1.4,
+                  "flex": 1.6,
                   "justifyContent": "center",
-                  "minWidth": 140,
+                  "minWidth": 160,
                   "paddingHorizontal": 10,
                   "textAlign": "right",
                 }
@@ -16307,6 +16377,76 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
           Direct Inward Dock
         </Text>
       </View>
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "borderBottomColor": "transparent",
+            "borderBottomWidth": 2,
+            "flexDirection": "row",
+            "gap": 8,
+            "paddingHorizontal": 14,
+            "paddingVertical": 10,
+          }
+        }
+      >
+        <View
+          accessibilityRole="image"
+          style={
+            {
+              "alignItems": "center",
+              "flexShrink": 0,
+              "height": 16,
+              "justifyContent": "center",
+              "width": 16,
+            }
+          }
+        />
+        <Text
+          style={
+            {
+              "color": "#64748B",
+              "fontFamily": "System",
+              "fontSize": 13,
+              "fontWeight": "500",
+              "lineHeight": 18,
+            }
+          }
+        >
+          Goods Receipts (GRN) (
+          0
+          )
+        </Text>
+      </View>
     </View>
     <View
       style={
@@ -16751,9 +16891,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
               style={
                 {
                   "alignItems": "flex-end",
-                  "flex": 1.4,
+                  "flex": 1.6,
                   "justifyContent": "center",
-                  "minWidth": 140,
+                  "minWidth": 160,
                   "paddingHorizontal": 10,
                   "textAlign": "right",
                 }
@@ -16997,9 +17137,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
               style={
                 {
                   "alignItems": "flex-end",
-                  "flex": 1.4,
+                  "flex": 1.6,
                   "justifyContent": "center",
-                  "minWidth": 140,
+                  "minWidth": 160,
                   "paddingHorizontal": 10,
                   "textAlign": "right",
                 }

@@ -356,6 +356,14 @@ describe("Service API Contracts", () => {
         expect.objectContaining({ method: "POST" })
       );
     });
+
+    it("fetchAllPurchaseOrderReceipts calls GET /kitchen/purchasing/receipts/all", async () => {
+      await purchasingService.fetchAllPurchaseOrderReceipts();
+      expect(global.fetch).toHaveBeenCalledWith(
+        expect.stringContaining("/kitchen/purchasing/receipts/all"),
+        expect.objectContaining({ method: "GET" })
+      );
+    });
   });
 
   describe("recipes.service", () => {

@@ -2,6 +2,9 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import {
   cancelPurchaseOrder,
   createPurchaseOrder,
+  downloadReceiptJson,
+  downloadReceiptSlip,
+  fetchAllPurchaseOrderReceipts,
   fetchPurchaseOrders,
   getPurchaseOrder,
   placePurchaseOrder,
@@ -15,7 +18,7 @@ import { fetchStockMovements } from "../../../services/stock-history.service";
 import { getActiveStaffProfile } from "../../../services/auth.service";
 
 export default function usePurchasing({ selectedStore = "ALL" }) {
-  // Active view tab: "orders" | "receive"
+  // Active view tab: "orders" | "receive" | "receipts"
   const [activeTab, setActiveTab] = useState("orders");
 
   // Data states
@@ -24,6 +27,7 @@ export default function usePurchasing({ selectedStore = "ALL" }) {
   const [stores, setStores] = useState([]);
   const [items, setItems] = useState([]);
   const [recentMovements, setRecentMovements] = useState([]);
+  const [receiptsList, setReceiptsList] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -36,6 +40,8 @@ export default function usePurchasing({ selectedStore = "ALL" }) {
   const [createModalVisible, setCreateModalVisible] = useState(false);
   const [detailModalVisible, setDetailModalVisible] = useState(false);
   const [receivePoModalVisible, setReceivePoModalVisible] = useState(false);
+  const [receiptModalVisible, setReceiptModalVisible] = useState(false);
+  const [selectedReceipt, setSelectedReceipt] = useState(null);
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
 
@@ -80,12 +86,13 @@ export default function usePurchasing({ selectedStore = "ALL" }) {
     setIsLoading(true);
     setError(null);
     try {
-      const [pos, sups, sts, itms, movs] = await Promise.all([
+      const [pos, sups, sts, itms, movs, rcpts] = await Promise.all([
         fetchPurchaseOrders({ storeId: storeFilter, status: statusFilter }).catch(() => []),
         fetchSuppliers().catch(() => []),
         fetchStores().catch(() => []),
         fetchItems().catch(() => []),
         fetchStockMovements(50).catch(() => []),
+        fetchAllPurchaseOrderReceipts().catch(() => []),
       ]);
 
       setPurchaseOrders(pos);
@@ -93,6 +100,7 @@ export default function usePurchasing({ selectedStore = "ALL" }) {
       setStores(sts);
       setItems(itms);
       setRecentMovements(Array.isArray(movs) ? movs : []);
+      setReceiptsList(Array.isArray(rcpts) ? rcpts : []);
 
       // Pre-fill create PO defaults
       if (sts.length > 0 && sups.length > 0 && !newPoForm.storeId) {
@@ -430,6 +438,25 @@ export default function usePurchasing({ selectedStore = "ALL" }) {
       });
   }, [recentMovements, stores, items]);
 
+  // Open Goods Receipt Note details modal
+  const handleViewReceipt = (receipt, po) => {
+    setSelectedReceipt({
+      ...receipt,
+      purchaseOrder: receipt.purchaseOrder || po || null,
+    });
+    setReceiptModalVisible(true);
+  };
+
+  // Download printable Goods Receipt Note (GRN) slip
+  const handleDownloadReceipt = (receipt, po) => {
+    downloadReceiptSlip(receipt, po || receipt?.purchaseOrder);
+  };
+
+  // Download raw JSON receipt data
+  const handleDownloadReceiptJson = (receipt, po) => {
+    downloadReceiptJson(receipt, po || receipt?.purchaseOrder);
+  };
+
   return {
     activeTab,
     setActiveTab,
@@ -438,6 +465,7 @@ export default function usePurchasing({ selectedStore = "ALL" }) {
     stores,
     items,
     recentInwardMovements,
+    receiptsList,
     isLoading,
     error,
     storeFilter,
@@ -452,6 +480,10 @@ export default function usePurchasing({ selectedStore = "ALL" }) {
     setDetailModalVisible,
     receivePoModalVisible,
     setReceivePoModalVisible,
+    receiptModalVisible,
+    setReceiptModalVisible,
+    selectedReceipt,
+    setSelectedReceipt,
     selectedOrder,
     setSelectedOrder,
     loadingDetail,
@@ -486,5 +518,8 @@ export default function usePurchasing({ selectedStore = "ALL" }) {
     handleRecordPoReceipt,
     handleDockReceive,
     totalCalculatedDraft,
+    handleViewReceipt,
+    handleDownloadReceipt,
+    handleDownloadReceiptJson,
   };
 }
