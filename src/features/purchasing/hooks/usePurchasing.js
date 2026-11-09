@@ -11,6 +11,7 @@ import {
 import { fetchSuppliers } from "../../../services/suppliers.service";
 import { fetchStores } from "../../../services/stores.service";
 import { fetchItems } from "../../../services/inventory.service";
+import { fetchStockMovements } from "../../../services/stock-history.service";
 import { getActiveStaffProfile } from "../../../services/auth.service";
 
 export default function usePurchasing({ selectedStore = "ALL" }) {
@@ -22,6 +23,7 @@ export default function usePurchasing({ selectedStore = "ALL" }) {
   const [suppliers, setSuppliers] = useState([]);
   const [stores, setStores] = useState([]);
   const [items, setItems] = useState([]);
+  const [recentMovements, setRecentMovements] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -78,17 +80,19 @@ export default function usePurchasing({ selectedStore = "ALL" }) {
     setIsLoading(true);
     setError(null);
     try {
-      const [pos, sups, sts, itms] = await Promise.all([
+      const [pos, sups, sts, itms, movs] = await Promise.all([
         fetchPurchaseOrders({ storeId: storeFilter, status: statusFilter }).catch(() => []),
         fetchSuppliers().catch(() => []),
         fetchStores().catch(() => []),
         fetchItems().catch(() => []),
+        fetchStockMovements(50).catch(() => []),
       ]);
 
       setPurchaseOrders(pos);
       setSuppliers(sups);
       setStores(sts);
       setItems(itms);
+      setRecentMovements(Array.isArray(movs) ? movs : []);
 
       // Pre-fill create PO defaults
       if (sts.length > 0 && sups.length > 0 && !newPoForm.storeId) {
@@ -411,6 +415,21 @@ export default function usePurchasing({ selectedStore = "ALL" }) {
     return newPoForm.items.reduce((acc, curr) => acc + (curr.lineTotal || 0), 0);
   }, [newPoForm.items]);
 
+  const recentInwardMovements = useMemo(() => {
+    return recentMovements
+      .filter((m) => m.movementType === "RECEIPT")
+      .map((m) => {
+        const matchedStore = stores.find((s) => String(s.id) === String(m.storeId));
+        const matchedItem = items.find((i) => String(i.id) === String(m.itemId));
+        return {
+          ...m,
+          storeName: m.store?.storeName || matchedStore?.storeName || `Store #${m.storeId}`,
+          itemName: m.item?.itemName || matchedItem?.itemName || `Item #${m.itemId}`,
+          stockUnit: m.item?.stockUnit || matchedItem?.stockUnit || "units",
+        };
+      });
+  }, [recentMovements, stores, items]);
+
   return {
     activeTab,
     setActiveTab,
@@ -418,6 +437,7 @@ export default function usePurchasing({ selectedStore = "ALL" }) {
     suppliers,
     stores,
     items,
+    recentInwardMovements,
     isLoading,
     error,
     storeFilter,

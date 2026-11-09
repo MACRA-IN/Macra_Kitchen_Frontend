@@ -81,6 +81,7 @@ export default function PurchasingScreen({
     handleRecordPoReceipt,
     handleDockReceive,
     totalCalculatedDraft,
+    recentInwardMovements,
   } = usePurchasing({ selectedStore });
 
   const [confirmCancelOrder, setConfirmCancelOrder] = useState(null);
@@ -185,6 +186,65 @@ export default function PurchasingScreen({
             </_Pressable>
           ) : null}
         </_View>
+      ),
+    },
+  ];
+
+  const inwardReceiptColumns = [
+    {
+      key: "code",
+      title: "Movement Code",
+      flex: 1.2,
+      minWidth: 120,
+      render: (m) => <_Text style={styles.codeText}>{m.movementCode}</_Text>,
+    },
+    {
+      key: "store",
+      title: "Destination Kitchen",
+      flex: 1.4,
+      minWidth: 140,
+      render: (m) => <_Text style={styles.cellSubText}>{m.storeName}</_Text>,
+    },
+    {
+      key: "item",
+      title: "Item Received",
+      flex: 1.8,
+      minWidth: 160,
+      render: (m) => <_Text style={styles.cellPrimaryText}>{m.itemName}</_Text>,
+    },
+    {
+      key: "quantity",
+      title: "Quantity Inwarded",
+      flex: 1.3,
+      minWidth: 130,
+      align: "right",
+      render: (m) => (
+        <_Text style={[styles.amountText, { color: COLORS.success, textAlign: "right" }]}>
+          +{Number(m.quantityDelta)} {m.stockUnit}
+        </_Text>
+      ),
+    },
+    {
+      key: "reason",
+      title: "Reference / Details",
+      flex: 2.0,
+      minWidth: 180,
+      render: (m) => (
+        <_Text style={styles.cellSubText} numberOfLines={2}>
+          {m.reason || "Direct Goods Inward"}
+        </_Text>
+      ),
+    },
+    {
+      key: "date",
+      title: "Inwarded At",
+      flex: 1.3,
+      minWidth: 130,
+      align: "right",
+      render: (m) => (
+        <_Text style={[styles.dateText, { textAlign: "right" }]}>
+          {new Date(m.occurredAt || m.createdAt).toLocaleString()}
+        </_Text>
       ),
     },
   ];
@@ -379,142 +439,157 @@ export default function PurchasingScreen({
 
       {/* TAB 2: DIRECT INWARD DOCK */}
       {activeTab === "receive" ? (
-        <_Card style={styles.formCard}>
-          <_SectionHeading
-            title="Direct Inward Dock Stock Receipt"
-            subtitle="Ad-hoc physical stock receipt updating StoreInventory and creating an immutable RECEIPT ledger mutation"
-          />
+        <>
+          <_Card style={styles.formCard}>
+            <_SectionHeading
+              title="Direct Inward Dock Stock Receipt"
+              subtitle="Ad-hoc physical stock receipt updating StoreInventory and creating an immutable RECEIPT ledger mutation"
+            />
 
-          <_View style={styles.receiveFormContainer}>
-            {dockError ? (
-              <_View style={styles.formAlertDanger}>
-                <_Icon name="alert-circle" size={16} color={COLORS.danger} />
-                <_Text style={styles.formAlertTextDanger}>{dockError}</_Text>
-              </_View>
-            ) : null}
-            {dockSuccess ? (
-              <_View style={styles.formAlertSuccess}>
-                <_Icon name="check-circle" size={16} color={COLORS.success} />
-                <_Text style={styles.formAlertTextSuccess}>{dockSuccess}</_Text>
-              </_View>
-            ) : null}
+            <_View style={styles.receiveFormContainer}>
+              {dockError ? (
+                <_View style={styles.formAlertDanger}>
+                  <_Icon name="alert-circle" size={16} color={COLORS.danger} />
+                  <_Text style={styles.formAlertTextDanger}>{dockError}</_Text>
+                </_View>
+              ) : null}
+              {dockSuccess ? (
+                <_View style={styles.formAlertSuccess}>
+                  <_Icon name="check-circle" size={16} color={COLORS.success} />
+                  <_Text style={styles.formAlertTextSuccess}>{dockSuccess}</_Text>
+                </_View>
+              ) : null}
 
-            <_View style={styles.formRowTwo}>
-              {/* Destination Store */}
-              <_View style={[styles.formField, { flex: 1 }]}>
-                <_Text style={styles.label}>
-                  Destination Dark Store <_Text style={styles.required}>*</_Text>
-                </_Text>
-                <_View style={styles.dropdownSelect}>
-                  <select
-                    value={dockForm.storeId}
-                    onChange={(e) => setDockForm({ ...dockForm, storeId: e.target.value })}
-                    style={styles.selectNative}
-                  >
-                    <option value="" disabled>
-                      -- Select Destination Kitchen --
-                    </option>
-                    {stores.map((st) => (
-                      <option key={st.id} value={String(st.id)}>
-                        {st.storeName} ({st.storeCode})
+              <_View style={styles.formRowTwo}>
+                {/* Destination Store */}
+                <_View style={[styles.formField, { flex: 1 }]}>
+                  <_Text style={styles.label}>
+                    Destination Dark Store <_Text style={styles.required}>*</_Text>
+                  </_Text>
+                  <_View style={styles.dropdownSelect}>
+                    <select
+                      value={dockForm.storeId}
+                      onChange={(e) => setDockForm({ ...dockForm, storeId: e.target.value })}
+                      style={styles.selectNative}
+                    >
+                      <option value="" disabled>
+                        -- Select Destination Kitchen --
                       </option>
-                    ))}
-                  </select>
+                      {stores.map((st) => (
+                        <option key={st.id} value={String(st.id)}>
+                          {st.storeName} ({st.storeCode})
+                        </option>
+                      ))}
+                    </select>
+                  </_View>
+                </_View>
+
+                {/* Vendor / Supplier */}
+                <_View style={[styles.formField, { flex: 1 }]}>
+                  <_Text style={styles.label}>Delivering Supplier</_Text>
+                  <_View style={styles.dropdownSelect}>
+                    <select
+                      value={dockForm.supplierId}
+                      onChange={(e) => setDockForm({ ...dockForm, supplierId: e.target.value })}
+                      style={styles.selectNative}
+                    >
+                      <option value="" disabled>
+                        -- Select Delivering Supplier --
+                      </option>
+                      {suppliers.map((sup) => (
+                        <option key={sup.id} value={String(sup.id)}>
+                          {sup.supplierName} ({sup.supplierCode})
+                        </option>
+                      ))}
+                    </select>
+                  </_View>
                 </_View>
               </_View>
 
-              {/* Vendor / Supplier */}
-              <_View style={[styles.formField, { flex: 1 }]}>
-                <_Text style={styles.label}>Delivering Supplier</_Text>
-                <_View style={styles.dropdownSelect}>
-                  <select
-                    value={dockForm.supplierId}
-                    onChange={(e) => setDockForm({ ...dockForm, supplierId: e.target.value })}
-                    style={styles.selectNative}
-                  >
-                    <option value="" disabled>
-                      -- Select Delivering Supplier --
-                    </option>
-                    {suppliers.map((sup) => (
-                      <option key={sup.id} value={String(sup.id)}>
-                        {sup.supplierName} ({sup.supplierCode})
+              <_View style={styles.formRowTwo}>
+                {/* Item */}
+                <_View style={[styles.formField, { flex: 1 }]}>
+                  <_Text style={styles.label}>
+                    Delivered Item <_Text style={styles.required}>*</_Text>
+                  </_Text>
+                  <_View style={styles.dropdownSelect}>
+                    <select
+                      value={dockForm.itemId}
+                      onChange={(e) => setDockForm({ ...dockForm, itemId: e.target.value })}
+                      style={styles.selectNative}
+                    >
+                      <option value="" disabled>
+                        -- Select Delivered Item --
                       </option>
-                    ))}
-                  </select>
+                      {items.map((it) => (
+                        <option key={it.id} value={String(it.id)}>
+                          {it.itemName} ({it.stockUnit})
+                        </option>
+                      ))}
+                    </select>
+                  </_View>
+                </_View>
+
+                {/* Quantity */}
+                <_View style={[styles.formField, { flex: 1 }]}>
+                  <_Text style={styles.label}>
+                    Accepted Quantity <_Text style={styles.required}>*</_Text>
+                  </_Text>
+                  <_TextInput
+                    style={styles.input}
+                    placeholder="e.g. 50"
+                    placeholderTextColor={COLORS.textMuted}
+                    keyboardType="numeric"
+                    value={dockForm.quantity}
+                    onChangeText={(text) => setDockForm({ ...dockForm, quantity: text })}
+                  />
+
+                  <_Text style={[styles.label, { marginTop: 12 }]}>Invoice / DC Reference</_Text>
+                  <_TextInput
+                    style={styles.input}
+                    placeholder="e.g. INV-2026-891"
+                    placeholderTextColor={COLORS.textMuted}
+                    value={dockForm.invoiceReference}
+                    onChangeText={(text) => setDockForm({ ...dockForm, invoiceReference: text })}
+                  />
+
+                  <_Text style={[styles.label, { marginTop: 12 }]}>PO Reference (Optional)</_Text>
+                  <_TextInput
+                    style={styles.input}
+                    placeholder="e.g. PO00000001"
+                    placeholderTextColor={COLORS.textMuted}
+                    value={dockForm.purchaseOrderCode}
+                    onChangeText={(text) => setDockForm({ ...dockForm, purchaseOrderCode: text })}
+                  />
                 </_View>
               </_View>
-            </_View>
 
-            <_View style={styles.formRowTwo}>
-              {/* Item */}
-              <_View style={[styles.formField, { flex: 1 }]}>
-                <_Text style={styles.label}>
-                  Delivered Item <_Text style={styles.required}>*</_Text>
-                </_Text>
-                <_View style={styles.dropdownSelect}>
-                  <select
-                    value={dockForm.itemId}
-                    onChange={(e) => setDockForm({ ...dockForm, itemId: e.target.value })}
-                    style={styles.selectNative}
-                  >
-                    <option value="" disabled>
-                      -- Select Delivered Item --
-                    </option>
-                    {items.map((it) => (
-                      <option key={it.id} value={String(it.id)}>
-                        {it.itemName} ({it.stockUnit})
-                      </option>
-                    ))}
-                  </select>
-                </_View>
-              </_View>
-
-              {/* Quantity */}
-              <_View style={[styles.formField, { flex: 1 }]}>
-                <_Text style={styles.label}>
-                  Accepted Quantity <_Text style={styles.required}>*</_Text>
-                </_Text>
-                <_TextInput
-                  style={styles.input}
-                  placeholder="e.g. 50"
-                  placeholderTextColor={COLORS.textMuted}
-                  keyboardType="numeric"
-                  value={dockForm.quantity}
-                  onChangeText={(text) => setDockForm({ ...dockForm, quantity: text })}
-                />
-
-                <_Text style={[styles.label, { marginTop: 12 }]}>Invoice / DC Reference</_Text>
-                <_TextInput
-                  style={styles.input}
-                  placeholder="e.g. INV-2026-891"
-                  placeholderTextColor={COLORS.textMuted}
-                  value={dockForm.invoiceReference}
-                  onChangeText={(text) => setDockForm({ ...dockForm, invoiceReference: text })}
-                />
-
-                <_Text style={[styles.label, { marginTop: 12 }]}>PO Reference (Optional)</_Text>
-                <_TextInput
-                  style={styles.input}
-                  placeholder="e.g. PO00000001"
-                  placeholderTextColor={COLORS.textMuted}
-                  value={dockForm.purchaseOrderCode}
-                  onChangeText={(text) => setDockForm({ ...dockForm, purchaseOrderCode: text })}
+              <_View style={styles.formFooter}>
+                <_Button
+                  title={dockSubmitting ? "Recording Inward Goods..." : "Confirm Direct Receipt"}
+                  variant="primary"
+                  size="md"
+                  icon="arrow-down"
+                  disabled={dockSubmitting}
+                  onPress={handleDockReceive}
                 />
               </_View>
             </_View>
+          </_Card>
 
-            <_View style={styles.formFooter}>
-              <_Button
-                title={dockSubmitting ? "Recording Inward Goods..." : "Confirm Direct Receipt"}
-                variant="primary"
-                size="md"
-                icon="arrow-down"
-                disabled={dockSubmitting}
-                onPress={handleDockReceive}
-              />
-            </_View>
-          </_View>
-        </_Card>
+          <_Card style={[styles.dockCard, { marginTop: 18 }]}>
+            <_SectionHeading
+              title="Recent Direct Inward Stock Receipts"
+              subtitle={`Showing latest ${recentInwardMovements.length} inward goods receipts from database ledger`}
+            />
+            <_DataTable
+              columns={inwardReceiptColumns}
+              data={recentInwardMovements}
+              emptyTitle="No recent inward receipts"
+              emptySubtitle="Direct dock receipts recorded here will immediately appear in this ledger."
+            />
+          </_Card>
+        </>
       ) : null}
 
       {/* CREATE PURCHASE ORDER MODAL */}
