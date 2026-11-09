@@ -70,7 +70,7 @@ export default function InventoryCreateModal({
       }
       onPrimaryAction={isBulk ? onBulkSubmit : onSubmit}
       secondaryActionTitle="Cancel"
-      maxWidth={isBulk ? 1040 : 560}
+      maxWidth={isBulk ? 1080 : 560}
     >
       <_View style={styles.modalForm}>
         {/* Mode Switcher */}
@@ -122,8 +122,9 @@ export default function InventoryCreateModal({
 
             <_ScrollView
               horizontal
-              showsHorizontalScrollIndicator={false}
+              showsHorizontalScrollIndicator={true}
               style={styles.bulkTableScrollContainer}
+              contentContainerStyle={styles.bulkTableScrollContent}
             >
               <_View style={styles.bulkTableInner}>
                 {/* Table Column Headings */}
