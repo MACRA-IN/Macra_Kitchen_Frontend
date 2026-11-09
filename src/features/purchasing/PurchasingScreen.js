@@ -94,13 +94,15 @@ export default function PurchasingScreen({
     {
       key: "code",
       title: "PO Number",
-      width: 140,
+      flex: 1.2,
+      minWidth: 130,
       render: (row) => <_Text style={styles.codeText}>{row.purchaseOrderCode}</_Text>,
     },
     {
       key: "supplier",
       title: "Supplier / Vendor",
-      width: 190,
+      flex: 1.8,
+      minWidth: 180,
       render: (row) => (
         <_Text style={styles.cellPrimaryText}>
           {row.supplier?.supplierName || row.supplierName || "Direct Supplier"}
@@ -110,7 +112,8 @@ export default function PurchasingScreen({
     {
       key: "store",
       title: "Destination Kitchen",
-      width: 170,
+      flex: 1.5,
+      minWidth: 160,
       render: (row) => (
         <_Text style={styles.cellSubText}>
           {row.store?.storeName || row.storeName || `Store #${row.storeId}`}
@@ -120,9 +123,11 @@ export default function PurchasingScreen({
     {
       key: "amount",
       title: "Total Amount",
-      width: 130,
+      flex: 1.2,
+      minWidth: 120,
+      align: "right",
       render: (row) => (
-        <_Text style={styles.amountText}>
+        <_Text style={[styles.amountText, { textAlign: "right" }]}>
           {row.summary?.totalAmount !== undefined
             ? `₹${Number(row.summary.totalAmount).toLocaleString("en-IN", { minimumFractionDigits: 2 })}`
             : "—"}
@@ -132,9 +137,11 @@ export default function PurchasingScreen({
     {
       key: "date",
       title: "Order Date",
-      width: 120,
+      flex: 1.1,
+      minWidth: 110,
+      align: "center",
       render: (row) => (
-        <_Text style={styles.dateText}>
+        <_Text style={[styles.dateText, { textAlign: "center" }]}>
           {new Date(row.orderedAt || row.createdAt).toLocaleDateString()}
         </_Text>
       ),
@@ -142,13 +149,18 @@ export default function PurchasingScreen({
     {
       key: "status",
       title: "Status",
-      width: 150,
-      render: (row) => renderStatusBadge(row.status),
+      flex: 1.2,
+      minWidth: 130,
+      align: "center",
+      render: (row) => (
+        <_View style={{ alignItems: "center" }}>{renderStatusBadge(row.status)}</_View>
+      ),
     },
     {
       key: "actions",
       title: "ACTIONS",
-      width: 140,
+      flex: 1.4,
+      minWidth: 140,
       align: "right",
       render: (row) => (
         <_View style={styles.actionBtnGroup}>

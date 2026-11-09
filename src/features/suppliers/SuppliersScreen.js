@@ -115,8 +115,8 @@ export default function SuppliersScreen({ onNavigateModule: _onNavigateModule })
     {
       key: "address",
       title: "Location / Address",
-      flex: 1.4,
-      minWidth: 140,
+      flex: 1.8,
+      minWidth: 170,
       render: (row) => (
         <_Text style={styles.addressText} numberOfLines={2}>
           {row.address || "Unspecified"}
@@ -126,20 +126,23 @@ export default function SuppliersScreen({ onNavigateModule: _onNavigateModule })
     {
       key: "status",
       title: "Status",
-      flex: 0.8,
-      minWidth: 80,
+      flex: 1.0,
+      minWidth: 100,
+      align: "center",
       render: (row) => (
-        <Badge variant={row.isActive ? "success" : "danger"} size="sm">
-          {row.isActive ? "Active" : "Inactive"}
-        </Badge>
+        <_View style={{ alignItems: "center" }}>
+          <Badge variant={row.isActive ? "success" : "danger"} size="sm">
+            {row.isActive ? "Active" : "Inactive"}
+          </Badge>
+        </_View>
       ),
     },
     {
       key: "actions",
       title: "ACTIONS",
       align: "right",
-      flex: 1.8,
-      minWidth: 190,
+      flex: 1.4,
+      minWidth: 160,
       render: (row) => (
         <_View style={styles.actionBtnGroup}>
           <_Pressable

@@ -14797,8 +14797,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
             <View
               style={
                 {
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 140,
+                  "minWidth": 130,
                 }
               }
             >
@@ -14820,8 +14821,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 190,
+                  "minWidth": 180,
                 }
               }
             >
@@ -14843,8 +14845,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
             <View
               style={
                 {
+                  "flex": 1.5,
                   "justifyContent": "center",
-                  "width": 170,
+                  "minWidth": 160,
                 }
               }
             >
@@ -14866,8 +14869,11 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
             <View
               style={
                 {
+                  "alignItems": "flex-end",
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 130,
+                  "minWidth": 120,
+                  "textAlign": "right",
                 }
               }
             >
@@ -14879,6 +14885,7 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
                     "fontSize": 11,
                     "fontWeight": "600",
                     "letterSpacing": 0.5,
+                    "textAlign": "right",
                     "textTransform": "uppercase",
                   }
                 }
@@ -14889,8 +14896,11 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
             <View
               style={
                 {
+                  "alignItems": "center",
+                  "flex": 1.1,
                   "justifyContent": "center",
-                  "width": 120,
+                  "minWidth": 110,
+                  "textAlign": "center",
                 }
               }
             >
@@ -14912,8 +14922,11 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
             <View
               style={
                 {
+                  "alignItems": "center",
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 150,
+                  "minWidth": 130,
+                  "textAlign": "center",
                 }
               }
             >
@@ -14936,9 +14949,10 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
               style={
                 {
                   "alignItems": "flex-end",
+                  "flex": 1.4,
                   "justifyContent": "center",
+                  "minWidth": 140,
                   "textAlign": "right",
-                  "width": 140,
                 }
               }
             >
@@ -15004,8 +15018,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
             <View
               style={
                 {
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 140,
+                  "minWidth": 130,
                 }
               }
             >
@@ -15023,8 +15038,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 190,
+                  "minWidth": 180,
                 }
               }
             >
@@ -15045,8 +15061,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
             <View
               style={
                 {
+                  "flex": 1.5,
                   "justifyContent": "center",
-                  "width": 170,
+                  "minWidth": 160,
                 }
               }
             >
@@ -15067,8 +15084,11 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
             <View
               style={
                 {
+                  "alignItems": "flex-end",
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 130,
+                  "minWidth": 120,
+                  "textAlign": "right",
                 }
               }
             >
@@ -15080,6 +15100,7 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
                     "fontSize": 13,
                     "fontWeight": "700",
                     "lineHeight": 18,
+                    "textAlign": "right",
                   }
                 }
               >
@@ -15089,8 +15110,11 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
             <View
               style={
                 {
+                  "alignItems": "center",
+                  "flex": 1.1,
                   "justifyContent": "center",
-                  "width": 120,
+                  "minWidth": 110,
+                  "textAlign": "center",
                 }
               }
             >
@@ -15102,6 +15126,7 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
                     "fontSize": 11,
                     "fontWeight": "500",
                     "lineHeight": 14,
+                    "textAlign": "center",
                   }
                 }
               >
@@ -15111,8 +15136,11 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
             <View
               style={
                 {
+                  "alignItems": "center",
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 150,
+                  "minWidth": 130,
+                  "textAlign": "center",
                 }
               }
             >
@@ -15120,41 +15148,50 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on des
                 style={
                   {
                     "alignItems": "center",
-                    "alignSelf": "flex-start",
-                    "backgroundColor": "#F1F5F9",
-                    "borderColor": "#E2E8F0",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "flexDirection": "row",
-                    "justifyContent": "center",
-                    "paddingHorizontal": 8,
-                    "paddingVertical": 3,
                   }
                 }
               >
-                <Text
+                <View
                   style={
                     {
-                      "color": "#64748B",
-                      "fontFamily": "System",
-                      "fontSize": 12,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
-                      "lineHeight": 16,
+                      "alignItems": "center",
+                      "alignSelf": "flex-start",
+                      "backgroundColor": "#F1F5F9",
+                      "borderColor": "#E2E8F0",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "flexDirection": "row",
+                      "justifyContent": "center",
+                      "paddingHorizontal": 8,
+                      "paddingVertical": 3,
                     }
                   }
                 >
-                  Draft
-                </Text>
+                  <Text
+                    style={
+                      {
+                        "color": "#64748B",
+                        "fontFamily": "System",
+                        "fontSize": 12,
+                        "fontWeight": "600",
+                        "letterSpacing": 0.1,
+                        "lineHeight": 16,
+                      }
+                    }
+                  >
+                    Draft
+                  </Text>
+                </View>
               </View>
             </View>
             <View
               style={
                 {
                   "alignItems": "flex-end",
+                  "flex": 1.4,
                   "justifyContent": "center",
+                  "minWidth": 140,
                   "textAlign": "right",
-                  "width": 140,
                 }
               }
             >
@@ -16524,8 +16561,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
             <View
               style={
                 {
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 140,
+                  "minWidth": 130,
                 }
               }
             >
@@ -16547,8 +16585,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 190,
+                  "minWidth": 180,
                 }
               }
             >
@@ -16570,8 +16609,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
             <View
               style={
                 {
+                  "flex": 1.5,
                   "justifyContent": "center",
-                  "width": 170,
+                  "minWidth": 160,
                 }
               }
             >
@@ -16593,8 +16633,11 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
             <View
               style={
                 {
+                  "alignItems": "flex-end",
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 130,
+                  "minWidth": 120,
+                  "textAlign": "right",
                 }
               }
             >
@@ -16606,6 +16649,7 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
                     "fontSize": 11,
                     "fontWeight": "600",
                     "letterSpacing": 0.5,
+                    "textAlign": "right",
                     "textTransform": "uppercase",
                   }
                 }
@@ -16616,8 +16660,11 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
             <View
               style={
                 {
+                  "alignItems": "center",
+                  "flex": 1.1,
                   "justifyContent": "center",
-                  "width": 120,
+                  "minWidth": 110,
+                  "textAlign": "center",
                 }
               }
             >
@@ -16639,8 +16686,11 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
             <View
               style={
                 {
+                  "alignItems": "center",
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 150,
+                  "minWidth": 130,
+                  "textAlign": "center",
                 }
               }
             >
@@ -16663,9 +16713,10 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
               style={
                 {
                   "alignItems": "flex-end",
+                  "flex": 1.4,
                   "justifyContent": "center",
+                  "minWidth": 140,
                   "textAlign": "right",
-                  "width": 140,
                 }
               }
             >
@@ -16731,8 +16782,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
             <View
               style={
                 {
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 140,
+                  "minWidth": 130,
                 }
               }
             >
@@ -16750,8 +16802,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
             <View
               style={
                 {
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "width": 190,
+                  "minWidth": 180,
                 }
               }
             >
@@ -16772,8 +16825,9 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
             <View
               style={
                 {
+                  "flex": 1.5,
                   "justifyContent": "center",
-                  "width": 170,
+                  "minWidth": 160,
                 }
               }
             >
@@ -16794,8 +16848,11 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
             <View
               style={
                 {
+                  "alignItems": "flex-end",
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 130,
+                  "minWidth": 120,
+                  "textAlign": "right",
                 }
               }
             >
@@ -16807,6 +16864,7 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
                     "fontSize": 13,
                     "fontWeight": "700",
                     "lineHeight": 18,
+                    "textAlign": "right",
                   }
                 }
               >
@@ -16816,8 +16874,11 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
             <View
               style={
                 {
+                  "alignItems": "center",
+                  "flex": 1.1,
                   "justifyContent": "center",
-                  "width": 120,
+                  "minWidth": 110,
+                  "textAlign": "center",
                 }
               }
             >
@@ -16829,6 +16890,7 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
                     "fontSize": 11,
                     "fontWeight": "500",
                     "lineHeight": 14,
+                    "textAlign": "center",
                   }
                 }
               >
@@ -16838,8 +16900,11 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
             <View
               style={
                 {
+                  "alignItems": "center",
+                  "flex": 1.2,
                   "justifyContent": "center",
-                  "width": 150,
+                  "minWidth": 130,
+                  "textAlign": "center",
                 }
               }
             >
@@ -16847,41 +16912,50 @@ exports[`Golden Screen Render Snapshots PurchasingScreen renders snapshot on mob
                 style={
                   {
                     "alignItems": "center",
-                    "alignSelf": "flex-start",
-                    "backgroundColor": "#F1F5F9",
-                    "borderColor": "#E2E8F0",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "flexDirection": "row",
-                    "justifyContent": "center",
-                    "paddingHorizontal": 8,
-                    "paddingVertical": 3,
                   }
                 }
               >
-                <Text
+                <View
                   style={
                     {
-                      "color": "#64748B",
-                      "fontFamily": "System",
-                      "fontSize": 12,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
-                      "lineHeight": 16,
+                      "alignItems": "center",
+                      "alignSelf": "flex-start",
+                      "backgroundColor": "#F1F5F9",
+                      "borderColor": "#E2E8F0",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "flexDirection": "row",
+                      "justifyContent": "center",
+                      "paddingHorizontal": 8,
+                      "paddingVertical": 3,
                     }
                   }
                 >
-                  Draft
-                </Text>
+                  <Text
+                    style={
+                      {
+                        "color": "#64748B",
+                        "fontFamily": "System",
+                        "fontSize": 12,
+                        "fontWeight": "600",
+                        "letterSpacing": 0.1,
+                        "lineHeight": 16,
+                      }
+                    }
+                  >
+                    Draft
+                  </Text>
+                </View>
               </View>
             </View>
             <View
               style={
                 {
                   "alignItems": "flex-end",
+                  "flex": 1.4,
                   "justifyContent": "center",
+                  "minWidth": 140,
                   "textAlign": "right",
-                  "width": 140,
                 }
               }
             >
@@ -40082,9 +40156,9 @@ exports[`Golden Screen Render Snapshots SuppliersScreen renders snapshot on desk
             <View
               style={
                 {
-                  "flex": 1.4,
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "minWidth": 140,
+                  "minWidth": 170,
                 }
               }
             >
@@ -40106,9 +40180,11 @@ exports[`Golden Screen Render Snapshots SuppliersScreen renders snapshot on desk
             <View
               style={
                 {
-                  "flex": 0.8,
+                  "alignItems": "center",
+                  "flex": 1,
                   "justifyContent": "center",
-                  "minWidth": 80,
+                  "minWidth": 100,
+                  "textAlign": "center",
                 }
               }
             >
@@ -40131,9 +40207,9 @@ exports[`Golden Screen Render Snapshots SuppliersScreen renders snapshot on desk
               style={
                 {
                   "alignItems": "flex-end",
-                  "flex": 1.8,
+                  "flex": 1.4,
                   "justifyContent": "center",
-                  "minWidth": 190,
+                  "minWidth": 160,
                   "textAlign": "right",
                 }
               }
@@ -40312,9 +40388,9 @@ exports[`Golden Screen Render Snapshots SuppliersScreen renders snapshot on desk
             <View
               style={
                 {
-                  "flex": 1.4,
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "minWidth": 140,
+                  "minWidth": 170,
                 }
               }
             >
@@ -40336,9 +40412,11 @@ exports[`Golden Screen Render Snapshots SuppliersScreen renders snapshot on desk
             <View
               style={
                 {
-                  "flex": 0.8,
+                  "alignItems": "center",
+                  "flex": 1,
                   "justifyContent": "center",
-                  "minWidth": 80,
+                  "minWidth": 100,
+                  "textAlign": "center",
                 }
               }
             >
@@ -40346,41 +40424,49 @@ exports[`Golden Screen Render Snapshots SuppliersScreen renders snapshot on desk
                 style={
                   {
                     "alignItems": "center",
-                    "alignSelf": "flex-start",
-                    "backgroundColor": "#F0FDF4",
-                    "borderColor": "#BBF7D0",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "flexDirection": "row",
-                    "justifyContent": "center",
-                    "paddingHorizontal": 6,
-                    "paddingVertical": 2,
                   }
                 }
               >
-                <Text
+                <View
                   style={
                     {
-                      "color": "#15803D",
-                      "fontFamily": "System",
-                      "fontSize": 11,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
-                      "lineHeight": 14,
+                      "alignItems": "center",
+                      "alignSelf": "flex-start",
+                      "backgroundColor": "#F0FDF4",
+                      "borderColor": "#BBF7D0",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "flexDirection": "row",
+                      "justifyContent": "center",
+                      "paddingHorizontal": 6,
+                      "paddingVertical": 2,
                     }
                   }
                 >
-                  Active
-                </Text>
+                  <Text
+                    style={
+                      {
+                        "color": "#15803D",
+                        "fontFamily": "System",
+                        "fontSize": 11,
+                        "fontWeight": "600",
+                        "letterSpacing": 0.1,
+                        "lineHeight": 14,
+                      }
+                    }
+                  >
+                    Active
+                  </Text>
+                </View>
               </View>
             </View>
             <View
               style={
                 {
                   "alignItems": "flex-end",
-                  "flex": 1.8,
+                  "flex": 1.4,
                   "justifyContent": "center",
-                  "minWidth": 190,
+                  "minWidth": 160,
                   "textAlign": "right",
                 }
               }
@@ -41754,9 +41840,9 @@ exports[`Golden Screen Render Snapshots SuppliersScreen renders snapshot on mobi
             <View
               style={
                 {
-                  "flex": 1.4,
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "minWidth": 140,
+                  "minWidth": 170,
                 }
               }
             >
@@ -41778,9 +41864,11 @@ exports[`Golden Screen Render Snapshots SuppliersScreen renders snapshot on mobi
             <View
               style={
                 {
-                  "flex": 0.8,
+                  "alignItems": "center",
+                  "flex": 1,
                   "justifyContent": "center",
-                  "minWidth": 80,
+                  "minWidth": 100,
+                  "textAlign": "center",
                 }
               }
             >
@@ -41803,9 +41891,9 @@ exports[`Golden Screen Render Snapshots SuppliersScreen renders snapshot on mobi
               style={
                 {
                   "alignItems": "flex-end",
-                  "flex": 1.8,
+                  "flex": 1.4,
                   "justifyContent": "center",
-                  "minWidth": 190,
+                  "minWidth": 160,
                   "textAlign": "right",
                 }
               }
@@ -41984,9 +42072,9 @@ exports[`Golden Screen Render Snapshots SuppliersScreen renders snapshot on mobi
             <View
               style={
                 {
-                  "flex": 1.4,
+                  "flex": 1.8,
                   "justifyContent": "center",
-                  "minWidth": 140,
+                  "minWidth": 170,
                 }
               }
             >
@@ -42008,9 +42096,11 @@ exports[`Golden Screen Render Snapshots SuppliersScreen renders snapshot on mobi
             <View
               style={
                 {
-                  "flex": 0.8,
+                  "alignItems": "center",
+                  "flex": 1,
                   "justifyContent": "center",
-                  "minWidth": 80,
+                  "minWidth": 100,
+                  "textAlign": "center",
                 }
               }
             >
@@ -42018,41 +42108,49 @@ exports[`Golden Screen Render Snapshots SuppliersScreen renders snapshot on mobi
                 style={
                   {
                     "alignItems": "center",
-                    "alignSelf": "flex-start",
-                    "backgroundColor": "#F0FDF4",
-                    "borderColor": "#BBF7D0",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "flexDirection": "row",
-                    "justifyContent": "center",
-                    "paddingHorizontal": 6,
-                    "paddingVertical": 2,
                   }
                 }
               >
-                <Text
+                <View
                   style={
                     {
-                      "color": "#15803D",
-                      "fontFamily": "System",
-                      "fontSize": 11,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
-                      "lineHeight": 14,
+                      "alignItems": "center",
+                      "alignSelf": "flex-start",
+                      "backgroundColor": "#F0FDF4",
+                      "borderColor": "#BBF7D0",
+                      "borderRadius": 6,
+                      "borderWidth": 1,
+                      "flexDirection": "row",
+                      "justifyContent": "center",
+                      "paddingHorizontal": 6,
+                      "paddingVertical": 2,
                     }
                   }
                 >
-                  Active
-                </Text>
+                  <Text
+                    style={
+                      {
+                        "color": "#15803D",
+                        "fontFamily": "System",
+                        "fontSize": 11,
+                        "fontWeight": "600",
+                        "letterSpacing": 0.1,
+                        "lineHeight": 14,
+                      }
+                    }
+                  >
+                    Active
+                  </Text>
+                </View>
               </View>
             </View>
             <View
               style={
                 {
                   "alignItems": "flex-end",
-                  "flex": 1.8,
+                  "flex": 1.4,
                   "justifyContent": "center",
-                  "minWidth": 190,
+                  "minWidth": 160,
                   "textAlign": "right",
                 }
               }
