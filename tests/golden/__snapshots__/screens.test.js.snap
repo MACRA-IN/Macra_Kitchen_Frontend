@@ -8575,7 +8575,9 @@ exports[`Golden Screen Render Snapshots KitchenIssuesScreen renders snapshot on 
                     "lineHeight": 16,
                   }
                 }
-              />
+              >
+                Equipment
+              </Text>
             </View>
           </View>
           <View
@@ -8694,7 +8696,9 @@ exports[`Golden Screen Render Snapshots KitchenIssuesScreen renders snapshot on 
                     "lineHeight": 16,
                   }
                 }
-              />
+              >
+                Open
+              </Text>
             </View>
           </View>
           <View
@@ -10353,7 +10357,9 @@ exports[`Golden Screen Render Snapshots KitchenIssuesScreen renders snapshot on 
                     "lineHeight": 16,
                   }
                 }
-              />
+              >
+                Equipment
+              </Text>
             </View>
           </View>
           <View
@@ -10472,7 +10478,9 @@ exports[`Golden Screen Render Snapshots KitchenIssuesScreen renders snapshot on 
                     "lineHeight": 16,
                   }
                 }
-              />
+              >
+                Open
+              </Text>
             </View>
           </View>
           <View
@@ -17744,96 +17752,6 @@ exports[`Golden Screen Render Snapshots RecipesScreen renders snapshot on deskto
                   }
                 }
               />
-              <View
-                style={
-                  {
-                    "alignItems": "center",
-                    "alignSelf": "flex-start",
-                    "backgroundColor": "#EFF6FF",
-                    "borderColor": "#BFDBFE",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "flexDirection": "row",
-                    "justifyContent": "center",
-                    "marginLeft": 6,
-                    "paddingHorizontal": 6,
-                    "paddingVertical": 2,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#1D4ED8",
-                      "fontFamily": "System",
-                      "fontSize": 11,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
-                      "lineHeight": 14,
-                    }
-                  }
-                />
-              </View>
-              <View
-                style={
-                  {
-                    "alignItems": "center",
-                    "alignSelf": "flex-start",
-                    "backgroundColor": "#F1F5F9",
-                    "borderColor": "#E2E8F0",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "flexDirection": "row",
-                    "justifyContent": "center",
-                    "marginLeft": 6,
-                    "paddingHorizontal": 6,
-                    "paddingVertical": 2,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#64748B",
-                      "fontFamily": "System",
-                      "fontSize": 11,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
-                      "lineHeight": 14,
-                    }
-                  }
-                />
-              </View>
-              <View
-                style={
-                  {
-                    "alignItems": "center",
-                    "alignSelf": "flex-start",
-                    "backgroundColor": "#EFF6FF",
-                    "borderColor": "#BFDBFE",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "flexDirection": "row",
-                    "justifyContent": "center",
-                    "marginLeft": 6,
-                    "paddingHorizontal": 6,
-                    "paddingVertical": 2,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#2563EB",
-                      "fontFamily": "System",
-                      "fontSize": 11,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
-                      "lineHeight": 14,
-                    }
-                  }
-                />
-              </View>
             </View>
             <Text
               numberOfLines={1}
@@ -18786,96 +18704,6 @@ exports[`Golden Screen Render Snapshots RecipesScreen renders snapshot on mobile
                   }
                 }
               />
-              <View
-                style={
-                  {
-                    "alignItems": "center",
-                    "alignSelf": "flex-start",
-                    "backgroundColor": "#EFF6FF",
-                    "borderColor": "#BFDBFE",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "flexDirection": "row",
-                    "justifyContent": "center",
-                    "marginLeft": 6,
-                    "paddingHorizontal": 6,
-                    "paddingVertical": 2,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#1D4ED8",
-                      "fontFamily": "System",
-                      "fontSize": 11,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
-                      "lineHeight": 14,
-                    }
-                  }
-                />
-              </View>
-              <View
-                style={
-                  {
-                    "alignItems": "center",
-                    "alignSelf": "flex-start",
-                    "backgroundColor": "#F1F5F9",
-                    "borderColor": "#E2E8F0",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "flexDirection": "row",
-                    "justifyContent": "center",
-                    "marginLeft": 6,
-                    "paddingHorizontal": 6,
-                    "paddingVertical": 2,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#64748B",
-                      "fontFamily": "System",
-                      "fontSize": 11,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
-                      "lineHeight": 14,
-                    }
-                  }
-                />
-              </View>
-              <View
-                style={
-                  {
-                    "alignItems": "center",
-                    "alignSelf": "flex-start",
-                    "backgroundColor": "#EFF6FF",
-                    "borderColor": "#BFDBFE",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "flexDirection": "row",
-                    "justifyContent": "center",
-                    "marginLeft": 6,
-                    "paddingHorizontal": 6,
-                    "paddingVertical": 2,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#2563EB",
-                      "fontFamily": "System",
-                      "fontSize": 11,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
-                      "lineHeight": 14,
-                    }
-                  }
-                />
-              </View>
             </View>
             <Text
               numberOfLines={1}

@@ -6,7 +6,15 @@ import { styles, badgeVariants } from "./Badge.styles";
  * Enterprise StatusBadge Component
  * Clean, restrained pill badges with clear semantic states.
  */
-export default function Badge({ children, variant = "neutral", size = "md", style, textStyle }) {
+export default function Badge({
+  children,
+  label,
+  variant = "neutral",
+  size = "md",
+  style,
+  textStyle,
+}) {
+  const content = children ?? label;
   const selectedVariant = badgeVariants[variant] || badgeVariants.neutral;
   const isSmall = size === "sm";
 
@@ -27,7 +35,7 @@ export default function Badge({ children, variant = "neutral", size = "md", styl
           textStyle,
         ]}
       >
-        {children}
+        {content}
       </Text>
     </View>
   );

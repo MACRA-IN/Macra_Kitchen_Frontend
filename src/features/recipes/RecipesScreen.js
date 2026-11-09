@@ -167,24 +167,6 @@ export default function RecipesScreen({
                 <_View style={styles.cardHeader}>
                   <_View style={styles.codeRow}>
                     <_Text style={styles.recipeCode}>{r.recipeCode}</_Text>
-                    <_Badge
-                      label={`v${r.versionNumber}`}
-                      variant="info"
-                      size="sm"
-                      style={styles.badgeSpacing}
-                    />
-                    <_Badge
-                      label={r.isActive ? "ACTIVE" : "INACTIVE"}
-                      variant={r.isActive ? "success" : "neutral"}
-                      size="sm"
-                      style={styles.badgeSpacing}
-                    />
-                    <_Badge
-                      label={storeLabel}
-                      variant="primary"
-                      size="sm"
-                      style={styles.badgeSpacing}
-                    />
                   </_View>
                   <_Text style={styles.dishName} numberOfLines={1}>
                     {productName}
