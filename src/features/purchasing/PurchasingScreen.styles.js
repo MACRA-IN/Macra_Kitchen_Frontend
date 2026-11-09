@@ -143,9 +143,26 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: COLORS.text,
   },
+  amountTextRight: {
+    ...TYPOGRAPHY.body,
+    fontWeight: "700",
+    color: COLORS.text,
+    textAlign: "right",
+  },
+  inwardAmountText: {
+    ...TYPOGRAPHY.body,
+    fontWeight: "700",
+    color: COLORS.success,
+    textAlign: "right",
+  },
   dateText: {
     ...TYPOGRAPHY.caption,
     color: COLORS.textSecondary,
+  },
+  dateTextRight: {
+    ...TYPOGRAPHY.caption,
+    color: COLORS.textSecondary,
+    textAlign: "right",
   },
   rowActions: {
     flexDirection: "row",

@@ -70,7 +70,7 @@ export default function InventoryCreateModal({
       }
       onPrimaryAction={isBulk ? onBulkSubmit : onSubmit}
       secondaryActionTitle="Cancel"
-      maxWidth={isBulk ? 1080 : 560}
+      maxWidth={isBulk ? 1100 : 560}
     >
       <_View style={styles.modalForm}>
         {/* Mode Switcher */}

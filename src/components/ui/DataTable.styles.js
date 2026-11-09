@@ -20,6 +20,7 @@ export const styles = StyleSheet.create({
   },
   headerCell: {
     justifyContent: "center",
+    paddingHorizontal: 10,
   },
   headerText: {
     fontFamily: TYPOGRAPHY.fontFamily,
@@ -51,6 +52,7 @@ export const styles = StyleSheet.create({
   },
   cell: {
     justifyContent: "center",
+    paddingHorizontal: 10,
   },
   cellText: {
     ...TYPOGRAPHY.body,

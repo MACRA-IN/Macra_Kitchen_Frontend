@@ -271,11 +271,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     height: 38,
     gap: 8,
+    width: "100%",
+    maxWidth: "100%",
   },
   inputWrapperCompact: {
     height: 36,
-    paddingHorizontal: 8,
-    gap: 4,
+    paddingHorizontal: 6,
+    gap: 2,
+    width: "100%",
+    maxWidth: "100%",
   },
   inputWrapperFocused: {
     borderColor: COLORS.primary,
@@ -284,14 +288,17 @@ const styles = StyleSheet.create({
     padding: 3,
     alignItems: "center",
     justifyContent: "center",
+    flexShrink: 0,
   },
   calendarIconBtn: {
-    padding: 4,
+    padding: 2,
     alignItems: "center",
     justifyContent: "center",
+    flexShrink: 0,
   },
   textInput: {
     flex: 1,
+    minWidth: 0,
     ...TYPOGRAPHY.bodyMedium,
     color: COLORS.textPrimary,
     backgroundColor: "transparent",
@@ -300,6 +307,8 @@ const styles = StyleSheet.create({
   },
   textInputCompact: {
     ...TYPOGRAPHY.captionMedium,
+    fontSize: 12,
+    minWidth: 0,
   },
   calendarPopover: {
     position: "absolute",

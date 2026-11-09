@@ -130,7 +130,7 @@ export default function PurchasingScreen({
       minWidth: 120,
       align: "right",
       render: (row) => (
-        <_Text style={[styles.amountText, { textAlign: "right" }]}>
+        <_Text style={styles.amountTextRight}>
           {row.summary?.totalAmount !== undefined
             ? `₹${Number(row.summary.totalAmount).toLocaleString("en-IN", { minimumFractionDigits: 2 })}`
             : "—"}
@@ -219,7 +219,7 @@ export default function PurchasingScreen({
       minWidth: 130,
       align: "right",
       render: (m) => (
-        <_Text style={[styles.amountText, { color: COLORS.success, textAlign: "right" }]}>
+        <_Text style={styles.inwardAmountText}>
           +{Number(m.quantityDelta)} {m.stockUnit}
         </_Text>
       ),
@@ -227,8 +227,8 @@ export default function PurchasingScreen({
     {
       key: "reason",
       title: "Reference / Details",
-      flex: 2.0,
-      minWidth: 180,
+      flex: 2.2,
+      minWidth: 200,
       render: (m) => (
         <_Text style={styles.cellSubText} numberOfLines={2}>
           {m.reason || "Direct Goods Inward"}
@@ -239,10 +239,10 @@ export default function PurchasingScreen({
       key: "date",
       title: "Inwarded At",
       flex: 1.3,
-      minWidth: 130,
+      minWidth: 140,
       align: "right",
       render: (m) => (
-        <_Text style={[styles.dateText, { textAlign: "right" }]}>
+        <_Text style={styles.dateTextRight}>
           {new Date(m.occurredAt || m.createdAt).toLocaleString()}
         </_Text>
       ),

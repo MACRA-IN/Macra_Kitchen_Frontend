@@ -2932,6 +2932,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
                 {
                   "flex": 2.2,
                   "justifyContent": "center",
+                  "paddingHorizontal": 10,
                 }
               }
             >
@@ -2955,6 +2956,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
                 {
                   "flex": 1.2,
                   "justifyContent": "center",
+                  "paddingHorizontal": 10,
                 }
               }
             >
@@ -2978,6 +2980,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
                 {
                   "flex": 1,
                   "justifyContent": "center",
+                  "paddingHorizontal": 10,
                 }
               }
             >
@@ -3001,6 +3004,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
                 {
                   "flex": 1.2,
                   "justifyContent": "center",
+                  "paddingHorizontal": 10,
                 }
               }
             >
@@ -3024,6 +3028,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
                 {
                   "flex": 1.2,
                   "justifyContent": "center",
+                  "paddingHorizontal": 10,
                 }
               }
             >
@@ -3048,6 +3053,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
                   "alignItems": "flex-end",
                   "flex": 2.2,
                   "justifyContent": "center",
+                  "paddingHorizontal": 10,
                   "textAlign": "right",
                 }
               }
@@ -3118,6 +3124,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
                 {
                   "flex": 2.2,
                   "justifyContent": "center",
+                  "paddingHorizontal": 10,
                 }
               }
             >
@@ -3157,6 +3164,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
                 {
                   "flex": 1.2,
                   "justifyContent": "center",
+                  "paddingHorizontal": 10,
                 }
               }
             >
@@ -3197,6 +3205,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
                 {
                   "flex": 1,
                   "justifyContent": "center",
+                  "paddingHorizontal": 10,
                 }
               }
             >
@@ -3237,6 +3246,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
                 {
                   "flex": 1.2,
                   "justifyContent": "center",
+                  "paddingHorizontal": 10,
                 }
               }
             >
@@ -3260,6 +3270,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
                 {
                   "flex": 1.2,
                   "justifyContent": "center",
+                  "paddingHorizontal": 10,
                 }
               }
             >
@@ -3301,6 +3312,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Inven
                   "alignItems": "flex-end",
                   "flex": 2.2,
                   "justifyContent": "center",
+                  "paddingHorizontal": 10,
                   "textAlign": "right",
                 }
               }
@@ -15318,9 +15330,11 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Stock
                 "borderRadius": 6,
                 "borderWidth": 1,
                 "flexDirection": "row",
-                "gap": 4,
+                "gap": 2,
                 "height": 36,
-                "paddingHorizontal": 8,
+                "maxWidth": "100%",
+                "paddingHorizontal": 6,
+                "width": "100%",
               }
             }
           >
@@ -15335,9 +15349,10 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Stock
                   "color": "#64748B",
                   "flex": 1,
                   "fontFamily": "System",
-                  "fontSize": 11,
+                  "fontSize": 12,
                   "fontWeight": "500",
                   "lineHeight": 15,
+                  "minWidth": 0,
                   "paddingVertical": 0,
                 }
               }
@@ -15379,8 +15394,9 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Stock
               style={
                 {
                   "alignItems": "center",
+                  "flexShrink": 0,
                   "justifyContent": "center",
-                  "padding": 4,
+                  "padding": 2,
                 }
               }
             >

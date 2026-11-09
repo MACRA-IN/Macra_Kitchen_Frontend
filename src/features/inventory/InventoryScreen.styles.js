@@ -403,10 +403,10 @@ export const styles = StyleSheet.create({
     borderRadius: 6,
     borderWidth: 1,
     borderColor: COLORS.borderSubtle,
-    gap: 8,
+    gap: 12,
     alignItems: "center",
     marginBottom: 6,
-    minWidth: 1020,
+    minWidth: 1040,
     flexShrink: 0,
   },
   bulkTableColHead: {
@@ -671,17 +671,17 @@ export const styles = StyleSheet.create({
     flexGrow: 1,
   },
   bulkTableInner: {
-    minWidth: 1020,
+    minWidth: 1040,
     width: "100%",
     flexShrink: 0,
   },
   bulkScrollView: {
     maxHeight: 380,
-    minWidth: 1020,
+    minWidth: 1040,
   },
   bulkRowsWrapper: {
     gap: 6,
-    minWidth: 1020,
+    minWidth: 1040,
   },
   bulkRow: {
     flexDirection: "row",
@@ -692,8 +692,8 @@ export const styles = StyleSheet.create({
     borderRadius: 6,
     borderWidth: 1,
     borderColor: COLORS.borderSubtle,
-    gap: 8,
-    minWidth: 1020,
+    gap: 12,
+    minWidth: 1040,
     flexShrink: 0,
   },
   bulkColIdx: {
@@ -734,13 +734,13 @@ export const styles = StyleSheet.create({
     flexShrink: 0,
   },
   bulkColExpiry: {
-    width: 155,
-    minWidth: 155,
+    width: 140,
+    minWidth: 140,
     flexShrink: 0,
   },
   bulkColPerishable: {
-    width: 115,
-    minWidth: 115,
+    width: 125,
+    minWidth: 125,
     flexShrink: 0,
     alignItems: "center",
     justifyContent: "center",
