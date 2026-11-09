@@ -18,7 +18,11 @@ import _LoadingState from "../../components/ui/LoadingState";
 import useRecipes from "./hooks/useRecipes";
 import styles from "./RecipesScreen.styles";
 
-export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
+export default function RecipesScreen({
+  selectedStore = "ALL",
+  onSelectStore: _onSelectStore,
+  onNavigateModule: _onNavigateModule,
+}) {
   const {
     loading,
     recipes,
@@ -26,8 +30,8 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
     setSearch,
     statusFilter,
     setStatusFilter,
-    storeFilter,
-    setStoreFilter,
+    scopeFilter,
+    setScopeFilter,
     stores,
     errorMessage,
     inventoryItems,
@@ -49,7 +53,7 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
     removeIngredientRow,
     updateIngredientRow,
     handleCreateSubmit,
-  } = useRecipes();
+  } = useRecipes({ selectedStore });
 
   return (
     <_ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
@@ -95,7 +99,7 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
             ) : null}
           </_View>
 
-          {/* Status Filter Buttons */}
+          {/* Status & Scope Filter Buttons */}
           <_View style={styles.statusButtons}>
             {[
               { id: "ALL", label: "All Formulations" },
@@ -115,52 +119,22 @@ export default function RecipesScreen({ onNavigateModule: _onNavigateModule }) {
                 </_Pressable>
               );
             })}
-          </_View>
-        </_View>
 
-        {/* Store Scope Tabs: All Kitchens, All Stores Common, and specific Dark Stores */}
-        <_View style={styles.storeFilterBar}>
-          <_Text style={styles.storeFilterLabel}>Store Scope:</_Text>
-          <_Pressable
-            style={[styles.filterChip, storeFilter === "ALL" && styles.filterChipSelected]}
-            onPress={() => setStoreFilter("ALL")}
-          >
-            <_Text
-              style={[
-                styles.filterChipText,
-                storeFilter === "ALL" && styles.filterChipTextSelected,
-              ]}
+            {/* Scope Filter Pill */}
+            <_Pressable
+              style={[styles.filterChip, scopeFilter === "COMMON" && styles.filterChipSelected]}
+              onPress={() => setScopeFilter((prev) => (prev === "COMMON" ? "ALL" : "COMMON"))}
             >
-              All Kitchens
-            </_Text>
-          </_Pressable>
-          <_Pressable
-            style={[styles.filterChip, storeFilter === "COMMON" && styles.filterChipSelected]}
-            onPress={() => setStoreFilter("COMMON")}
-          >
-            <_Text
-              style={[
-                styles.filterChipText,
-                storeFilter === "COMMON" && styles.filterChipTextSelected,
-              ]}
-            >
-              All Stores Common
-            </_Text>
-          </_Pressable>
-          {stores.map((store) => {
-            const isSelected = storeFilter === store.id.toString();
-            return (
-              <_Pressable
-                key={store.id}
-                style={[styles.filterChip, isSelected && styles.filterChipSelected]}
-                onPress={() => setStoreFilter(store.id.toString())}
+              <_Text
+                style={[
+                  styles.filterChipText,
+                  scopeFilter === "COMMON" && styles.filterChipTextSelected,
+                ]}
               >
-                <_Text style={[styles.filterChipText, isSelected && styles.filterChipTextSelected]}>
-                  {store.storeName}
-                </_Text>
-              </_Pressable>
-            );
-          })}
+                {scopeFilter === "COMMON" ? "All Stores Common" : "All Stores Common"}
+              </_Text>
+            </_Pressable>
+          </_View>
         </_View>
       </_Card>
 

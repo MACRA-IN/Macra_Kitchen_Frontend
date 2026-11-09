@@ -8,14 +8,14 @@ import {
 import { fetchItems } from "../../../services/inventory.service";
 import { fetchStores } from "../../../services/stores.service";
 
-export default function useRecipes() {
+export default function useRecipes({ selectedStore = "ALL", onSelectStore } = {}) {
   // Data states
   const [loading, setLoading] = useState(true);
   const [recipes, setRecipes] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
-  const [storeFilter, setStoreFilter] = useState("ALL");
+  const [scopeFilter, setScopeFilter] = useState("ALL"); // "ALL" | "COMMON"
   const [errorMessage, setErrorMessage] = useState(null);
 
   // Available inventory items & stores
@@ -36,7 +36,7 @@ export default function useRecipes() {
   // Form Fields
   const [formData, setFormData] = useState({
     productName: "",
-    storeId: "",
+    storeId: selectedStore !== "ALL" ? String(selectedStore) : "",
     portionSize: "1",
     preparationTimeMinutes: "",
     estimatedFoodCost: "",
@@ -44,6 +44,16 @@ export default function useRecipes() {
     isActive: true,
     ingredients: [{ itemId: "", quantityRequired: "", unit: "kg" }],
   });
+
+  // Sync default storeId in create form whenever selectedStore changes
+  useEffect(() => {
+    if (selectedStore && selectedStore !== "ALL") {
+      setFormData((p) => ({ ...p, storeId: String(selectedStore) }));
+    }
+  }, [selectedStore]);
+
+  // Effective storeId for querying backend
+  const effectiveStoreId = scopeFilter === "COMMON" ? "COMMON" : selectedStore || "ALL";
 
   // Load recipes from live backend database
   const loadRecipes = useCallback(async () => {
@@ -53,7 +63,7 @@ export default function useRecipes() {
       const res = await fetchRecipes({
         search,
         status: statusFilter,
-        storeId: storeFilter,
+        storeId: effectiveStoreId,
       });
       setRecipes(res.recipes || []);
       setTotalCount(res.total || 0);
@@ -63,7 +73,7 @@ export default function useRecipes() {
     } finally {
       setLoading(false);
     }
-  }, [search, statusFilter, storeFilter]);
+  }, [search, statusFilter, effectiveStoreId]);
 
   useEffect(() => {
     loadRecipes();
@@ -174,7 +184,7 @@ export default function useRecipes() {
         setFormSuccess(null);
         setFormData({
           productName: "",
-          storeId: "",
+          storeId: selectedStore !== "ALL" ? String(selectedStore) : "",
           portionSize: "1",
           preparationTimeMinutes: "",
           estimatedFoodCost: "",
@@ -199,8 +209,8 @@ export default function useRecipes() {
     setSearch,
     statusFilter,
     setStatusFilter,
-    storeFilter,
-    setStoreFilter,
+    scopeFilter,
+    setScopeFilter,
     stores,
     errorMessage,
     inventoryItems,
