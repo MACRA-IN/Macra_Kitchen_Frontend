@@ -526,6 +526,17 @@ const styles = StyleSheet.create({
     fontSize: 14,
     cursor: "pointer",
   },
+  cancelConfirmBody: {
+    ...TYPOGRAPHY.body,
+    fontSize: 14,
+    color: COLORS.text,
+    lineHeight: 20,
+    paddingVertical: 10,
+  },
+  cancelConfirmCode: {
+    fontWeight: "700",
+    color: COLORS.danger,
+  },
 });
 
 export default styles;

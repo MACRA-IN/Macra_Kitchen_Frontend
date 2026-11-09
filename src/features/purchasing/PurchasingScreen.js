@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   View as _View,
   Text as _Text,
@@ -82,6 +82,8 @@ export default function PurchasingScreen({
     handleDockReceive,
     totalCalculatedDraft,
   } = usePurchasing({ selectedStore });
+
+  const [confirmCancelOrder, setConfirmCancelOrder] = useState(null);
 
   const renderStatusBadge = (status) => {
     const config = PURCHASE_ORDER_STATUSES.find((s) => s.value === status);
@@ -171,10 +173,12 @@ export default function PurchasingScreen({
           >
             <_Text style={styles.actionTextBtnLabel}>View</_Text>
           </_Pressable>
-          {row.status === "DRAFT" ? (
+          {row.status === "DRAFT" ||
+          (row.status === "ORDERED" &&
+            (!row.summary || row.summary.totalQuantityReceived === 0)) ? (
             <_Pressable
               style={styles.actionDeleteBtn}
-              onPress={() => handleCancelOrder(row.id)}
+              onPress={() => setConfirmCancelOrder(row)}
               accessibilityLabel={`Cancel ${row.purchaseOrderCode}`}
             >
               <_Text style={styles.actionDeleteBtnLabel}>Cancel</_Text>
@@ -534,30 +538,7 @@ export default function PurchasingScreen({
           ) : null}
 
           <_View style={styles.formRowTwo}>
-            {/* Supplier Dropdown */}
-            <_View style={[styles.formField, { flex: 1 }]}>
-              <_Text style={styles.label}>
-                Select Supplier <_Text style={styles.required}>*</_Text>
-              </_Text>
-              <_View style={styles.dropdownSelect}>
-                <select
-                  value={newPoForm.supplierId}
-                  onChange={(e) => setNewPoForm({ ...newPoForm, supplierId: e.target.value })}
-                  style={styles.selectNative}
-                >
-                  <option value="" disabled>
-                    -- Select Supplier / Vendor --
-                  </option>
-                  {suppliers.map((sup) => (
-                    <option key={sup.id} value={String(sup.id)}>
-                      {sup.supplierName} ({sup.supplierCode})
-                    </option>
-                  ))}
-                </select>
-              </_View>
-            </_View>
-
-            {/* Destination Store Dropdown */}
+            {/* Destination Store Dropdown (First) */}
             <_View style={[styles.formField, { flex: 1 }]}>
               <_Text style={styles.label}>
                 Destination Kitchen / Store <_Text style={styles.required}>*</_Text>
@@ -579,6 +560,29 @@ export default function PurchasingScreen({
                 </select>
               </_View>
             </_View>
+
+            {/* Supplier Dropdown (Second) */}
+            <_View style={[styles.formField, { flex: 1 }]}>
+              <_Text style={styles.label}>
+                Select Supplier <_Text style={styles.required}>*</_Text>
+              </_Text>
+              <_View style={styles.dropdownSelect}>
+                <select
+                  value={newPoForm.supplierId}
+                  onChange={(e) => setNewPoForm({ ...newPoForm, supplierId: e.target.value })}
+                  style={styles.selectNative}
+                >
+                  <option value="" disabled>
+                    -- Select Supplier / Vendor --
+                  </option>
+                  {suppliers.map((sup) => (
+                    <option key={sup.id} value={String(sup.id)}>
+                      {sup.supplierName} ({sup.supplierCode})
+                    </option>
+                  ))}
+                </select>
+              </_View>
+            </_View>
           </_View>
 
           {/* Invoice Reference */}
@@ -595,7 +599,7 @@ export default function PurchasingScreen({
 
           {/* Line Items Section */}
           <_View style={styles.lineItemsSection}>
-            <_Text style={styles.sectionTitle}>Order Line Items</_Text>
+            <_Text style={styles.sectionTitle}>Order Items</_Text>
 
             <_View style={styles.addItemRow}>
               <_View style={{ flex: 2 }}>
@@ -1009,6 +1013,31 @@ export default function PurchasingScreen({
             })}
           </_View>
         </_ScrollView>
+      </_Modal>
+
+      {/* CANCEL CONFIRMATION MODAL */}
+      <_Modal
+        visible={Boolean(confirmCancelOrder)}
+        onClose={() => setConfirmCancelOrder(null)}
+        title="Cancel Purchase Order"
+        subtitle={
+          confirmCancelOrder ? `Void purchase order ${confirmCancelOrder.purchaseOrderCode}` : ""
+        }
+        primaryActionTitle={actionLoading ? "Cancelling..." : "Confirm Cancel"}
+        onPrimaryAction={async () => {
+          if (!confirmCancelOrder) return;
+          await handleCancelOrder(confirmCancelOrder.id);
+          setConfirmCancelOrder(null);
+        }}
+        secondaryActionTitle="Keep Order"
+        onSecondaryAction={() => setConfirmCancelOrder(null)}
+        maxWidth={460}
+      >
+        <_Text style={styles.cancelConfirmBody}>
+          Are you sure you want to cancel{" "}
+          <_Text style={styles.cancelConfirmCode}>{confirmCancelOrder?.purchaseOrderCode}</_Text>?
+          This will void the purchase order.
+        </_Text>
       </_Modal>
     </_ScrollView>
   );
