@@ -11303,7 +11303,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                             "paddingVertical": 0,
                           }
                         }
-                        value="2026-11-09"
+                        value="2026-11-10"
                       />
                       <View
                         accessibilityLabel="Open calendar date picker"
@@ -17956,7 +17956,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   }
                 >
                   <input
-                    max="2026-11-09"
+                    max="2026-11-10"
                     onChange={[Function]}
                     style={
                       {
