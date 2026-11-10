@@ -291,9 +291,21 @@ export default function PreparedComponentsScreen({
           ) : (
             <_View style={styles.batchesGrid}>
               {batches.map((b) => {
-                const compName = b.component?.componentName || "Unknown Component";
+                const compName =
+                  b.component?.componentName || b.componentName || "Unknown Component";
+                const compCode =
+                  b.component?.componentCode || (b.componentId ? `ID: #${b.componentId}` : "");
                 const unit = b.component?.stockUnit || "units";
-                const storeName = b.store?.storeName || `Store #${b.storeId}`;
+                const storeName = b.store?.storeName || b.storeName || `Store #${b.storeId}`;
+                const storeCode =
+                  b.store?.storeCode || (b.storeId ? `Store ID: #${b.storeId}` : "");
+                const staffName = b.preparedStaffName || b.preparedBy?.name || "Kitchen Staff";
+                const staffCode =
+                  b.preparedBy?.staffCode ||
+                  (b.preparedByStaffId || b.preparedBy?.id
+                    ? `Staff ID: #${b.preparedByStaffId || b.preparedBy?.id}`
+                    : "");
+                const staffRole = b.preparedBy?.role || "CHEF";
                 const preparedQty = Number(b.quantityPrepared);
                 const remainingQty = Number(b.quantityRemaining);
                 const prepDate = new Date(b.preparedAt).toLocaleString();
@@ -305,13 +317,20 @@ export default function PreparedComponentsScreen({
                     {/* Header */}
                     <_View style={styles.cardHeader}>
                       <_View style={styles.batchTopRow}>
-                        <_Text style={styles.batchCode}>{b.batchCode}</_Text>
+                        <_Text style={styles.batchCode}>
+                          {b.batchCode}
+                          {b.batchName ? ` • ${b.batchName}` : ""}
+                        </_Text>
                         {getExpiryBadge(b.useByAt, b.batchStatus)}
                       </_View>
                       <_Text style={styles.componentNameTitle} numberOfLines={1}>
                         {compName}
+                        {compCode ? ` (${compCode})` : ""}
                       </_Text>
-                      <_Text style={styles.storeSubText}>Kitchen: {storeName}</_Text>
+                      <_Text style={styles.storeSubText}>
+                        Kitchen: {storeName}
+                        {storeCode ? ` (${storeCode})` : ""}
+                      </_Text>
                     </_View>
 
                     {/* Stock Quantities Bar */}
@@ -343,7 +362,8 @@ export default function PreparedComponentsScreen({
                       <_Text style={styles.tsText}>Prepared: {prepDate}</_Text>
                       <_Text style={styles.tsText}>Use-By: {useByDate}</_Text>
                       <_Text style={styles.tsStaff}>
-                        By: {b.preparedBy?.name || "Kitchen Staff"} ({b.preparedBy?.role || "CHEF"})
+                        By: {staffName}
+                        {staffCode ? ` (${staffCode})` : ""} ({staffRole})
                       </_Text>
                     </_View>
 
@@ -626,7 +646,11 @@ export default function PreparedComponentsScreen({
                         <_Text style={styles.historyCodeText}>{h.historyCode}</_Text>
                         {getActionBadge(h.actionType)}
                         {h.batchCode ? (
-                          <_Badge label={`Batch: ${h.batchCode}`} variant="neutral" size="sm" />
+                          <_Badge
+                            label={`Batch: ${h.batchCode}${h.batchName ? ` (${h.batchName})` : ""}`}
+                            variant="neutral"
+                            size="sm"
+                          />
                         ) : null}
                       </_View>
                       <_Text style={styles.historyTimeText}>{createdDate}</_Text>
@@ -636,10 +660,14 @@ export default function PreparedComponentsScreen({
                     <_View style={styles.historyComponentRow}>
                       <_View style={{ flex: 1 }}>
                         <_Text style={styles.historyComponentName}>
-                          {h.component?.componentName || "Prepared Component"}
+                          {h.component?.componentName || h.componentName || "Prepared Component"} (
+                          {h.component?.componentCode ||
+                            (h.componentId ? `ID: #${h.componentId}` : "")}
+                          )
                         </_Text>
                         <_Text style={styles.historyStoreName}>
-                          Kitchen: {h.store?.storeName || "Store"} ({h.store?.storeCode || ""})
+                          Kitchen: {h.store?.storeName || h.storeName || "Store"} (
+                          {h.store?.storeCode || (h.storeId ? `Store ID: #${h.storeId}` : "")})
                         </_Text>
                       </_View>
 
@@ -671,7 +699,9 @@ export default function PreparedComponentsScreen({
                     {/* Resulting balance & staff note */}
                     <_View style={styles.historyMetaRow}>
                       <_Text style={styles.historyStaffText}>
-                        Logged By: {h.staff?.name || "Kitchen Staff"} ({h.staff?.role || "CHEF"})
+                        Logged By: {h.staff?.name || h.preparedStaffName || "Kitchen Staff"} (
+                        {h.staff?.staffCode || (h.staffId ? `Staff ID: #${h.staffId}` : "")}) (
+                        {h.staff?.role || "CHEF"})
                         {h.resultingQuantity !== null && h.resultingQuantity !== undefined
                           ? ` • Balance: ${Number(h.resultingQuantity).toFixed(2)} ${compUnit}`
                           : ""}
@@ -760,6 +790,18 @@ export default function PreparedComponentsScreen({
               <_Text style={styles.formAlertText}>{batchError}</_Text>
             </_View>
           ) : null}
+
+          {/* Optional Batch Name */}
+          <_View style={styles.formGroup}>
+            <_Text style={styles.formLabel}>Batch Name (Optional)</_Text>
+            <_TextInput
+              style={styles.formInput}
+              placeholder="e.g. Morning Rush Batch A"
+              placeholderTextColor={COLORS.textMuted}
+              value={batchForm.batchName || ""}
+              onChangeText={(val) => setBatchForm((p) => ({ ...p, batchName: val }))}
+            />
+          </_View>
 
           {/* Component Selection */}
           <_View style={styles.formGroup}>
@@ -1002,8 +1044,8 @@ export default function PreparedComponentsScreen({
       <_Modal
         visible={viewBatchModalOpen}
         onClose={() => setViewBatchModalOpen(false)}
-        title={`Batch Details: ${viewingBatch?.batchCode || ""}`}
-        subtitle={`${viewingBatch?.component?.componentName || "Component"} • ${viewingBatch?.store?.storeName || "Store"}`}
+        title={`Batch Details: ${viewingBatch?.batchCode || ""}${viewingBatch?.batchName ? ` • ${viewingBatch.batchName}` : ""}`}
+        subtitle={`${viewingBatch?.component?.componentName || viewingBatch?.componentName || "Component"} (${viewingBatch?.component?.componentCode || (viewingBatch?.componentId ? `ID: #${viewingBatch.componentId}` : "")}) • ${viewingBatch?.store?.storeName || viewingBatch?.storeName || "Store"} (${viewingBatch?.store?.storeCode || (viewingBatch?.storeId ? `Store ID: #${viewingBatch.storeId}` : "")})`}
         maxWidth={520}
         secondaryActionTitle="Close"
       >
@@ -1053,8 +1095,15 @@ export default function PreparedComponentsScreen({
             <_View style={styles.modalDetailRow}>
               <_Text style={styles.modalDetailLabel}>Prepared By</_Text>
               <_Text style={styles.modalDetailValue}>
-                {viewingBatch?.preparedBy?.name || "Kitchen Staff"} (
-                {viewingBatch?.preparedBy?.role || "CHEF"})
+                {viewingBatch?.preparedStaffName ||
+                  viewingBatch?.preparedBy?.name ||
+                  "Kitchen Staff"}{" "}
+                (
+                {viewingBatch?.preparedBy?.staffCode ||
+                  (viewingBatch?.preparedByStaffId || viewingBatch?.preparedBy?.id
+                    ? `Staff ID: #${viewingBatch.preparedByStaffId || viewingBatch.preparedBy?.id}`
+                    : "")}
+                ) ({viewingBatch?.preparedBy?.role || "CHEF"})
               </_Text>
             </_View>
           </_View>
@@ -1089,8 +1138,8 @@ export default function PreparedComponentsScreen({
       <_Modal
         visible={editBatchModalOpen}
         onClose={() => setEditBatchModalOpen(false)}
-        title={`Edit Batch: ${editingBatch?.batchCode || ""}`}
-        subtitle={`${editingBatch?.component?.componentName || "Component"} • ${editingBatch?.store?.storeName || "Store"}`}
+        title={`Edit Batch: ${editingBatch?.batchCode || ""}${editingBatch?.batchName ? ` • ${editingBatch.batchName}` : ""}`}
+        subtitle={`${editingBatch?.component?.componentName || editingBatch?.componentName || "Component"} (${editingBatch?.component?.componentCode || (editingBatch?.componentId ? `ID: #${editingBatch.componentId}` : "")}) • ${editingBatch?.store?.storeName || editingBatch?.storeName || "Store"} (${editingBatch?.store?.storeCode || (editingBatch?.storeId ? `Store ID: #${editingBatch.storeId}` : "")})`}
         maxWidth={480}
         primaryActionTitle={editBatchSubmitting ? "Saving..." : "Save Changes"}
         onPrimaryAction={handleUpdateBatchSubmit}
@@ -1103,6 +1152,17 @@ export default function PreparedComponentsScreen({
               <_Text style={styles.formAlertText}>{editBatchError}</_Text>
             </_View>
           ) : null}
+
+          <_View style={styles.formGroup}>
+            <_Text style={styles.formLabel}>Batch Name (Optional)</_Text>
+            <_TextInput
+              style={styles.formInput}
+              placeholder="e.g. Morning Rush Batch A"
+              placeholderTextColor={COLORS.textMuted}
+              value={editBatchForm.batchName || ""}
+              onChangeText={(val) => setEditBatchForm((p) => ({ ...p, batchName: val }))}
+            />
+          </_View>
 
           <_View style={styles.formRow}>
             <_View style={[styles.formGroup, { flex: 1, marginRight: 8 }]}>

@@ -52,6 +52,7 @@ export default function usePreparedComponents({ selectedStore }) {
   // 2. Start Preparation Batch Modal
   const [startBatchModalOpen, setStartBatchModalOpen] = useState(false);
   const [batchForm, setBatchForm] = useState({
+    batchName: "",
     componentId: "",
     storeId: "",
     quantityPrepared: "",
@@ -260,6 +261,7 @@ export default function usePreparedComponents({ selectedStore }) {
     try {
       setBatchSubmitting(true);
       await createPreparedBatch({
+        batchName: batchForm.batchName?.trim() || undefined,
         componentId: batchForm.componentId,
         storeId: batchForm.storeId,
         quantityPrepared: Number(batchForm.quantityPrepared),
@@ -271,6 +273,7 @@ export default function usePreparedComponents({ selectedStore }) {
       setStartBatchModalOpen(false);
       setBatchForm((p) => ({
         ...p,
+        batchName: "",
         quantityPrepared: "",
         consumeIngredients: false,
       }));
@@ -365,6 +368,7 @@ export default function usePreparedComponents({ selectedStore }) {
   const handleOpenEditBatch = (batch) => {
     setEditingBatch(batch);
     setEditBatchForm({
+      batchName: batch.batchName || "",
       quantityRemaining: String(batch.quantityRemaining || ""),
       quantityPrepared: String(batch.quantityPrepared || ""),
       useByAt: batch.useByAt ? new Date(batch.useByAt).toISOString().slice(0, 16) : "",
@@ -392,6 +396,7 @@ export default function usePreparedComponents({ selectedStore }) {
     try {
       setEditBatchSubmitting(true);
       await updatePreparedBatch(editingBatch.id, {
+        batchName: editBatchForm.batchName ? editBatchForm.batchName.trim() : null,
         quantityRemaining: Number(editBatchForm.quantityRemaining),
         quantityPrepared: editBatchForm.quantityPrepared
           ? Number(editBatchForm.quantityPrepared)
