@@ -456,6 +456,19 @@ const styles = StyleSheet.create({
     color: COLORS.textTertiary,
     marginTop: 2,
   },
+  chartCard: {
+    marginBottom: 16,
+  },
+  storeCardTop: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 16,
+  },
+  storeCardInfo: {
+    flex: 1,
+    gap: 6,
+  },
 });
 
 export default styles;

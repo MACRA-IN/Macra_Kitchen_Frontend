@@ -11526,80 +11526,28 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Repor
           <View
             style={
               {
-                "backgroundColor": "#FFFFFF",
-                "borderColor": "#E2E8F0",
-                "borderRadius": 8,
-                "borderWidth": 1,
-                "elevation": 1,
                 "flex": 1,
-                "marginBottom": 16,
-                "overflow": "hidden",
-                "shadowColor": "#0F172A",
-                "shadowOffset": {
-                  "height": 1,
-                  "width": 0,
-                },
-                "shadowOpacity": 0.04,
-                "shadowRadius": 2,
+                "gap": 16,
               }
             }
           >
             <View
               style={
                 {
-                  "alignItems": "center",
                   "backgroundColor": "#FFFFFF",
-                  "borderBottomColor": "#F1F5F9",
-                  "borderBottomWidth": 1,
-                  "flexDirection": "row",
-                  "justifyContent": "space-between",
-                  "paddingHorizontal": 16,
-                  "paddingVertical": 12,
-                }
-              }
-            >
-              <View
-                style={
-                  {
-                    "flex": 1,
-                    "marginRight": 12,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#172B4D",
-                      "fontFamily": "System",
-                      "fontSize": 14,
-                      "fontWeight": "600",
-                      "letterSpacing": -0.2,
-                      "lineHeight": 22,
-                    }
-                  }
-                >
-                  Wastage Cost by Category
-                </Text>
-                <Text
-                  style={
-                    {
-                      "color": "#94A3B8",
-                      "fontFamily": "System",
-                      "fontSize": 11,
-                      "fontWeight": "500",
-                      "lineHeight": 14,
-                      "marginTop": 2,
-                    }
-                  }
-                >
-                  Loss attribution across food and packaging groups
-                </Text>
-              </View>
-            </View>
-            <View
-              style={
-                {
-                  "padding": 16,
+                  "borderColor": "#E2E8F0",
+                  "borderRadius": 8,
+                  "borderWidth": 1,
+                  "elevation": 1,
+                  "marginBottom": 16,
+                  "overflow": "hidden",
+                  "shadowColor": "#0F172A",
+                  "shadowOffset": {
+                    "height": 1,
+                    "width": 0,
+                  },
+                  "shadowOpacity": 0.04,
+                  "shadowRadius": 2,
                 }
               }
             >
@@ -11608,11 +11556,57 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Repor
                   {
                     "alignItems": "center",
                     "backgroundColor": "#FFFFFF",
-                    "borderColor": "#F1F5F9",
-                    "borderRadius": 8,
-                    "borderWidth": 1,
-                    "justifyContent": "center",
-                    "padding": 28,
+                    "borderBottomColor": "#F1F5F9",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "justifyContent": "space-between",
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 12,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                      "marginRight": 12,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      {
+                        "color": "#172B4D",
+                        "fontFamily": "System",
+                        "fontSize": 14,
+                        "fontWeight": "600",
+                        "letterSpacing": -0.2,
+                        "lineHeight": 22,
+                      }
+                    }
+                  >
+                    Wastage Cost by Category
+                  </Text>
+                  <Text
+                    style={
+                      {
+                        "color": "#94A3B8",
+                        "fontFamily": "System",
+                        "fontSize": 11,
+                        "fontWeight": "500",
+                        "lineHeight": 14,
+                        "marginTop": 2,
+                      }
+                    }
+                  >
+                    Interactive loss attribution across food and packaging groups
+                  </Text>
+                </View>
+              </View>
+              <View
+                style={
+                  {
+                    "padding": 16,
                   }
                 }
               >
@@ -11620,82 +11614,398 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Repor
                   style={
                     {
                       "alignItems": "center",
-                      "backgroundColor": "#F8FAFC",
-                      "borderColor": "#E2E8F0",
-                      "borderRadius": 22,
-                      "borderWidth": 1,
-                      "height": 44,
+                      "height": 180,
                       "justifyContent": "center",
-                      "marginBottom": 12,
-                      "width": 44,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      {
+                        "color": "#64748B",
+                        "fontSize": 13,
+                      }
+                    }
+                  >
+                    No distribution data recorded
+                  </Text>
+                </View>
+              </View>
+            </View>
+            <View
+              style={
+                {
+                  "backgroundColor": "#FFFFFF",
+                  "borderColor": "#E2E8F0",
+                  "borderRadius": 8,
+                  "borderWidth": 1,
+                  "elevation": 1,
+                  "marginBottom": 16,
+                  "overflow": "hidden",
+                  "shadowColor": "#0F172A",
+                  "shadowOffset": {
+                    "height": 1,
+                    "width": 0,
+                  },
+                  "shadowOpacity": 0.04,
+                  "shadowRadius": 2,
+                }
+              }
+            >
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "backgroundColor": "#FFFFFF",
+                    "borderBottomColor": "#F1F5F9",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "justifyContent": "space-between",
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 12,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                      "marginRight": 12,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      {
+                        "color": "#172B4D",
+                        "fontFamily": "System",
+                        "fontSize": 14,
+                        "fontWeight": "600",
+                        "letterSpacing": -0.2,
+                        "lineHeight": 22,
+                      }
+                    }
+                  >
+                    7-Day Wastage Cost Velocity
+                  </Text>
+                  <Text
+                    style={
+                      {
+                        "color": "#94A3B8",
+                        "fontFamily": "System",
+                        "fontSize": 11,
+                        "fontWeight": "500",
+                        "lineHeight": 14,
+                        "marginTop": 2,
+                      }
+                    }
+                  >
+                    Daily aggregated waste trajectory across kitchens
+                  </Text>
+                </View>
+              </View>
+              <View
+                style={
+                  {
+                    "padding": 16,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "paddingVertical": 8,
+                      "width": "100%",
                     }
                   }
                 >
                   <View
-                    accessibilityRole="image"
                     style={
                       {
                         "alignItems": "center",
-                        "flexShrink": 0,
-                        "height": 22,
-                        "justifyContent": "center",
-                        "width": 22,
+                        "flexDirection": "row",
+                        "justifyContent": "space-between",
+                        "marginBottom": 10,
+                      }
+                    }
+                  >
+                    <View />
+                    <Text
+                      style={
+                        {
+                          "color": "#2563EB",
+                          "fontSize": 11,
+                          "fontWeight": "500",
+                        }
+                      }
+                    >
+                      Trailing 7 Days
+                    </Text>
+                  </View>
+                  <View
+                    style={
+                      {
+                        "overflow": "hidden",
+                        "width": "100%",
                       }
                     }
                   >
                     <svg
-                      fill="none"
-                      height={22}
-                      stroke="#64748B"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1.75}
+                      height={180}
                       style={
                         {
                           "display": "block",
                         }
                       }
-                      viewBox="0 0 24 24"
-                      width={22}
+                      viewBox="0 0 600 180"
+                      width="100%"
                     >
-                      <circle
-                        cx={12}
-                        cy={12}
-                        r={9}
+                      <defs>
+                        <linearGradient
+                          id="area-gradient-default"
+                          x1="0"
+                          x2="0"
+                          y1="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="0%"
+                            stopColor="#2563EB"
+                            stopOpacity={0.35}
+                          />
+                          <stop
+                            offset="100%"
+                            stopColor="#2563EB"
+                            stopOpacity={0.02}
+                          />
+                        </linearGradient>
+                      </defs>
+                      <g>
+                        <line
+                          stroke="#F1F5F9"
+                          strokeDasharray="3 3"
+                          x1={45}
+                          x2={580}
+                          y1={150}
+                          y2={150}
+                        />
+                        <text
+                          fill="#94A3B8"
+                          fontSize={10}
+                          textAnchor="end"
+                          x={37}
+                          y={153}
+                        >
+                          ₹0
+                        </text>
+                      </g>
+                      <g>
+                        <line
+                          stroke="#F1F5F9"
+                          strokeDasharray="3 3"
+                          x1={45}
+                          x2={580}
+                          y1={82.5}
+                          y2={82.5}
+                        />
+                        <text
+                          fill="#94A3B8"
+                          fontSize={10}
+                          textAnchor="end"
+                          x={37}
+                          y={85.5}
+                        >
+                          ₹1
+                        </text>
+                      </g>
+                      <g>
+                        <line
+                          stroke="#F1F5F9"
+                          strokeDasharray="3 3"
+                          x1={45}
+                          x2={580}
+                          y1={15}
+                          y2={15}
+                        />
+                        <text
+                          fill="#94A3B8"
+                          fontSize={10}
+                          textAnchor="end"
+                          x={37}
+                          y={18}
+                        >
+                          ₹1
+                        </text>
+                      </g>
+                      <path
+                        d="M 45 150 L 134.16666666666666 150 L 223.33333333333331 150 L 312.5 150 L 401.66666666666663 150 L 490.83333333333337 150 L 580 150 L 580 150 L 45 150 Z"
+                        fill="url(#area-gradient-default)"
                       />
+                      <path
+                        d="M 45 150 L 134.16666666666666 150 L 223.33333333333331 150 L 312.5 150 L 401.66666666666663 150 L 490.83333333333337 150 L 580 150"
+                        fill="none"
+                        stroke="#2563EB"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2.5}
+                      />
+                      <g>
+                        <circle
+                          cursor="pointer"
+                          cx={45}
+                          cy={150}
+                          fill="#FFFFFF"
+                          onMouseEnter={[Function]}
+                          onMouseLeave={[Function]}
+                          r={3.5}
+                          stroke="#2563EB"
+                          strokeWidth={2}
+                        />
+                        <text
+                          fill="#64748B"
+                          fontSize={10}
+                          textAnchor="middle"
+                          x={45}
+                          y={170}
+                        >
+                          4 Nov
+                        </text>
+                      </g>
+                      <g>
+                        <circle
+                          cursor="pointer"
+                          cx={134.16666666666666}
+                          cy={150}
+                          fill="#FFFFFF"
+                          onMouseEnter={[Function]}
+                          onMouseLeave={[Function]}
+                          r={3.5}
+                          stroke="#2563EB"
+                          strokeWidth={2}
+                        />
+                        <text
+                          fill="#64748B"
+                          fontSize={10}
+                          textAnchor="middle"
+                          x={134.16666666666666}
+                          y={170}
+                        >
+                          5 Nov
+                        </text>
+                      </g>
+                      <g>
+                        <circle
+                          cursor="pointer"
+                          cx={223.33333333333331}
+                          cy={150}
+                          fill="#FFFFFF"
+                          onMouseEnter={[Function]}
+                          onMouseLeave={[Function]}
+                          r={3.5}
+                          stroke="#2563EB"
+                          strokeWidth={2}
+                        />
+                        <text
+                          fill="#64748B"
+                          fontSize={10}
+                          textAnchor="middle"
+                          x={223.33333333333331}
+                          y={170}
+                        >
+                          6 Nov
+                        </text>
+                      </g>
+                      <g>
+                        <circle
+                          cursor="pointer"
+                          cx={312.5}
+                          cy={150}
+                          fill="#FFFFFF"
+                          onMouseEnter={[Function]}
+                          onMouseLeave={[Function]}
+                          r={3.5}
+                          stroke="#2563EB"
+                          strokeWidth={2}
+                        />
+                        <text
+                          fill="#64748B"
+                          fontSize={10}
+                          textAnchor="middle"
+                          x={312.5}
+                          y={170}
+                        >
+                          7 Nov
+                        </text>
+                      </g>
+                      <g>
+                        <circle
+                          cursor="pointer"
+                          cx={401.66666666666663}
+                          cy={150}
+                          fill="#FFFFFF"
+                          onMouseEnter={[Function]}
+                          onMouseLeave={[Function]}
+                          r={3.5}
+                          stroke="#2563EB"
+                          strokeWidth={2}
+                        />
+                        <text
+                          fill="#64748B"
+                          fontSize={10}
+                          textAnchor="middle"
+                          x={401.66666666666663}
+                          y={170}
+                        >
+                          8 Nov
+                        </text>
+                      </g>
+                      <g>
+                        <circle
+                          cursor="pointer"
+                          cx={490.83333333333337}
+                          cy={150}
+                          fill="#FFFFFF"
+                          onMouseEnter={[Function]}
+                          onMouseLeave={[Function]}
+                          r={3.5}
+                          stroke="#2563EB"
+                          strokeWidth={2}
+                        />
+                        <text
+                          fill="#64748B"
+                          fontSize={10}
+                          textAnchor="middle"
+                          x={490.83333333333337}
+                          y={170}
+                        >
+                          9 Nov
+                        </text>
+                      </g>
+                      <g>
+                        <circle
+                          cursor="pointer"
+                          cx={580}
+                          cy={150}
+                          fill="#FFFFFF"
+                          onMouseEnter={[Function]}
+                          onMouseLeave={[Function]}
+                          r={3.5}
+                          stroke="#2563EB"
+                          strokeWidth={2}
+                        />
+                        <text
+                          fill="#64748B"
+                          fontSize={10}
+                          textAnchor="middle"
+                          x={580}
+                          y={170}
+                        >
+                          10 Nov
+                        </text>
+                      </g>
                     </svg>
                   </View>
                 </View>
-                <Text
-                  style={
-                    {
-                      "color": "#172B4D",
-                      "fontFamily": "System",
-                      "fontSize": 14,
-                      "fontWeight": "600",
-                      "lineHeight": 20,
-                      "marginBottom": 4,
-                      "textAlign": "center",
-                    }
-                  }
-                >
-                  No Category Losses
-                </Text>
-                <Text
-                  style={
-                    {
-                      "color": "#64748B",
-                      "fontFamily": "System",
-                      "fontSize": 11,
-                      "fontWeight": "500",
-                      "lineHeight": 16,
-                      "maxWidth": 300,
-                      "textAlign": "center",
-                    }
-                  }
-                >
-                  There are no records matching your criteria.
-                </Text>
               </View>
             </View>
           </View>

@@ -1,3 +1,4 @@
+import React, { useMemo } from "react";
 import {
   View as _View,
   Text as _Text,
@@ -13,6 +14,7 @@ import _Card from "../../components/ui/Card";
 import _SummaryCard from "../../components/ui/SummaryCard";
 import _EmptyState from "../../components/ui/EmptyState";
 import _LoadingState from "../../components/ui/LoadingState";
+import { DonutChart, BarChart, AreaChart, GaugeChart } from "../../components/charts";
 import { formatCurrency } from "../../services/reports.service";
 import { DATE_RANGES, TABS } from "./constants";
 import useReports from "./hooks/useReports";
@@ -44,6 +46,88 @@ export default function ReportsScreen({
     loadReportsData,
     handleExportCSV,
   } = useReports({ selectedStore });
+
+  // 1. Overview Wastage Category Donut Data
+  const categoryChartData = useMemo(() => {
+    return (wastageData?.categoryBreakdown || []).map((cat) => ({
+      label: cat.category,
+      value: cat.totalCost,
+    }));
+  }, [wastageData]);
+
+  // 2. 7-Day Loss Trend Area Chart Data
+  const trendData = useMemo(() => {
+    const days = [];
+    const now = new Date();
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(now.getTime() - i * 24 * 60 * 60 * 1000);
+      const label = d.toLocaleDateString("en-IN", { month: "short", day: "numeric" });
+      const dayStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      const dayEnd = dayStart + 24 * 60 * 60 * 1000;
+      let dayCost = 0;
+      (wastageData?.recentMovements || []).forEach((m) => {
+        const t = new Date(m.timestamp).getTime();
+        if (t >= dayStart && t < dayEnd) {
+          dayCost += Number(m.cost) || 0;
+        }
+      });
+      days.push({ label, value: Math.round(dayCost * 100) / 100 });
+    }
+    return days;
+  }, [wastageData]);
+
+  // 3. Top Wasted Items Horizontal Bar Chart Data
+  const topWastedChartData = useMemo(() => {
+    return (wastageData?.topItems || []).slice(0, 5).map((item) => ({
+      label: item.itemName,
+      itemCode: item.itemCode,
+      value: item.totalCost,
+    }));
+  }, [wastageData]);
+
+  // 4. Root Cause Donut Chart Data
+  const reasonChartData = useMemo(() => {
+    return (wastageData?.reasonBreakdown || []).map((r) => ({
+      label: r.reason,
+      value: r.totalCost,
+    }));
+  }, [wastageData]);
+
+  // 5. Theoretical vs Actual Variance Grouped Bar Chart Data
+  const varianceChartData = useMemo(() => {
+    return (varianceData?.items || []).slice(0, 6).map((item) => ({
+      label: item.itemCode || (item.itemName ? item.itemName.substring(0, 8) : "Item"),
+      itemName: item.itemName,
+      theoretical: Math.round((item.theoreticalQuantity || 0) * 10) / 10,
+      actual: Math.round((item.actualQuantity || 0) * 10) / 10,
+    }));
+  }, [varianceData]);
+
+  const varianceSeries = useMemo(
+    () => [
+      { key: "theoretical", label: "Theoretical BOM (Std)", color: COLORS.primary },
+      { key: "actual", label: "Actual Kitchen Usage", color: COLORS.warning },
+    ],
+    []
+  );
+
+  // 6. Cross-Kitchen Benchmarks Comparison Bar Chart Data
+  const storeComparisonData = useMemo(() => {
+    return (benchmarksData?.stores || []).map((st) => ({
+      label: st.storeName ? st.storeName.replace("Macra ", "") : "Store",
+      storeName: st.storeName,
+      stockValue: Math.round(st.totalStockValue || 0),
+      wastageCost: Math.round(st.wastageCost || 0),
+    }));
+  }, [benchmarksData]);
+
+  const storeComparisonSeries = useMemo(
+    () => [
+      { key: "stockValue", label: "Stock Value", color: COLORS.primary },
+      { key: "wastageCost", label: "Wastage Loss", color: COLORS.critical },
+    ],
+    []
+  );
 
   return (
     <_View style={styles.container}>
@@ -196,7 +280,7 @@ export default function ReportsScreen({
             <_SummaryCard
               label="Kitchen Health Index"
               value={`${metrics.averageHealthScore || 100}%`}
-              detail={`Compliance and stock velocity status`}
+              detail="Compliance and stock velocity status"
               urgency={
                 metrics.averageHealthScore < 70
                   ? "danger"
@@ -209,7 +293,7 @@ export default function ReportsScreen({
             />
           </_View>
 
-          {/* Tab Navigation Navigation */}
+          {/* Tab Navigation */}
           <_View style={styles.tabNav}>
             {TABS.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -282,49 +366,36 @@ export default function ReportsScreen({
                   )}
                 </_Card>
 
-                {/* Wastage Category Distribution */}
-                <_Card
-                  title="Wastage Cost by Category"
-                  subtitle="Loss attribution across food and packaging groups"
-                  style={styles.cardFlex}
-                >
-                  {!wastageData?.categoryBreakdown || wastageData.categoryBreakdown.length === 0 ? (
-                    <_EmptyState
-                      icon="pie-chart"
-                      title="No Category Losses"
-                      description="No recorded wastage movements in this reporting window."
+                {/* Right Column: Donut + Area Visualizations */}
+                <_View style={[styles.cardFlex, { gap: 16 }]}>
+                  {/* Wastage Category Distribution (bklit-ui Donut Chart) */}
+                  <_Card
+                    title="Wastage Cost by Category"
+                    subtitle="Interactive loss attribution across food and packaging groups"
+                  >
+                    <DonutChart
+                      data={categoryChartData}
+                      size={200}
+                      centerLabel="Total Loss"
+                      centerValue={formatCurrency(metrics.totalWastageCost)}
+                      formatValue={formatCurrency}
                     />
-                  ) : (
-                    <_View style={styles.categoryBarsContainer}>
-                      {wastageData.categoryBreakdown.map((cat, idx) => (
-                        <_View key={idx} style={styles.categoryBarRow}>
-                          <_View style={styles.categoryBarLabels}>
-                            <_Text style={styles.categoryBarTitle}>{cat.category}</_Text>
-                            <_Text style={styles.categoryBarCost}>
-                              {formatCurrency(cat.totalCost)} ({cat.percentage}%)
-                            </_Text>
-                          </_View>
-                          <_View style={styles.categoryBarTrack}>
-                            <_View
-                              style={[
-                                styles.categoryBarFill,
-                                {
-                                  width: `${Math.min(100, Math.max(5, cat.percentage))}%`,
-                                  backgroundColor:
-                                    idx === 0
-                                      ? COLORS.critical
-                                      : idx === 1
-                                        ? COLORS.warning
-                                        : COLORS.primary,
-                                },
-                              ]}
-                            />
-                          </_View>
-                        </_View>
-                      ))}
-                    </_View>
-                  )}
-                </_Card>
+                  </_Card>
+
+                  {/* Operational Loss Velocity (bklit-ui Area Chart) */}
+                  <_Card
+                    title="7-Day Wastage Cost Velocity"
+                    subtitle="Daily aggregated waste trajectory across kitchens"
+                  >
+                    <AreaChart
+                      data={trendData}
+                      height={180}
+                      color={COLORS.primary}
+                      badgeText="Trailing 7 Days"
+                      formatValue={formatCurrency}
+                    />
+                  </_Card>
+                </_View>
               </_View>
             </_View>
           )}
@@ -332,6 +403,55 @@ export default function ReportsScreen({
           {/* TAB 2: WASTAGE ANALYTICS */}
           {activeTab === "wastage" && (
             <_View style={styles.tabSection}>
+              {/* Top 5 Financial Loss SKUs (bklit-ui Horizontal Bar Chart) */}
+              <_Card
+                title="Top Financial Loss Catalog SKUs"
+                subtitle="High-impact items ranked by recorded monetary loss"
+                style={styles.chartCard}
+              >
+                <BarChart
+                  data={topWastedChartData}
+                  horizontal={true}
+                  height={220}
+                  series={[{ key: "value", label: "Loss Amount", color: COLORS.critical }]}
+                  formatValue={formatCurrency}
+                />
+              </_Card>
+
+              {/* Reasons Breakdown & Recent Ledger */}
+              <_View style={[styles.dualColumn, !isDesktop && styles.singleColumn]}>
+                <_Card
+                  title="Wastage Loss by Root Cause"
+                  subtitle="Supervisor reason distribution"
+                  style={styles.cardFlex}
+                >
+                  <DonutChart
+                    data={reasonChartData}
+                    size={190}
+                    centerLabel="Root Causes"
+                    formatValue={formatCurrency}
+                  />
+                </_Card>
+
+                <_Card
+                  title="Recent Wastage Ledger"
+                  subtitle="Latest incident telemetry"
+                  style={styles.cardFlex}
+                >
+                  {wastageData?.recentMovements?.slice(0, 5).map((m, idx) => (
+                    <_View key={idx} style={styles.recentMovementRow}>
+                      <_View>
+                        <_Text style={styles.recentItemName}>{m.itemName}</_Text>
+                        <_Text style={styles.recentMeta}>
+                          {m.storeName} · {m.quantity} {m.unit} · {m.reason}
+                        </_Text>
+                      </_View>
+                      <_Text style={styles.recentCost}>{formatCurrency(m.cost)}</_Text>
+                    </_View>
+                  ))}
+                </_Card>
+              </_View>
+
               {/* Top Wasted SKUs Table */}
               <_Card
                 title="Top Wasted Catalog Items"
@@ -382,51 +502,26 @@ export default function ReportsScreen({
                   </_View>
                 )}
               </_Card>
-
-              {/* Reasons Breakdown */}
-              <_View
-                style={[styles.dualColumn, !isDesktop && styles.singleColumn, { marginTop: 16 }]}
-              >
-                <_Card
-                  title="Wastage Loss by Root Cause"
-                  subtitle="Recorded supervisor reasons"
-                  style={styles.cardFlex}
-                >
-                  {wastageData?.reasonBreakdown?.map((r, idx) => (
-                    <_View key={idx} style={styles.reasonRow}>
-                      <_View style={styles.reasonInfo}>
-                        <_Icon name="alert-circle" size={16} color={COLORS.textSecondary} />
-                        <_Text style={styles.reasonText}>{r.reason}</_Text>
-                      </_View>
-                      <_Text style={styles.reasonCostText}>{formatCurrency(r.totalCost)}</_Text>
-                    </_View>
-                  ))}
-                </_Card>
-
-                <_Card
-                  title="Recent Wastage Ledger"
-                  subtitle="Most recent logged incidents"
-                  style={styles.cardFlex}
-                >
-                  {wastageData?.recentMovements?.slice(0, 5).map((m, idx) => (
-                    <_View key={idx} style={styles.recentMovementRow}>
-                      <_View>
-                        <_Text style={styles.recentItemName}>{m.itemName}</_Text>
-                        <_Text style={styles.recentMeta}>
-                          {m.storeName} · {m.quantity} {m.unit} · {m.reason}
-                        </_Text>
-                      </_View>
-                      <_Text style={styles.recentCost}>{formatCurrency(m.cost)}</_Text>
-                    </_View>
-                  ))}
-                </_Card>
-              </_View>
             </_View>
           )}
 
           {/* TAB 3: FOOD COST VARIANCE */}
           {activeTab === "variance" && (
             <_View style={styles.tabSection}>
+              {/* Recipe BOM Standard vs Actual Consumption (bklit-ui Grouped Bar Chart) */}
+              <_Card
+                title="BOM Standard vs. Actual Kitchen Consumption"
+                subtitle="Side-by-side consumption analysis to spot formulation over-draws"
+                style={styles.chartCard}
+              >
+                <BarChart
+                  data={varianceChartData}
+                  height={240}
+                  series={varianceSeries}
+                  formatValue={(val) => `${val} units`}
+                />
+              </_Card>
+
               <_Card
                 title="Theoretical BOM vs. Actual Kitchen Consumption"
                 subtitle="Evaluates ingredient consumption against standard recipe formulations"
@@ -497,6 +592,20 @@ export default function ReportsScreen({
           {/* TAB 4: CROSS-KITCHEN BENCHMARKS */}
           {activeTab === "cross-kitchen" && (
             <_View style={styles.tabSection}>
+              {/* Enterprise Dark Store Comparison (bklit-ui Bar Chart) */}
+              <_Card
+                title="Enterprise Kitchen Stock Valuation vs. Wastage Loss"
+                subtitle="Comparative financial telemetry across all operational locations"
+                style={styles.chartCard}
+              >
+                <BarChart
+                  data={storeComparisonData}
+                  height={220}
+                  series={storeComparisonSeries}
+                  formatValue={formatCurrency}
+                />
+              </_Card>
+
               <_Card
                 title="Enterprise Dark Store Benchmarks"
                 subtitle="Comparative operational efficiency, health rating, and waste metrics across dark stores"
@@ -511,49 +620,38 @@ export default function ReportsScreen({
                   <_View style={styles.benchmarkGrid}>
                     {benchmarksData.stores.map((st) => (
                       <_View key={st.storeId} style={styles.benchmarkCard}>
-                        <_View style={styles.benchmarkHeader}>
-                          <_View>
-                            <_Text style={styles.benchmarkTitle}>{st.storeName}</_Text>
-                            <_Text style={styles.benchmarkCode}>
-                              {st.storeCode} · {st.address}
-                            </_Text>
+                        <_View style={styles.storeCardTop}>
+                          <_View style={styles.storeCardInfo}>
+                            <_View style={styles.benchmarkHeader}>
+                              <_View>
+                                <_Text style={styles.benchmarkTitle}>{st.storeName}</_Text>
+                                <_Text style={styles.benchmarkCode}>
+                                  {st.storeCode} · {st.address}
+                                </_Text>
+                              </_View>
+                              <_Badge
+                                variant={
+                                  st.efficiencyTier === "EXCELLENT"
+                                    ? "success"
+                                    : st.efficiencyTier === "GOOD"
+                                      ? "warning"
+                                      : "danger"
+                                }
+                                size="sm"
+                              >
+                                {st.efficiencyTier}
+                              </_Badge>
+                            </_View>
                           </_View>
-                          <_Badge
-                            variant={
-                              st.efficiencyTier === "EXCELLENT"
-                                ? "success"
-                                : st.efficiencyTier === "GOOD"
-                                  ? "warning"
-                                  : "danger"
-                            }
-                            size="sm"
-                          >
-                            {st.efficiencyTier}
-                          </_Badge>
-                        </_View>
 
-                        {/* Health Meter */}
-                        <_View style={styles.meterContainer}>
-                          <_View style={styles.meterHeader}>
-                            <_Text style={styles.meterLabel}>Operational Health Score</_Text>
-                            <_Text style={styles.meterScore}>{st.healthScore}%</_Text>
-                          </_View>
-                          <_View style={styles.meterTrack}>
-                            <_View
-                              style={[
-                                styles.meterFill,
-                                {
-                                  width: `${st.healthScore}%`,
-                                  backgroundColor:
-                                    st.healthScore >= 85
-                                      ? COLORS.success
-                                      : st.healthScore >= 70
-                                        ? COLORS.warning
-                                        : COLORS.critical,
-                                },
-                              ]}
-                            />
-                          </_View>
+                          {/* Dark Store Arc Gauge Meter (bklit-ui Gauge Chart) */}
+                          <GaugeChart
+                            value={st.healthScore}
+                            size={120}
+                            strokeWidth={10}
+                            label="Health"
+                            tier={st.efficiencyTier}
+                          />
                         </_View>
 
                         {/* Store KPIs */}
@@ -579,7 +677,7 @@ export default function ReportsScreen({
                                 st.lowStockCount > 0 && { color: COLORS.warning },
                               ]}
                             >
-                              {st.lowStockCount}
+                              {st.lowStockCount || 0}
                             </_Text>
                             <_Text style={styles.benchmarkMetricLabel}>Low Stock</_Text>
                           </_View>
@@ -591,7 +689,7 @@ export default function ReportsScreen({
                                 st.openIssuesCount > 0 && { color: COLORS.critical },
                               ]}
                             >
-                              {st.openIssuesCount}
+                              {st.openIssuesCount || 0}
                             </_Text>
                             <_Text style={styles.benchmarkMetricLabel}>Open Issues</_Text>
                           </_View>

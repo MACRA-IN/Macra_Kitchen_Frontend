@@ -21126,80 +21126,28 @@ exports[`Golden Screen Render Snapshots ReportsScreen renders snapshot on deskto
           <View
             style={
               {
-                "backgroundColor": "#FFFFFF",
-                "borderColor": "#E2E8F0",
-                "borderRadius": 8,
-                "borderWidth": 1,
-                "elevation": 1,
                 "flex": 1,
-                "marginBottom": 16,
-                "overflow": "hidden",
-                "shadowColor": "#0F172A",
-                "shadowOffset": {
-                  "height": 1,
-                  "width": 0,
-                },
-                "shadowOpacity": 0.04,
-                "shadowRadius": 2,
+                "gap": 16,
               }
             }
           >
             <View
               style={
                 {
-                  "alignItems": "center",
                   "backgroundColor": "#FFFFFF",
-                  "borderBottomColor": "#F1F5F9",
-                  "borderBottomWidth": 1,
-                  "flexDirection": "row",
-                  "justifyContent": "space-between",
-                  "paddingHorizontal": 16,
-                  "paddingVertical": 12,
-                }
-              }
-            >
-              <View
-                style={
-                  {
-                    "flex": 1,
-                    "marginRight": 12,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#172B4D",
-                      "fontFamily": "System",
-                      "fontSize": 14,
-                      "fontWeight": "600",
-                      "letterSpacing": -0.2,
-                      "lineHeight": 22,
-                    }
-                  }
-                >
-                  Wastage Cost by Category
-                </Text>
-                <Text
-                  style={
-                    {
-                      "color": "#94A3B8",
-                      "fontFamily": "System",
-                      "fontSize": 11,
-                      "fontWeight": "500",
-                      "lineHeight": 14,
-                      "marginTop": 2,
-                    }
-                  }
-                >
-                  Loss attribution across food and packaging groups
-                </Text>
-              </View>
-            </View>
-            <View
-              style={
-                {
-                  "padding": 16,
+                  "borderColor": "#E2E8F0",
+                  "borderRadius": 8,
+                  "borderWidth": 1,
+                  "elevation": 1,
+                  "marginBottom": 16,
+                  "overflow": "hidden",
+                  "shadowColor": "#0F172A",
+                  "shadowOffset": {
+                    "height": 1,
+                    "width": 0,
+                  },
+                  "shadowOpacity": 0.04,
+                  "shadowRadius": 2,
                 }
               }
             >
@@ -21208,11 +21156,57 @@ exports[`Golden Screen Render Snapshots ReportsScreen renders snapshot on deskto
                   {
                     "alignItems": "center",
                     "backgroundColor": "#FFFFFF",
-                    "borderColor": "#F1F5F9",
-                    "borderRadius": 8,
-                    "borderWidth": 1,
-                    "justifyContent": "center",
-                    "padding": 28,
+                    "borderBottomColor": "#F1F5F9",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "justifyContent": "space-between",
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 12,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                      "marginRight": 12,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      {
+                        "color": "#172B4D",
+                        "fontFamily": "System",
+                        "fontSize": 14,
+                        "fontWeight": "600",
+                        "letterSpacing": -0.2,
+                        "lineHeight": 22,
+                      }
+                    }
+                  >
+                    Wastage Cost by Category
+                  </Text>
+                  <Text
+                    style={
+                      {
+                        "color": "#94A3B8",
+                        "fontFamily": "System",
+                        "fontSize": 11,
+                        "fontWeight": "500",
+                        "lineHeight": 14,
+                        "marginTop": 2,
+                      }
+                    }
+                  >
+                    Interactive loss attribution across food and packaging groups
+                  </Text>
+                </View>
+              </View>
+              <View
+                style={
+                  {
+                    "padding": 16,
                   }
                 }
               >
@@ -21220,60 +21214,143 @@ exports[`Golden Screen Render Snapshots ReportsScreen renders snapshot on deskto
                   style={
                     {
                       "alignItems": "center",
-                      "backgroundColor": "#F8FAFC",
-                      "borderColor": "#E2E8F0",
-                      "borderRadius": 22,
-                      "borderWidth": 1,
-                      "height": 44,
+                      "height": 180,
                       "justifyContent": "center",
-                      "marginBottom": 12,
-                      "width": 44,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      {
+                        "color": "#64748B",
+                        "fontSize": 13,
+                      }
+                    }
+                  >
+                    No distribution data recorded
+                  </Text>
+                </View>
+              </View>
+            </View>
+            <View
+              style={
+                {
+                  "backgroundColor": "#FFFFFF",
+                  "borderColor": "#E2E8F0",
+                  "borderRadius": 8,
+                  "borderWidth": 1,
+                  "elevation": 1,
+                  "marginBottom": 16,
+                  "overflow": "hidden",
+                  "shadowColor": "#0F172A",
+                  "shadowOffset": {
+                    "height": 1,
+                    "width": 0,
+                  },
+                  "shadowOpacity": 0.04,
+                  "shadowRadius": 2,
+                }
+              }
+            >
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "backgroundColor": "#FFFFFF",
+                    "borderBottomColor": "#F1F5F9",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "justifyContent": "space-between",
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 12,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                      "marginRight": 12,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      {
+                        "color": "#172B4D",
+                        "fontFamily": "System",
+                        "fontSize": 14,
+                        "fontWeight": "600",
+                        "letterSpacing": -0.2,
+                        "lineHeight": 22,
+                      }
+                    }
+                  >
+                    7-Day Wastage Cost Velocity
+                  </Text>
+                  <Text
+                    style={
+                      {
+                        "color": "#94A3B8",
+                        "fontFamily": "System",
+                        "fontSize": 11,
+                        "fontWeight": "500",
+                        "lineHeight": 14,
+                        "marginTop": 2,
+                      }
+                    }
+                  >
+                    Daily aggregated waste trajectory across kitchens
+                  </Text>
+                </View>
+              </View>
+              <View
+                style={
+                  {
+                    "padding": 16,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "paddingVertical": 8,
+                      "width": "100%",
                     }
                   }
                 >
                   <View
-                    accessibilityRole="image"
                     style={
                       {
                         "alignItems": "center",
-                        "flexShrink": 0,
-                        "height": 22,
-                        "justifyContent": "center",
-                        "width": 22,
+                        "flexDirection": "row",
+                        "justifyContent": "space-between",
+                        "marginBottom": 10,
+                      }
+                    }
+                  >
+                    <View />
+                    <Text
+                      style={
+                        {
+                          "color": "#2563EB",
+                          "fontSize": 11,
+                          "fontWeight": "500",
+                        }
+                      }
+                    >
+                      Trailing 7 Days
+                    </Text>
+                  </View>
+                  <View
+                    style={
+                      {
+                        "overflow": "hidden",
+                        "width": "100%",
                       }
                     }
                   />
                 </View>
-                <Text
-                  style={
-                    {
-                      "color": "#172B4D",
-                      "fontFamily": "System",
-                      "fontSize": 14,
-                      "fontWeight": "600",
-                      "lineHeight": 20,
-                      "marginBottom": 4,
-                      "textAlign": "center",
-                    }
-                  }
-                >
-                  No Category Losses
-                </Text>
-                <Text
-                  style={
-                    {
-                      "color": "#64748B",
-                      "fontFamily": "System",
-                      "fontSize": 11,
-                      "fontWeight": "500",
-                      "lineHeight": 16,
-                      "maxWidth": 300,
-                      "textAlign": "center",
-                    }
-                  }
-                >
-                  There are no records matching your criteria.
-                </Text>
               </View>
             </View>
           </View>
@@ -23087,80 +23164,28 @@ exports[`Golden Screen Render Snapshots ReportsScreen renders snapshot on mobile
           <View
             style={
               {
-                "backgroundColor": "#FFFFFF",
-                "borderColor": "#E2E8F0",
-                "borderRadius": 8,
-                "borderWidth": 1,
-                "elevation": 1,
                 "flex": 1,
-                "marginBottom": 16,
-                "overflow": "hidden",
-                "shadowColor": "#0F172A",
-                "shadowOffset": {
-                  "height": 1,
-                  "width": 0,
-                },
-                "shadowOpacity": 0.04,
-                "shadowRadius": 2,
+                "gap": 16,
               }
             }
           >
             <View
               style={
                 {
-                  "alignItems": "center",
                   "backgroundColor": "#FFFFFF",
-                  "borderBottomColor": "#F1F5F9",
-                  "borderBottomWidth": 1,
-                  "flexDirection": "row",
-                  "justifyContent": "space-between",
-                  "paddingHorizontal": 16,
-                  "paddingVertical": 12,
-                }
-              }
-            >
-              <View
-                style={
-                  {
-                    "flex": 1,
-                    "marginRight": 12,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#172B4D",
-                      "fontFamily": "System",
-                      "fontSize": 14,
-                      "fontWeight": "600",
-                      "letterSpacing": -0.2,
-                      "lineHeight": 22,
-                    }
-                  }
-                >
-                  Wastage Cost by Category
-                </Text>
-                <Text
-                  style={
-                    {
-                      "color": "#94A3B8",
-                      "fontFamily": "System",
-                      "fontSize": 11,
-                      "fontWeight": "500",
-                      "lineHeight": 14,
-                      "marginTop": 2,
-                    }
-                  }
-                >
-                  Loss attribution across food and packaging groups
-                </Text>
-              </View>
-            </View>
-            <View
-              style={
-                {
-                  "padding": 16,
+                  "borderColor": "#E2E8F0",
+                  "borderRadius": 8,
+                  "borderWidth": 1,
+                  "elevation": 1,
+                  "marginBottom": 16,
+                  "overflow": "hidden",
+                  "shadowColor": "#0F172A",
+                  "shadowOffset": {
+                    "height": 1,
+                    "width": 0,
+                  },
+                  "shadowOpacity": 0.04,
+                  "shadowRadius": 2,
                 }
               }
             >
@@ -23169,11 +23194,57 @@ exports[`Golden Screen Render Snapshots ReportsScreen renders snapshot on mobile
                   {
                     "alignItems": "center",
                     "backgroundColor": "#FFFFFF",
-                    "borderColor": "#F1F5F9",
-                    "borderRadius": 8,
-                    "borderWidth": 1,
-                    "justifyContent": "center",
-                    "padding": 28,
+                    "borderBottomColor": "#F1F5F9",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "justifyContent": "space-between",
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 12,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                      "marginRight": 12,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      {
+                        "color": "#172B4D",
+                        "fontFamily": "System",
+                        "fontSize": 14,
+                        "fontWeight": "600",
+                        "letterSpacing": -0.2,
+                        "lineHeight": 22,
+                      }
+                    }
+                  >
+                    Wastage Cost by Category
+                  </Text>
+                  <Text
+                    style={
+                      {
+                        "color": "#94A3B8",
+                        "fontFamily": "System",
+                        "fontSize": 11,
+                        "fontWeight": "500",
+                        "lineHeight": 14,
+                        "marginTop": 2,
+                      }
+                    }
+                  >
+                    Interactive loss attribution across food and packaging groups
+                  </Text>
+                </View>
+              </View>
+              <View
+                style={
+                  {
+                    "padding": 16,
                   }
                 }
               >
@@ -23181,60 +23252,143 @@ exports[`Golden Screen Render Snapshots ReportsScreen renders snapshot on mobile
                   style={
                     {
                       "alignItems": "center",
-                      "backgroundColor": "#F8FAFC",
-                      "borderColor": "#E2E8F0",
-                      "borderRadius": 22,
-                      "borderWidth": 1,
-                      "height": 44,
+                      "height": 180,
                       "justifyContent": "center",
-                      "marginBottom": 12,
-                      "width": 44,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      {
+                        "color": "#64748B",
+                        "fontSize": 13,
+                      }
+                    }
+                  >
+                    No distribution data recorded
+                  </Text>
+                </View>
+              </View>
+            </View>
+            <View
+              style={
+                {
+                  "backgroundColor": "#FFFFFF",
+                  "borderColor": "#E2E8F0",
+                  "borderRadius": 8,
+                  "borderWidth": 1,
+                  "elevation": 1,
+                  "marginBottom": 16,
+                  "overflow": "hidden",
+                  "shadowColor": "#0F172A",
+                  "shadowOffset": {
+                    "height": 1,
+                    "width": 0,
+                  },
+                  "shadowOpacity": 0.04,
+                  "shadowRadius": 2,
+                }
+              }
+            >
+              <View
+                style={
+                  {
+                    "alignItems": "center",
+                    "backgroundColor": "#FFFFFF",
+                    "borderBottomColor": "#F1F5F9",
+                    "borderBottomWidth": 1,
+                    "flexDirection": "row",
+                    "justifyContent": "space-between",
+                    "paddingHorizontal": 16,
+                    "paddingVertical": 12,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "flex": 1,
+                      "marginRight": 12,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      {
+                        "color": "#172B4D",
+                        "fontFamily": "System",
+                        "fontSize": 14,
+                        "fontWeight": "600",
+                        "letterSpacing": -0.2,
+                        "lineHeight": 22,
+                      }
+                    }
+                  >
+                    7-Day Wastage Cost Velocity
+                  </Text>
+                  <Text
+                    style={
+                      {
+                        "color": "#94A3B8",
+                        "fontFamily": "System",
+                        "fontSize": 11,
+                        "fontWeight": "500",
+                        "lineHeight": 14,
+                        "marginTop": 2,
+                      }
+                    }
+                  >
+                    Daily aggregated waste trajectory across kitchens
+                  </Text>
+                </View>
+              </View>
+              <View
+                style={
+                  {
+                    "padding": 16,
+                  }
+                }
+              >
+                <View
+                  style={
+                    {
+                      "paddingVertical": 8,
+                      "width": "100%",
                     }
                   }
                 >
                   <View
-                    accessibilityRole="image"
                     style={
                       {
                         "alignItems": "center",
-                        "flexShrink": 0,
-                        "height": 22,
-                        "justifyContent": "center",
-                        "width": 22,
+                        "flexDirection": "row",
+                        "justifyContent": "space-between",
+                        "marginBottom": 10,
+                      }
+                    }
+                  >
+                    <View />
+                    <Text
+                      style={
+                        {
+                          "color": "#2563EB",
+                          "fontSize": 11,
+                          "fontWeight": "500",
+                        }
+                      }
+                    >
+                      Trailing 7 Days
+                    </Text>
+                  </View>
+                  <View
+                    style={
+                      {
+                        "overflow": "hidden",
+                        "width": "100%",
                       }
                     }
                   />
                 </View>
-                <Text
-                  style={
-                    {
-                      "color": "#172B4D",
-                      "fontFamily": "System",
-                      "fontSize": 14,
-                      "fontWeight": "600",
-                      "lineHeight": 20,
-                      "marginBottom": 4,
-                      "textAlign": "center",
-                    }
-                  }
-                >
-                  No Category Losses
-                </Text>
-                <Text
-                  style={
-                    {
-                      "color": "#64748B",
-                      "fontFamily": "System",
-                      "fontSize": 11,
-                      "fontWeight": "500",
-                      "lineHeight": 16,
-                      "maxWidth": 300,
-                      "textAlign": "center",
-                    }
-                  }
-                >
-                  There are no records matching your criteria.
-                </Text>
               </View>
             </View>
           </View>
