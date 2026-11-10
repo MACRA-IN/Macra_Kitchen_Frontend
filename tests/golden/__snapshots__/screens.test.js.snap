@@ -12477,6 +12477,73 @@ exports[`Golden Screen Render Snapshots PreparedComponentsScreen renders snapsho
           )
         </Text>
       </View>
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "borderRadius": 6,
+            "flexDirection": "row",
+            "gap": 8,
+            "paddingHorizontal": 14,
+            "paddingVertical": 10,
+          }
+        }
+      >
+        <View
+          accessibilityRole="image"
+          style={
+            {
+              "alignItems": "center",
+              "flexShrink": 0,
+              "height": 16,
+              "justifyContent": "center",
+              "width": 16,
+            }
+          }
+        />
+        <Text
+          style={
+            {
+              "color": "#64748B",
+              "fontSize": 13,
+              "fontWeight": "500",
+            }
+          }
+        >
+          Prep History (
+          0
+          )
+        </Text>
+      </View>
     </View>
     <View>
       <View
@@ -13213,6 +13280,73 @@ exports[`Golden Screen Render Snapshots PreparedComponentsScreen renders snapsho
         >
           Master Component Catalog (
           1
+          )
+        </Text>
+      </View>
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "borderRadius": 6,
+            "flexDirection": "row",
+            "gap": 8,
+            "paddingHorizontal": 14,
+            "paddingVertical": 10,
+          }
+        }
+      >
+        <View
+          accessibilityRole="image"
+          style={
+            {
+              "alignItems": "center",
+              "flexShrink": 0,
+              "height": 16,
+              "justifyContent": "center",
+              "width": 16,
+            }
+          }
+        />
+        <Text
+          style={
+            {
+              "color": "#64748B",
+              "fontSize": 13,
+              "fontWeight": "500",
+            }
+          }
+        >
+          Prep History (
+          0
           )
         </Text>
       </View>

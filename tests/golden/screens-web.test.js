@@ -112,6 +112,10 @@ jest.mock("../../src/services/prepared-components.service", () => ({
   fetchPreparedComponents: jest.fn().mockResolvedValue([]),
   getPreparedComponent: jest.fn().mockResolvedValue({ id: "pc-1", batches: [] }),
   fetchPreparedBatches: jest.fn().mockResolvedValue({ batches: [] }),
+  getPreparedBatch: jest.fn().mockResolvedValue({ id: "b-1" }),
+  updatePreparedBatch: jest.fn().mockResolvedValue({ id: "b-1" }),
+  deletePreparedBatch: jest.fn().mockResolvedValue({ success: true }),
+  fetchPrepHistory: jest.fn().mockResolvedValue({ total: 0, history: [] }),
 }));
 
 jest.mock("../../src/services/kitchen-issues.service", () => ({

@@ -111,6 +111,21 @@
   },
   {
     "service": "prepared-components.service.js",
+    "method": "DELETE",
+    "url": "/kitchen/prepared-batches/${batchId}"
+  },
+  {
+    "service": "prepared-components.service.js",
+    "method": "GET",
+    "url": "/kitchen/prepared-batches/${batchId}"
+  },
+  {
+    "service": "prepared-components.service.js",
+    "method": "GET",
+    "url": "/kitchen/prepared-batches/history${qs}"
+  },
+  {
+    "service": "prepared-components.service.js",
     "method": "GET",
     "url": "/kitchen/prepared-batches${qs}"
   },
@@ -143,6 +158,11 @@
     "service": "prepared-components.service.js",
     "method": "POST",
     "url": "/kitchen/prepared-batches/${batchId}/waste"
+  },
+  {
+    "service": "prepared-components.service.js",
+    "method": "PUT",
+    "url": "/kitchen/prepared-batches/${batchId}"
   },
   {
     "service": "purchasing.service.js",

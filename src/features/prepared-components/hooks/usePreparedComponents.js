@@ -6,12 +6,16 @@ import {
   createPreparedBatch,
   consumePreparedBatch,
   wastePreparedBatch,
+  getPreparedBatch,
+  updatePreparedBatch,
+  deletePreparedBatch,
+  fetchPrepHistory,
 } from "../../../services/prepared-components.service";
 import { fetchRecipes } from "../../../services/recipes.service";
 import { fetchStores } from "../../../services/stores.service";
 
 export default function usePreparedComponents({ selectedStore }) {
-  // Active Tab: "batches" (Active Production Batches) or "catalog" (Master Prepared Components)
+  // Active Tab: "batches" (Active Production Batches), "catalog" (Master Prepared Components), or "history" (Prep History)
   const [activeTab, setActiveTab] = useState("batches");
 
   // Batches state
@@ -25,6 +29,13 @@ export default function usePreparedComponents({ selectedStore }) {
   const [components, setComponents] = useState([]);
   const [componentSearch, setComponentSearch] = useState("");
   const [componentsError, setComponentsError] = useState(null);
+
+  // History state
+  const [historyLoading, setHistoryLoading] = useState(true);
+  const [historyList, setHistoryList] = useState([]);
+  const [historyTotal, setHistoryTotal] = useState(0);
+  const [historyActionFilter, setHistoryActionFilter] = useState("ALL");
+  const [historyError, setHistoryError] = useState(null);
 
   // Available metadata for dropdowns
   const [stores, setStores] = useState([]);
@@ -60,6 +71,31 @@ export default function usePreparedComponents({ selectedStore }) {
 
   // 4. Waste Modal
   const [wasteModalOpen, setWasteModalOpen] = useState(false);
+
+  // 5. View Batch Modal
+  const [viewBatchModalOpen, setViewBatchModalOpen] = useState(false);
+  const [viewingBatch, setViewingBatch] = useState(null);
+  const [viewLoading, setViewLoading] = useState(false);
+
+  // 6. Edit Batch Modal
+  const [editBatchModalOpen, setEditBatchModalOpen] = useState(false);
+  const [editingBatch, setEditingBatch] = useState(null);
+  const [editBatchForm, setEditBatchForm] = useState({
+    quantityRemaining: "",
+    quantityPrepared: "",
+    useByAt: "",
+    batchStatus: "ACTIVE",
+    notes: "",
+  });
+  const [editBatchSubmitting, setEditBatchSubmitting] = useState(false);
+  const [editBatchError, setEditBatchError] = useState(null);
+
+  // 7. Delete Batch Modal
+  const [deleteBatchModalOpen, setDeleteBatchModalOpen] = useState(false);
+  const [deletingBatch, setDeletingBatch] = useState(null);
+  const [deleteReason, setDeleteReason] = useState("");
+  const [deleteSubmitting, setDeleteSubmitting] = useState(false);
+  const [deleteError, setDeleteError] = useState(null);
 
   // Load Dark Stores
   useEffect(() => {
@@ -120,6 +156,25 @@ export default function usePreparedComponents({ selectedStore }) {
     }
   }, [componentSearch]);
 
+  // Load Prep History
+  const loadHistory = useCallback(async () => {
+    try {
+      setHistoryLoading(true);
+      setHistoryError(null);
+      const res = await fetchPrepHistory({
+        storeId: selectedStore,
+        actionType: historyActionFilter,
+      });
+      setHistoryList(res.history || []);
+      setHistoryTotal(res.total || 0);
+    } catch (err) {
+      console.warn("Failed to load prep history:", err.message);
+      setHistoryError(err.message || "Failed to load prep history");
+    } finally {
+      setHistoryLoading(false);
+    }
+  }, [selectedStore, historyActionFilter]);
+
   useEffect(() => {
     loadBatches();
   }, [loadBatches]);
@@ -127,6 +182,10 @@ export default function usePreparedComponents({ selectedStore }) {
   useEffect(() => {
     loadComponents();
   }, [loadComponents]);
+
+  useEffect(() => {
+    loadHistory();
+  }, [loadHistory]);
 
   // Handle Create Component
   const handleCreateComponentSubmit = async () => {
@@ -200,6 +259,7 @@ export default function usePreparedComponents({ selectedStore }) {
       }));
       loadBatches();
       loadComponents();
+      loadHistory();
     } catch (err) {
       setBatchError(err.message || "Failed to create production batch");
     } finally {
@@ -228,6 +288,7 @@ export default function usePreparedComponents({ selectedStore }) {
       setActiveBatchAction(null);
       loadBatches();
       loadComponents();
+      loadHistory();
     } catch (err) {
       setActionError(err.message || "Failed to record batch consumption");
     } finally {
@@ -256,10 +317,112 @@ export default function usePreparedComponents({ selectedStore }) {
       setActiveBatchAction(null);
       loadBatches();
       loadComponents();
+      loadHistory();
     } catch (err) {
       setActionError(err.message || "Failed to record batch wastage");
     } finally {
       setActionSubmitting(false);
+    }
+  };
+
+  // Open View Modal
+  const handleOpenViewBatch = async (batch) => {
+    setViewViewingBatchSafe(batch);
+    setViewBatchModalOpen(true);
+    try {
+      setViewLoading(true);
+      const full = await getPreparedBatch(batch.id);
+      if (full) setViewingBatch(full);
+    } catch (err) {
+      console.warn("Failed to fetch full batch details:", err.message);
+    } finally {
+      setViewLoading(false);
+    }
+  };
+
+  const setViewViewingBatchSafe = (b) => {
+    setViewingBatch(b);
+  };
+
+  // Open Edit Modal
+  const handleOpenEditBatch = (batch) => {
+    setEditingBatch(batch);
+    setEditBatchForm({
+      quantityRemaining: String(batch.quantityRemaining || ""),
+      quantityPrepared: String(batch.quantityPrepared || ""),
+      useByAt: batch.useByAt ? new Date(batch.useByAt).toISOString().slice(0, 16) : "",
+      batchStatus: batch.batchStatus || "ACTIVE",
+      notes: "",
+    });
+    setEditBatchError(null);
+    setEditBatchModalOpen(true);
+  };
+
+  // Handle Update Batch
+  const handleUpdateBatchSubmit = async () => {
+    setEditBatchError(null);
+    if (!editingBatch) return;
+
+    if (
+      editBatchForm.quantityRemaining === "" ||
+      isNaN(Number(editBatchForm.quantityRemaining)) ||
+      Number(editBatchForm.quantityRemaining) < 0
+    ) {
+      setEditBatchError("Please enter a valid non-negative remaining quantity.");
+      return;
+    }
+
+    try {
+      setEditBatchSubmitting(true);
+      await updatePreparedBatch(editingBatch.id, {
+        quantityRemaining: Number(editBatchForm.quantityRemaining),
+        quantityPrepared: editBatchForm.quantityPrepared
+          ? Number(editBatchForm.quantityPrepared)
+          : undefined,
+        useByAt: editBatchForm.useByAt ? new Date(editBatchForm.useByAt).toISOString() : null,
+        batchStatus: editBatchForm.batchStatus,
+        notes: editBatchForm.notes?.trim() || "Batch parameters updated",
+      });
+      setEditBatchModalOpen(false);
+      setEditingBatch(null);
+      loadBatches();
+      loadComponents();
+      loadHistory();
+    } catch (err) {
+      setEditBatchError(err.message || "Failed to update batch");
+    } finally {
+      setEditBatchSubmitting(false);
+    }
+  };
+
+  // Open Delete Modal
+  const handleOpenDeleteBatch = (batch) => {
+    setDeletingBatch(batch);
+    setDeleteReason("");
+    setDeleteError(null);
+    setDeleteBatchModalOpen(true);
+  };
+
+  // Handle Delete Batch
+  const handleDeleteBatchSubmit = async () => {
+    setDeleteError(null);
+    if (!deletingBatch) return;
+
+    try {
+      setDeleteSubmitting(true);
+      await deletePreparedBatch(deletingBatch.id, {
+        reason: deleteReason?.trim() || `Batch ${deletingBatch.batchCode} deleted`,
+      });
+      setDeleteBatchModalOpen(false);
+      setDeletingBatch(null);
+      setDeleteReason("");
+      loadBatches();
+      loadComponents();
+      loadHistory();
+    } catch (err) {
+      setDeleteError(err.message || "Failed to delete batch");
+    } finally {
+      setDeleteSubmitting(false);
     }
   };
 
@@ -276,6 +439,12 @@ export default function usePreparedComponents({ selectedStore }) {
     componentSearch,
     setComponentSearch,
     componentsError,
+    historyLoading,
+    historyList,
+    historyTotal,
+    historyActionFilter,
+    setHistoryActionFilter,
+    historyError,
     stores,
     recipes,
     newCompModalOpen,
@@ -305,8 +474,34 @@ export default function usePreparedComponents({ selectedStore }) {
     setActionError,
     wasteModalOpen,
     setWasteModalOpen,
+    viewBatchModalOpen,
+    setViewBatchModalOpen,
+    viewingBatch,
+    viewLoading,
+    handleOpenViewBatch,
+    editBatchModalOpen,
+    setEditBatchModalOpen,
+    editingBatch,
+    editBatchForm,
+    setEditBatchForm,
+    editBatchSubmitting,
+    editBatchError,
+    setEditBatchError,
+    handleOpenEditBatch,
+    handleUpdateBatchSubmit,
+    deleteBatchModalOpen,
+    setDeleteBatchModalOpen,
+    deletingBatch,
+    deleteReason,
+    setDeleteReason,
+    deleteSubmitting,
+    deleteError,
+    setDeleteError,
+    handleOpenDeleteBatch,
+    handleDeleteBatchSubmit,
     loadBatches,
     loadComponents,
+    loadHistory,
     handleCreateComponentSubmit,
     handleStartBatchSubmit,
     handleConsumeSubmit,

@@ -102,6 +102,10 @@ jest.mock("../../src/services/prepared-components.service", () => ({
   fetchPreparedComponents: jest.fn(),
   getPreparedComponent: jest.fn(),
   fetchPreparedBatches: jest.fn(),
+  getPreparedBatch: jest.fn(),
+  updatePreparedBatch: jest.fn(),
+  deletePreparedBatch: jest.fn(),
+  fetchPrepHistory: jest.fn().mockResolvedValue({ total: 0, history: [] }),
 }));
 
 jest.mock("../../src/services/reports.service", () => ({

@@ -6769,6 +6769,100 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Prepa
           )
         </Text>
       </View>
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onMouseEnter={[Function]}
+        onMouseLeave={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "borderRadius": 6,
+            "flexDirection": "row",
+            "gap": 8,
+            "paddingHorizontal": 14,
+            "paddingVertical": 10,
+          }
+        }
+      >
+        <View
+          accessibilityRole="image"
+          style={
+            {
+              "alignItems": "center",
+              "flexShrink": 0,
+              "height": 16,
+              "justifyContent": "center",
+              "width": 16,
+            }
+          }
+        >
+          <svg
+            fill="none"
+            height={16}
+            stroke="#64748B"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            style={
+              {
+                "display": "block",
+              }
+            }
+            viewBox="0 0 24 24"
+            width={16}
+          >
+            <circle
+              cx={12}
+              cy={12}
+              r={10}
+            />
+            <polyline
+              points="12 6 12 12 16 14"
+            />
+          </svg>
+        </View>
+        <Text
+          style={
+            {
+              "color": "#64748B",
+              "fontSize": 13,
+              "fontWeight": "500",
+            }
+          }
+        >
+          Prep History (
+          0
+          )
+        </Text>
+      </View>
     </View>
     <View>
       <View

@@ -290,6 +290,38 @@ describe("Service API Contracts", () => {
         expect.objectContaining({ method: "POST" })
       );
     });
+
+    it("getPreparedBatch calls GET /kitchen/prepared-batches/:id", async () => {
+      await preparedComponentsService.getPreparedBatch("batch-1");
+      expect(global.fetch).toHaveBeenCalledWith(
+        expect.stringContaining("/kitchen/prepared-batches/batch-1"),
+        expect.objectContaining({ method: "GET" })
+      );
+    });
+
+    it("updatePreparedBatch calls PUT /kitchen/prepared-batches/:id", async () => {
+      await preparedComponentsService.updatePreparedBatch("batch-1", { quantityRemaining: 5 });
+      expect(global.fetch).toHaveBeenCalledWith(
+        expect.stringContaining("/kitchen/prepared-batches/batch-1"),
+        expect.objectContaining({ method: "PUT" })
+      );
+    });
+
+    it("deletePreparedBatch calls DELETE /kitchen/prepared-batches/:id", async () => {
+      await preparedComponentsService.deletePreparedBatch("batch-1", { reason: "test" });
+      expect(global.fetch).toHaveBeenCalledWith(
+        expect.stringContaining("/kitchen/prepared-batches/batch-1"),
+        expect.objectContaining({ method: "DELETE" })
+      );
+    });
+
+    it("fetchPrepHistory calls GET /kitchen/prepared-batches/history", async () => {
+      await preparedComponentsService.fetchPrepHistory({ storeId: "s1" });
+      expect(global.fetch).toHaveBeenCalledWith(
+        expect.stringContaining("/kitchen/prepared-batches/history?storeId=s1"),
+        expect.objectContaining({ method: "GET" })
+      );
+    });
   });
 
   describe("purchasing.service", () => {

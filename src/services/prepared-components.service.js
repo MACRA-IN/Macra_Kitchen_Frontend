@@ -100,3 +100,64 @@ export async function wastePreparedBatch(batchId, payload) {
     body: JSON.stringify(payload),
   });
 }
+
+/**
+ * Fetch detailed view of a single prepared batch.
+ * @param {string|number} batchId
+ */
+export async function getPreparedBatch(batchId) {
+  return apiClient(`/kitchen/prepared-batches/${batchId}`, { method: "GET" });
+}
+
+/**
+ * Update an existing prepared batch (quantity, useByAt, status, notes).
+ * @param {string|number} batchId
+ * @param {object} payload
+ */
+export async function updatePreparedBatch(batchId, payload) {
+  return apiClient(`/kitchen/prepared-batches/${batchId}`, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
+}
+
+/**
+ * Delete a prepared batch.
+ * @param {string|number} batchId
+ * @param {object} payload - { reason }
+ */
+export async function deletePreparedBatch(batchId, payload = {}) {
+  return apiClient(`/kitchen/prepared-batches/${batchId}`, {
+    method: "DELETE",
+    body: JSON.stringify(payload),
+  });
+}
+
+/**
+ * Fetch prep history records across kitchens and components.
+ * Supports filtering by storeId, componentId, batchId, actionType.
+ */
+export async function fetchPrepHistory({
+  storeId = null,
+  componentId = null,
+  batchId = null,
+  actionType = "ALL",
+  limit = 50,
+  offset = 0,
+} = {}) {
+  const params = new URLSearchParams();
+  if (storeId && storeId !== "ALL") params.append("storeId", storeId);
+  if (componentId && componentId !== "ALL") params.append("componentId", componentId);
+  if (batchId && batchId !== "ALL") params.append("batchId", batchId);
+  if (actionType && actionType !== "ALL") params.append("actionType", actionType);
+  if (limit) params.append("limit", limit);
+  if (offset) params.append("offset", offset);
+
+  const qs = params.toString() ? `?${params.toString()}` : "";
+  const result = await apiClient(`/kitchen/prepared-batches/history${qs}`, { method: "GET" });
+
+  if (result && Array.isArray(result.history)) {
+    return result;
+  }
+  return { total: 0, history: Array.isArray(result) ? result : [] };
+}

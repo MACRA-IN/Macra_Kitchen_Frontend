@@ -64,8 +64,40 @@ export default function PreparedComponentsScreen({
     setActionError,
     wasteModalOpen,
     setWasteModalOpen,
+    viewBatchModalOpen,
+    setViewBatchModalOpen,
+    viewingBatch,
+    viewLoading: _viewLoading,
+    handleOpenViewBatch,
+    editBatchModalOpen,
+    setEditBatchModalOpen,
+    editingBatch,
+    editBatchForm,
+    setEditBatchForm,
+    editBatchSubmitting,
+    editBatchError,
+    setEditBatchError: _setEditBatchError,
+    handleOpenEditBatch,
+    handleUpdateBatchSubmit,
+    deleteBatchModalOpen,
+    setDeleteBatchModalOpen,
+    deletingBatch,
+    deleteReason,
+    setDeleteReason,
+    deleteSubmitting,
+    deleteError,
+    setDeleteError: _setDeleteError,
+    handleOpenDeleteBatch,
+    handleDeleteBatchSubmit,
+    historyLoading,
+    historyList,
+    historyTotal,
+    historyActionFilter,
+    setHistoryActionFilter,
+    historyError,
     loadBatches,
     loadComponents,
+    loadHistory: _loadHistory,
     handleCreateComponentSubmit,
     handleStartBatchSubmit,
     handleConsumeSubmit,
@@ -92,6 +124,24 @@ export default function PreparedComponentsScreen({
       return (
         <_Badge label={`VALID (${Math.round(diffHours / 24)}d left)`} variant="success" size="sm" />
       );
+    }
+  };
+
+  // Helper for history action type badge
+  const getActionBadge = (actionType) => {
+    switch (actionType) {
+      case "PREPARATION":
+        return <_Badge label="PREPARED" variant="success" size="sm" />;
+      case "USAGE":
+        return <_Badge label="USAGE" variant="info" size="sm" />;
+      case "SPOILAGE":
+        return <_Badge label="SPOILAGE" variant="danger" size="sm" />;
+      case "EDIT":
+        return <_Badge label="EDITED" variant="warning" size="sm" />;
+      case "DELETE":
+        return <_Badge label="DELETED" variant="danger" size="sm" />;
+      default:
+        return <_Badge label={actionType || "EVENT"} variant="neutral" size="sm" />;
     }
   };
 
@@ -157,6 +207,20 @@ export default function PreparedComponentsScreen({
           />
           <_Text style={[styles.tabText, activeTab === "catalog" && styles.tabTextActive]}>
             Master Component Catalog ({components.length})
+          </_Text>
+        </_Pressable>
+
+        <_Pressable
+          style={[styles.tabButton, activeTab === "history" && styles.tabButtonActive]}
+          onPress={() => setActiveTab("history")}
+        >
+          <_Icon
+            name="clock"
+            size={16}
+            color={activeTab === "history" ? COLORS.primary : COLORS.textSecondary}
+          />
+          <_Text style={[styles.tabText, activeTab === "history" && styles.tabTextActive]}>
+            Prep History ({historyTotal})
           </_Text>
         </_Pressable>
       </_View>
@@ -281,37 +345,63 @@ export default function PreparedComponentsScreen({
                       </_Text>
                     </_View>
 
-                    {/* Operational Action Buttons */}
-                    {isActiveBatch ? (
-                      <_View style={styles.batchActions}>
+                    {/* Operational & CRUD Action Buttons */}
+                    <_View style={styles.batchActions}>
+                      <_View style={styles.batchCrudRow}>
                         <_Button
-                          title="Record Usage"
-                          variant="primary"
-                          size="sm"
-                          icon="repeat"
-                          onPress={() => {
-                            setActiveBatchAction(b);
-                            setUsageQty("");
-                            setUsageReason("");
-                            setActionError(null);
-                            setConsumeModalOpen(true);
-                          }}
-                        />
-                        <_Button
-                          title="Log Spoilage"
+                          title="View"
                           variant="neutral"
                           size="sm"
-                          icon="alert-triangle"
-                          onPress={() => {
-                            setActiveBatchAction(b);
-                            setUsageQty("");
-                            setUsageReason("");
-                            setActionError(null);
-                            setWasteModalOpen(true);
-                          }}
+                          icon="eye"
+                          onPress={() => handleOpenViewBatch(b)}
+                        />
+                        <_Button
+                          title="Edit"
+                          variant="neutral"
+                          size="sm"
+                          icon="edit"
+                          onPress={() => handleOpenEditBatch(b)}
+                        />
+                        <_Button
+                          title="Delete"
+                          variant="danger"
+                          size="sm"
+                          icon="trash"
+                          onPress={() => handleOpenDeleteBatch(b)}
                         />
                       </_View>
-                    ) : null}
+
+                      {isActiveBatch ? (
+                        <_View style={styles.batchOpsRow}>
+                          <_Button
+                            title="Record Usage"
+                            variant="primary"
+                            size="sm"
+                            icon="repeat"
+                            onPress={() => {
+                              setActiveBatchAction(b);
+                              setUsageQty("");
+                              setUsageReason("");
+                              setActionError(null);
+                              setConsumeModalOpen(true);
+                            }}
+                          />
+                          <_Button
+                            title="Log Spoilage"
+                            variant="neutral"
+                            size="sm"
+                            icon="alert-triangle"
+                            onPress={() => {
+                              setActiveBatchAction(b);
+                              setUsageQty("");
+                              setUsageReason("");
+                              setActionError(null);
+                              setWasteModalOpen(true);
+                            }}
+                          />
+                        </_View>
+                      ) : null}
+                    </_View>
                   </_Card>
                 );
               })}
@@ -416,6 +506,143 @@ export default function PreparedComponentsScreen({
                   </_View>
                 </_View>
               ))}
+            </_View>
+          )}
+        </_View>
+      ) : null}
+
+      {/* ================= TAB 3: PREP HISTORY ================= */}
+      {activeTab === "history" ? (
+        <_View style={styles.historyContainer}>
+          {/* History Filter Card */}
+          <_Card style={styles.filterCard}>
+            <_View style={styles.historyChipsContainer}>
+              {[
+                { id: "ALL", label: "All Events" },
+                { id: "PREPARATION", label: "Prepped Batches" },
+                { id: "USAGE", label: "Service Usage" },
+                { id: "SPOILAGE", label: "Spoilage / Wastage" },
+                { id: "EDIT", label: "Edits & Adjustments" },
+                { id: "DELETE", label: "Deleted Batches" },
+              ].map((btn) => {
+                const selected = historyActionFilter === btn.id;
+                return (
+                  <_Pressable
+                    key={btn.id}
+                    style={[styles.historyChip, selected && styles.historyChipActive]}
+                    onPress={() => setHistoryActionFilter(btn.id)}
+                  >
+                    <_Text
+                      style={[styles.historyChipText, selected && styles.historyChipTextActive]}
+                    >
+                      {btn.label}
+                    </_Text>
+                  </_Pressable>
+                );
+              })}
+            </_View>
+          </_Card>
+
+          {/* History List Content */}
+          {historyLoading ? (
+            <_LoadingState message="Loading kitchen prep history records..." />
+          ) : historyError ? (
+            <_EmptyState
+              title="Failed to Load Prep History"
+              description={historyError}
+              icon="alert-circle"
+            />
+          ) : historyList.length === 0 ? (
+            <_EmptyState
+              title="No History Recorded"
+              description="No preparation, service usage, or wastage records match the selected filter."
+              icon="clock"
+            />
+          ) : (
+            <_View style={styles.historyCardList}>
+              {historyList.map((h) => {
+                const deltaNum = Number(h.quantityDelta || 0);
+                const isPositive = deltaNum > 0;
+                const isNegative = deltaNum < 0;
+                const compUnit = h.component?.stockUnit || "kg";
+                const createdDate = new Date(h.createdAt).toLocaleString();
+
+                return (
+                  <_Card key={h.id} style={styles.historyItemCard}>
+                    {/* Top Row: History ID, Action Badge, Time */}
+                    <_View style={styles.historyCardTop}>
+                      <_View style={styles.historyCodeBadge}>
+                        <_Text style={styles.historyCodeText}>{h.historyCode}</_Text>
+                        {getActionBadge(h.actionType)}
+                        {h.batchCode ? (
+                          <_Badge label={`Batch: ${h.batchCode}`} variant="neutral" size="sm" />
+                        ) : null}
+                      </_View>
+                      <_Text style={styles.historyTimeText}>{createdDate}</_Text>
+                    </_View>
+
+                    {/* Component & Kitchen Details */}
+                    <_View style={styles.historyComponentRow}>
+                      <_View style={{ flex: 1 }}>
+                        <_Text style={styles.historyComponentName}>
+                          {h.component?.componentName || "Prepared Component"}
+                        </_Text>
+                        <_Text style={styles.historyStoreName}>
+                          Kitchen: {h.store?.storeName || "Store"} ({h.store?.storeCode || ""})
+                        </_Text>
+                      </_View>
+
+                      {/* Delta Quantity Pill */}
+                      <_View
+                        style={[
+                          styles.historyDeltaBadge,
+                          isPositive
+                            ? styles.historyDeltaPositive
+                            : isNegative
+                              ? styles.historyDeltaNegative
+                              : styles.historyDeltaNeutral,
+                        ]}
+                      >
+                        <_Text
+                          style={
+                            isPositive
+                              ? styles.historyDeltaTextPositive
+                              : isNegative
+                                ? styles.historyDeltaTextNegative
+                                : styles.historyDeltaTextNeutral
+                          }
+                        >
+                          {isPositive ? `+${deltaNum.toFixed(2)}` : deltaNum.toFixed(2)} {compUnit}
+                        </_Text>
+                      </_View>
+                    </_View>
+
+                    {/* Resulting balance & staff note */}
+                    <_View style={styles.historyMetaRow}>
+                      <_Text style={styles.historyStaffText}>
+                        Logged By: {h.staff?.name || "Kitchen Staff"} ({h.staff?.role || "CHEF"})
+                        {h.resultingQuantity !== null && h.resultingQuantity !== undefined
+                          ? ` • Balance: ${Number(h.resultingQuantity).toFixed(2)} ${compUnit}`
+                          : ""}
+                      </_Text>
+
+                      {h.batch ? (
+                        <_Button
+                          title="View Batch"
+                          variant="neutral"
+                          size="sm"
+                          icon="eye"
+                          onPress={() => handleOpenViewBatch(h.batch)}
+                        />
+                      ) : null}
+                    </_View>
+
+                    {h.notes ? (
+                      <_Text style={styles.historyNotesText}>Reason / Note: {h.notes}</_Text>
+                    ) : null}
+                  </_Card>
+                );
+              })}
             </_View>
           )}
         </_View>
@@ -715,6 +942,222 @@ export default function PreparedComponentsScreen({
               placeholderTextColor={COLORS.textMuted}
               value={usageReason}
               onChangeText={setUsageReason}
+            />
+          </_View>
+        </_View>
+      </_Modal>
+
+      {/* ================= MODAL 5: VIEW BATCH DETAILS ================= */}
+      <_Modal
+        visible={viewBatchModalOpen}
+        onClose={() => setViewBatchModalOpen(false)}
+        title={`Batch Details: ${viewingBatch?.batchCode || ""}`}
+        subtitle={`${viewingBatch?.component?.componentName || "Component"} • ${viewingBatch?.store?.storeName || "Store"}`}
+        maxWidth={520}
+        secondaryActionTitle="Close"
+      >
+        <_View>
+          <_View style={styles.modalDetailSection}>
+            <_View style={styles.modalDetailRow}>
+              <_Text style={styles.modalDetailLabel}>Batch Status</_Text>
+              <_View style={{ flexDirection: "row", gap: 6, alignItems: "center" }}>
+                {getExpiryBadge(viewingBatch?.useByAt, viewingBatch?.batchStatus)}
+                <_Badge
+                  label={viewingBatch?.batchStatus || "ACTIVE"}
+                  variant={viewingBatch?.batchStatus === "ACTIVE" ? "success" : "neutral"}
+                  size="sm"
+                />
+              </_View>
+            </_View>
+            <_View style={styles.modalDetailRow}>
+              <_Text style={styles.modalDetailLabel}>Remaining Stock</_Text>
+              <_Text style={[styles.modalDetailValue, { color: COLORS.primary }]}>
+                {Number(viewingBatch?.quantityRemaining || 0).toFixed(2)}{" "}
+                {viewingBatch?.component?.stockUnit || "kg"}
+              </_Text>
+            </_View>
+            <_View style={styles.modalDetailRow}>
+              <_Text style={styles.modalDetailLabel}>Initial Output</_Text>
+              <_Text style={styles.modalDetailValue}>
+                {Number(viewingBatch?.quantityPrepared || 0).toFixed(2)}{" "}
+                {viewingBatch?.component?.stockUnit || "kg"}
+              </_Text>
+            </_View>
+            <_View style={styles.modalDetailRow}>
+              <_Text style={styles.modalDetailLabel}>Prepared Date</_Text>
+              <_Text style={styles.modalDetailValue}>
+                {viewingBatch?.preparedAt
+                  ? new Date(viewingBatch.preparedAt).toLocaleString()
+                  : "N/A"}
+              </_Text>
+            </_View>
+            <_View style={styles.modalDetailRow}>
+              <_Text style={styles.modalDetailLabel}>Use-By Expiry</_Text>
+              <_Text style={styles.modalDetailValue}>
+                {viewingBatch?.useByAt
+                  ? new Date(viewingBatch.useByAt).toLocaleString()
+                  : "No expiry set"}
+              </_Text>
+            </_View>
+            <_View style={styles.modalDetailRow}>
+              <_Text style={styles.modalDetailLabel}>Prepared By</_Text>
+              <_Text style={styles.modalDetailValue}>
+                {viewingBatch?.preparedBy?.name || "Kitchen Staff"} (
+                {viewingBatch?.preparedBy?.role || "CHEF"})
+              </_Text>
+            </_View>
+          </_View>
+
+          {/* Quick Action Buttons inside View */}
+          <_View style={{ flexDirection: "row", gap: 8, justifyContent: "flex-end" }}>
+            <_Button
+              title="Edit Batch"
+              variant="neutral"
+              size="sm"
+              icon="edit"
+              onPress={() => {
+                setViewBatchModalOpen(false);
+                if (viewingBatch) handleOpenEditBatch(viewingBatch);
+              }}
+            />
+            <_Button
+              title="Delete Batch"
+              variant="danger"
+              size="sm"
+              icon="trash"
+              onPress={() => {
+                setViewBatchModalOpen(false);
+                if (viewingBatch) handleOpenDeleteBatch(viewingBatch);
+              }}
+            />
+          </_View>
+        </_View>
+      </_Modal>
+
+      {/* ================= MODAL 6: EDIT BATCH ================= */}
+      <_Modal
+        visible={editBatchModalOpen}
+        onClose={() => setEditBatchModalOpen(false)}
+        title={`Edit Batch: ${editingBatch?.batchCode || ""}`}
+        subtitle={`${editingBatch?.component?.componentName || "Component"} • ${editingBatch?.store?.storeName || "Store"}`}
+        maxWidth={480}
+        primaryActionTitle={editBatchSubmitting ? "Saving..." : "Save Changes"}
+        onPrimaryAction={handleUpdateBatchSubmit}
+        secondaryActionTitle="Cancel"
+      >
+        <_View>
+          {editBatchError ? (
+            <_View style={styles.formAlertError}>
+              <_Icon name="alert-triangle" size={16} color={COLORS.critical} />
+              <_Text style={styles.formAlertText}>{editBatchError}</_Text>
+            </_View>
+          ) : null}
+
+          <_View style={styles.formRow}>
+            <_View style={[styles.formGroup, { flex: 1, marginRight: 8 }]}>
+              <_Text style={styles.formLabel}>Remaining Quantity *</_Text>
+              <_TextInput
+                style={styles.formInput}
+                keyboardType="numeric"
+                value={editBatchForm.quantityRemaining}
+                onChangeText={(val) => setEditBatchForm((p) => ({ ...p, quantityRemaining: val }))}
+              />
+            </_View>
+
+            <_View style={[styles.formGroup, { flex: 1 }]}>
+              <_Text style={styles.formLabel}>Initial Output</_Text>
+              <_TextInput
+                style={styles.formInput}
+                keyboardType="numeric"
+                value={editBatchForm.quantityPrepared}
+                onChangeText={(val) => setEditBatchForm((p) => ({ ...p, quantityPrepared: val }))}
+              />
+            </_View>
+          </_View>
+
+          <_View style={styles.formGroup}>
+            <_Text style={styles.formLabel}>Batch Status</_Text>
+            {Platform.OS === "web" ? (
+              <select
+                style={styles.webSelect}
+                value={editBatchForm.batchStatus}
+                onChange={(e) => setEditBatchForm((p) => ({ ...p, batchStatus: e.target.value }))}
+              >
+                <option value="ACTIVE">ACTIVE</option>
+                <option value="DEPLETED">DEPLETED</option>
+                <option value="EXPIRED">EXPIRED</option>
+                <option value="QUARANTINED">QUARANTINED</option>
+              </select>
+            ) : (
+              <_TextInput
+                style={styles.formInput}
+                value={editBatchForm.batchStatus}
+                onChangeText={(val) => setEditBatchForm((p) => ({ ...p, batchStatus: val }))}
+              />
+            )}
+          </_View>
+
+          <_View style={styles.formGroup}>
+            <_Text style={styles.formLabel}>Use-By Date & Time (YYYY-MM-DDTHH:MM)</_Text>
+            <_TextInput
+              style={styles.formInput}
+              placeholder="e.g. 2026-11-12T14:30"
+              placeholderTextColor={COLORS.textMuted}
+              value={editBatchForm.useByAt}
+              onChangeText={(val) => setEditBatchForm((p) => ({ ...p, useByAt: val }))}
+            />
+          </_View>
+
+          <_View style={styles.formGroup}>
+            <_Text style={styles.formLabel}>Edit Reason / Audit Note</_Text>
+            <_TextInput
+              style={styles.formInput}
+              placeholder="e.g. Corrected yield discrepancy after QA check"
+              placeholderTextColor={COLORS.textMuted}
+              value={editBatchForm.notes}
+              onChangeText={(val) => setEditBatchForm((p) => ({ ...p, notes: val }))}
+            />
+          </_View>
+        </_View>
+      </_Modal>
+
+      {/* ================= MODAL 7: DELETE BATCH ================= */}
+      <_Modal
+        visible={deleteBatchModalOpen}
+        onClose={() => setDeleteBatchModalOpen(false)}
+        title={`Delete Batch: ${deletingBatch?.batchCode || ""}`}
+        subtitle="This action will remove the batch and log a deletion record."
+        maxWidth={460}
+        primaryActionTitle={deleteSubmitting ? "Deleting..." : "Confirm Delete"}
+        onPrimaryAction={handleDeleteBatchSubmit}
+        secondaryActionTitle="Cancel"
+      >
+        <_View>
+          {deleteError ? (
+            <_View style={styles.formAlertError}>
+              <_Icon name="alert-triangle" size={16} color={COLORS.critical} />
+              <_Text style={styles.formAlertText}>{deleteError}</_Text>
+            </_View>
+          ) : null}
+
+          <_View style={styles.formAlertError}>
+            <_Icon name="alert-triangle" size={16} color={COLORS.danger} />
+            <_Text style={styles.formAlertText}>
+              Warning: Deleting will remove batch {deletingBatch?.batchCode} (
+              {Number(deletingBatch?.quantityRemaining || 0).toFixed(2)}{" "}
+              {deletingBatch?.component?.stockUnit || "kg"} remaining). An audit entry will be
+              logged in PrepHistory.
+            </_Text>
+          </_View>
+
+          <_View style={styles.formGroup}>
+            <_Text style={styles.formLabel}>Reason for Deletion</_Text>
+            <_TextInput
+              style={styles.formInput}
+              placeholder="e.g. Accidental batch creation, cancelled order"
+              placeholderTextColor={COLORS.textMuted}
+              value={deleteReason}
+              onChangeText={setDeleteReason}
             />
           </_View>
         </_View>
