@@ -24,6 +24,22 @@ const _authListeners = new Set();
 
 const REFRESH_KEY = "macra_refresh_token";
 
+// ── In-Memory Fast Read Cache (Sub-millisecond responses) ─────────────────────
+const _readCache = new Map();
+const DEFAULT_CLIENT_CACHE_TTL_MS = 20_000; // 20s fast-cache TTL
+
+export function clearClientCache(prefix = null) {
+  if (!prefix) {
+    _readCache.clear();
+    return;
+  }
+  for (const key of _readCache.keys()) {
+    if (key.includes(prefix)) {
+      _readCache.delete(key);
+    }
+  }
+}
+
 async function getSecureStore() {
   if (Platform.OS === "web") return null;
   try {
@@ -77,6 +93,7 @@ export function setAuthSession(accessToken, staff, refreshToken) {
 export function clearAuthSession() {
   _accessToken = null;
   _staff = null;
+  _readCache.clear();
   removeRefreshToken();
   notifyAuth(null);
 }
@@ -127,7 +144,7 @@ async function silentRefresh() {
 // ── Core request ─────────────────────────────────────────────────────────────
 /**
  * @param {string} path  - e.g. '/api/v1/inventory'
- * @param {RequestInit & { _retry?: boolean }} options
+ * @param {RequestInit & { _retry?: boolean, _retriesRemaining?: number, skipCache?: boolean, cacheTtlMs?: number, retries?: number }} options
  */
 export async function apiClient(path, options = {}) {
   const isAuthPath =
@@ -139,7 +156,19 @@ export async function apiClient(path, options = {}) {
     return mockDispatch(path, options);
   }
 
+  const method = (options.method || "GET").toUpperCase();
+  const isGet = method === "GET";
   const url = `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+  const cacheKey = `${method}:${url}:${_accessToken || "anon"}`;
+
+  // In-memory fast cache hit for idempotent GET requests
+  if (isGet && !options.skipCache && !isAuthPath) {
+    const cached = _readCache.get(cacheKey);
+    const ttl = options.cacheTtlMs ?? DEFAULT_CLIENT_CACHE_TTL_MS;
+    if (cached && Date.now() - cached.timestamp < ttl) {
+      return cached.data;
+    }
+  }
 
   const headers = {
     "Content-Type": "application/json",
@@ -152,24 +181,45 @@ export async function apiClient(path, options = {}) {
     headers["Authorization"] = `Bearer ${_accessToken}`;
   }
 
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), API_TIMEOUT_MS ?? 15000);
+  const retries =
+    isGet && !isAuthPath && options._retriesRemaining === undefined
+      ? (options.retries ?? 2)
+      : (options._retriesRemaining ?? 0);
 
   let response;
+  let attemptError = null;
+
   try {
-    response = await fetch(url, {
-      ...options,
-      headers,
-      credentials: "include", // sends httpOnly cookie for web refresh flow
-      signal: controller.signal,
-    });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), API_TIMEOUT_MS ?? 15000);
+
+    try {
+      response = await fetch(url, {
+        ...options,
+        headers,
+        credentials: "include", // sends httpOnly cookie for web refresh flow
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timeoutId);
+    }
   } catch (err) {
-    clearTimeout(timeoutId);
-    if (err.name === "AbortError")
-      throw new Error("Request timed out. Check your network connection.");
-    throw err;
+    attemptError = err;
   }
-  clearTimeout(timeoutId);
+
+  // Handle network / timeout / serverless gateway failure with retry for idempotent GETs
+  if (attemptError || (response && [502, 503, 504].includes(response.status))) {
+    if (retries > 0) {
+      await new Promise((resolve) => setTimeout(resolve, 150 * (3 - retries)));
+      return apiClient(path, { ...options, _retriesRemaining: retries - 1 });
+    }
+    if (attemptError) {
+      if (attemptError.name === "AbortError") {
+        throw new Error("Request timed out. Check your network connection.");
+      }
+      throw attemptError;
+    }
+  }
 
   // 401 on a protected route → try one silent refresh, then retry
   if (response.status === 401 && !isAuthPath && !options._retry) {
@@ -198,7 +248,19 @@ export async function apiClient(path, options = {}) {
   }
 
   // Unwrap { success, data, message } envelope
-  return payload?.data !== undefined ? payload.data : payload;
+  const resultData = payload?.data !== undefined ? payload.data : payload;
+
+  if (isGet && !options.skipCache && !isAuthPath) {
+    _readCache.set(cacheKey, {
+      data: resultData,
+      timestamp: Date.now(),
+    });
+  } else if (!isGet) {
+    // Invalidate client cache on mutation
+    _readCache.clear();
+  }
+
+  return resultData;
 }
 
 // ── Convenience methods ───────────────────────────────────────────────────────
@@ -211,4 +273,5 @@ export const api = {
   put: (path, body, opts) =>
     apiClient(path, { method: "PUT", body: JSON.stringify(body), ...opts }),
   delete: (path, opts) => apiClient(path, { method: "DELETE", ...opts }),
+  clearCache: (prefix) => clearClientCache(prefix),
 };

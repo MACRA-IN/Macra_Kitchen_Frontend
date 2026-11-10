@@ -169,5 +169,84 @@ describe("apiClient", () => {
       await api.delete("/path-delete");
       expect(global.fetch.mock.calls[4][1].method).toBe("DELETE");
     });
+
+    it("serves subsequent GET requests from fast in-memory cache without hitting network", async () => {
+      global.fetch = jest.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        headers: { get: () => "application/json" },
+        json: async () => ({ success: true, data: { loaded: "first" } }),
+      });
+
+      const first = await api.get("/kitchen/fast-cache-test");
+      expect(first).toEqual({ loaded: "first" });
+      expect(global.fetch).toHaveBeenCalledTimes(1);
+
+      // Second identical GET should hit memory cache immediately (0 network calls)
+      const second = await api.get("/kitchen/fast-cache-test");
+      expect(second).toEqual({ loaded: "first" });
+      expect(global.fetch).toHaveBeenCalledTimes(1);
+    });
+
+    it("invalidates fast in-memory cache when a mutation (POST/PUT/PATCH/DELETE) succeeds", async () => {
+      global.fetch = jest
+        .fn()
+        .mockResolvedValueOnce({
+          ok: true,
+          status: 200,
+          headers: { get: () => "application/json" },
+          json: async () => ({ success: true, data: { version: 1 } }),
+        })
+        .mockResolvedValueOnce({
+          ok: true,
+          status: 200,
+          headers: { get: () => "application/json" },
+          json: async () => ({ success: true, data: { created: true } }),
+        })
+        .mockResolvedValueOnce({
+          ok: true,
+          status: 200,
+          headers: { get: () => "application/json" },
+          json: async () => ({ success: true, data: { version: 2 } }),
+        });
+
+      const read1 = await api.get("/kitchen/version");
+      expect(read1).toEqual({ version: 1 });
+      expect(global.fetch).toHaveBeenCalledTimes(1);
+
+      // Mutation clears cache
+      await api.post("/kitchen/version", { increment: true });
+      expect(global.fetch).toHaveBeenCalledTimes(2);
+
+      // Next read gets fresh data
+      const read2 = await api.get("/kitchen/version");
+      expect(read2).toEqual({ version: 2 });
+      expect(global.fetch).toHaveBeenCalledTimes(3);
+    });
+
+    it("retries idempotent GET requests on transient network or 503 gateway failure", async () => {
+      let attempts = 0;
+      global.fetch = jest.fn().mockImplementation(() => {
+        attempts++;
+        if (attempts === 1) {
+          return Promise.resolve({
+            ok: false,
+            status: 503,
+            headers: { get: () => "application/json" },
+            json: async () => ({ message: "Gateway restart" }),
+          });
+        }
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          headers: { get: () => "application/json" },
+          json: async () => ({ success: true, data: { recovered: true } }),
+        });
+      });
+
+      const res = await api.get("/kitchen/resilient-endpoint");
+      expect(res).toEqual({ recovered: true });
+      expect(global.fetch).toHaveBeenCalledTimes(2);
+    });
   });
 });
