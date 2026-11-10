@@ -22,7 +22,7 @@ export function injectGlobalWebStyles() {
       margin: 0 !important;
       padding: 0 !important;
       overflow-x: hidden;
-      background-color: #F8FAFC;
+      background-color: #FFFBFC;
     }
 
     /* === ROOT LANDING & SMOOTH ENTRANCES === */
@@ -94,10 +94,10 @@ export function injectGlobalWebStyles() {
 
     @keyframes macraPulseGlow {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.2);
+        box-shadow: 0 0 0 0 rgba(255, 43, 133, 0.2);
       }
       50% {
-        box-shadow: 0 0 0 6px rgba(37, 99, 235, 0);
+        box-shadow: 0 0 0 6px rgba(255, 43, 133, 0);
       }
     }
 
@@ -118,9 +118,9 @@ export function injectGlobalWebStyles() {
 
     [role="summary"]:hover, .macra-hover-card:hover {
       transform: translateY(-3px) !important;
-      box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.12),
+      box-shadow: 0 12px 24px -6px rgba(255, 43, 133, 0.12),
                   0 6px 10px -4px rgba(0, 0, 0, 0.04) !important;
-      border-color: #93C5FD !important;
+      border-color: #FFCAE4 !important;
     }
 
     /* === BUTTONS MICRO-INTERACTIONS === */
@@ -154,7 +154,7 @@ export function injectGlobalWebStyles() {
 
     [role="tab"]:hover:not([aria-selected="true"]) {
       transform: translateX(4px) !important;
-      background-color: #F1F5F9 !important;
+      background-color: #FFF0F5 !important;
     }
 
     /* === TABLE ROW HOVER HIGHLIGHTS === */
@@ -163,7 +163,7 @@ export function injectGlobalWebStyles() {
     }
 
     .macra-table-row:hover {
-      background-color: #F8FAFC !important;
+      background-color: #FFF7FA !important;
     }
 
     /* === FORM INPUT FOCUS GLOW === */
@@ -174,8 +174,8 @@ export function injectGlobalWebStyles() {
     }
 
     input:focus, textarea:focus, select:focus {
-      border-color: #2563EB !important;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+      border-color: #FF2B85 !important;
+      box-shadow: 0 0 0 3px rgba(255, 43, 133, 0.15) !important;
       outline: none !important;
     }
 
@@ -186,8 +186,8 @@ export function injectGlobalWebStyles() {
     }
 
     .filter-pill:hover {
-      border-color: #93C5FD !important;
-      background-color: #EFF6FF !important;
+      border-color: #FFCAE4 !important;
+      background-color: #FFF0F6 !important;
     }
 
     /* === SLEEK CUSTOM SCROLLBARS === */
@@ -201,13 +201,13 @@ export function injectGlobalWebStyles() {
     }
 
     ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
+      background: #FFCAE4;
       border-radius: 9999px;
       transition: background-color 0.2s ease;
     }
 
     ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
+      background: #FF2B85;
     }
   `;
 
