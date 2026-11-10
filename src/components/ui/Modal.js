@@ -75,33 +75,37 @@ export default function Modal({
 
           <View style={styles.body}>{children}</View>
 
-          <View style={styles.footer}>
-            <Button
-              title={secondaryActionTitle}
-              variant="secondary"
-              size="md"
-              onPress={onClose}
-              style={styles.actionBtn}
-            />
-            {tertiaryActionTitle && onTertiaryAction ? (
-              <Button
-                title={tertiaryActionTitle}
-                variant="secondary"
-                size="md"
-                onPress={onTertiaryAction}
-                style={styles.actionBtn}
-              />
-            ) : null}
-            {primaryActionTitle && onPrimaryAction ? (
-              <Button
-                title={primaryActionTitle}
-                variant="primary"
-                size="md"
-                onPress={onPrimaryAction}
-                style={styles.actionBtn}
-              />
-            ) : null}
-          </View>
+          {secondaryActionTitle || primaryActionTitle || tertiaryActionTitle ? (
+            <View style={styles.footer}>
+              {secondaryActionTitle ? (
+                <Button
+                  title={secondaryActionTitle}
+                  variant="secondary"
+                  size="md"
+                  onPress={onClose}
+                  style={styles.actionBtn}
+                />
+              ) : null}
+              {tertiaryActionTitle && onTertiaryAction ? (
+                <Button
+                  title={tertiaryActionTitle}
+                  variant="secondary"
+                  size="md"
+                  onPress={onTertiaryAction}
+                  style={styles.actionBtn}
+                />
+              ) : null}
+              {primaryActionTitle && onPrimaryAction ? (
+                <Button
+                  title={primaryActionTitle}
+                  variant="primary"
+                  size="md"
+                  onPress={onPrimaryAction}
+                  style={styles.actionBtn}
+                />
+              ) : null}
+            </View>
+          ) : null}
         </Animated.View>
       </View>
     </RNModal>

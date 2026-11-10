@@ -121,6 +121,10 @@ export default function useKitchenIssues({ selectedStore }) {
       setFormError("Please select a kitchen store.");
       return;
     }
+    if (!reportForm.itemId) {
+      setFormError("Please select a related inventory item.");
+      return;
+    }
     if (!reportForm.description.trim()) {
       setFormError("Please describe the issue or bottleneck.");
       return;

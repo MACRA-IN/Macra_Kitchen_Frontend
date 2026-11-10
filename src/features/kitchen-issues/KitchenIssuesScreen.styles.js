@@ -330,6 +330,18 @@ const styles = StyleSheet.create({
     color: COLORS.primary,
     fontWeight: "700",
   },
+  webSelect: {
+    height: 40,
+    borderRadius: 8,
+    borderColor: COLORS.border,
+    borderWidth: 1,
+    paddingHorizontal: 12,
+    fontSize: 13,
+    color: COLORS.textPrimary,
+    backgroundColor: COLORS.surface,
+    width: "100%",
+    marginBottom: 6,
+  },
   textArea: {
     backgroundColor: COLORS.background,
     borderColor: COLORS.border,

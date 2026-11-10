@@ -4,6 +4,7 @@ import {
   ScrollView as _ScrollView,
   TextInput as _TextInput,
   Pressable as _Pressable,
+  Platform,
 } from "react-native";
 import { COLORS } from "../../theme/colors";
 import _Icon from "../../components/ui/Icon";
@@ -380,6 +381,7 @@ export default function KitchenIssuesScreen({
         visible={reportModalOpen}
         onClose={() => setReportModalOpen(false)}
         title="Report Kitchen Issue or Bottleneck"
+        secondaryActionTitle={null}
       >
         <_ScrollView style={styles.modalScroll}>
           {formError && (
@@ -437,39 +439,30 @@ export default function KitchenIssuesScreen({
             ))}
           </_View>
 
-          {/* Related Item (Optional) */}
-          <_Text style={styles.formLabel}>Related Inventory Item (Optional)</_Text>
-          <_View style={styles.selectWrap}>
-            <_Pressable
-              style={[styles.selectChip, !reportForm.itemId && styles.selectChipActive]}
-              onPress={() => setReportForm((p) => ({ ...p, itemId: "" }))}
+          {/* Related Item (Required Dropdown) */}
+          <_Text style={styles.formLabel}>Related Inventory Item *</_Text>
+          {Platform.OS === "web" ? (
+            <select
+              style={styles.webSelect}
+              value={reportForm.itemId}
+              onChange={(e) => setReportForm((p) => ({ ...p, itemId: e.target.value }))}
             >
-              <_Text
-                style={[styles.selectChipText, !reportForm.itemId && styles.selectChipTextActive]}
-              >
-                None / Not Item-Specific
-              </_Text>
-            </_Pressable>
-            {inventoryItems.map((item) => (
-              <_Pressable
-                key={String(item.id)}
-                style={[
-                  styles.selectChip,
-                  reportForm.itemId === String(item.id) && styles.selectChipActive,
-                ]}
-                onPress={() => setReportForm((p) => ({ ...p, itemId: String(item.id) }))}
-              >
-                <_Text
-                  style={[
-                    styles.selectChipText,
-                    reportForm.itemId === String(item.id) && styles.selectChipTextActive,
-                  ]}
-                >
-                  {item.itemName} ({item.itemCode})
-                </_Text>
-              </_Pressable>
-            ))}
-          </_View>
+              <option value="">-- Choose Related Inventory Item --</option>
+              {inventoryItems.map((item) => (
+                <option key={String(item.id)} value={String(item.id)}>
+                  {item.itemCode ? `${item.itemCode} • ` : ""}
+                  {item.itemName} [{item.stockUnit || "units"}]
+                </option>
+              ))}
+            </select>
+          ) : (
+            <_TextInput
+              style={styles.webSelect}
+              placeholder="Select Item ID"
+              value={reportForm.itemId}
+              onChangeText={(val) => setReportForm((p) => ({ ...p, itemId: val }))}
+            />
+          )}
 
           {/* Description */}
           <_Text style={styles.formLabel}>Issue Description & Details *</_Text>
