@@ -94,6 +94,8 @@ export default function PreparedComponentsScreen({
     historyTotal,
     historyActionFilter,
     setHistoryActionFilter,
+    historyStoreFilter,
+    setHistoryStoreFilter,
     historyError,
     loadBatches,
     loadComponents,
@@ -347,7 +349,42 @@ export default function PreparedComponentsScreen({
 
                     {/* Operational & CRUD Action Buttons */}
                     <_View style={styles.batchActions}>
-                      <_View style={styles.batchCrudRow}>
+                      {/* Left Side: Kitchen Operations */}
+                      <_View style={styles.batchOpsLeft}>
+                        {isActiveBatch ? (
+                          <>
+                            <_Button
+                              title="Record Usage"
+                              variant="primary"
+                              size="sm"
+                              icon="repeat"
+                              onPress={() => {
+                                setActiveBatchAction(b);
+                                setUsageQty("");
+                                setUsageReason("");
+                                setActionError(null);
+                                setConsumeModalOpen(true);
+                              }}
+                            />
+                            <_Button
+                              title="Log Spoilage"
+                              variant="neutral"
+                              size="sm"
+                              icon="alert-triangle"
+                              onPress={() => {
+                                setActiveBatchAction(b);
+                                setUsageQty("");
+                                setUsageReason("");
+                                setActionError(null);
+                                setWasteModalOpen(true);
+                              }}
+                            />
+                          </>
+                        ) : null}
+                      </_View>
+
+                      {/* Right Side: View, Edit, Delete */}
+                      <_View style={styles.batchCrudRight}>
                         <_Button
                           title="View"
                           variant="neutral"
@@ -370,37 +407,6 @@ export default function PreparedComponentsScreen({
                           onPress={() => handleOpenDeleteBatch(b)}
                         />
                       </_View>
-
-                      {isActiveBatch ? (
-                        <_View style={styles.batchOpsRow}>
-                          <_Button
-                            title="Record Usage"
-                            variant="primary"
-                            size="sm"
-                            icon="repeat"
-                            onPress={() => {
-                              setActiveBatchAction(b);
-                              setUsageQty("");
-                              setUsageReason("");
-                              setActionError(null);
-                              setConsumeModalOpen(true);
-                            }}
-                          />
-                          <_Button
-                            title="Log Spoilage"
-                            variant="neutral"
-                            size="sm"
-                            icon="alert-triangle"
-                            onPress={() => {
-                              setActiveBatchAction(b);
-                              setUsageQty("");
-                              setUsageReason("");
-                              setActionError(null);
-                              setWasteModalOpen(true);
-                            }}
-                          />
-                        </_View>
-                      ) : null}
                     </_View>
                   </_Card>
                 );
@@ -516,30 +522,75 @@ export default function PreparedComponentsScreen({
         <_View style={styles.historyContainer}>
           {/* History Filter Card */}
           <_Card style={styles.filterCard}>
-            <_View style={styles.historyChipsContainer}>
-              {[
-                { id: "ALL", label: "All Events" },
-                { id: "PREPARATION", label: "Prepped Batches" },
-                { id: "USAGE", label: "Service Usage" },
-                { id: "SPOILAGE", label: "Spoilage / Wastage" },
-                { id: "EDIT", label: "Edits & Adjustments" },
-                { id: "DELETE", label: "Deleted Batches" },
-              ].map((btn) => {
-                const selected = historyActionFilter === btn.id;
-                return (
-                  <_Pressable
-                    key={btn.id}
-                    style={[styles.historyChip, selected && styles.historyChipActive]}
-                    onPress={() => setHistoryActionFilter(btn.id)}
+            {/* Kitchen Store Filter Row */}
+            <_View style={styles.historyFilterSection}>
+              <_Text style={styles.filterSectionTitle}>Filter by Kitchen Store:</_Text>
+              <_View style={styles.historyChipsContainer}>
+                <_Pressable
+                  style={[
+                    styles.historyChip,
+                    (historyStoreFilter === "ALL" || !historyStoreFilter) &&
+                      styles.historyChipActive,
+                  ]}
+                  onPress={() => setHistoryStoreFilter("ALL")}
+                >
+                  <_Text
+                    style={[
+                      styles.historyChipText,
+                      (historyStoreFilter === "ALL" || !historyStoreFilter) &&
+                        styles.historyChipTextActive,
+                    ]}
                   >
-                    <_Text
-                      style={[styles.historyChipText, selected && styles.historyChipTextActive]}
+                    All Kitchens ({stores.length})
+                  </_Text>
+                </_Pressable>
+                {stores.map((s) => {
+                  const isSelected = String(historyStoreFilter) === String(s.id);
+                  return (
+                    <_Pressable
+                      key={s.id}
+                      style={[styles.historyChip, isSelected && styles.historyChipActive]}
+                      onPress={() => setHistoryStoreFilter(String(s.id))}
                     >
-                      {btn.label}
-                    </_Text>
-                  </_Pressable>
-                );
-              })}
+                      <_Text
+                        style={[styles.historyChipText, isSelected && styles.historyChipTextActive]}
+                      >
+                        {s.storeName}
+                      </_Text>
+                    </_Pressable>
+                  );
+                })}
+              </_View>
+            </_View>
+
+            {/* Event Action Filter Row */}
+            <_View style={[styles.historyFilterSection, { marginTop: 12 }]}>
+              <_Text style={styles.filterSectionTitle}>Filter by Action Event:</_Text>
+              <_View style={styles.historyChipsContainer}>
+                {[
+                  { id: "ALL", label: "All Events" },
+                  { id: "PREPARATION", label: "Prepped Batches" },
+                  { id: "USAGE", label: "Service Usage" },
+                  { id: "SPOILAGE", label: "Spoilage / Wastage" },
+                  { id: "EDIT", label: "Edits & Adjustments" },
+                  { id: "DELETE", label: "Deleted Batches" },
+                ].map((btn) => {
+                  const selected = historyActionFilter === btn.id;
+                  return (
+                    <_Pressable
+                      key={btn.id}
+                      style={[styles.historyChip, selected && styles.historyChipActive]}
+                      onPress={() => setHistoryActionFilter(btn.id)}
+                    >
+                      <_Text
+                        style={[styles.historyChipText, selected && styles.historyChipTextActive]}
+                      >
+                        {btn.label}
+                      </_Text>
+                    </_Pressable>
+                  );
+                })}
+              </_View>
             </_View>
           </_Card>
 

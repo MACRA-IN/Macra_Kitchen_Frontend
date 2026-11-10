@@ -35,6 +35,7 @@ export default function usePreparedComponents({ selectedStore }) {
   const [historyList, setHistoryList] = useState([]);
   const [historyTotal, setHistoryTotal] = useState(0);
   const [historyActionFilter, setHistoryActionFilter] = useState("ALL");
+  const [historyStoreFilter, setHistoryStoreFilter] = useState(selectedStore || "ALL");
   const [historyError, setHistoryError] = useState(null);
 
   // Available metadata for dropdowns
@@ -120,6 +121,13 @@ export default function usePreparedComponents({ selectedStore }) {
       .catch((err) => console.warn("Failed to load recipes:", err.message));
   }, []);
 
+  // Sync store filter from props if changed
+  useEffect(() => {
+    if (selectedStore) {
+      setHistoryStoreFilter(selectedStore);
+    }
+  }, [selectedStore]);
+
   // Load Batches from database
   const loadBatches = useCallback(async () => {
     try {
@@ -129,7 +137,11 @@ export default function usePreparedComponents({ selectedStore }) {
         storeId: selectedStore,
         status: batchStatusFilter,
       });
-      setBatches(res.batches || []);
+      const rawBatches = res.batches || [];
+      const uniqueBatches = rawBatches.filter(
+        (b, idx, arr) => arr.findIndex((x) => String(x.id) === String(b.id)) === idx
+      );
+      setBatches(uniqueBatches);
     } catch (err) {
       console.warn("Failed to load prepared batches:", err.message);
       setBatchesError(err.message || "Failed to load production batches");
@@ -161,11 +173,16 @@ export default function usePreparedComponents({ selectedStore }) {
     try {
       setHistoryLoading(true);
       setHistoryError(null);
+      const storeParam = historyStoreFilter !== "ALL" ? historyStoreFilter : selectedStore;
       const res = await fetchPrepHistory({
-        storeId: selectedStore,
+        storeId: storeParam,
         actionType: historyActionFilter,
       });
-      setHistoryList(res.history || []);
+      const rawHistory = res.history || [];
+      const uniqueHistory = rawHistory.filter(
+        (h, idx, arr) => arr.findIndex((x) => String(x.id) === String(h.id)) === idx
+      );
+      setHistoryList(uniqueHistory);
       setHistoryTotal(res.total || 0);
     } catch (err) {
       console.warn("Failed to load prep history:", err.message);
@@ -173,7 +190,7 @@ export default function usePreparedComponents({ selectedStore }) {
     } finally {
       setHistoryLoading(false);
     }
-  }, [selectedStore, historyActionFilter]);
+  }, [selectedStore, historyStoreFilter, historyActionFilter]);
 
   useEffect(() => {
     loadBatches();
@@ -444,6 +461,8 @@ export default function usePreparedComponents({ selectedStore }) {
     historyTotal,
     historyActionFilter,
     setHistoryActionFilter,
+    historyStoreFilter,
+    setHistoryStoreFilter,
     historyError,
     stores,
     recipes,

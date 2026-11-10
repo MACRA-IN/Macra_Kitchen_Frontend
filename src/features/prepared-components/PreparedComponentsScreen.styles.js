@@ -131,9 +131,9 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   batchCard: {
-    flex: 1,
-    minWidth: 300,
-    maxWidth: 520,
+    width: Platform.OS === "web" ? "calc(50% - 8px)" : "100%",
+    minWidth: 320,
+    maxWidth: Platform.OS === "web" ? "calc(50% - 8px)" : "100%",
     padding: 16,
     justifyContent: "space-between",
   },
@@ -211,24 +211,38 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   batchActions: {
-    paddingTop: 10,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: 8,
+    paddingTop: 12,
     borderTopWidth: 1,
     borderTopColor: COLORS.borderSubtle,
-    gap: 8,
+    marginTop: 12,
   },
-  batchCrudRow: {
+  batchOpsLeft: {
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
+    flexWrap: "wrap",
   },
-  batchOpsRow: {
+  batchCrudRight: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "flex-end",
     gap: 6,
+    flexWrap: "wrap",
   },
   historyContainer: {
     gap: 16,
+  },
+  historyFilterSection: {
+    gap: 8,
+  },
+  filterSectionTitle: {
+    fontSize: 12,
+    fontWeight: "700",
+    color: COLORS.textPrimary,
   },
   historyChipsContainer: {
     flexDirection: "row",
