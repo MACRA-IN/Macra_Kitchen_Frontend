@@ -35,38 +35,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 10,
   },
-  storeFilterBanner: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: COLORS.primaryLight,
-    borderColor: COLORS.primaryBorder,
-    borderWidth: 1,
-    borderRadius: 8,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    gap: 8,
-  },
-  storeFilterText: {
-    fontSize: 13,
-    color: COLORS.primary,
-    flex: 1,
-  },
-  storeFilterBold: {
-    fontWeight: "700",
-  },
-  clearStoreButton: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    backgroundColor: COLORS.surface,
-    borderRadius: 6,
-    borderColor: COLORS.primaryBorder,
-    borderWidth: 1,
-  },
-  clearStoreText: {
-    fontSize: 11,
-    color: COLORS.primary,
-    fontWeight: "600",
-  },
   metricsGrid: {
     flexDirection: "row",
     flexWrap: "wrap",

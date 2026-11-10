@@ -20,7 +20,7 @@ import styles from "./KitchenIssuesScreen.styles";
 
 export default function KitchenIssuesScreen({
   selectedStore,
-  onSelectStore,
+  onSelectStore: _onSelectStore,
   onNavigateModule: _onNavigateModule,
 }) {
   const {
@@ -113,24 +113,6 @@ export default function KitchenIssuesScreen({
           />
         </_View>
       </_View>
-
-      {/* Active Store Indicator */}
-      {selectedStore && (
-        <_View style={styles.storeFilterBanner}>
-          <_Icon name="map-pin" size={16} color={COLORS.primary} />
-          {/* prettier-ignore */}
-          <_Text style={styles.storeFilterText}>
-            Filtering by Kitchen:{" "}
-            <_Text style={styles.storeFilterBold}>{selectedStore.storeName}</_Text>
-          </_Text>
-          <_Pressable
-            onPress={() => onSelectStore && onSelectStore(null)}
-            style={styles.clearStoreButton}
-          >
-            <_Text style={styles.clearStoreText}>Show All Stores</_Text>
-          </_Pressable>
-        </_View>
-      )}
 
       {/* Metrics Row */}
       <_View style={styles.metricsGrid}>
