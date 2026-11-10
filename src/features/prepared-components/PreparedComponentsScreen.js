@@ -294,16 +294,15 @@ export default function PreparedComponentsScreen({
                 const compName =
                   b.component?.componentName || b.componentName || "Unknown Component";
                 const compCode =
-                  b.component?.componentCode || (b.componentId ? `ID: #${b.componentId}` : "");
+                  b.component?.componentCode || (b.componentId ? `PC#${b.componentId}` : "");
                 const unit = b.component?.stockUnit || "units";
                 const storeName = b.store?.storeName || b.storeName || `Store #${b.storeId}`;
-                const storeCode =
-                  b.store?.storeCode || (b.storeId ? `Store ID: #${b.storeId}` : "");
+                const storeCode = b.store?.storeCode || (b.storeId ? `ST#${b.storeId}` : "");
                 const staffName = b.preparedStaffName || b.preparedBy?.name || "Kitchen Staff";
                 const staffCode =
                   b.preparedBy?.staffCode ||
                   (b.preparedByStaffId || b.preparedBy?.id
-                    ? `Staff ID: #${b.preparedByStaffId || b.preparedBy?.id}`
+                    ? `STF#${b.preparedByStaffId || b.preparedBy?.id}`
                     : "");
                 const staffRole = b.preparedBy?.role || "CHEF";
                 const preparedQty = Number(b.quantityPrepared);
@@ -324,12 +323,12 @@ export default function PreparedComponentsScreen({
                         {getExpiryBadge(b.useByAt, b.batchStatus)}
                       </_View>
                       <_Text style={styles.componentNameTitle} numberOfLines={1}>
+                        {compCode ? `${compCode} • ` : ""}
                         {compName}
-                        {compCode ? ` (${compCode})` : ""}
                       </_Text>
                       <_Text style={styles.storeSubText}>
-                        Kitchen: {storeName}
-                        {storeCode ? ` (${storeCode})` : ""}
+                        Kitchen: {storeCode ? `${storeCode} • ` : ""}
+                        {storeName}
                       </_Text>
                     </_View>
 
@@ -362,8 +361,8 @@ export default function PreparedComponentsScreen({
                       <_Text style={styles.tsText}>Prepared: {prepDate}</_Text>
                       <_Text style={styles.tsText}>Use-By: {useByDate}</_Text>
                       <_Text style={styles.tsStaff}>
-                        By: {staffName}
-                        {staffCode ? ` (${staffCode})` : ""} ({staffRole})
+                        By: {staffCode ? `${staffCode} • ` : ""}
+                        {staffName} ({staffRole})
                       </_Text>
                     </_View>
 
@@ -660,14 +659,18 @@ export default function PreparedComponentsScreen({
                     <_View style={styles.historyComponentRow}>
                       <_View style={{ flex: 1 }}>
                         <_Text style={styles.historyComponentName}>
-                          {h.component?.componentName || h.componentName || "Prepared Component"} (
                           {h.component?.componentCode ||
-                            (h.componentId ? `ID: #${h.componentId}` : "")}
-                          )
+                          (h.componentId ? `PC#${h.componentId}` : "")
+                            ? `${h.component?.componentCode || `PC#${h.componentId}`} • `
+                            : ""}
+                          {h.component?.componentName || h.componentName || "Prepared Component"}
                         </_Text>
                         <_Text style={styles.historyStoreName}>
-                          Kitchen: {h.store?.storeName || h.storeName || "Store"} (
-                          {h.store?.storeCode || (h.storeId ? `Store ID: #${h.storeId}` : "")})
+                          Kitchen:{" "}
+                          {h.store?.storeCode || (h.storeId ? `ST#${h.storeId}` : "")
+                            ? `${h.store?.storeCode || `ST#${h.storeId}`} • `
+                            : ""}
+                          {h.store?.storeName || h.storeName || "Store"}
                         </_Text>
                       </_View>
 
@@ -699,8 +702,11 @@ export default function PreparedComponentsScreen({
                     {/* Resulting balance & staff note */}
                     <_View style={styles.historyMetaRow}>
                       <_Text style={styles.historyStaffText}>
-                        Logged By: {h.staff?.name || h.preparedStaffName || "Kitchen Staff"} (
-                        {h.staff?.staffCode || (h.staffId ? `Staff ID: #${h.staffId}` : "")}) (
+                        Logged By:{" "}
+                        {h.staff?.staffCode || (h.staffId ? `STF#${h.staffId}` : "")
+                          ? `${h.staff?.staffCode || `STF#${h.staffId}`} • `
+                          : ""}
+                        {h.staff?.name || h.preparedStaffName || "Kitchen Staff"} (
                         {h.staff?.role || "CHEF"})
                         {h.resultingQuantity !== null && h.resultingQuantity !== undefined
                           ? ` • Balance: ${Number(h.resultingQuantity).toFixed(2)} ${compUnit}`
@@ -815,7 +821,7 @@ export default function PreparedComponentsScreen({
                 <option value="">-- Choose Prepared Component --</option>
                 {components.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.componentName} ({c.componentCode}) [{c.stockUnit}]
+                    {c.componentCode} • {c.componentName} [{c.stockUnit}]
                   </option>
                 ))}
               </select>
@@ -841,7 +847,7 @@ export default function PreparedComponentsScreen({
                 <option value="">-- Choose Kitchen Store --</option>
                 {stores.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.storeName} ({s.storeCode})
+                    {s.storeCode} • {s.storeName}
                   </option>
                 ))}
               </select>
@@ -1045,7 +1051,7 @@ export default function PreparedComponentsScreen({
         visible={viewBatchModalOpen}
         onClose={() => setViewBatchModalOpen(false)}
         title={`Batch Details: ${viewingBatch?.batchCode || ""}${viewingBatch?.batchName ? ` • ${viewingBatch.batchName}` : ""}`}
-        subtitle={`${viewingBatch?.component?.componentName || viewingBatch?.componentName || "Component"} (${viewingBatch?.component?.componentCode || (viewingBatch?.componentId ? `ID: #${viewingBatch.componentId}` : "")}) • ${viewingBatch?.store?.storeName || viewingBatch?.storeName || "Store"} (${viewingBatch?.store?.storeCode || (viewingBatch?.storeId ? `Store ID: #${viewingBatch.storeId}` : "")})`}
+        subtitle={`${viewingBatch?.component?.componentCode || (viewingBatch?.componentId ? `PC#${viewingBatch.componentId}` : "") ? `${viewingBatch?.component?.componentCode || `PC#${viewingBatch.componentId}`} • ` : ""}${viewingBatch?.component?.componentName || viewingBatch?.componentName || "Component"} | ${viewingBatch?.store?.storeCode || (viewingBatch?.storeId ? `ST#${viewingBatch.storeId}` : "") ? `${viewingBatch?.store?.storeCode || `ST#${viewingBatch.storeId}`} • ` : ""}${viewingBatch?.store?.storeName || viewingBatch?.storeName || "Store"}`}
         maxWidth={520}
         secondaryActionTitle="Close"
       >
@@ -1095,15 +1101,19 @@ export default function PreparedComponentsScreen({
             <_View style={styles.modalDetailRow}>
               <_Text style={styles.modalDetailLabel}>Prepared By</_Text>
               <_Text style={styles.modalDetailValue}>
+                {viewingBatch?.preparedBy?.staffCode ||
+                (viewingBatch?.preparedByStaffId || viewingBatch?.preparedBy?.id
+                  ? `STF#${viewingBatch.preparedByStaffId || viewingBatch.preparedBy?.id}`
+                  : "")
+                  ? `${
+                      viewingBatch?.preparedBy?.staffCode ||
+                      `STF#${viewingBatch.preparedByStaffId || viewingBatch.preparedBy?.id}`
+                    } • `
+                  : ""}
                 {viewingBatch?.preparedStaffName ||
                   viewingBatch?.preparedBy?.name ||
                   "Kitchen Staff"}{" "}
-                (
-                {viewingBatch?.preparedBy?.staffCode ||
-                  (viewingBatch?.preparedByStaffId || viewingBatch?.preparedBy?.id
-                    ? `Staff ID: #${viewingBatch.preparedByStaffId || viewingBatch.preparedBy?.id}`
-                    : "")}
-                ) ({viewingBatch?.preparedBy?.role || "CHEF"})
+                ({viewingBatch?.preparedBy?.role || "CHEF"})
               </_Text>
             </_View>
           </_View>
@@ -1139,7 +1149,7 @@ export default function PreparedComponentsScreen({
         visible={editBatchModalOpen}
         onClose={() => setEditBatchModalOpen(false)}
         title={`Edit Batch: ${editingBatch?.batchCode || ""}${editingBatch?.batchName ? ` • ${editingBatch.batchName}` : ""}`}
-        subtitle={`${editingBatch?.component?.componentName || editingBatch?.componentName || "Component"} (${editingBatch?.component?.componentCode || (editingBatch?.componentId ? `ID: #${editingBatch.componentId}` : "")}) • ${editingBatch?.store?.storeName || editingBatch?.storeName || "Store"} (${editingBatch?.store?.storeCode || (editingBatch?.storeId ? `Store ID: #${editingBatch.storeId}` : "")})`}
+        subtitle={`${editingBatch?.component?.componentCode || (editingBatch?.componentId ? `PC#${editingBatch.componentId}` : "") ? `${editingBatch?.component?.componentCode || `PC#${editingBatch.componentId}`} • ` : ""}${editingBatch?.component?.componentName || editingBatch?.componentName || "Component"} | ${editingBatch?.store?.storeCode || (editingBatch?.storeId ? `ST#${editingBatch.storeId}` : "") ? `${editingBatch?.store?.storeCode || `ST#${editingBatch.storeId}`} • ` : ""}${editingBatch?.store?.storeName || editingBatch?.storeName || "Store"}`}
         maxWidth={480}
         primaryActionTitle={editBatchSubmitting ? "Saving..." : "Save Changes"}
         onPrimaryAction={handleUpdateBatchSubmit}
