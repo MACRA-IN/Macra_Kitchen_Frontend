@@ -22,7 +22,7 @@ import styles from "./ReportsScreen.styles";
 
 export default function ReportsScreen({
   selectedStore,
-  onSelectStore,
+  onSelectStore: _onSelectStore,
   onNavigateModule: _onNavigateModule,
 }) {
   const { width } = useWindowDimensions();
@@ -33,7 +33,7 @@ export default function ReportsScreen({
     setActiveTab,
     selectedRange,
     setSelectedRange,
-    stores,
+    stores: _stores,
     loading,
     refreshing,
     error,
@@ -141,36 +141,6 @@ export default function ReportsScreen({
         </_View>
 
         <_View style={styles.headerActions}>
-          {/* Store Selector */}
-          <_View style={styles.filterChipGroup}>
-            <_Pressable
-              style={[styles.filterChip, !selectedStore && styles.filterChipActive]}
-              onPress={() => onSelectStore && onSelectStore(null)}
-            >
-              <_Text style={[styles.filterChipText, !selectedStore && styles.filterChipTextActive]}>
-                All Stores
-              </_Text>
-            </_Pressable>
-
-            {stores.slice(0, 3).map((st) => {
-              const isSelected = selectedStore?.id === st.id;
-              return (
-                <_Pressable
-                  key={st.id}
-                  style={[styles.filterChip, isSelected && styles.filterChipActive]}
-                  onPress={() => onSelectStore && onSelectStore(st)}
-                >
-                  <_Text
-                    style={[styles.filterChipText, isSelected && styles.filterChipTextActive]}
-                    numberOfLines={1}
-                  >
-                    {st.storeName.replace("Macra ", "")}
-                  </_Text>
-                </_Pressable>
-              );
-            })}
-          </_View>
-
           {/* Date Range Selector */}
           <_View style={styles.rangeButtonGroup}>
             {DATE_RANGES.map((r) => (
