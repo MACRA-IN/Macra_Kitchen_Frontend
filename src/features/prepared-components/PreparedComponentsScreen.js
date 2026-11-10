@@ -581,7 +581,7 @@ export default function PreparedComponentsScreen({
                   <option value="">-- No recipe linkage (standalone batch) --</option>
                   {recipes.map((r) => (
                     <option key={r.id} value={r.id}>
-                      {r.product?.name || r.recipeCode} (v{r.versionNumber})
+                      {r.productName || r.product?.name || r.recipeCode} ({r.recipeCode})
                     </option>
                   ))}
                 </select>
