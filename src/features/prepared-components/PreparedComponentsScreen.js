@@ -316,10 +316,7 @@ export default function PreparedComponentsScreen({
                     {/* Header */}
                     <_View style={styles.cardHeader}>
                       <_View style={styles.batchTopRow}>
-                        <_Text style={styles.batchCode}>
-                          {b.batchCode}
-                          {b.batchName ? ` • ${b.batchName}` : ""}
-                        </_Text>
+                        <_Text style={styles.batchCode}>{b.batchCode}</_Text>
                         {getExpiryBadge(b.useByAt, b.batchStatus)}
                       </_View>
                       <_Text style={styles.componentNameTitle} numberOfLines={1}>
@@ -645,11 +642,7 @@ export default function PreparedComponentsScreen({
                         <_Text style={styles.historyCodeText}>{h.historyCode}</_Text>
                         {getActionBadge(h.actionType)}
                         {h.batchCode ? (
-                          <_Badge
-                            label={`Batch: ${h.batchCode}${h.batchName ? ` (${h.batchName})` : ""}`}
-                            variant="neutral"
-                            size="sm"
-                          />
+                          <_Badge label={`Batch: ${h.batchCode}`} variant="neutral" size="sm" />
                         ) : null}
                       </_View>
                       <_Text style={styles.historyTimeText}>{createdDate}</_Text>
@@ -796,18 +789,6 @@ export default function PreparedComponentsScreen({
               <_Text style={styles.formAlertText}>{batchError}</_Text>
             </_View>
           ) : null}
-
-          {/* Optional Batch Name */}
-          <_View style={styles.formGroup}>
-            <_Text style={styles.formLabel}>Batch Name (Optional)</_Text>
-            <_TextInput
-              style={styles.formInput}
-              placeholder="e.g. Morning Rush Batch A"
-              placeholderTextColor={COLORS.textMuted}
-              value={batchForm.batchName || ""}
-              onChangeText={(val) => setBatchForm((p) => ({ ...p, batchName: val }))}
-            />
-          </_View>
 
           {/* Component Selection */}
           <_View style={styles.formGroup}>
@@ -1050,7 +1031,7 @@ export default function PreparedComponentsScreen({
       <_Modal
         visible={viewBatchModalOpen}
         onClose={() => setViewBatchModalOpen(false)}
-        title={`Batch Details: ${viewingBatch?.batchCode || ""}${viewingBatch?.batchName ? ` • ${viewingBatch.batchName}` : ""}`}
+        title={`Batch Details: ${viewingBatch?.batchCode || ""}`}
         subtitle={`${viewingBatch?.component?.componentCode || (viewingBatch?.componentId ? `PC#${viewingBatch.componentId}` : "") ? `${viewingBatch?.component?.componentCode || `PC#${viewingBatch.componentId}`} • ` : ""}${viewingBatch?.component?.componentName || viewingBatch?.componentName || "Component"} | ${viewingBatch?.store?.storeCode || (viewingBatch?.storeId ? `ST#${viewingBatch.storeId}` : "") ? `${viewingBatch?.store?.storeCode || `ST#${viewingBatch.storeId}`} • ` : ""}${viewingBatch?.store?.storeName || viewingBatch?.storeName || "Store"}`}
         maxWidth={520}
         secondaryActionTitle="Close"
@@ -1148,7 +1129,7 @@ export default function PreparedComponentsScreen({
       <_Modal
         visible={editBatchModalOpen}
         onClose={() => setEditBatchModalOpen(false)}
-        title={`Edit Batch: ${editingBatch?.batchCode || ""}${editingBatch?.batchName ? ` • ${editingBatch.batchName}` : ""}`}
+        title={`Edit Batch: ${editingBatch?.batchCode || ""}`}
         subtitle={`${editingBatch?.component?.componentCode || (editingBatch?.componentId ? `PC#${editingBatch.componentId}` : "") ? `${editingBatch?.component?.componentCode || `PC#${editingBatch.componentId}`} • ` : ""}${editingBatch?.component?.componentName || editingBatch?.componentName || "Component"} | ${editingBatch?.store?.storeCode || (editingBatch?.storeId ? `ST#${editingBatch.storeId}` : "") ? `${editingBatch?.store?.storeCode || `ST#${editingBatch.storeId}`} • ` : ""}${editingBatch?.store?.storeName || editingBatch?.storeName || "Store"}`}
         maxWidth={480}
         primaryActionTitle={editBatchSubmitting ? "Saving..." : "Save Changes"}
@@ -1162,17 +1143,6 @@ export default function PreparedComponentsScreen({
               <_Text style={styles.formAlertText}>{editBatchError}</_Text>
             </_View>
           ) : null}
-
-          <_View style={styles.formGroup}>
-            <_Text style={styles.formLabel}>Batch Name (Optional)</_Text>
-            <_TextInput
-              style={styles.formInput}
-              placeholder="e.g. Morning Rush Batch A"
-              placeholderTextColor={COLORS.textMuted}
-              value={editBatchForm.batchName || ""}
-              onChangeText={(val) => setEditBatchForm((p) => ({ ...p, batchName: val }))}
-            />
-          </_View>
 
           <_View style={styles.formRow}>
             <_View style={[styles.formGroup, { flex: 1, marginRight: 8 }]}>
