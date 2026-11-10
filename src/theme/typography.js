@@ -42,16 +42,18 @@ export const TYPOGRAPHY = {
   h1: {
     fontFamily: FONT_FAMILY,
     fontSize: 24,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 30,
     color: COLORS.textPrimary,
+    letterSpacing: -0.2,
   },
   h2: {
     fontFamily: FONT_FAMILY,
     fontSize: 20,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 26,
     color: COLORS.textPrimary,
+    letterSpacing: -0.1,
   },
   h3: {
     fontFamily: FONT_FAMILY,
@@ -84,9 +86,10 @@ export const TYPOGRAPHY = {
   title: {
     fontFamily: FONT_FAMILY,
     fontSize: 18,
-    fontWeight: "700",
+    fontWeight: "600",
     lineHeight: 24,
     color: COLORS.textPrimary,
+    letterSpacing: -0.1,
   },
   subtitle: {
     fontFamily: FONT_FAMILY,
@@ -98,13 +101,13 @@ export const TYPOGRAPHY = {
   button: {
     fontFamily: FONT_FAMILY,
     fontSize: 13,
-    fontWeight: "600",
+    fontWeight: "500",
     lineHeight: 18,
   },
   buttonSmall: {
     fontFamily: FONT_FAMILY,
     fontSize: 12,
-    fontWeight: "600",
+    fontWeight: "500",
     lineHeight: 16,
   },
   fontSizes: {

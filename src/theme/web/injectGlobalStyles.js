@@ -92,14 +92,6 @@ export function injectGlobalWebStyles() {
       }
     }
 
-    @keyframes macraPulseGlow {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(255, 43, 133, 0.2);
-      }
-      50% {
-        box-shadow: 0 0 0 6px rgba(255, 43, 133, 0);
-      }
-    }
 
     /* === GLOBAL ACCELERATED TRANSITIONS === */
     * {
@@ -107,81 +99,75 @@ export function injectGlobalWebStyles() {
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* === INTERACTIVE CARDS & HOVER LIFTS === */
+    /* === INTERACTIVE CARDS & HOVER STATES === */
     [role="summary"], .macra-hover-card {
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-color 0.2s ease,
-                  background-color 0.2s ease !important;
+      transition: box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.16s ease,
+                  background-color 0.16s ease !important;
       cursor: pointer;
     }
 
     [role="summary"]:hover, .macra-hover-card:hover {
-      transform: translateY(-3px) !important;
-      box-shadow: 0 12px 24px -6px rgba(255, 43, 133, 0.12),
-                  0 6px 10px -4px rgba(0, 0, 0, 0.04) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
       border-color: #FFCAE4 !important;
     }
 
     /* === BUTTONS MICRO-INTERACTIONS === */
     [role="button"], button {
-      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-                  filter 0.18s ease,
-                  background-color 0.18s ease !important;
+      transition: filter 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.15s ease,
+                  border-color 0.15s ease !important;
       cursor: pointer;
     }
 
     [role="button"]:hover:not([aria-disabled="true"]):not(:disabled),
     button:hover:not(:disabled) {
-      transform: translateY(-1px);
-      filter: brightness(1.03);
+      filter: brightness(1.02);
     }
 
     [role="button"]:active:not([aria-disabled="true"]):not(:disabled),
     button:active:not(:disabled) {
-      transform: scale(0.97) translateY(0);
-      filter: brightness(0.96);
+      transform: scale(0.98);
+      filter: brightness(0.97);
     }
 
     /* === SIDEBAR NAVIGATION ITEMS === */
     [role="tab"] {
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                  background-color 0.18s ease,
-                  color 0.18s ease !important;
+      transition: background-color 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.15s ease !important;
       cursor: pointer;
     }
 
     [role="tab"]:hover:not([aria-selected="true"]) {
-      transform: translateX(4px) !important;
       background-color: #FFF0F5 !important;
     }
 
     /* === TABLE ROW HOVER HIGHLIGHTS === */
     .macra-table-row {
-      transition: background-color 0.15s ease, transform 0.15s ease !important;
+      transition: background-color 0.15s ease !important;
     }
 
     .macra-table-row:hover {
       background-color: #FFF7FA !important;
     }
 
-    /* === FORM INPUT FOCUS GLOW === */
+    /* === FORM INPUT FOCUS === */
     input, textarea, select {
-      transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                  background-color 0.2s ease !important;
+      transition: border-color 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.15s ease !important;
     }
 
     input:focus, textarea:focus, select:focus {
       border-color: #FF2B85 !important;
-      box-shadow: 0 0 0 3px rgba(255, 43, 133, 0.15) !important;
+      box-shadow: 0 0 0 2px rgba(255, 43, 133, 0.18) !important;
       outline: none !important;
     }
 
     /* === FILTER PILLS & TABS === */
     .filter-pill {
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      transition: background-color 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.15s ease !important;
       cursor: pointer;
     }
 
@@ -192,8 +178,8 @@ export function injectGlobalWebStyles() {
 
     /* === SLEEK CUSTOM SCROLLBARS === */
     ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
     }
 
     ::-webkit-scrollbar-track {
@@ -203,7 +189,7 @@ export function injectGlobalWebStyles() {
     ::-webkit-scrollbar-thumb {
       background: #FFCAE4;
       border-radius: 9999px;
-      transition: background-color 0.2s ease;
+      transition: background-color 0.15s ease;
     }
 
     ::-webkit-scrollbar-thumb:hover {

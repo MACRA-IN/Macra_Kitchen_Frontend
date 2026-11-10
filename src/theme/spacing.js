@@ -8,24 +8,32 @@ export const SPACING = {
   xxl: 24,
   xxxl: 32,
 
-  // Exact off-scale spacing tokens
+  // Exact 4px scale spacing tokens
   1: 1,
+  4: 4,
   6: 6,
+  8: 8,
   10: 10,
+  12: 12,
   14: 14,
+  16: 16,
   18: 18,
+  20: 20,
+  24: 24,
   28: 28,
+  32: 32,
   36: 36,
   40: 40,
   48: 48,
+  64: 64,
 };
 
 export { RADIUS } from "./radius";
 
 export const CONTROL_HEIGHTS = {
-  sm: 30,
+  sm: 32,
   md: 36,
-  lg: 42,
+  lg: 44,
 };
 
 export const BREAKPOINTS = {

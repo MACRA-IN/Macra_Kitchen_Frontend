@@ -5,8 +5,8 @@ import { TYPOGRAPHY } from "../../theme/typography";
 export const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.surface,
-    borderRadius: 10,
-    padding: 16,
+    borderRadius: 12,
+    padding: 20,
     borderWidth: 1,
     borderColor: COLORS.border,
     flex: 1,
@@ -15,14 +15,12 @@ export const styles = StyleSheet.create({
     cursor: "pointer",
   },
   cardHovered: {
-    borderColor: COLORS.blue300,
+    borderColor: COLORS.primaryBorder,
     backgroundColor: COLORS.surface,
-    transform: [{ translateY: -2 }],
     ...SHADOWS.md,
   },
   cardPressed: {
     backgroundColor: COLORS.surfaceHover,
-    transform: [{ translateY: 0 }],
   },
   topRow: {
     flexDirection: "row",
@@ -34,10 +32,10 @@ export const styles = StyleSheet.create({
   label: {
     fontFamily: TYPOGRAPHY.fontFamily,
     fontSize: 13,
-    fontWeight: "600",
+    fontWeight: "500",
     color: COLORS.textSecondary,
     flex: 1,
-    letterSpacing: 0.1,
+    letterSpacing: 0,
   },
   iconWrapper: {
     width: 32,
@@ -55,10 +53,11 @@ export const styles = StyleSheet.create({
   },
   value: {
     fontFamily: TYPOGRAPHY.fontFamily,
-    fontSize: 26,
-    fontWeight: "800",
-    color: COLORS.slate900,
-    letterSpacing: -0.5,
+    fontSize: 28,
+    fontWeight: "600",
+    color: COLORS.textPrimary,
+    letterSpacing: -0.2,
+    fontVariant: ["tabular-nums"],
   },
   detail: {
     fontFamily: TYPOGRAPHY.fontFamily,

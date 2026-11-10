@@ -5,15 +5,15 @@ import { TYPOGRAPHY } from "../../theme/typography";
 export const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.surface,
-    borderRadius: 8,
+    borderRadius: 12,
     borderWidth: 1,
     borderColor: COLORS.border,
     overflow: "hidden",
     marginBottom: 16,
   },
   header: {
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingHorizontal: 20,
+    paddingVertical: 14,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.borderSubtle,
     flexDirection: "row",
@@ -27,7 +27,8 @@ export const styles = StyleSheet.create({
   },
   title: {
     ...TYPOGRAPHY.sectionTitle,
-    fontSize: 14,
+    fontSize: 15,
+    fontWeight: "600",
   },
   subtitle: {
     ...TYPOGRAPHY.caption,
@@ -38,7 +39,7 @@ export const styles = StyleSheet.create({
     alignItems: "center",
   },
   content: {
-    padding: 16,
+    padding: 20,
   },
 });
 

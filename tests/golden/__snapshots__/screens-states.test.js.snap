@@ -166,13 +166,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
               "alignItems": "center",
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -182,6 +182,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -193,7 +194,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -237,13 +239,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
               "alignItems": "center",
               "backgroundColor": "#FF2B85",
               "borderColor": "transparent",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -253,6 +255,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -264,7 +267,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -319,20 +323,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -356,8 +360,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -405,9 +409,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -463,20 +470,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -500,8 +507,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -549,9 +556,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -607,20 +617,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -644,8 +654,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -693,9 +703,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -751,20 +764,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -788,8 +801,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -837,9 +850,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -1086,7 +1102,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
         {
           "backgroundColor": "#FFFFFF",
           "borderColor": "#F5D5E5",
-          "borderRadius": 8,
+          "borderRadius": 12,
           "borderWidth": 1,
           "elevation": 1,
           "marginBottom": 16,
@@ -1097,7 +1113,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -1105,7 +1121,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -1417,13 +1433,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
               "alignItems": "center",
               "backgroundColor": "#FF2B85",
               "borderColor": "transparent",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -1433,6 +1449,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -1444,7 +1461,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -1459,7 +1477,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
         {
           "backgroundColor": "#FFFFFF",
           "borderColor": "#F5D5E5",
-          "borderRadius": 8,
+          "borderRadius": 12,
           "borderWidth": 1,
           "elevation": 1,
           "marginBottom": 16,
@@ -1470,7 +1488,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -1478,7 +1496,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 1. Loading Stat
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -1808,7 +1826,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -1884,7 +1902,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "color": "#1A1016",
               "fontFamily": "System",
               "fontSize": 20,
-              "fontWeight": "700",
+              "fontWeight": "600",
+              "letterSpacing": -0.1,
               "lineHeight": 26,
               "marginBottom": 4,
             }
@@ -1953,13 +1972,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "alignItems": "center",
               "backgroundColor": "#FF2B85",
               "borderColor": "transparent",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -1969,6 +1988,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -1981,7 +2001,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                   "flexShrink": 0,
                   "height": 16,
                   "justifyContent": "center",
-                  "marginRight": 6,
+                  "marginRight": 8,
                   "width": 16,
                 }
               }
@@ -1993,7 +2013,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -2037,13 +2058,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "alignItems": "center",
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -2053,6 +2074,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -2065,7 +2087,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                   "flexShrink": 0,
                   "height": 16,
                   "justifyContent": "center",
-                  "marginRight": 6,
+                  "marginRight": 8,
                   "width": 16,
                 }
               }
@@ -2077,7 +2099,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -2497,7 +2520,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
         {
           "backgroundColor": "#FFFFFF",
           "borderColor": "#F5D5E5",
-          "borderRadius": 8,
+          "borderRadius": 12,
           "borderWidth": 1,
           "elevation": 1,
           "marginBottom": 16,
@@ -2508,7 +2531,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -2516,7 +2539,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -2700,13 +2723,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "alignItems": "center",
               "backgroundColor": "#FF2B85",
               "borderColor": "transparent",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -2716,6 +2739,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -2727,7 +2751,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -2764,7 +2789,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -2772,7 +2797,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
         <View
           style={
             {
-              "padding": 16,
+              "padding": 20,
             }
           }
         >
@@ -2867,7 +2892,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -2875,7 +2900,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
         <View
           style={
             {
-              "padding": 16,
+              "padding": 20,
             }
           }
         >
@@ -2970,7 +2995,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -2978,7 +3003,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
         <View
           style={
             {
-              "padding": 16,
+              "padding": 20,
             }
           }
         >
@@ -3073,7 +3098,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -3081,7 +3106,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
         <View
           style={
             {
-              "padding": 16,
+              "padding": 20,
             }
           }
         >
@@ -3175,7 +3200,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -3183,7 +3208,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -3851,7 +3876,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -3859,7 +3884,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -4045,13 +4070,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "alignItems": "center",
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -4061,6 +4086,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -4072,7 +4098,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -4116,13 +4143,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "alignItems": "center",
               "backgroundColor": "#FF2B85",
               "borderColor": "transparent",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -4132,6 +4159,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -4143,7 +4171,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -4198,20 +4227,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -4235,8 +4264,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -4284,9 +4313,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -4342,20 +4374,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -4379,8 +4411,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -4428,9 +4460,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -4486,20 +4521,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -4523,8 +4558,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -4572,9 +4607,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -4630,20 +4668,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -4667,8 +4705,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -4716,9 +4754,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -4965,7 +5006,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
         {
           "backgroundColor": "#FFFFFF",
           "borderColor": "#F5D5E5",
-          "borderRadius": 8,
+          "borderRadius": 12,
           "borderWidth": 1,
           "elevation": 1,
           "marginBottom": 16,
@@ -4976,7 +5017,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -4984,7 +5025,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -5296,13 +5337,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "alignItems": "center",
               "backgroundColor": "#FF2B85",
               "borderColor": "transparent",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -5312,6 +5353,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -5323,7 +5365,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -5338,7 +5381,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
         {
           "backgroundColor": "#FFFFFF",
           "borderColor": "#F5D5E5",
-          "borderRadius": 8,
+          "borderRadius": 12,
           "borderWidth": 1,
           "elevation": 1,
           "marginBottom": 16,
@@ -5349,7 +5392,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -5357,7 +5400,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -5694,15 +5737,15 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
             "alignItems": "center",
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 6,
+            "borderRadius": 8,
             "borderWidth": 1,
             "cursor": "pointer",
             "flexDirection": "row",
             "justifyContent": "center",
             "marginTop": 14,
-            "minHeight": 30,
-            "paddingHorizontal": 10,
-            "paddingVertical": 5,
+            "minHeight": 32,
+            "paddingHorizontal": 12,
+            "paddingVertical": 6,
           }
         }
       >
@@ -5711,6 +5754,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
             {
               "alignItems": "center",
               "flexDirection": "row",
+              "gap": 8,
               "justifyContent": "center",
             }
           }
@@ -5722,7 +5766,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                 "fontFamily": "System",
                 "fontSize": 12,
                 "fontWeight": "500",
-                "letterSpacing": 0.1,
+                "letterSpacing": 0,
+                "lineHeight": 16,
               }
             }
           >
@@ -5837,13 +5882,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "alignItems": "center",
               "backgroundColor": "#FF2B85",
               "borderColor": "transparent",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -5853,6 +5898,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -5864,7 +5910,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -6047,7 +6094,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -6055,7 +6102,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
         <View
           style={
             {
-              "padding": 16,
+              "padding": 20,
             }
           }
         >
@@ -6150,7 +6197,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -6158,7 +6205,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
         <View
           style={
             {
-              "padding": 16,
+              "padding": 20,
             }
           }
         >
@@ -6253,7 +6300,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -6261,7 +6308,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
         <View
           style={
             {
-              "padding": 16,
+              "padding": 20,
             }
           }
         >
@@ -6356,7 +6403,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -6364,7 +6411,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
         <View
           style={
             {
-              "padding": 16,
+              "padding": 20,
             }
           }
         >
@@ -6458,7 +6505,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -6466,7 +6513,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -6732,7 +6779,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -6740,7 +6787,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -6936,13 +6983,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "alignItems": "center",
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -6952,6 +6999,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -6963,7 +7011,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -7007,13 +7056,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "alignItems": "center",
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -7023,6 +7072,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -7034,7 +7084,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -7078,13 +7129,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               "alignItems": "center",
               "backgroundColor": "#FF2B85",
               "borderColor": "transparent",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -7094,6 +7145,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -7105,7 +7157,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -7160,20 +7213,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -7197,8 +7250,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -7246,9 +7299,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -7304,20 +7360,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -7341,8 +7397,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -7390,9 +7446,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -7448,20 +7507,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -7485,8 +7544,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -7534,9 +7593,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -7592,20 +7654,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -7629,8 +7691,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -7678,9 +7740,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -7927,7 +7992,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
         {
           "backgroundColor": "#FFFFFF",
           "borderColor": "#F5D5E5",
-          "borderRadius": 8,
+          "borderRadius": 12,
           "borderWidth": 1,
           "elevation": 1,
           "marginBottom": 16,
@@ -7938,7 +8003,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -7946,7 +8011,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 2. Empty States
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -8678,14 +8743,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
         "alignItems": "center",
         "backgroundColor": "#FF2B85",
         "borderColor": "transparent",
-        "borderRadius": 6,
+        "borderRadius": 8,
         "borderWidth": 1,
         "cursor": "pointer",
         "flexDirection": "row",
         "justifyContent": "center",
         "minHeight": 36,
         "minWidth": 160,
-        "paddingHorizontal": 14,
+        "paddingHorizontal": 16,
         "paddingVertical": 8,
       }
     }
@@ -8695,6 +8760,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
         {
           "alignItems": "center",
           "flexDirection": "row",
+          "gap": 8,
           "justifyContent": "center",
         }
       }
@@ -8706,7 +8772,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
             "fontFamily": "System",
             "fontSize": 13,
             "fontWeight": "500",
-            "letterSpacing": 0.1,
+            "letterSpacing": 0,
+            "lineHeight": 18,
           }
         }
       >
@@ -8826,13 +8893,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
               "alignItems": "center",
               "backgroundColor": "#FF2B85",
               "borderColor": "transparent",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -8842,6 +8909,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -8853,7 +8921,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -8868,7 +8937,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
         {
           "backgroundColor": "#FFFFFF",
           "borderColor": "#F5D5E5",
-          "borderRadius": 8,
+          "borderRadius": 12,
           "borderWidth": 1,
           "elevation": 1,
           "marginBottom": 16,
@@ -8879,7 +8948,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -8887,7 +8956,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -9123,7 +9192,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
           "alignItems": "center",
           "backgroundColor": "#FFFFFF",
           "borderColor": "#F5D5E5",
-          "borderRadius": 8,
+          "borderRadius": 12,
           "borderWidth": 1,
           "elevation": 1,
           "marginBottom": 16,
@@ -9134,7 +9203,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -9142,7 +9211,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -9206,15 +9275,15 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
               "alignItems": "center",
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "marginTop": 8,
-              "minHeight": 30,
-              "paddingHorizontal": 10,
-              "paddingVertical": 5,
+              "minHeight": 32,
+              "paddingHorizontal": 12,
+              "paddingVertical": 6,
             }
           }
         >
@@ -9223,6 +9292,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -9234,7 +9304,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
                   "fontFamily": "System",
                   "fontSize": 12,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 16,
                 }
               }
             >
@@ -9339,14 +9410,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
         "alignItems": "center",
         "backgroundColor": "#FF2B85",
         "borderColor": "transparent",
-        "borderRadius": 6,
+        "borderRadius": 8,
         "borderWidth": 1,
         "cursor": "pointer",
         "flexDirection": "row",
         "justifyContent": "center",
         "minHeight": 36,
         "minWidth": 160,
-        "paddingHorizontal": 14,
+        "paddingHorizontal": 16,
         "paddingVertical": 8,
       }
     }
@@ -9356,6 +9427,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
         {
           "alignItems": "center",
           "flexDirection": "row",
+          "gap": 8,
           "justifyContent": "center",
         }
       }
@@ -9367,7 +9439,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 3. Error States
             "fontFamily": "System",
             "fontSize": 13,
             "fontWeight": "500",
-            "letterSpacing": 0.1,
+            "letterSpacing": 0,
+            "lineHeight": 18,
           }
         }
       >
@@ -9415,7 +9488,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -9491,7 +9564,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "color": "#1A1016",
               "fontFamily": "System",
               "fontSize": 20,
-              "fontWeight": "700",
+              "fontWeight": "600",
+              "letterSpacing": -0.1,
               "lineHeight": 26,
               "marginBottom": 4,
             }
@@ -9560,13 +9634,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "alignItems": "center",
               "backgroundColor": "#FF2B85",
               "borderColor": "transparent",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -9576,6 +9650,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -9588,7 +9663,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "flexShrink": 0,
                   "height": 16,
                   "justifyContent": "center",
-                  "marginRight": 6,
+                  "marginRight": 8,
                   "width": 16,
                 }
               }
@@ -9600,7 +9675,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -9644,13 +9720,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "alignItems": "center",
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -9660,6 +9736,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -9672,7 +9749,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "flexShrink": 0,
                   "height": 16,
                   "justifyContent": "center",
-                  "marginRight": 6,
+                  "marginRight": 8,
                   "width": 16,
                 }
               }
@@ -9684,7 +9761,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -10104,7 +10182,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
         {
           "backgroundColor": "#FFFFFF",
           "borderColor": "#F5D5E5",
-          "borderRadius": 8,
+          "borderRadius": 12,
           "borderWidth": 1,
           "elevation": 1,
           "marginBottom": 16,
@@ -10115,7 +10193,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -10123,7 +10201,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -10400,7 +10478,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     "borderWidth": 1,
                     "flexDirection": "row",
                     "justifyContent": "center",
-                    "paddingHorizontal": 6,
+                    "paddingHorizontal": 8,
                     "paddingVertical": 2,
                   }
                 }
@@ -10411,8 +10489,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "color": "#B45309",
                       "fontFamily": "System",
                       "fontSize": 11,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
+                      "fontWeight": "500",
+                      "letterSpacing": 0,
                       "lineHeight": 14,
                     }
                   }
@@ -10439,7 +10517,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     "borderWidth": 1,
                     "flexDirection": "row",
                     "justifyContent": "center",
-                    "paddingHorizontal": 6,
+                    "paddingHorizontal": 8,
                     "paddingVertical": 2,
                   }
                 }
@@ -10450,8 +10528,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "color": "#6D5D68",
                       "fontFamily": "System",
                       "fontSize": 11,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
+                      "fontWeight": "500",
+                      "letterSpacing": 0,
                       "lineHeight": 14,
                     }
                   }
@@ -10504,7 +10582,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     "borderWidth": 1,
                     "flexDirection": "row",
                     "justifyContent": "center",
-                    "paddingHorizontal": 6,
+                    "paddingHorizontal": 8,
                     "paddingVertical": 2,
                   }
                 }
@@ -10515,8 +10593,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "color": "#6D5D68",
                       "fontFamily": "System",
                       "fontSize": 11,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
+                      "fontWeight": "500",
+                      "letterSpacing": 0,
                       "lineHeight": 14,
                     }
                   }
@@ -10582,14 +10660,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "alignItems": "center",
                       "backgroundColor": "transparent",
                       "borderColor": "transparent",
-                      "borderRadius": 6,
+                      "borderRadius": 8,
                       "borderWidth": 1,
                       "cursor": "pointer",
                       "flexDirection": "row",
                       "justifyContent": "center",
-                      "minHeight": 30,
-                      "paddingHorizontal": 10,
-                      "paddingVertical": 5,
+                      "minHeight": 32,
+                      "paddingHorizontal": 12,
+                      "paddingVertical": 6,
                     }
                   }
                 >
@@ -10598,6 +10676,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       {
                         "alignItems": "center",
                         "flexDirection": "row",
+                        "gap": 8,
                         "justifyContent": "center",
                       }
                     }
@@ -10609,7 +10688,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                           "fontFamily": "System",
                           "fontSize": 12,
                           "fontWeight": "500",
-                          "letterSpacing": 0.1,
+                          "letterSpacing": 0,
+                          "lineHeight": 16,
                         }
                       }
                     >
@@ -10653,14 +10733,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "alignItems": "center",
                       "backgroundColor": "#FFFFFF",
                       "borderColor": "#F5D5E5",
-                      "borderRadius": 6,
+                      "borderRadius": 8,
                       "borderWidth": 1,
                       "cursor": "pointer",
                       "flexDirection": "row",
                       "justifyContent": "center",
-                      "minHeight": 30,
-                      "paddingHorizontal": 10,
-                      "paddingVertical": 5,
+                      "minHeight": 32,
+                      "paddingHorizontal": 12,
+                      "paddingVertical": 6,
                     }
                   }
                 >
@@ -10669,6 +10749,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       {
                         "alignItems": "center",
                         "flexDirection": "row",
+                        "gap": 8,
                         "justifyContent": "center",
                       }
                     }
@@ -10680,7 +10761,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                           "fontFamily": "System",
                           "fontSize": 12,
                           "fontWeight": "500",
-                          "letterSpacing": 0.1,
+                          "letterSpacing": 0,
+                          "lineHeight": 16,
                         }
                       }
                     >
@@ -10724,14 +10806,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "alignItems": "center",
                       "backgroundColor": "#DC2626",
                       "borderColor": "transparent",
-                      "borderRadius": 6,
+                      "borderRadius": 8,
                       "borderWidth": 1,
                       "cursor": "pointer",
                       "flexDirection": "row",
                       "justifyContent": "center",
-                      "minHeight": 30,
-                      "paddingHorizontal": 10,
-                      "paddingVertical": 5,
+                      "minHeight": 32,
+                      "paddingHorizontal": 12,
+                      "paddingVertical": 6,
                     }
                   }
                 >
@@ -10740,6 +10822,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       {
                         "alignItems": "center",
                         "flexDirection": "row",
+                        "gap": 8,
                         "justifyContent": "center",
                       }
                     }
@@ -10751,7 +10834,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                           "fontFamily": "System",
                           "fontSize": 12,
                           "fontWeight": "500",
-                          "letterSpacing": 0.1,
+                          "letterSpacing": 0,
+                          "lineHeight": 16,
                         }
                       }
                     >
@@ -10821,9 +10905,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             {
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 8,
+              "borderRadius": 16,
               "borderWidth": 1,
-              "elevation": 4,
+              "elevation": 3,
               "maxHeight": "92%",
               "maxWidth": 560,
               "opacity": 0,
@@ -10833,8 +10917,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "height": 4,
                 "width": 0,
               },
-              "shadowOpacity": 0.08,
-              "shadowRadius": 10,
+              "shadowOpacity": 0.06,
+              "shadowRadius": 12,
               "transform": [
                 {
                   "scale": 0.94,
@@ -10852,8 +10936,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "borderBottomWidth": 1,
                 "flexDirection": "row",
                 "justifyContent": "space-between",
-                "paddingBottom": 12,
-                "paddingHorizontal": 18,
+                "paddingBottom": 14,
+                "paddingHorizontal": 20,
                 "paddingTop": 16,
               }
             }
@@ -10871,7 +10955,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "color": "#1A1016",
                     "fontFamily": "System",
-                    "fontSize": 15,
+                    "fontSize": 16,
                     "fontWeight": "600",
                     "letterSpacing": -0.2,
                     "lineHeight": 22,
@@ -10929,8 +11013,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "borderRadius": 4,
-                  "padding": 4,
+                  "borderRadius": 6,
+                  "padding": 6,
                 }
               }
             >
@@ -10953,7 +11037,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "flexShrink": 1,
                 "overflow": "auto",
-                "padding": 18,
+                "padding": 20,
               }
             }
           >
@@ -11962,10 +12046,10 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "borderTopColor": "#FCEEF5",
                 "borderTopWidth": 1,
                 "flexDirection": "row",
-                "gap": 8,
+                "gap": 10,
                 "justifyContent": "flex-end",
-                "paddingHorizontal": 18,
-                "paddingVertical": 12,
+                "paddingHorizontal": 20,
+                "paddingVertical": 14,
               }
             }
           >
@@ -12005,14 +12089,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "alignItems": "center",
                   "backgroundColor": "#FFFFFF",
                   "borderColor": "#F5D5E5",
-                  "borderRadius": 6,
+                  "borderRadius": 8,
                   "borderWidth": 1,
                   "cursor": "pointer",
                   "flexDirection": "row",
                   "justifyContent": "center",
                   "minHeight": 36,
                   "minWidth": 84,
-                  "paddingHorizontal": 14,
+                  "paddingHorizontal": 16,
                   "paddingVertical": 8,
                 }
               }
@@ -12022,6 +12106,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
+                    "gap": 8,
                     "justifyContent": "center",
                   }
                 }
@@ -12033,7 +12118,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "fontFamily": "System",
                       "fontSize": 13,
                       "fontWeight": "500",
-                      "letterSpacing": 0.1,
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
                     }
                   }
                 >
@@ -12077,14 +12163,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "alignItems": "center",
                   "backgroundColor": "#FF2B85",
                   "borderColor": "transparent",
-                  "borderRadius": 6,
+                  "borderRadius": 8,
                   "borderWidth": 1,
                   "cursor": "pointer",
                   "flexDirection": "row",
                   "justifyContent": "center",
                   "minHeight": 36,
                   "minWidth": 84,
-                  "paddingHorizontal": 14,
+                  "paddingHorizontal": 16,
                   "paddingVertical": 8,
                 }
               }
@@ -12094,6 +12180,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
+                    "gap": 8,
                     "justifyContent": "center",
                   }
                 }
@@ -12105,7 +12192,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "fontFamily": "System",
                       "fontSize": 13,
                       "fontWeight": "500",
-                      "letterSpacing": 0.1,
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
                     }
                   }
                 >
@@ -13197,13 +13285,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "alignItems": "center",
               "backgroundColor": "#FF2B85",
               "borderColor": "transparent",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -13213,6 +13301,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -13224,7 +13313,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -13239,7 +13329,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
         {
           "backgroundColor": "#FFFFFF",
           "borderColor": "#F5D5E5",
-          "borderRadius": 8,
+          "borderRadius": 12,
           "borderWidth": 1,
           "elevation": 1,
           "marginBottom": 16,
@@ -13250,7 +13340,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -13258,7 +13348,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -13502,7 +13592,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 8,
+            "borderRadius": 12,
             "borderWidth": 1,
             "elevation": 1,
             "flex": 1,
@@ -13517,7 +13607,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -13525,7 +13615,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
         <View
           style={
             {
-              "padding": 16,
+              "padding": 20,
             }
           }
         >
@@ -13783,14 +13873,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     "alignItems": "center",
                     "backgroundColor": "#FFFFFF",
                     "borderColor": "#F5D5E5",
-                    "borderRadius": 6,
+                    "borderRadius": 8,
                     "borderWidth": 1,
                     "cursor": "pointer",
                     "flexDirection": "row",
                     "justifyContent": "center",
-                    "minHeight": 30,
-                    "paddingHorizontal": 10,
-                    "paddingVertical": 5,
+                    "minHeight": 32,
+                    "paddingHorizontal": 12,
+                    "paddingVertical": 6,
                   }
                 }
               >
@@ -13799,6 +13889,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     {
                       "alignItems": "center",
                       "flexDirection": "row",
+                      "gap": 8,
                       "justifyContent": "center",
                     }
                   }
@@ -13810,7 +13901,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                         "fontFamily": "System",
                         "fontSize": 12,
                         "fontWeight": "500",
-                        "letterSpacing": 0.1,
+                        "letterSpacing": 0,
+                        "lineHeight": 16,
                       }
                     }
                   >
@@ -13854,14 +13946,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     "alignItems": "center",
                     "backgroundColor": "#FFFFFF",
                     "borderColor": "#F5D5E5",
-                    "borderRadius": 6,
+                    "borderRadius": 8,
                     "borderWidth": 1,
                     "cursor": "pointer",
                     "flexDirection": "row",
                     "justifyContent": "center",
-                    "minHeight": 30,
-                    "paddingHorizontal": 10,
-                    "paddingVertical": 5,
+                    "minHeight": 32,
+                    "paddingHorizontal": 12,
+                    "paddingVertical": 6,
                   }
                 }
               >
@@ -13870,6 +13962,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     {
                       "alignItems": "center",
                       "flexDirection": "row",
+                      "gap": 8,
                       "justifyContent": "center",
                     }
                   }
@@ -13881,7 +13974,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                         "fontFamily": "System",
                         "fontSize": 12,
                         "fontWeight": "500",
-                        "letterSpacing": 0.1,
+                        "letterSpacing": 0,
+                        "lineHeight": 16,
                       }
                     }
                   >
@@ -13925,14 +14019,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     "alignItems": "center",
                     "backgroundColor": "#DC2626",
                     "borderColor": "transparent",
-                    "borderRadius": 6,
+                    "borderRadius": 8,
                     "borderWidth": 1,
                     "cursor": "pointer",
                     "flexDirection": "row",
                     "justifyContent": "center",
-                    "minHeight": 30,
-                    "paddingHorizontal": 10,
-                    "paddingVertical": 5,
+                    "minHeight": 32,
+                    "paddingHorizontal": 12,
+                    "paddingVertical": 6,
                   }
                 }
               >
@@ -13941,6 +14035,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     {
                       "alignItems": "center",
                       "flexDirection": "row",
+                      "gap": 8,
                       "justifyContent": "center",
                     }
                   }
@@ -13952,7 +14047,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                         "fontFamily": "System",
                         "fontSize": 12,
                         "fontWeight": "500",
-                        "letterSpacing": 0.1,
+                        "letterSpacing": 0,
+                        "lineHeight": 16,
                       }
                     }
                   >
@@ -13997,14 +14093,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "alignItems": "center",
                   "backgroundColor": "#FF2B85",
                   "borderColor": "transparent",
-                  "borderRadius": 6,
+                  "borderRadius": 8,
                   "borderWidth": 1,
                   "cursor": "pointer",
                   "flexDirection": "row",
                   "justifyContent": "center",
-                  "minHeight": 30,
-                  "paddingHorizontal": 10,
-                  "paddingVertical": 5,
+                  "minHeight": 32,
+                  "paddingHorizontal": 12,
+                  "paddingVertical": 6,
                 }
               }
             >
@@ -14013,6 +14109,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
+                    "gap": 8,
                     "justifyContent": "center",
                   }
                 }
@@ -14024,7 +14121,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "fontFamily": "System",
                       "fontSize": 12,
                       "fontWeight": "500",
-                      "letterSpacing": 0.1,
+                      "letterSpacing": 0,
+                      "lineHeight": 16,
                     }
                   }
                 >
@@ -14092,9 +14190,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             {
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 8,
+              "borderRadius": 16,
               "borderWidth": 1,
-              "elevation": 4,
+              "elevation": 3,
               "maxHeight": "92%",
               "maxWidth": 640,
               "opacity": 0,
@@ -14104,8 +14202,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "height": 4,
                 "width": 0,
               },
-              "shadowOpacity": 0.08,
-              "shadowRadius": 10,
+              "shadowOpacity": 0.06,
+              "shadowRadius": 12,
               "transform": [
                 {
                   "scale": 0.94,
@@ -14123,8 +14221,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "borderBottomWidth": 1,
                 "flexDirection": "row",
                 "justifyContent": "space-between",
-                "paddingBottom": 12,
-                "paddingHorizontal": 18,
+                "paddingBottom": 14,
+                "paddingHorizontal": 20,
                 "paddingTop": 16,
               }
             }
@@ -14142,7 +14240,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "color": "#1A1016",
                     "fontFamily": "System",
-                    "fontSize": 15,
+                    "fontSize": 16,
                     "fontWeight": "600",
                     "letterSpacing": -0.2,
                     "lineHeight": 22,
@@ -14200,8 +14298,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "borderRadius": 4,
-                  "padding": 4,
+                  "borderRadius": 6,
+                  "padding": 6,
                 }
               }
             >
@@ -14224,7 +14322,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "flexShrink": 1,
                 "overflow": "auto",
-                "padding": 18,
+                "padding": 20,
               }
             }
           >
@@ -14636,14 +14734,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                           "alignItems": "center",
                           "backgroundColor": "#FFFFFF",
                           "borderColor": "#F5D5E5",
-                          "borderRadius": 6,
+                          "borderRadius": 8,
                           "borderWidth": 1,
                           "cursor": "pointer",
                           "flexDirection": "row",
                           "justifyContent": "center",
-                          "minHeight": 30,
-                          "paddingHorizontal": 10,
-                          "paddingVertical": 5,
+                          "minHeight": 32,
+                          "paddingHorizontal": 12,
+                          "paddingVertical": 6,
                         }
                       }
                     >
@@ -14652,6 +14750,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                           {
                             "alignItems": "center",
                             "flexDirection": "row",
+                            "gap": 8,
                             "justifyContent": "center",
                           }
                         }
@@ -14663,7 +14762,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                               "fontFamily": "System",
                               "fontSize": 12,
                               "fontWeight": "500",
-                              "letterSpacing": 0.1,
+                              "letterSpacing": 0,
+                              "lineHeight": 16,
                             }
                           }
                         >
@@ -14777,10 +14877,10 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "borderTopColor": "#FCEEF5",
                 "borderTopWidth": 1,
                 "flexDirection": "row",
-                "gap": 8,
+                "gap": 10,
                 "justifyContent": "flex-end",
-                "paddingHorizontal": 18,
-                "paddingVertical": 12,
+                "paddingHorizontal": 20,
+                "paddingVertical": 14,
               }
             }
           >
@@ -14820,14 +14920,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "alignItems": "center",
                   "backgroundColor": "#FFFFFF",
                   "borderColor": "#F5D5E5",
-                  "borderRadius": 6,
+                  "borderRadius": 8,
                   "borderWidth": 1,
                   "cursor": "pointer",
                   "flexDirection": "row",
                   "justifyContent": "center",
                   "minHeight": 36,
                   "minWidth": 84,
-                  "paddingHorizontal": 14,
+                  "paddingHorizontal": 16,
                   "paddingVertical": 8,
                 }
               }
@@ -14837,6 +14937,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
+                    "gap": 8,
                     "justifyContent": "center",
                   }
                 }
@@ -14848,7 +14949,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "fontFamily": "System",
                       "fontSize": 13,
                       "fontWeight": "500",
-                      "letterSpacing": 0.1,
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
                     }
                   }
                 >
@@ -14892,14 +14994,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "alignItems": "center",
                   "backgroundColor": "#FF2B85",
                   "borderColor": "transparent",
-                  "borderRadius": 6,
+                  "borderRadius": 8,
                   "borderWidth": 1,
                   "cursor": "pointer",
                   "flexDirection": "row",
                   "justifyContent": "center",
                   "minHeight": 36,
                   "minWidth": 84,
-                  "paddingHorizontal": 14,
+                  "paddingHorizontal": 16,
                   "paddingVertical": 8,
                 }
               }
@@ -14909,6 +15011,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
+                    "gap": 8,
                     "justifyContent": "center",
                   }
                 }
@@ -14920,7 +15023,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "fontFamily": "System",
                       "fontSize": 13,
                       "fontWeight": "500",
-                      "letterSpacing": 0.1,
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
                     }
                   }
                 >
@@ -15050,13 +15154,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "alignItems": "center",
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -15066,6 +15170,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -15077,7 +15182,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -15121,13 +15227,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "alignItems": "center",
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -15137,6 +15243,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -15148,7 +15255,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -15192,13 +15300,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "alignItems": "center",
               "backgroundColor": "#FF2B85",
               "borderColor": "transparent",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -15208,6 +15316,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -15219,7 +15328,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -15274,20 +15384,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -15311,8 +15421,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -15360,9 +15470,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -15418,20 +15531,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -15455,8 +15568,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -15504,9 +15617,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -15562,20 +15678,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -15599,8 +15715,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -15648,9 +15764,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -15706,20 +15825,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -15743,8 +15862,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -15792,9 +15911,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -16041,7 +16163,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
         {
           "backgroundColor": "#FFFFFF",
           "borderColor": "#F5D5E5",
-          "borderRadius": 8,
+          "borderRadius": 12,
           "borderWidth": 1,
           "elevation": 1,
           "marginBottom": 16,
@@ -16052,7 +16174,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -16060,7 +16182,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -16922,8 +17044,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     "borderWidth": 1,
                     "flexDirection": "row",
                     "justifyContent": "center",
-                    "paddingHorizontal": 8,
-                    "paddingVertical": 3,
+                    "paddingHorizontal": 10,
+                    "paddingVertical": 4,
                   }
                 }
               >
@@ -16933,8 +17055,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "color": "#B45309",
                       "fontFamily": "System",
                       "fontSize": 12,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
+                      "fontWeight": "500",
+                      "letterSpacing": 0,
                       "lineHeight": 16,
                     }
                   }
@@ -17015,7 +17137,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     "borderWidth": 1,
                     "flexDirection": "row",
                     "justifyContent": "center",
-                    "paddingHorizontal": 6,
+                    "paddingHorizontal": 8,
                     "paddingVertical": 2,
                   }
                 }
@@ -17026,8 +17148,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "color": "#15803D",
                       "fontFamily": "System",
                       "fontSize": 11,
-                      "fontWeight": "600",
-                      "letterSpacing": 0.1,
+                      "fontWeight": "500",
+                      "letterSpacing": 0,
                       "lineHeight": 14,
                     }
                   }
@@ -17298,9 +17420,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             {
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 8,
+              "borderRadius": 16,
               "borderWidth": 1,
-              "elevation": 4,
+              "elevation": 3,
               "maxHeight": "92%",
               "maxWidth": 500,
               "opacity": 0,
@@ -17310,8 +17432,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "height": 4,
                 "width": 0,
               },
-              "shadowOpacity": 0.08,
-              "shadowRadius": 10,
+              "shadowOpacity": 0.06,
+              "shadowRadius": 12,
               "transform": [
                 {
                   "scale": 0.94,
@@ -17329,8 +17451,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "borderBottomWidth": 1,
                 "flexDirection": "row",
                 "justifyContent": "space-between",
-                "paddingBottom": 12,
-                "paddingHorizontal": 18,
+                "paddingBottom": 14,
+                "paddingHorizontal": 20,
                 "paddingTop": 16,
               }
             }
@@ -17348,7 +17470,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "color": "#1A1016",
                     "fontFamily": "System",
-                    "fontSize": 15,
+                    "fontSize": 16,
                     "fontWeight": "600",
                     "letterSpacing": -0.2,
                     "lineHeight": 22,
@@ -17406,8 +17528,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "borderRadius": 4,
-                  "padding": 4,
+                  "borderRadius": 6,
+                  "padding": 6,
                 }
               }
             >
@@ -17430,7 +17552,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "flexShrink": 1,
                 "overflow": "auto",
-                "padding": 18,
+                "padding": 20,
               }
             }
           >
@@ -17887,10 +18009,10 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "borderTopColor": "#FCEEF5",
                 "borderTopWidth": 1,
                 "flexDirection": "row",
-                "gap": 8,
+                "gap": 10,
                 "justifyContent": "flex-end",
-                "paddingHorizontal": 18,
-                "paddingVertical": 12,
+                "paddingHorizontal": 20,
+                "paddingVertical": 14,
               }
             }
           >
@@ -17930,14 +18052,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "alignItems": "center",
                   "backgroundColor": "#FFFFFF",
                   "borderColor": "#F5D5E5",
-                  "borderRadius": 6,
+                  "borderRadius": 8,
                   "borderWidth": 1,
                   "cursor": "pointer",
                   "flexDirection": "row",
                   "justifyContent": "center",
                   "minHeight": 36,
                   "minWidth": 84,
-                  "paddingHorizontal": 14,
+                  "paddingHorizontal": 16,
                   "paddingVertical": 8,
                 }
               }
@@ -17947,6 +18069,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
+                    "gap": 8,
                     "justifyContent": "center",
                   }
                 }
@@ -17958,7 +18081,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "fontFamily": "System",
                       "fontSize": 13,
                       "fontWeight": "500",
-                      "letterSpacing": 0.1,
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
                     }
                   }
                 >
@@ -18002,14 +18126,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "alignItems": "center",
                   "backgroundColor": "#FF2B85",
                   "borderColor": "transparent",
-                  "borderRadius": 6,
+                  "borderRadius": 8,
                   "borderWidth": 1,
                   "cursor": "pointer",
                   "flexDirection": "row",
                   "justifyContent": "center",
                   "minHeight": 36,
                   "minWidth": 84,
-                  "paddingHorizontal": 14,
+                  "paddingHorizontal": 16,
                   "paddingVertical": 8,
                 }
               }
@@ -18019,6 +18143,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
+                    "gap": 8,
                     "justifyContent": "center",
                   }
                 }
@@ -18030,7 +18155,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "fontFamily": "System",
                       "fontSize": 13,
                       "fontWeight": "500",
-                      "letterSpacing": 0.1,
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
                     }
                   }
                 >
@@ -18083,7 +18209,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -18162,7 +18288,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "color": "#1A1016",
               "fontFamily": "System",
               "fontSize": 20,
-              "fontWeight": "700",
+              "fontWeight": "600",
+              "letterSpacing": -0.1,
               "lineHeight": 26,
               "marginBottom": 4,
             }
@@ -18230,13 +18357,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "alignItems": "center",
               "backgroundColor": "#FF2B85",
               "borderColor": "transparent",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -18246,6 +18373,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -18258,7 +18386,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "flexShrink": 0,
                   "height": 16,
                   "justifyContent": "center",
-                  "marginRight": 6,
+                  "marginRight": 8,
                   "width": 16,
                 }
               }
@@ -18270,7 +18398,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -18644,7 +18773,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 8,
+            "borderRadius": 12,
             "borderWidth": 1,
             "elevation": 1,
             "flex": 1,
@@ -18657,7 +18786,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -18672,8 +18801,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "flexDirection": "row",
               "justifyContent": "space-between",
               "paddingBottom": 12,
-              "paddingHorizontal": 16,
-              "paddingVertical": 12,
+              "paddingHorizontal": 20,
+              "paddingVertical": 14,
             }
           }
         >
@@ -18690,7 +18819,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 {
                   "color": "#1A1016",
                   "fontFamily": "System",
-                  "fontSize": 14,
+                  "fontSize": 15,
                   "fontWeight": "600",
                   "letterSpacing": -0.2,
                   "lineHeight": 22,
@@ -18719,7 +18848,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "borderWidth": 1,
                   "flexDirection": "row",
                   "justifyContent": "center",
-                  "paddingHorizontal": 6,
+                  "paddingHorizontal": 8,
                   "paddingVertical": 2,
                 }
               }
@@ -18730,8 +18859,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                     "color": "#15803D",
                     "fontFamily": "System",
                     "fontSize": 11,
-                    "fontWeight": "600",
-                    "letterSpacing": 0.1,
+                    "fontWeight": "500",
+                    "letterSpacing": 0,
                     "lineHeight": 14,
                   }
                 }
@@ -18744,7 +18873,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
         <View
           style={
             {
-              "padding": 16,
+              "padding": 20,
             }
           }
         >
@@ -18957,15 +19086,15 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "alignItems": "center",
                   "backgroundColor": "#FFFFFF",
                   "borderColor": "#F5D5E5",
-                  "borderRadius": 6,
+                  "borderRadius": 8,
                   "borderWidth": 1,
                   "cursor": "pointer",
                   "flex": 1,
                   "flexDirection": "row",
                   "justifyContent": "center",
-                  "minHeight": 30,
-                  "paddingHorizontal": 10,
-                  "paddingVertical": 5,
+                  "minHeight": 32,
+                  "paddingHorizontal": 12,
+                  "paddingVertical": 6,
                 }
               }
             >
@@ -18974,6 +19103,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
+                    "gap": 8,
                     "justifyContent": "center",
                   }
                 }
@@ -18986,7 +19116,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "flexShrink": 0,
                       "height": 14,
                       "justifyContent": "center",
-                      "marginRight": 6,
+                      "marginRight": 8,
                       "width": 14,
                     }
                   }
@@ -18998,7 +19128,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "fontFamily": "System",
                       "fontSize": 12,
                       "fontWeight": "500",
-                      "letterSpacing": 0.1,
+                      "letterSpacing": 0,
+                      "lineHeight": 16,
                     }
                   }
                 >
@@ -19042,14 +19173,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "alignItems": "center",
                   "backgroundColor": "transparent",
                   "borderColor": "transparent",
-                  "borderRadius": 6,
+                  "borderRadius": 8,
                   "borderWidth": 1,
                   "cursor": "pointer",
                   "flexDirection": "row",
                   "justifyContent": "center",
-                  "minHeight": 30,
-                  "paddingHorizontal": 10,
-                  "paddingVertical": 5,
+                  "minHeight": 32,
+                  "paddingHorizontal": 12,
+                  "paddingVertical": 6,
                 }
               }
             >
@@ -19058,6 +19189,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
+                    "gap": 8,
                     "justifyContent": "center",
                   }
                 }
@@ -19070,7 +19202,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "flexShrink": 0,
                       "height": 14,
                       "justifyContent": "center",
-                      "marginRight": 6,
+                      "marginRight": 8,
                       "width": 14,
                     }
                   }
@@ -19082,7 +19214,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "fontFamily": "System",
                       "fontSize": 12,
                       "fontWeight": "500",
-                      "letterSpacing": 0.1,
+                      "letterSpacing": 0,
+                      "lineHeight": 16,
                     }
                   }
                 >
@@ -19126,14 +19259,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "alignItems": "center",
                   "backgroundColor": "transparent",
                   "borderColor": "transparent",
-                  "borderRadius": 6,
+                  "borderRadius": 8,
                   "borderWidth": 1,
                   "cursor": "pointer",
                   "flexDirection": "row",
                   "justifyContent": "center",
-                  "minHeight": 30,
-                  "paddingHorizontal": 10,
-                  "paddingVertical": 5,
+                  "minHeight": 32,
+                  "paddingHorizontal": 12,
+                  "paddingVertical": 6,
                 }
               }
             >
@@ -19142,6 +19275,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
+                    "gap": 8,
                     "justifyContent": "center",
                   }
                 }
@@ -19153,7 +19287,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "fontFamily": "System",
                       "fontSize": 12,
                       "fontWeight": "500",
-                      "letterSpacing": 0.1,
+                      "letterSpacing": 0,
+                      "lineHeight": 16,
                     }
                   }
                 >
@@ -19221,9 +19356,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             {
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 8,
+              "borderRadius": 16,
               "borderWidth": 1,
-              "elevation": 4,
+              "elevation": 3,
               "maxHeight": "92%",
               "maxWidth": 480,
               "opacity": 0,
@@ -19233,8 +19368,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "height": 4,
                 "width": 0,
               },
-              "shadowOpacity": 0.08,
-              "shadowRadius": 10,
+              "shadowOpacity": 0.06,
+              "shadowRadius": 12,
               "transform": [
                 {
                   "scale": 0.94,
@@ -19252,8 +19387,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "borderBottomWidth": 1,
                 "flexDirection": "row",
                 "justifyContent": "space-between",
-                "paddingBottom": 12,
-                "paddingHorizontal": 18,
+                "paddingBottom": 14,
+                "paddingHorizontal": 20,
                 "paddingTop": 16,
               }
             }
@@ -19271,7 +19406,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "color": "#1A1016",
                     "fontFamily": "System",
-                    "fontSize": 15,
+                    "fontSize": 16,
                     "fontWeight": "600",
                     "letterSpacing": -0.2,
                     "lineHeight": 22,
@@ -19329,8 +19464,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "borderRadius": 4,
-                  "padding": 4,
+                  "borderRadius": 6,
+                  "padding": 6,
                 }
               }
             >
@@ -19353,7 +19488,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "flexShrink": 1,
                 "overflow": "auto",
-                "padding": 18,
+                "padding": 20,
               }
             }
           >
@@ -19566,10 +19701,10 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "borderTopColor": "#FCEEF5",
                 "borderTopWidth": 1,
                 "flexDirection": "row",
-                "gap": 8,
+                "gap": 10,
                 "justifyContent": "flex-end",
-                "paddingHorizontal": 18,
-                "paddingVertical": 12,
+                "paddingHorizontal": 20,
+                "paddingVertical": 14,
               }
             }
           >
@@ -19609,14 +19744,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "alignItems": "center",
                   "backgroundColor": "#FFFFFF",
                   "borderColor": "#F5D5E5",
-                  "borderRadius": 6,
+                  "borderRadius": 8,
                   "borderWidth": 1,
                   "cursor": "pointer",
                   "flexDirection": "row",
                   "justifyContent": "center",
                   "minHeight": 36,
                   "minWidth": 84,
-                  "paddingHorizontal": 14,
+                  "paddingHorizontal": 16,
                   "paddingVertical": 8,
                 }
               }
@@ -19626,6 +19761,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
+                    "gap": 8,
                     "justifyContent": "center",
                   }
                 }
@@ -19637,7 +19773,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "fontFamily": "System",
                       "fontSize": 13,
                       "fontWeight": "500",
-                      "letterSpacing": 0.1,
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
                     }
                   }
                 >
@@ -19681,14 +19818,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "alignItems": "center",
                   "backgroundColor": "#FF2B85",
                   "borderColor": "transparent",
-                  "borderRadius": 6,
+                  "borderRadius": 8,
                   "borderWidth": 1,
                   "cursor": "pointer",
                   "flexDirection": "row",
                   "justifyContent": "center",
                   "minHeight": 36,
                   "minWidth": 84,
-                  "paddingHorizontal": 14,
+                  "paddingHorizontal": 16,
                   "paddingVertical": 8,
                 }
               }
@@ -19698,6 +19835,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
+                    "gap": 8,
                     "justifyContent": "center",
                   }
                 }
@@ -19709,7 +19847,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "fontFamily": "System",
                       "fontSize": 13,
                       "fontWeight": "500",
-                      "letterSpacing": 0.1,
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
                     }
                   }
                 >
@@ -19829,13 +19968,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "alignItems": "center",
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -19845,6 +19984,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -19856,7 +19996,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -19900,13 +20041,13 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               "alignItems": "center",
               "backgroundColor": "#FF2B85",
               "borderColor": "transparent",
-              "borderRadius": 6,
+              "borderRadius": 8,
               "borderWidth": 1,
               "cursor": "pointer",
               "flexDirection": "row",
               "justifyContent": "center",
               "minHeight": 36,
-              "paddingHorizontal": 14,
+              "paddingHorizontal": 16,
               "paddingVertical": 8,
             }
           }
@@ -19916,6 +20057,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "alignItems": "center",
                 "flexDirection": "row",
+                "gap": 8,
                 "justifyContent": "center",
               }
             }
@@ -19927,7 +20069,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "fontFamily": "System",
                   "fontSize": 13,
                   "fontWeight": "500",
-                  "letterSpacing": 0.1,
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
                 }
               }
             >
@@ -19982,20 +20125,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -20019,8 +20162,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -20068,9 +20211,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -20126,20 +20272,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -20163,8 +20309,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -20212,9 +20358,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -20270,20 +20419,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -20307,8 +20456,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -20356,9 +20505,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -20414,20 +20566,20 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
           {
             "backgroundColor": "#FFFFFF",
             "borderColor": "#F5D5E5",
-            "borderRadius": 10,
+            "borderRadius": 12,
             "borderWidth": 1,
             "cursor": "pointer",
             "elevation": 1,
             "flex": 1,
             "justifyContent": "space-between",
             "minWidth": 180,
-            "padding": 16,
+            "padding": 20,
             "shadowColor": "#0F172A",
             "shadowOffset": {
               "height": 1,
               "width": 0,
             },
-            "shadowOpacity": 0.04,
+            "shadowOpacity": 0.03,
             "shadowRadius": 2,
           }
         }
@@ -20451,8 +20603,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "flex": 1,
                 "fontFamily": "System",
                 "fontSize": 13,
-                "fontWeight": "600",
-                "letterSpacing": 0.1,
+                "fontWeight": "500",
+                "letterSpacing": 0,
               }
             }
           >
@@ -20500,9 +20652,12 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "color": "#1A1016",
                 "fontFamily": "System",
-                "fontSize": 26,
-                "fontWeight": "800",
-                "letterSpacing": -0.5,
+                "fontSize": 28,
+                "fontVariant": [
+                  "tabular-nums",
+                ],
+                "fontWeight": "600",
+                "letterSpacing": -0.2,
               }
             }
           >
@@ -20529,7 +20684,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
         {
           "backgroundColor": "#FFFFFF",
           "borderColor": "#F5D5E5",
-          "borderRadius": 8,
+          "borderRadius": 12,
           "borderWidth": 1,
           "elevation": 1,
           "marginBottom": 16,
@@ -20540,7 +20695,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             "height": 1,
             "width": 0,
           },
-          "shadowOpacity": 0.04,
+          "shadowOpacity": 0.03,
           "shadowRadius": 2,
         }
       }
@@ -20548,7 +20703,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
       <View
         style={
           {
-            "padding": 16,
+            "padding": 20,
           }
         }
       >
@@ -21201,7 +21356,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "borderWidth": 1,
                       "flexDirection": "row",
                       "justifyContent": "center",
-                      "paddingHorizontal": 6,
+                      "paddingHorizontal": 8,
                       "paddingVertical": 2,
                     }
                   }
@@ -21212,8 +21367,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                         "color": "#15803D",
                         "fontFamily": "System",
                         "fontSize": 11,
-                        "fontWeight": "600",
-                        "letterSpacing": 0.1,
+                        "fontWeight": "500",
+                        "letterSpacing": 0,
                         "lineHeight": 14,
                       }
                     }
@@ -21475,9 +21630,9 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
             {
               "backgroundColor": "#FFFFFF",
               "borderColor": "#F5D5E5",
-              "borderRadius": 8,
+              "borderRadius": 16,
               "borderWidth": 1,
-              "elevation": 4,
+              "elevation": 3,
               "maxHeight": "92%",
               "maxWidth": 480,
               "opacity": 0,
@@ -21487,8 +21642,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "height": 4,
                 "width": 0,
               },
-              "shadowOpacity": 0.08,
-              "shadowRadius": 10,
+              "shadowOpacity": 0.06,
+              "shadowRadius": 12,
               "transform": [
                 {
                   "scale": 0.94,
@@ -21506,8 +21661,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "borderBottomWidth": 1,
                 "flexDirection": "row",
                 "justifyContent": "space-between",
-                "paddingBottom": 12,
-                "paddingHorizontal": 18,
+                "paddingBottom": 14,
+                "paddingHorizontal": 20,
                 "paddingTop": 16,
               }
             }
@@ -21525,7 +21680,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "color": "#1A1016",
                     "fontFamily": "System",
-                    "fontSize": 15,
+                    "fontSize": 16,
                     "fontWeight": "600",
                     "letterSpacing": -0.2,
                     "lineHeight": 22,
@@ -21583,8 +21738,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               onStartShouldSetResponder={[Function]}
               style={
                 {
-                  "borderRadius": 4,
-                  "padding": 4,
+                  "borderRadius": 6,
+                  "padding": 6,
                 }
               }
             >
@@ -21607,7 +21762,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
               {
                 "flexShrink": 1,
                 "overflow": "auto",
-                "padding": 18,
+                "padding": 20,
               }
             }
           >
@@ -21853,10 +22008,10 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                 "borderTopColor": "#FCEEF5",
                 "borderTopWidth": 1,
                 "flexDirection": "row",
-                "gap": 8,
+                "gap": 10,
                 "justifyContent": "flex-end",
-                "paddingHorizontal": 18,
-                "paddingVertical": 12,
+                "paddingHorizontal": 20,
+                "paddingVertical": 14,
               }
             }
           >
@@ -21896,14 +22051,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "alignItems": "center",
                   "backgroundColor": "#FFFFFF",
                   "borderColor": "#F5D5E5",
-                  "borderRadius": 6,
+                  "borderRadius": 8,
                   "borderWidth": 1,
                   "cursor": "pointer",
                   "flexDirection": "row",
                   "justifyContent": "center",
                   "minHeight": 36,
                   "minWidth": 84,
-                  "paddingHorizontal": 14,
+                  "paddingHorizontal": 16,
                   "paddingVertical": 8,
                 }
               }
@@ -21913,6 +22068,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
+                    "gap": 8,
                     "justifyContent": "center",
                   }
                 }
@@ -21924,7 +22080,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "fontFamily": "System",
                       "fontSize": 13,
                       "fontWeight": "500",
-                      "letterSpacing": 0.1,
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
                     }
                   }
                 >
@@ -21968,14 +22125,14 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   "alignItems": "center",
                   "backgroundColor": "#FF2B85",
                   "borderColor": "transparent",
-                  "borderRadius": 6,
+                  "borderRadius": 8,
                   "borderWidth": 1,
                   "cursor": "pointer",
                   "flexDirection": "row",
                   "justifyContent": "center",
                   "minHeight": 36,
                   "minWidth": 84,
-                  "paddingHorizontal": 14,
+                  "paddingHorizontal": 16,
                   "paddingVertical": 8,
                 }
               }
@@ -21985,6 +22142,7 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                   {
                     "alignItems": "center",
                     "flexDirection": "row",
+                    "gap": 8,
                     "justifyContent": "center",
                   }
                 }
@@ -21996,7 +22154,8 @@ exports[`Golden Screen States — Loading, Empty, Error & Modals 4. Open Modals 
                       "fontFamily": "System",
                       "fontSize": 13,
                       "fontWeight": "500",
-                      "letterSpacing": 0.1,
+                      "letterSpacing": 0,
+                      "lineHeight": 18,
                     }
                   }
                 >

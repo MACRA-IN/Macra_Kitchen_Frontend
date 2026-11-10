@@ -4,58 +4,60 @@ import { TYPOGRAPHY } from "../../theme/typography";
 
 export const styles = StyleSheet.create({
   base: {
-    borderRadius: 6,
+    borderRadius: 8,
     borderWidth: 1,
     alignItems: "center",
     justifyContent: "center",
     flexDirection: "row",
     cursor: "pointer",
   },
-  btnHovered: {
-    transform: [{ translateY: -1 }],
-  },
+  btnHovered: {},
   btnPressed: {
     transform: [{ scale: 0.98 }],
   },
   sm: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    minHeight: 30,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    minHeight: 32,
   },
   md: {
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 8,
     minHeight: 36,
   },
   lg: {
-    paddingHorizontal: 18,
+    paddingHorizontal: 20,
     paddingVertical: 10,
-    minHeight: 42,
+    minHeight: 44,
   },
   contentRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
+    gap: 8,
   },
   textBase: {
     fontFamily: TYPOGRAPHY.fontFamily,
     fontWeight: "500",
-    letterSpacing: 0.1,
+    letterSpacing: 0,
   },
   text_sm: {
     fontSize: 12,
+    lineHeight: 16,
   },
   text_md: {
     fontSize: 13,
+    lineHeight: 18,
   },
   text_lg: {
     fontSize: 14,
+    lineHeight: 20,
   },
   iconLeft: {
-    marginRight: 6,
+    marginRight: 8,
   },
   iconRight: {
-    marginLeft: 6,
+    marginLeft: 8,
   },
   spinner: {
     marginVertical: 1,

@@ -296,7 +296,7 @@ const PATHS = {
   _fallback: [{ type: "circle", cx: 12, cy: 12, r: 9 }],
 };
 
-export default function Icon({ name, size = 18, color = "#64748B", strokeWidth = 2, style }) {
+export default function Icon({ name, size = 18, color = "#64748B", strokeWidth = 1.5, style }) {
   // Normalize name by removing extra spaces and checking lowercased
   const normalizedKey = (name || "").toLowerCase().trim();
   const elements = PATHS[name] || PATHS[normalizedKey] || PATHS._fallback;

@@ -12,17 +12,17 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
   },
   badgeSm: {
-    paddingHorizontal: 6,
+    paddingHorizontal: 8,
     paddingVertical: 2,
   },
   badgeMd: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
   },
   text: {
     fontFamily: TYPOGRAPHY.fontFamily,
-    fontWeight: "600",
-    letterSpacing: 0.1,
+    fontWeight: "500",
+    letterSpacing: 0,
   },
   textSm: {
     fontSize: 11,

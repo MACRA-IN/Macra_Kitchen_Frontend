@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   logoBadge: {
     width: 32,
     height: 32,
-    borderRadius: 6,
+    borderRadius: 8,
     backgroundColor: COLORS.primary,
     alignItems: "center",
     justifyContent: "center",
@@ -235,8 +235,8 @@ const styles = StyleSheet.create({
   logoText: {
     color: "#FFFFFF",
     fontSize: 13,
-    fontWeight: "700",
-    letterSpacing: 0.5,
+    fontWeight: "600",
+    letterSpacing: 0.2,
   },
   brandTitles: {
     flex: 1,
@@ -245,8 +245,8 @@ const styles = StyleSheet.create({
     fontFamily: TYPOGRAPHY.fontFamily,
     color: COLORS.textPrimary,
     fontSize: 14,
-    fontWeight: "700",
-    letterSpacing: -0.2,
+    fontWeight: "600",
+    letterSpacing: -0.1,
   },
   brandTagline: {
     fontFamily: TYPOGRAPHY.fontFamily,
@@ -268,22 +268,23 @@ const styles = StyleSheet.create({
     fontFamily: TYPOGRAPHY.fontFamily,
     color: COLORS.textMuted,
     fontSize: 11,
-    fontWeight: "600",
-    textTransform: "uppercase",
-    letterSpacing: 0.6,
+    fontWeight: "500",
+    textTransform: "none",
+    letterSpacing: 0.1,
     paddingHorizontal: 10,
     marginBottom: 4,
+    marginTop: 8,
   },
   navItem: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingVertical: 7,
-    paddingHorizontal: 10,
-    borderRadius: 6,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 8,
     marginBottom: 2,
     position: "relative",
-    minHeight: 34,
+    minHeight: 36,
   },
   navItemActive: {
     backgroundColor: COLORS.primaryLight,
@@ -299,11 +300,9 @@ const styles = StyleSheet.create({
   },
   navItemHovered: {
     backgroundColor: COLORS.surfaceHover,
-    transform: [{ translateX: 4 }],
   },
   navItemPressed: {
     backgroundColor: COLORS.surfaceActive,
-    transform: [{ translateX: 2 }],
   },
   navItemLeft: {
     flexDirection: "row",
@@ -316,7 +315,7 @@ const styles = StyleSheet.create({
   },
   navLabel: {
     fontFamily: TYPOGRAPHY.fontFamily,
-    color: "#475569",
+    color: COLORS.textSecondary,
     fontSize: 13,
     fontWeight: "500",
   },
