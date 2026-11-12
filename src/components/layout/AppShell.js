@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import {
   View,
   Text,
@@ -131,8 +131,11 @@ export default function AppShell() {
     }
   }, [isRefreshing, activeModuleId, currentStaff]);
 
-  // Dynamic modules permitted for current role
-  const navigationModules = getNavigationModules(currentStaff);
+  // Dynamic modules permitted for current role (memoized to prevent infinite re-render loops)
+  const navigationModules = useMemo(
+    () => getNavigationModules(currentStaff),
+    [currentStaff?.id, currentStaff?.role]
+  );
 
   // Ensure activeModule is valid for this role; redirect to first allowed module if unauthorized
   useEffect(() => {
