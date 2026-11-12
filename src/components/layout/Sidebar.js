@@ -8,6 +8,7 @@ import SettingsModal from "../ui/SettingsModal";
 import HelpModal from "../ui/HelpModal";
 import { getNavigationModules } from "../../services/dashboard.service";
 import { getActiveStaffProfile } from "../../services/auth.service";
+import { getPathForModule } from "../../navigation/router";
 
 export default function Sidebar({
   activeModuleId = "dashboard",
@@ -70,7 +71,9 @@ export default function Sidebar({
                 return (
                   <Pressable
                     key={item.id}
-                    onPress={() => {
+                    href={getPathForModule(item.id)}
+                    onPress={(e) => {
+                      if (e && e.preventDefault) e.preventDefault();
                       onSelectModule(item.id);
                       if (onCloseMobile) onCloseMobile();
                     }}

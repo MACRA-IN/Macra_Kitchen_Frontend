@@ -17,6 +17,7 @@ import Modal from "../ui/Modal";
 import Icon from "../ui/Icon";
 import LoginScreen from "../../screens/LoginScreen";
 import DashboardScreen from "../../screens/DashboardScreen";
+import OrdersScreen from "../../screens/OrdersScreen";
 import StoresScreen from "../../screens/StoresScreen";
 import InventoryScreen from "../../screens/InventoryScreen";
 import StockOperationsScreen from "../../screens/StockOperationsScreen";
@@ -289,6 +290,15 @@ export default function AppShell() {
                 onSelectStore={setSelectedStore}
                 onNavigateModule={handleNavigateModule}
                 onNavigateToModule={handleNavigateModule}
+                currentStaff={currentStaff}
+                isRefreshing={isRefreshing}
+              />
+            )}
+            {activeModule.id === "orders" && (
+              <OrdersScreen
+                selectedStore={selectedStore}
+                onSelectStore={setSelectedStore}
+                onNavigateModule={handleNavigateModule}
                 currentStaff={currentStaff}
                 isRefreshing={isRefreshing}
               />

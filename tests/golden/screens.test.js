@@ -212,6 +212,7 @@ jest.mock("../../src/services/reports.service", () => ({
 // Import All 14 Screens
 import LoginScreen from "../../src/screens/LoginScreen";
 import DashboardScreen from "../../src/screens/DashboardScreen";
+import OrdersScreen from "../../src/screens/OrdersScreen";
 import StoresScreen from "../../src/screens/StoresScreen";
 import InventoryScreen from "../../src/screens/InventoryScreen";
 import StockOperationsScreen from "../../src/screens/StockOperationsScreen";
@@ -236,6 +237,7 @@ const defaultProps = {
 const screens = [
   { name: "LoginScreen", Component: LoginScreen, props: { onLoginSuccess: jest.fn() } },
   { name: "DashboardScreen", Component: DashboardScreen, props: defaultProps },
+  { name: "OrdersScreen", Component: OrdersScreen, props: defaultProps },
   { name: "StoresScreen", Component: StoresScreen, props: defaultProps },
   { name: "InventoryScreen", Component: InventoryScreen, props: defaultProps },
   {

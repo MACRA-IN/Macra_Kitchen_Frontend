@@ -44,6 +44,13 @@ jest.mock("../../src/screens/DashboardScreen", () => {
   };
 });
 
+jest.mock("../../src/screens/OrdersScreen", () => {
+  const { Text } = require("react-native");
+  return function MockOrdersScreen() {
+    return <Text testID="screen-orders">Orders Screen</Text>;
+  };
+});
+
 jest.mock("../../src/screens/StoresScreen", () => {
   const { Text } = require("react-native");
   return function MockStoresScreen() {
@@ -181,6 +188,7 @@ describe("AppShell Component", () => {
   });
 
   const modules = [
+    { id: "orders", testId: "screen-orders" },
     { id: "kitchens", testId: "screen-kitchens" },
     { id: "inventory", testId: "screen-inventory" },
     { id: "stock-operations", testId: "screen-stock-operations" },

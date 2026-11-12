@@ -71,6 +71,20 @@ const PATHS = {
     { type: "line", x1: 3, y1: 6, x2: 21, y2: 6 },
     { type: "path", d: "M16 10a4 4 0 0 1-8 0" },
   ],
+  orders: [
+    { type: "path", d: "M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" },
+    { type: "line", x1: 3, y1: 6, x2: 21, y2: 6 },
+    { type: "path", d: "M16 10a4 4 0 0 1-8 0" },
+  ],
+  package: [
+    { type: "line", x1: 16.5, y1: 9.4, x2: 7.5, y2: 4.21 },
+    {
+      type: "path",
+      d: "M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z",
+    },
+    { type: "polyline", points: "3.27 6.96 12 12.01 20.73 6.96" },
+    { type: "line", x1: 12, y1: 22.08, x2: 12, y2: 12 },
+  ],
   purchasing: [
     { type: "path", d: "M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" },
     { type: "line", x1: 3, y1: 6, x2: 21, y2: 6 },
@@ -184,6 +198,7 @@ const PATHS = {
     { type: "rect", x: 8, y: 2, width: 8, height: 4, rx: 1 },
   ],
   chevronRight: [{ type: "polyline", points: "9 18 15 12 9 6" }],
+  "chevron-right": [{ type: "polyline", points: "9 18 15 12 9 6" }],
   chevronDown: [{ type: "polyline", points: "6 9 12 15 18 9" }],
   chevronUp: [{ type: "polyline", points: "18 15 12 9 6 15" }],
   "chevron-down": [{ type: "polyline", points: "6 9 12 15 18 9" }],

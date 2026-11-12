@@ -18,6 +18,15 @@ export const NAVIGATION_MODULES = [
     implemented: true,
   },
   {
+    id: "orders",
+    title: "Orders",
+    category: "Overview",
+    icon: "orders",
+    implemented: true,
+    backendEntity: "CustomerOrder & OrderItem",
+    description: "Manage and track customer orders received through the Macra application.",
+  },
+  {
     id: "kitchens",
     title: "Kitchens / Stores",
     category: "Stores & Inventory",
@@ -148,6 +157,7 @@ export function getNavigationModules(staff = null) {
     if (role === "CHEF") {
       return [
         "dashboard",
+        "orders",
         "recipes",
         "prepared-components",
         "inventory",
@@ -160,6 +170,7 @@ export function getNavigationModules(staff = null) {
     if (role === "INVENTORY_STAFF" || role === "KITCHEN_STAFF") {
       return [
         "dashboard",
+        "orders",
         "inventory",
         "stock-operations",
         "stock-history",
@@ -172,6 +183,7 @@ export function getNavigationModules(staff = null) {
     if (role === "KITCHEN_MANAGER" || role === "MANAGER") {
       return [
         "dashboard",
+        "orders",
         "inventory",
         "stock-operations",
         "stock-history",
