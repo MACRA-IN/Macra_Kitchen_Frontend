@@ -13,9 +13,16 @@ export default function Modal({
   children,
   primaryActionTitle,
   onPrimaryAction,
+  primaryActionVariant = "primary",
+  primaryActionLoading = false,
+  primaryActionDisabled = false,
   secondaryActionTitle = "Cancel",
   tertiaryActionTitle,
   onTertiaryAction,
+  destructiveActionTitle,
+  onDestructiveAction,
+  destructiveActionLoading = false,
+  destructiveActionDisabled = false,
   maxWidth = 480,
 }) {
   const scaleAnim = useRef(new Animated.Value(0.94)).current;
@@ -75,35 +82,55 @@ export default function Modal({
 
           <View style={styles.body}>{children}</View>
 
-          {secondaryActionTitle || primaryActionTitle || tertiaryActionTitle ? (
+          {secondaryActionTitle ||
+          primaryActionTitle ||
+          tertiaryActionTitle ||
+          destructiveActionTitle ? (
             <View style={styles.footer}>
-              {secondaryActionTitle ? (
-                <Button
-                  title={secondaryActionTitle}
-                  variant="secondary"
-                  size="md"
-                  onPress={onClose}
-                  style={styles.actionBtn}
-                />
+              {destructiveActionTitle && onDestructiveAction ? (
+                <View style={styles.destructiveArea}>
+                  <Button
+                    title={destructiveActionTitle}
+                    variant="danger"
+                    size="md"
+                    loading={destructiveActionLoading}
+                    disabled={destructiveActionDisabled}
+                    onPress={onDestructiveAction}
+                    style={styles.actionBtn}
+                  />
+                </View>
               ) : null}
-              {tertiaryActionTitle && onTertiaryAction ? (
-                <Button
-                  title={tertiaryActionTitle}
-                  variant="secondary"
-                  size="md"
-                  onPress={onTertiaryAction}
-                  style={styles.actionBtn}
-                />
-              ) : null}
-              {primaryActionTitle && onPrimaryAction ? (
-                <Button
-                  title={primaryActionTitle}
-                  variant="primary"
-                  size="md"
-                  onPress={onPrimaryAction}
-                  style={styles.actionBtn}
-                />
-              ) : null}
+              <View style={styles.footerActionsRight}>
+                {secondaryActionTitle ? (
+                  <Button
+                    title={secondaryActionTitle}
+                    variant="secondary"
+                    size="md"
+                    onPress={onClose}
+                    style={styles.actionBtn}
+                  />
+                ) : null}
+                {tertiaryActionTitle && onTertiaryAction ? (
+                  <Button
+                    title={tertiaryActionTitle}
+                    variant="secondary"
+                    size="md"
+                    onPress={onTertiaryAction}
+                    style={styles.actionBtn}
+                  />
+                ) : null}
+                {primaryActionTitle && onPrimaryAction ? (
+                  <Button
+                    title={primaryActionTitle}
+                    variant={primaryActionVariant}
+                    size="md"
+                    loading={primaryActionLoading}
+                    disabled={primaryActionDisabled}
+                    onPress={onPrimaryAction}
+                    style={styles.actionBtn}
+                  />
+                ) : null}
+              </View>
             </View>
           ) : null}
         </Animated.View>

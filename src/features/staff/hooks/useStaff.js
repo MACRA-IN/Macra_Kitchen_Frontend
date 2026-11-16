@@ -1,6 +1,12 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { useWindowDimensions, Alert } from "react-native";
-import { fetchStaff, createStaff, updateStaff, STAFF_ROLES } from "../../../services/staff.service";
+import {
+  fetchStaff,
+  createStaff,
+  updateStaff,
+  deleteStaff,
+  STAFF_ROLES,
+} from "../../../services/staff.service";
 import {
   fetchAssignments,
   createAssignment,
@@ -40,7 +46,9 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
   const [editStaffModalVisible, setEditStaffModalVisible] = useState(false);
   const [detailStaffModalVisible, setDetailStaffModalVisible] = useState(false);
   const [createAssignmentModalVisible, setCreateAssignmentModalVisible] = useState(false);
+  const [deleteConfirmModalVisible, setDeleteConfirmModalVisible] = useState(false);
   const [authModalVisible, setAuthModalVisible] = useState(false);
+  const [isDeletingStaff, setIsDeletingStaff] = useState(false);
 
   // Selected staff for editing/viewing
   const [selectedStaff, setSelectedStaff] = useState(null);
@@ -318,6 +326,40 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
     }
   };
 
+  // Open Delete Staff Confirmation
+  const handleRequestDeleteStaff = (staff) => {
+    const target = staff || selectedStaff;
+    if (!target) return;
+    setSelectedStaff(target);
+    setFormError(null);
+    setFormSuccess(null);
+    setDeleteConfirmModalVisible(true);
+  };
+
+  // Execute Delete Staff in backend & database
+  const handleConfirmDeleteStaff = async () => {
+    if (!selectedStaff) return;
+    if (currentUser?.id && String(currentUser.id) === String(selectedStaff.id)) {
+      setFormError("You cannot delete your own active account while logged in.");
+      return;
+    }
+
+    setIsDeletingStaff(true);
+    setFormError(null);
+    try {
+      await deleteStaff(selectedStaff.id);
+      setDeleteConfirmModalVisible(false);
+      setEditStaffModalVisible(false);
+      setDetailStaffModalVisible(false);
+      setSelectedStaff(null);
+      await loadData();
+    } catch (err) {
+      setFormError(err.message || "Failed to delete staff member.");
+    } finally {
+      setIsDeletingStaff(false);
+    }
+  };
+
   // Open Staff Detail Modal
   const handleOpenStaffDetail = (staff) => {
     setSelectedStaff(staff);
@@ -462,6 +504,9 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
     setDetailStaffModalVisible,
     createAssignmentModalVisible,
     setCreateAssignmentModalVisible,
+    deleteConfirmModalVisible,
+    setDeleteConfirmModalVisible,
+    isDeletingStaff,
     authModalVisible,
     setAuthModalVisible,
     selectedStaff,
@@ -486,6 +531,8 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
     handleCreateStaff,
     handleOpenEditStaff,
     handleUpdateStaff,
+    handleRequestDeleteStaff,
+    handleConfirmDeleteStaff,
     handleOpenStaffDetail,
     handleOpenCreateAssignment,
     handleSelectStaffForAssignment,

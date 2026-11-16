@@ -798,6 +798,18 @@ const styles = StyleSheet.create({
     ...TYPOGRAPHY.caption,
     color: "#15803D",
   },
+  deleteConfirmText: {
+    ...TYPOGRAPHY.body,
+    fontSize: 14,
+    color: COLORS.text,
+    lineHeight: 20,
+  },
+  deleteConfirmSubtext: {
+    ...TYPOGRAPHY.caption,
+    fontSize: 13,
+    color: COLORS.textSecondary,
+    lineHeight: 18,
+  },
 });
 
 export default styles;

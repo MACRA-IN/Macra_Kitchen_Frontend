@@ -150,6 +150,19 @@ export async function updateStaff(id, updates) {
 }
 
 /**
+ * Permanently delete a staff member.
+ * Backend endpoint: DELETE /kitchen/staff/:id
+ */
+export async function deleteStaff(id) {
+  if (!id) {
+    throw new Error("Staff ID is required for deletion.");
+  }
+  return apiClient(`/kitchen/staff/${id}`, {
+    method: "DELETE",
+  });
+}
+
+/**
  * Fetch permissions and custom overrides for a staff member.
  */
 export async function fetchStaffPermissions(id) {

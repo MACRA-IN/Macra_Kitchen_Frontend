@@ -58,13 +58,24 @@ export const styles = StyleSheet.create({
   },
   footer: {
     flexDirection: "row",
-    justifyContent: "flex-end",
+    alignItems: "center",
+    justifyContent: "space-between",
     gap: 10,
     paddingHorizontal: 20,
     paddingVertical: 14,
     backgroundColor: COLORS.surfaceSubtle,
     borderTopWidth: 1,
     borderTopColor: COLORS.borderSubtle,
+  },
+  destructiveArea: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  footerActionsRight: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    marginLeft: "auto",
   },
   actionBtn: {
     minWidth: 84,

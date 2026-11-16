@@ -49,6 +49,9 @@ export default function StaffScreen(props) {
     setDetailStaffModalVisible,
     createAssignmentModalVisible,
     setCreateAssignmentModalVisible,
+    deleteConfirmModalVisible,
+    setDeleteConfirmModalVisible,
+    isDeletingStaff,
     authModalVisible,
     setAuthModalVisible,
     selectedStaff,
@@ -73,6 +76,8 @@ export default function StaffScreen(props) {
     handleCreateStaff,
     handleOpenEditStaff,
     handleUpdateStaff,
+    handleRequestDeleteStaff,
+    handleConfirmDeleteStaff,
     handleOpenStaffDetail,
     handleOpenCreateAssignment,
     handleSelectStaffForAssignment,
@@ -862,6 +867,13 @@ export default function StaffScreen(props) {
         }
         primaryActionTitle={formSubmitting ? "Saving..." : "Save Changes"}
         onPrimaryAction={handleUpdateStaff}
+        primaryActionLoading={formSubmitting}
+        destructiveActionTitle="Delete Staff"
+        onDestructiveAction={() => handleRequestDeleteStaff(selectedStaff)}
+        destructiveActionDisabled={
+          formSubmitting ||
+          (currentUser && selectedStaff && String(currentUser.id) === String(selectedStaff.id))
+        }
         maxWidth={500}
       >
         <_View style={styles.formContainer}>
@@ -1356,6 +1368,44 @@ export default function StaffScreen(props) {
             />
             <_Text style={styles.helperText}>Development default OTP is set to 0000.</_Text>
           </_View>
+        </_View>
+      </_Modal>
+
+      {/* MODAL 6: DELETE STAFF CONFIRMATION */}
+      <_Modal
+        visible={deleteConfirmModalVisible}
+        onClose={() => !isDeletingStaff && setDeleteConfirmModalVisible(false)}
+        title="Delete Staff Member"
+        subtitle={
+          selectedStaff
+            ? `Permanently remove ${selectedStaff.name} (${selectedStaff.staffCode})`
+            : "Remove staff member"
+        }
+        primaryActionTitle={isDeletingStaff ? "Deleting..." : "Delete Staff"}
+        primaryActionVariant="danger"
+        primaryActionLoading={isDeletingStaff}
+        onPrimaryAction={handleConfirmDeleteStaff}
+        secondaryActionTitle="Cancel"
+        maxWidth={460}
+      >
+        <_View style={styles.formContainer}>
+          {formError ? (
+            <_View style={styles.formAlertDanger}>
+              <_Icon name="alert-circle" size={16} color={COLORS.danger} />
+              <_Text style={styles.formAlertTextDanger}>{formError}</_Text>
+            </_View>
+          ) : null}
+          <_Text style={styles.deleteConfirmText}>
+            Are you sure you want to permanently delete{" "}
+            <_Text style={{ fontWeight: "700", color: COLORS.textPrimary }}>
+              {selectedStaff?.name}
+            </_Text>{" "}
+            ({selectedStaff?.staffCode})?
+          </_Text>
+          <_Text style={[styles.deleteConfirmSubtext, { marginTop: 8 }]}>
+            This will permanently remove their profile, system credentials, and active kitchen store
+            assignments from the database. This action cannot be undone.
+          </_Text>
         </_View>
       </_Modal>
     </_ScrollView>

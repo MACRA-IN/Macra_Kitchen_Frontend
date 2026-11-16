@@ -322,6 +322,11 @@
   {
     "service": "staff.service.js",
     "method": "DELETE",
+    "url": "/kitchen/staff/${id}"
+  },
+  {
+    "service": "staff.service.js",
+    "method": "DELETE",
     "url": "/kitchen/staff/${id}/permissions/${overrideId}"
   },
   {
