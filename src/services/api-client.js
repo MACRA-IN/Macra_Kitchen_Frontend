@@ -98,6 +98,11 @@ export function clearAuthSession() {
   notifyAuth(null);
 }
 
+/** Current in-memory access token (for the Socket.IO handshake). */
+export function getAccessToken() {
+  return _accessToken;
+}
+
 export function getCurrentStaff() {
   return _staff;
 }

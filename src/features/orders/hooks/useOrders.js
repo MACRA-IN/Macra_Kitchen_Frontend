@@ -56,16 +56,9 @@ export default function useOrders({ selectedStore = "ALL" } = {}) {
 
   // Subscribe to real-time order updates
   useEffect(() => {
+    // Live list from the server (already scoped to the staff member's kitchen and filters).
     const unsubscribe = subscribeOrders((updatedList) => {
-      let filtered = updatedList;
-      if (activeStoreId && activeStoreId !== "ALL") {
-        filtered = updatedList.filter(
-          (o) =>
-            o.storeId === activeStoreId ||
-            o.storeId?.toLowerCase() === activeStoreId?.toLowerCase() ||
-            o.storeName?.toLowerCase().includes(activeStoreId?.toLowerCase())
-        );
-      }
+      const filtered = updatedList;
       setOrders(filtered);
 
       // Keep selected order in drawer in sync if open
@@ -148,13 +141,23 @@ export default function useOrders({ selectedStore = "ALL" } = {}) {
   }, []);
 
   const handleStatusUpdate = useCallback(
-    (orderId, newStatus) => {
-      const updated = updateOrderStatus(orderId, newStatus);
-      if (updated && selectedOrder && selectedOrder.id === orderId) {
-        setSelectedOrder(updated);
+    async (orderId, newStatus) => {
+      try {
+        setError(null);
+        const updated = await updateOrderStatus(orderId, newStatus);
+        if (updated) {
+          setOrders((current) => current.map((o) => (o.id === updated.id ? updated : o)));
+          setSelectedOrder((current) => (current && current.id === orderId ? updated : current));
+        }
+        return updated;
+      } catch (err) {
+        setError(err.message || "Could not update the order status.");
+        // Re-sync: another device may have moved the order already.
+        loadOrders();
+        return null;
       }
     },
-    [selectedOrder]
+    [loadOrders]
   );
 
   return {
