@@ -8,7 +8,7 @@
 
 import { io } from "socket.io-client";
 import { COLORS } from "../theme/colors";
-import { API_BASE_URL, USE_MOCK } from "../config/api";
+import { API_BASE_URL } from "../config/api";
 import { apiClient, getAccessToken, subscribeAuth } from "./api-client";
 
 export const ORDER_STATUSES = {
@@ -110,7 +110,7 @@ function scheduleRefresh() {
 }
 
 function ensureSocket() {
-  if (USE_MOCK || _socket) return;
+  if (_socket) return;
   const token = getAccessToken();
   if (!token) return;
   _socket = io(socketOrigin(), {

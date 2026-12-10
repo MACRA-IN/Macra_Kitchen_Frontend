@@ -7,14 +7,12 @@
  *
  * Features:
  *   - Auto-retry on 401: tries silent token refresh once before clearing session
- *   - Mock mode: set EXPO_PUBLIC_MOCK_API=true to return mock data without a server
  *   - All services call this client — no direct fetch() elsewhere
  *   - Emits auth events (subscribeAuth) for UI updates
  */
 
 import { Platform } from "react-native";
-import { API_BASE_URL, API_TIMEOUT_MS, USE_MOCK } from "../config/api";
-import { mockDispatch } from "./mock/mock-dispatch";
+import { API_BASE_URL, API_TIMEOUT_MS } from "../config/api";
 
 // ── Token store ───────────────────────────────────────────────────────────────
 // Access token: always in-memory only (never persisted)
@@ -156,10 +154,6 @@ export async function apiClient(path, options = {}) {
     path.includes("/auth/login") ||
     path.includes("/auth/otp") ||
     path.includes("/auth/password/reset");
-
-  if (USE_MOCK) {
-    return mockDispatch(path, options);
-  }
 
   const method = (options.method || "GET").toUpperCase();
   const isGet = method === "GET";

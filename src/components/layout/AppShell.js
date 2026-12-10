@@ -30,7 +30,6 @@ import PreparedComponentsScreen from "../../screens/PreparedComponentsScreen";
 import KitchenIssuesScreen from "../../screens/KitchenIssuesScreen";
 import SOPsChecklistsScreen from "../../screens/SOPsChecklistsScreen";
 import ReportsScreen from "../../screens/ReportsScreen";
-import PlaceholderScreen from "../../screens/PlaceholderScreen";
 import { getNavigationModules, getQuickActions } from "../../services/dashboard.service";
 import { fetchStores } from "../../services/stores.service";
 import { fetchIssues } from "../../services/kitchen-issues.service";
