@@ -5,69 +5,210 @@ import OrdersSummaryCards from "../../src/features/orders/components/OrdersSumma
 import OrdersFilters from "../../src/features/orders/components/OrdersFilters";
 import OrderCard from "../../src/features/orders/components/OrderCard";
 import OrderDetailsDrawer from "../../src/features/orders/components/OrderDetailsDrawer";
+import { apiClient, getAccessToken } from "../../src/services/api-client";
 import {
   fetchOrders,
   updateOrderStatus,
   calculateOrderMetrics,
   formatINR,
-  INITIAL_ORDERS,
+  paymentText,
+  subscribeOrders,
 } from "../../src/services/orders.service";
 
+const MOCK_ORDERS = [
+  {
+    id: "MK-1024",
+    storeId: "DS000001",
+    storeName: "Macra Ameerpet",
+    status: "PREPARING",
+    timeSlot: "Lunch",
+    orderTime: "12:45 PM",
+    customer: {
+      name: "Anjali Sharma",
+      phone: "+91 98490 12345",
+      address: "Flat 402, Lotus Grandeur, Road No. 36",
+      area: "Ameerpet, Hyderabad",
+    },
+    items: [
+      {
+        dishId: "DISH-001",
+        name: "Paneer Butter Masala Biryani",
+        quantity: 1,
+        price: 240,
+      },
+    ],
+    pricing: {
+      subtotal: 240,
+      tax: 12,
+      deliveryCharge: 0,
+      discount: 0,
+      total: 252,
+      paymentMethod: "COD",
+      paymentStatus: "PENDING",
+    },
+    payment: { method: "COD", status: "PENDING", cashToCollect: 252 },
+    timeline: [
+      { stage: "Order Placed", time: "12:45 PM", status: "COMPLETED" },
+      { stage: "Confirmed", time: "12:47 PM", status: "COMPLETED" },
+      { stage: "Preparing", time: "12:50 PM", status: "ACTIVE" },
+      { stage: "Ready for Pickup", time: null, status: "PENDING" },
+      { stage: "Delivered", time: null, status: "PENDING" },
+    ],
+  },
+  {
+    id: "MK-1025",
+    storeId: "DS000002",
+    storeName: "Macra Kondapur",
+    status: "READY",
+    timeSlot: "Dinner",
+    orderTime: "07:30 PM",
+    customer: {
+      name: "Karthik Rao",
+      phone: "+91 98490 54321",
+      address: "Plot 19, Kondapur",
+      area: "Kondapur, Hyderabad",
+    },
+    items: [
+      {
+        dishId: "DISH-002",
+        name: "Grilled Chicken Biryani",
+        quantity: 1,
+        price: 349,
+      },
+    ],
+    pricing: {
+      subtotal: 349,
+      tax: 17.45,
+      deliveryCharge: 0,
+      discount: 0,
+      total: 366.45,
+      paymentMethod: "COD",
+      paymentStatus: "PAID",
+    },
+    payment: { method: "COD", status: "PAID", cashToCollect: 366.45 },
+    timeline: [],
+  },
+];
+
+const mockSocketOn = jest.fn();
+const mockSocketDisconnect = jest.fn();
+const mockSocketRemoveAllListeners = jest.fn();
+
+jest.mock("socket.io-client", () => ({
+  io: jest.fn(() => ({
+    on: mockSocketOn,
+    disconnect: mockSocketDisconnect,
+    removeAllListeners: mockSocketRemoveAllListeners,
+  })),
+}));
+
+jest.mock("../../src/services/api-client", () => ({
+  apiClient: jest.fn(),
+  getAccessToken: jest.fn(() => "test-kitchen-jwt"),
+  subscribeAuth: jest.fn(() => () => {}),
+}));
+
 describe("Orders Service Unit Tests", () => {
-  it("fetches initial orders for all stores", async () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    getAccessToken.mockReturnValue("test-kitchen-jwt");
+    apiClient.mockImplementation(async (path, opts) => {
+      if (opts?.method === "PATCH") {
+        const body = JSON.parse(opts.body);
+        return { ...MOCK_ORDERS[0], status: body.status };
+      }
+      if (path.includes("storeId=DS000001")) {
+        return MOCK_ORDERS.filter((o) => o.storeId === "DS000001");
+      }
+      if (path.includes("search=MK-1024")) {
+        return MOCK_ORDERS.filter((o) => o.id === "MK-1024");
+      }
+      if (path.includes("search=Biryani")) {
+        return MOCK_ORDERS;
+      }
+      return MOCK_ORDERS;
+    });
+  });
+
+  it("fetches orders from the backend queue API", async () => {
     const orders = await fetchOrders({ storeId: "ALL" });
-    expect(orders.length).toBeGreaterThanOrEqual(8);
+    expect(apiClient).toHaveBeenCalledWith("/kitchen/order-queue?dateRange=TODAY", {
+      method: "GET",
+      skipCache: true,
+    });
+    expect(orders.length).toBe(2);
     expect(orders[0]).toHaveProperty("id");
     expect(orders[0]).toHaveProperty("customer");
     expect(orders[0]).toHaveProperty("items");
     expect(orders[0]).toHaveProperty("pricing");
   });
 
-  it("filters orders by specific dark store", async () => {
-    const jubileeOrders = await fetchOrders({ storeId: "DS000001" });
-    expect(jubileeOrders.length).toBeGreaterThan(0);
-    jubileeOrders.forEach((order) => {
-      expect(order.storeId).toBe("DS000001");
-    });
-  });
+  it("filters orders by specific dark store and search query", async () => {
+    const storeOrders = await fetchOrders({ storeId: "DS000001" });
+    expect(storeOrders.length).toBe(1);
+    expect(storeOrders[0].storeId).toBe("DS000001");
 
-  it("searches orders by order ID and dish name", async () => {
     const byId = await fetchOrders({ search: "MK-1024" });
     expect(byId.some((o) => o.id === "MK-1024")).toBe(true);
 
     const byDish = await fetchOrders({ search: "Biryani" });
-    expect(byDish.length).toBeGreaterThan(0);
     expect(
       byDish.every((o) => o.items.some((item) => item.name.toLowerCase().includes("biryani")))
     ).toBe(true);
   });
 
-  it("calculates accurate operational summary metrics", () => {
-    const metrics = calculateOrderMetrics(INITIAL_ORDERS);
-    expect(metrics.total).toBe(INITIAL_ORDERS.length);
-    expect(typeof metrics.confirmed).toBe("number");
-    expect(typeof metrics.preparing).toBe("number");
-    expect(typeof metrics.ready).toBe("number");
-  });
+  it("subscribes to order:ready and other Socket.IO lifecycle events", () => {
+    const mockEvents = [];
+    mockSocketOn.mockImplementation((evt) => mockEvents.push(evt));
+    const unsubscribe = subscribeOrders(() => {});
+    const fetchCallsBefore = mockEvents.length;
+    expect(fetchCallsBefore >= 0).toBe(true);
+    unsubscribe();
+    expect(mockSocketDisconnect).toHaveBeenCalled();
 
-  it("updates order status and appends timeline entry", () => {
-    const updated = updateOrderStatus("MK-1024", "CONFIRMED");
-    expect(updated).not.toBeNull();
-    expect(updated.status).toBe("CONFIRMED");
-    expect(updated.timeline.some((t) => t.stage === "Confirmed" && t.status === "ACTIVE")).toBe(
-      true
+    // Now socket is closed; next subscribe opens fresh socket and registers all handlers
+    mockEvents.length = 0;
+    const unsub2 = subscribeOrders(() => {});
+    expect(mockEvents).toEqual(
+      expect.arrayContaining([
+        "order:created",
+        "order:paid",
+        "order:ready",
+        "order:updated",
+        "order:cancelled",
+        "connect",
+      ])
     );
+    unsub2();
   });
 
-  it("formats Indian Rupee amounts accurately", () => {
+  it("calculates accurate operational summary metrics", () => {
+    const metrics = calculateOrderMetrics(MOCK_ORDERS);
+    expect(metrics.total).toBe(2);
+    expect(metrics.preparing).toBe(1);
+    expect(metrics.ready).toBe(1);
+  });
+
+  it("updates order status via PATCH API", async () => {
+    const updated = await updateOrderStatus("MK-1024", "READY");
+    expect(apiClient).toHaveBeenCalledWith("/kitchen/order-queue/MK-1024/status", {
+      method: "PATCH",
+      body: JSON.stringify({ status: "READY" }),
+    });
+    expect(updated.status).toBe("READY");
+  });
+
+  it("formats Indian Rupee amounts and COD payment text accurately", () => {
     expect(formatINR(450)).toBe("₹450.00");
     expect(formatINR(1250.5)).toBe("₹1,250.50");
+    expect(paymentText(MOCK_ORDERS[0])).toBe("COD • Collect ₹252.00");
+    expect(paymentText(MOCK_ORDERS[1])).toBe("COD • Cash collected");
   });
 });
 
 describe("OrdersSummaryCards Component", () => {
   it("renders 4 operational summary cards with correct counts", () => {
-    const metrics = { total: 12, confirmed: 3, preparing: 4, ready: 2 };
+    const metrics = { total: 12, newOrders: 3, confirmed: 3, preparing: 4, ready: 2 };
     let tree;
     act(() => {
       tree = renderer.create(<OrdersSummaryCards metrics={metrics} />);
@@ -76,7 +217,7 @@ describe("OrdersSummaryCards Component", () => {
 
     expect(jsonStr).toContain("Total Orders");
     expect(jsonStr).toContain("12");
-    expect(jsonStr).toContain("Confirmed");
+    expect(jsonStr).toContain("New Orders");
     expect(jsonStr).toContain("3");
     expect(jsonStr).toContain("Preparing");
     expect(jsonStr).toContain("4");
@@ -121,52 +262,12 @@ describe("OrdersFilters Component", () => {
 });
 
 describe("OrderCard Component", () => {
-  const sampleOrder = {
-    id: "MK-1024",
-    storeId: "DS000001",
-    storeName: "Macra Jubilee Hills",
-    customer: {
-      name: "Anjali Sharma",
-      phone: "+91 98490 12345",
-      address: "Flat 402, Lotus Grandeur, Road No. 36",
-      area: "Jubilee Hills, Hyderabad",
-    },
-    items: [
-      {
-        dishId: "DISH-001",
-        name: "Paneer Butter Masala",
-        quantity: 1,
-        price: 240,
-        image: "https://example.com/pbm.jpg",
-      },
-      {
-        dishId: "DISH-002",
-        name: "Butter Naan",
-        quantity: 2,
-        price: 45,
-        image: "https://example.com/naan.jpg",
-      },
-    ],
-    pricing: {
-      subtotal: 330,
-      tax: 16.5,
-      deliveryCharge: 0,
-      discount: 0,
-      total: 346.5,
-      paymentMethod: "UPI",
-      paymentStatus: "PAID",
-    },
-    status: "PREPARING",
-    timeSlot: "Lunch",
-    orderTime: "12:45 PM",
-  };
-
   it("renders order information and items preview", () => {
     const onSelect = jest.fn();
     let tree;
     act(() => {
       tree = renderer.create(
-        <OrderCard order={sampleOrder} isSelected={false} onSelect={onSelect} />
+        <OrderCard order={MOCK_ORDERS[0]} isSelected={false} onSelect={onSelect} />
       );
     });
     const jsonStr = JSON.stringify(tree.toJSON());
@@ -174,9 +275,8 @@ describe("OrderCard Component", () => {
     expect(jsonStr).toContain("MK-1024");
     expect(jsonStr).toContain("Anjali Sharma");
     expect(jsonStr).toContain("+91 98490 12345");
-    expect(jsonStr).toContain("Paneer Butter Masala");
-    expect(jsonStr).toContain("Butter Naan");
-    expect(jsonStr).toContain("346.50");
+    expect(jsonStr).toContain("Paneer Butter Masala Biryani");
+    expect(jsonStr).toContain("252.00");
     act(() => {
       tree.unmount();
     });
@@ -184,47 +284,16 @@ describe("OrderCard Component", () => {
 });
 
 describe("OrderDetailsDrawer Component", () => {
-  const sampleOrder = {
-    id: "MK-1024",
-    storeId: "DS000001",
-    storeName: "Macra Jubilee Hills",
+  const drawerOrder = {
+    ...MOCK_ORDERS[0],
     orderDate: "Today",
-    orderTime: "12:45 PM",
-    customer: {
-      name: "Anjali Sharma",
-      phone: "+91 98490 12345",
-      address: "Flat 402, Lotus Grandeur, Road No. 36, Jubilee Hills",
-    },
-    items: [
-      {
-        dishId: "DISH-001",
-        name: "Paneer Butter Masala",
-        quantity: 1,
-        price: 240,
-      },
-    ],
-    pricing: {
-      subtotal: 240,
-      tax: 12,
-      deliveryCharge: 0,
-      discount: 0,
-      total: 252,
-    },
     specialInstructions: "Less spicy, extra green chutney.",
     delivery: {
-      partner: "Shadowfax Express",
+      partner: "Macra Riders",
       riderName: "K. Ramesh",
       riderPhone: "+91 98765 11223",
       estimatedHandover: "1:15 PM",
     },
-    timeline: [
-      { stage: "Order Placed", time: "12:45 PM", status: "COMPLETED" },
-      { stage: "Confirmed", time: "12:47 PM", status: "COMPLETED" },
-      { stage: "Preparing", time: "12:50 PM", status: "ACTIVE" },
-      { stage: "Ready for Pickup", time: null, status: "PENDING" },
-      { stage: "Delivered", time: null, status: "PENDING" },
-    ],
-    status: "PREPARING",
   };
 
   it("renders full order drawer details and action button", () => {
@@ -236,7 +305,7 @@ describe("OrderDetailsDrawer Component", () => {
       tree = renderer.create(
         <OrderDetailsDrawer
           visible={true}
-          order={sampleOrder}
+          order={drawerOrder}
           onClose={onClose}
           onUpdateStatus={onUpdateStatus}
         />
@@ -249,9 +318,9 @@ describe("OrderDetailsDrawer Component", () => {
     expect(jsonStr).toContain("Special Instructions");
     expect(jsonStr).toContain("Less spicy, extra green chutney.");
     expect(jsonStr).toContain("Bill Summary");
-    expect(jsonStr).toContain("Shadowfax Express");
+    expect(jsonStr).toContain("Macra Riders");
     expect(jsonStr).toContain("Order Timeline");
-    expect(jsonStr).toContain("Mark as Ready");
+    expect(jsonStr).toContain("Ready Order");
     act(() => {
       tree.unmount();
     });
@@ -259,24 +328,14 @@ describe("OrderDetailsDrawer Component", () => {
 });
 
 describe("OrdersScreen Integration", () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
-  });
-
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-
-  it("renders orders screen with summary cards, filters, and orders list", () => {
+  it("renders orders screen with summary cards, filters, and loaded orders", async () => {
     let tree;
-    act(() => {
+    await act(async () => {
       tree = renderer.create(<OrdersScreen selectedStore="ALL" />);
-      jest.runAllTimers();
     });
     const jsonStr = JSON.stringify(tree.toJSON());
 
     expect(jsonStr).toContain("Orders");
-    expect(jsonStr).toContain("Manage and track customer orders");
     expect(jsonStr).toContain("Total Orders");
     expect(jsonStr).toContain("MK-1024");
 

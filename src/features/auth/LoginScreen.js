@@ -211,9 +211,6 @@ export default function LoginScreen(props) {
             <_View style={styles.formGroup}>
               <_View style={styles.labelRow}>
                 <_Text style={styles.fieldLabel}>4-Digit Verification Code</_Text>
-                <_View style={styles.devOtpTag}>
-                  <_Text style={styles.devOtpTagText}>Dev OTP: 0000</_Text>
-                </_View>
               </_View>
               <_View style={styles.otpRow}>
                 <_View
@@ -231,7 +228,7 @@ export default function LoginScreen(props) {
                   />
                   <_TextInput
                     style={[styles.textInput, styles.otpTextInput]}
-                    placeholder="0000"
+                    placeholder="• • • •"
                     placeholderTextColor="#CBD5E1"
                     value={otp}
                     onChangeText={(val) => {

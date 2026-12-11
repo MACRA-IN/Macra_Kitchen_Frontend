@@ -1348,7 +1348,7 @@ export default function StaffScreen(props) {
             <_Text style={styles.label}>Phone or Email Identifier</_Text>
             <_TextInput
               style={styles.input}
-              placeholder="e.g. 9999999999"
+              placeholder="Enter 10-digit mobile number"
               placeholderTextColor={COLORS.textMuted}
               value={authForm.identifier}
               onChangeText={(text) => setAuthForm({ ...authForm, identifier: text })}
@@ -1359,14 +1359,13 @@ export default function StaffScreen(props) {
             <_Text style={styles.label}>4-Digit OTP Code</_Text>
             <_TextInput
               style={styles.input}
-              placeholder="e.g. 0000"
+              placeholder="Enter 4-digit OTP"
               placeholderTextColor={COLORS.textMuted}
               keyboardType="number-pad"
               maxLength={4}
               value={authForm.otp}
               onChangeText={(text) => setAuthForm({ ...authForm, otp: text })}
             />
-            <_Text style={styles.helperText}>Development default OTP is set to 0000.</_Text>
           </_View>
         </_View>
       </_Modal>

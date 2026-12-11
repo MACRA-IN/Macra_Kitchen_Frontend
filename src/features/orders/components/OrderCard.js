@@ -4,7 +4,12 @@ import { COLORS } from "../../../theme/colors";
 import Icon from "../../../components/ui/Icon";
 import Card from "../../../components/ui/Card";
 import Button from "../../../components/ui/Button";
-import { formatINR, ORDER_STATUS_CONFIG } from "../../../services/orders.service";
+import {
+  formatINR,
+  ORDER_STATUS_CONFIG,
+  paymentText,
+  isDeliveryFailed,
+} from "../../../services/orders.service";
 import styles from "../OrdersScreen.styles";
 
 export default function OrderCard({ order, isSelected, onSelect }) {
@@ -81,7 +86,10 @@ export default function OrderCard({ order, isSelected, onSelect }) {
         {/* Ordered Items Column */}
         <View style={styles.itemsBlock}>
           {displayItems.map((item, idx) => (
-            <View key={`${item.dishId}-${idx}`} style={styles.dishItemRow}>
+            <View
+              key={`${item.id || item.dishId || item.productId || idx}-${idx}`}
+              style={styles.dishItemRow}
+            >
               <Text style={styles.dishQtyBadge}>{item.quantity}×</Text>
               <Text style={styles.dishNameText} numberOfLines={1}>
                 {item.name}
@@ -100,8 +108,8 @@ export default function OrderCard({ order, isSelected, onSelect }) {
           <View style={styles.priceBlock}>
             <Text style={styles.priceTotalText}>{formatINR(order.pricing.total)}</Text>
             <Text style={styles.paymentStatusBadge}>
-              {order.payment?.status || order.pricing?.paymentStatus || "PAID"} •{" "}
-              {order.payment?.method || order.pricing?.paymentMethod || "UPI"}
+              {paymentText(order)}
+              {isDeliveryFailed(order) ? " • Delivery failed" : ""}
             </Text>
           </View>
 

@@ -1,10 +1,45 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import {
+  fetchOrder,
   fetchOrders,
   updateOrderStatus,
   calculateOrderMetrics,
   subscribeOrders,
 } from "../../../services/orders.service";
+
+const STAGE_FOR_STATUS = {
+  NEW: 0,
+  CONFIRMED: 1,
+  PREPARING: 1,
+  READY: 2,
+  OUT_FOR_DELIVERY: 3,
+  DELIVERED: 4,
+};
+
+function withOptimisticStatus(order, normalizedStatus) {
+  if (!order || !Array.isArray(order.timeline)) {
+    return order ? { ...order, status: normalizedStatus } : order;
+  }
+  const targetIdx = STAGE_FOR_STATUS[normalizedStatus];
+  if (targetIdx === undefined) {
+    return { ...order, status: normalizedStatus };
+  }
+  const isDone = normalizedStatus === "DELIVERED";
+  return {
+    ...order,
+    status: normalizedStatus,
+    timeline: order.timeline.map((step, i) => {
+      const active = !isDone && i === targetIdx;
+      const completed = i < targetIdx || (isDone && i <= targetIdx);
+      return {
+        ...step,
+        completed,
+        active,
+        status: completed ? "COMPLETED" : active ? "ACTIVE" : "PENDING",
+      };
+    }),
+  };
+}
 
 export default function useOrders({ selectedStore = "ALL" } = {}) {
   const [orders, setOrders] = useState([]);
@@ -83,6 +118,7 @@ export default function useOrders({ selectedStore = "ALL" } = {}) {
       CONFIRMED: 0,
       PREPARING: 0,
       READY: 0,
+      OUT_FOR_DELIVERY: 0,
       DELIVERED: 0,
       CANCELLED: 0,
     };
@@ -110,10 +146,22 @@ export default function useOrders({ selectedStore = "ALL" } = {}) {
       // 3. Search Query
       if (search && search.trim()) {
         const q = search.trim().toLowerCase();
-        const matchId = order.id.toLowerCase().includes(q);
-        const matchCust = order.customer.name.toLowerCase().includes(q);
-        const matchPhone = order.customer.phone.toLowerCase().includes(q);
-        const matchDish = order.items.some((i) => i.name.toLowerCase().includes(q));
+        const matchId = String(order.id || "")
+          .toLowerCase()
+          .includes(q);
+        const matchCust = String(order.customer?.name || "")
+          .toLowerCase()
+          .includes(q);
+        const matchPhone = String(order.customer?.phone || "")
+          .toLowerCase()
+          .includes(q);
+        const matchDish =
+          Array.isArray(order.items) &&
+          order.items.some((i) =>
+            String(i?.name || "")
+              .toLowerCase()
+              .includes(q)
+          );
         if (!matchId && !matchCust && !matchPhone && !matchDish) {
           return false;
         }
@@ -133,7 +181,33 @@ export default function useOrders({ selectedStore = "ALL" } = {}) {
   const handleOpenDetails = useCallback((order) => {
     setSelectedOrder(order);
     setDrawerOpen(true);
+    if (order?.id) {
+      fetchOrder(order.id)
+        .then((fresh) => {
+          if (!fresh?.id) return;
+          setOrders((current) => current.map((o) => (o.id === fresh.id ? fresh : o)));
+          setSelectedOrder((current) => (current && current.id === fresh.id ? fresh : current));
+        })
+        .catch(() => {});
+    }
   }, []);
+
+  // Keep open drawer's timeline and rider handover synced even if a socket event was missed
+  useEffect(() => {
+    if (!drawerOpen || !selectedOrder?.id) return undefined;
+    if (["DELIVERED", "CANCELLED"].includes(selectedOrder.status)) return undefined;
+    const orderId = selectedOrder.id;
+    const timer = setInterval(() => {
+      fetchOrder(orderId)
+        .then((fresh) => {
+          if (!fresh?.id) return;
+          setOrders((current) => current.map((o) => (o.id === fresh.id ? fresh : o)));
+          setSelectedOrder((current) => (current && current.id === fresh.id ? fresh : current));
+        })
+        .catch(() => {});
+    }, 10000);
+    return () => clearInterval(timer);
+  }, [drawerOpen, selectedOrder?.id, selectedOrder?.status]);
 
   const handleCloseDetails = useCallback(() => {
     setDrawerOpen(false);
@@ -141,16 +215,33 @@ export default function useOrders({ selectedStore = "ALL" } = {}) {
   }, []);
 
   const handleStatusUpdate = useCallback(
-    async (orderId, newStatus) => {
+    async (orderId, newStatus, options) => {
+      let snapshot = null;
+      let selectedSnapshot = null;
+      const normalizedStatus = newStatus === "REJECTED" ? "CANCELLED" : newStatus;
+      setOrders((current) => {
+        snapshot = current;
+        return current.map((o) =>
+          o.id === orderId ? withOptimisticStatus(o, normalizedStatus) : o
+        );
+      });
+      setSelectedOrder((current) => {
+        selectedSnapshot = current;
+        return current && current.id === orderId
+          ? withOptimisticStatus(current, normalizedStatus)
+          : current;
+      });
       try {
         setError(null);
-        const updated = await updateOrderStatus(orderId, newStatus);
+        const updated = await updateOrderStatus(orderId, newStatus, options);
         if (updated) {
           setOrders((current) => current.map((o) => (o.id === updated.id ? updated : o)));
           setSelectedOrder((current) => (current && current.id === orderId ? updated : current));
         }
         return updated;
       } catch (err) {
+        if (snapshot) setOrders(snapshot);
+        if (selectedSnapshot) setSelectedOrder(selectedSnapshot);
         setError(err.message || "Could not update the order status.");
         // Re-sync: another device may have moved the order already.
         loadOrders();

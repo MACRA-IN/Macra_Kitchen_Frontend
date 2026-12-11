@@ -17,6 +17,7 @@ export const ORDER_STATUSES = {
   CONFIRMED: "CONFIRMED",
   PREPARING: "PREPARING",
   READY: "READY",
+  OUT_FOR_DELIVERY: "OUT_FOR_DELIVERY",
   DELIVERED: "DELIVERED",
   CANCELLED: "CANCELLED",
 };
@@ -29,16 +30,16 @@ export const ORDER_STATUS_CONFIG = {
     borderColor: COLORS.primaryBorder,
     variant: "primary",
     nextAction: "Accept Order",
-    nextStatus: "CONFIRMED",
+    nextStatus: "PREPARING",
   },
   CONFIRMED: {
-    label: "Confirmed",
-    color: COLORS.primaryHover,
-    bgColor: COLORS.infoBg,
-    borderColor: COLORS.infoBorder,
-    variant: "primary",
-    nextAction: "Start Preparing",
-    nextStatus: "PREPARING",
+    label: "Preparing",
+    color: COLORS.warning,
+    bgColor: COLORS.warningBg,
+    borderColor: COLORS.warningBorder,
+    variant: "warning",
+    nextAction: "Ready Order",
+    nextStatus: "READY",
   },
   PREPARING: {
     label: "Preparing",
@@ -46,7 +47,7 @@ export const ORDER_STATUS_CONFIG = {
     bgColor: COLORS.warningBg,
     borderColor: COLORS.warningBorder,
     variant: "warning",
-    nextAction: "Mark as Ready",
+    nextAction: "Ready Order",
     nextStatus: "READY",
   },
   READY: {
@@ -55,8 +56,17 @@ export const ORDER_STATUS_CONFIG = {
     bgColor: COLORS.successBg,
     borderColor: COLORS.successBorder,
     variant: "success",
-    nextAction: "Handover to Rider",
-    nextStatus: "DELIVERED",
+    nextAction: null,
+    nextStatus: null,
+  },
+  OUT_FOR_DELIVERY: {
+    label: "With Rider",
+    color: COLORS.primaryHover,
+    bgColor: COLORS.infoBg,
+    borderColor: COLORS.infoBorder,
+    variant: "primary",
+    nextAction: null,
+    nextStatus: null,
   },
   DELIVERED: {
     label: "Delivered",
@@ -83,6 +93,7 @@ const _subscribers = new Set();
 let _socket = null;
 let _lastQuery = {};
 let _refreshTimer = null;
+let _suppressRefreshUntil = 0;
 
 function socketOrigin() {
   // Socket.IO is served at the API origin (path /socket.io).
@@ -94,6 +105,8 @@ function socketOrigin() {
 }
 
 function scheduleRefresh() {
+  // Skip immediate echo right after our own status mutation already updated local state.
+  if (Date.now() < _suppressRefreshUntil) return;
   // Coalesce bursts of events (one order can emit several in a row).
   if (_refreshTimer) return;
   _refreshTimer = setTimeout(async () => {
@@ -106,7 +119,7 @@ function scheduleRefresh() {
         } catch {}
       });
     } catch {}
-  }, 250);
+  }, 400);
 }
 
 function ensureSocket() {
@@ -120,8 +133,8 @@ function ensureSocket() {
     reconnectionDelayMax: 10000,
   });
   const onEvent = () => scheduleRefresh();
-  ["order:created", "order:paid", "order:updated", "order:cancelled"].forEach((evt) =>
-    _socket.on(evt, onEvent)
+  ["order:created", "order:paid", "order:ready", "order:updated", "order:cancelled"].forEach(
+    (evt) => _socket.on(evt, onEvent)
   );
   _socket.on("connect", onEvent); // catch up on anything missed while disconnected
 }
@@ -147,6 +160,33 @@ export function subscribeOrders(fn) {
     _subscribers.delete(fn);
     if (_subscribers.size === 0) closeSocket();
   };
+}
+
+/** Kitchen can reject until it has started preparing (server enforces the same rule). */
+export const REJECTABLE_STATUSES = ["NEW", "CONFIRMED"];
+
+export const REJECTION_REASONS = [
+  "Item out of stock",
+  "Kitchen at full capacity",
+  "Kitchen closing",
+  "Unable to prepare as ordered",
+];
+
+/** True when the rider reported the delivery as failed (kitchen label stays DELIVERED). */
+export const isDeliveryFailed = (order) => order?.backendStatus === "DELIVERY_FAILED";
+
+/** Payment line from server fields only: COD orders show the cash the rider must collect. */
+export function paymentText(order) {
+  const method = order?.payment?.method || order?.pricing?.paymentMethod || "";
+  const status = order?.payment?.status || order?.pricing?.paymentStatus || "";
+  if (String(method).toUpperCase() === "COD") {
+    if (status === "PAID") return "COD • Cash collected";
+    if (status === "CANCELLED") return "COD • Not charged";
+    if (status === "COLLECTION_FAILED") return "COD • Not collected";
+    const due = order?.payment?.cashToCollect ?? order?.pricing?.total;
+    return `COD • Collect ${formatINR(due)}`;
+  }
+  return [status, method].filter(Boolean).join(" • ");
 }
 
 /**
@@ -197,12 +237,18 @@ export async function fetchOrder(orderId) {
  * Move an order to the next kitchen status (CONFIRMED | PREPARING | READY | DELIVERED).
  * The server validates the transition; READY dispatches a rider.
  */
-export async function updateOrderStatus(orderId, newStatus) {
+export async function updateOrderStatus(orderId, newStatus, { reason } = {}) {
+  // Rejecting (CANCELLED) requires a reason; the server returns 422 without one and
+  // tells the customer the reason.
+  const body =
+    reason && String(reason).trim()
+      ? { status: newStatus, reason: String(reason).trim() }
+      : { status: newStatus };
+  _suppressRefreshUntil = Date.now() + 1500;
   const updated = await apiClient(`/kitchen/order-queue/${encodeURIComponent(orderId)}/status`, {
     method: "PATCH",
-    body: JSON.stringify({ status: newStatus }),
+    body: JSON.stringify(body),
   });
-  scheduleRefresh();
   return updated;
 }
 
@@ -213,8 +259,11 @@ export function calculateOrderMetrics(orders = []) {
   const total = orders.length;
   const newOrders = orders.filter((o) => o.status === "NEW").length;
   const confirmed = orders.filter((o) => o.status === "CONFIRMED").length;
-  const preparing = orders.filter((o) => o.status === "PREPARING").length;
+  const preparing = orders.filter(
+    (o) => o.status === "PREPARING" || o.status === "CONFIRMED"
+  ).length;
   const ready = orders.filter((o) => o.status === "READY").length;
+  const outForDelivery = orders.filter((o) => o.status === "OUT_FOR_DELIVERY").length;
   const delivered = orders.filter((o) => o.status === "DELIVERED").length;
   const cancelled = orders.filter((o) => o.status === "CANCELLED").length;
 
@@ -224,6 +273,7 @@ export function calculateOrderMetrics(orders = []) {
     confirmed,
     preparing,
     ready,
+    outForDelivery,
     delivered,
     cancelled,
   };

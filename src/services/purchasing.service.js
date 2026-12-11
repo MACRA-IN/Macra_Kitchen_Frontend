@@ -146,48 +146,63 @@ export async function fetchAllPurchaseOrderReceipts() {
 /**
  * Generate formatted HTML Goods Receipt Note (GRN) document
  */
+const escapeHtml = (value) =>
+  String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
 export function generateReceiptHtml(receipt, po) {
-  const receiptKey = receipt?.receiptKey || `REC-${receipt?.id || "N/A"}`;
-  const poCode =
+  const receiptKey = escapeHtml(receipt?.receiptKey || `REC-${receipt?.id || "N/A"}`);
+  const poCode = escapeHtml(
     receipt?.purchaseOrder?.purchaseOrderCode ||
-    po?.purchaseOrderCode ||
-    `PO #${receipt?.purchaseOrderId || "N/A"}`;
-  const storeName =
+      po?.purchaseOrderCode ||
+      `PO #${receipt?.purchaseOrderId || "N/A"}`
+  );
+  const storeName = escapeHtml(
     receipt?.purchaseOrder?.storeName ||
-    receipt?.purchaseOrder?.store?.name ||
-    po?.storeName ||
-    po?.store?.name ||
-    "Macra Kitchen Central Store";
-  const supplierName =
+      receipt?.purchaseOrder?.store?.name ||
+      po?.storeName ||
+      po?.store?.name ||
+      "Macra Kitchen Central Store"
+  );
+  const supplierName = escapeHtml(
     receipt?.purchaseOrder?.supplierName ||
-    receipt?.purchaseOrder?.supplier?.supplierName ||
-    po?.supplierName ||
-    po?.supplier?.supplierName ||
-    "Direct Vendor";
-  const staffName =
+      receipt?.purchaseOrder?.supplier?.supplierName ||
+      po?.supplierName ||
+      po?.supplier?.supplierName ||
+      "Direct Vendor"
+  );
+  const staffName = escapeHtml(
     receipt?.purchaseOrder?.staffName ||
-    receipt?.purchaseOrder?.createdBy?.name ||
-    po?.staffName ||
-    po?.createdBy?.name ||
-    "Kitchen Inward Officer";
-  const receivedDate = new Date(
-    receipt?.receivedAt || receipt?.createdAt || Date.now()
-  ).toLocaleString("en-IN", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  });
+      receipt?.purchaseOrder?.createdBy?.name ||
+      po?.staffName ||
+      po?.createdBy?.name ||
+      "Kitchen Inward Officer"
+  );
+  const receivedDate = escapeHtml(
+    new Date(receipt?.receivedAt || receipt?.createdAt || Date.now()).toLocaleString("en-IN", {
+      dateStyle: "medium",
+      timeStyle: "short",
+    })
+  );
 
   const lines = receipt?.lines || [];
   const linesHtml = lines
     .map((line, idx) => {
-      const itemName =
+      const itemName = escapeHtml(
         line.purchaseOrderItem?.item?.itemName ||
-        line.purchaseOrderItem?.itemName ||
-        `Line Item #${line.purchaseOrderItemId}`;
-      const unit = line.purchaseOrderItem?.item?.stockUnit || "units";
-      const accepted = line.acceptedQuantity ?? "0";
-      const rejected = line.rejectedQuantity ?? "0";
-      const expiry = line.expiryAt ? new Date(line.expiryAt).toLocaleDateString() : "N/A";
+          line.purchaseOrderItem?.itemName ||
+          `Line Item #${line.purchaseOrderItemId}`
+      );
+      const unit = escapeHtml(line.purchaseOrderItem?.item?.stockUnit || "units");
+      const accepted = escapeHtml(line.acceptedQuantity ?? "0");
+      const rejected = escapeHtml(line.rejectedQuantity ?? "0");
+      const expiry = escapeHtml(
+        line.expiryAt ? new Date(line.expiryAt).toLocaleDateString() : "N/A"
+      );
       return `
       <tr>
         <td style="padding: 10px; border-bottom: 1px solid ${COLORS.border}; text-align: center;">${idx + 1}</td>

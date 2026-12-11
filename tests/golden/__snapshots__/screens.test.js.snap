@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Golden Screen Render Snapshots DashboardScreen renders snapshot on desktop (1280x800) 1`] = `
 <RCTScrollView
@@ -11156,30 +11156,6 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on desktop 
               >
                 4-Digit Verification Code
               </Text>
-              <View
-                style={
-                  {
-                    "backgroundColor": "#ECFDF5",
-                    "borderColor": "#A7F3D0",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "paddingHorizontal": 7,
-                    "paddingVertical": 2,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#059669",
-                      "fontSize": 10,
-                      "fontWeight": "700",
-                    }
-                  }
-                >
-                  Dev OTP: 0000
-                </Text>
-              </View>
             </View>
             <View
               style={
@@ -11223,7 +11199,7 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on desktop 
                   onBlur={[Function]}
                   onChangeText={[Function]}
                   onFocus={[Function]}
-                  placeholder="0000"
+                  placeholder="• • • •"
                   placeholderTextColor="#CBD5E1"
                   style={
                     {
@@ -11729,30 +11705,6 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on mobile (
               >
                 4-Digit Verification Code
               </Text>
-              <View
-                style={
-                  {
-                    "backgroundColor": "#ECFDF5",
-                    "borderColor": "#A7F3D0",
-                    "borderRadius": 6,
-                    "borderWidth": 1,
-                    "paddingHorizontal": 7,
-                    "paddingVertical": 2,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#059669",
-                      "fontSize": 10,
-                      "fontWeight": "700",
-                    }
-                  }
-                >
-                  Dev OTP: 0000
-                </Text>
-              </View>
             </View>
             <View
               style={
@@ -11796,7 +11748,7 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on mobile (
                   onBlur={[Function]}
                   onChangeText={[Function]}
                   onFocus={[Function]}
-                  placeholder="0000"
+                  placeholder="• • • •"
                   placeholderTextColor="#CBD5E1"
                   style={
                     {
@@ -12351,7 +12303,7 @@ exports[`Golden Screen Render Snapshots OrdersScreen renders snapshot on desktop
                 }
               }
             >
-              Confirmed
+              New Orders
             </Text>
             <View
               style={
@@ -13242,87 +13194,6 @@ exports[`Golden Screen Render Snapshots OrdersScreen renders snapshot on desktop
               </View>
             </View>
             <View
-              accessibilityLabel="Confirmed filter, 0 orders"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              onBlur={[Function]}
-              onClick={[Function]}
-              onFocus={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                {
-                  "alignItems": "center",
-                  "backgroundColor": "#FFFFFF",
-                  "borderColor": "#F5D5E5",
-                  "borderRadius": 20,
-                  "borderWidth": 1,
-                  "cursor": "pointer",
-                  "flexDirection": "row",
-                  "gap": 6,
-                  "paddingHorizontal": 12,
-                  "paddingVertical": 6,
-                }
-              }
-            >
-              <Text
-                style={
-                  {
-                    "color": "#6D5D68",
-                    "fontSize": 12,
-                    "fontWeight": "500",
-                  }
-                }
-              >
-                Confirmed
-              </Text>
-              <View
-                style={
-                  {
-                    "backgroundColor": "#FCEEF5",
-                    "borderRadius": 10,
-                    "paddingHorizontal": 6,
-                    "paddingVertical": 2,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#6D5D68",
-                      "fontSize": 10,
-                      "fontWeight": "700",
-                    }
-                  }
-                >
-                  0
-                </Text>
-              </View>
-            </View>
-            <View
               accessibilityLabel="Preparing filter, 0 orders"
               accessibilityRole="button"
               accessibilityState={
@@ -13460,6 +13331,87 @@ exports[`Golden Screen Render Snapshots OrdersScreen renders snapshot on desktop
                 }
               >
                 Ready
+              </Text>
+              <View
+                style={
+                  {
+                    "backgroundColor": "#FCEEF5",
+                    "borderRadius": 10,
+                    "paddingHorizontal": 6,
+                    "paddingVertical": 2,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    {
+                      "color": "#6D5D68",
+                      "fontSize": 10,
+                      "fontWeight": "700",
+                    }
+                  }
+                >
+                  0
+                </Text>
+              </View>
+            </View>
+            <View
+              accessibilityLabel="With Rider filter, 0 orders"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#FFFFFF",
+                  "borderColor": "#F5D5E5",
+                  "borderRadius": 20,
+                  "borderWidth": 1,
+                  "cursor": "pointer",
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "paddingHorizontal": 12,
+                  "paddingVertical": 6,
+                }
+              }
+            >
+              <Text
+                style={
+                  {
+                    "color": "#6D5D68",
+                    "fontSize": 12,
+                    "fontWeight": "500",
+                  }
+                }
+              >
+                With Rider
               </Text>
               <View
                 style={
@@ -13653,58 +13605,133 @@ exports[`Golden Screen Render Snapshots OrdersScreen renders snapshot on desktop
     <View
       style={
         {
+          "alignItems": "center",
           "backgroundColor": "#FFFFFF",
-          "borderColor": "#F5D5E5",
+          "borderColor": "#FECACA",
           "borderRadius": 12,
           "borderWidth": 1,
-          "elevation": 1,
-          "marginBottom": 16,
-          "overflow": "hidden",
-          "padding": 24,
-          "shadowColor": "#0F172A",
-          "shadowOffset": {
-            "height": 1,
-            "width": 0,
-          },
-          "shadowOpacity": 0.03,
-          "shadowRadius": 2,
+          "justifyContent": "center",
+          "padding": 32,
         }
       }
     >
       <View
+        accessibilityRole="image"
         style={
           {
-            "padding": 20,
+            "alignItems": "center",
+            "flexShrink": 0,
+            "height": 32,
+            "justifyContent": "center",
+            "width": 32,
+          }
+        }
+      />
+      <Text
+        style={
+          {
+            "color": "#B91C1C",
+            "fontSize": 16,
+            "fontWeight": "700",
+            "marginTop": 8,
+          }
+        }
+      >
+        Failed to Load Orders
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#6D5D68",
+            "fontSize": 13,
+            "marginTop": 4,
+            "textAlign": "center",
+          }
+        }
+      >
+        Request failed (undefined)
+      </Text>
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 8,
           }
         }
       >
         <View
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
           style={
             {
               "alignItems": "center",
+              "backgroundColor": "transparent",
+              "borderColor": "#FF2B85",
+              "borderRadius": 8,
+              "borderWidth": 1,
+              "cursor": "pointer",
+              "flexDirection": "row",
               "justifyContent": "center",
-              "padding": 32,
+              "minHeight": 36,
+              "paddingHorizontal": 16,
+              "paddingVertical": 8,
             }
           }
         >
-          <ActivityIndicator
-            color="#FF2B85"
-            size="small"
-          />
-          <Text
+          <View
             style={
               {
-                "color": "#6D5D68",
-                "fontFamily": "System",
-                "fontSize": 11,
-                "fontWeight": "500",
-                "lineHeight": 14,
-                "marginTop": 10,
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 8,
+                "justifyContent": "center",
               }
             }
           >
-            Fetching live customer orders...
-          </Text>
+            <Text
+              style={
+                {
+                  "color": "#FF2B85",
+                  "fontFamily": "System",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
+                }
+              }
+            >
+              Try Again
+            </Text>
+          </View>
         </View>
       </View>
     </View>
@@ -14068,7 +14095,7 @@ exports[`Golden Screen Render Snapshots OrdersScreen renders snapshot on mobile 
                 }
               }
             >
-              Confirmed
+              New Orders
             </Text>
             <View
               style={
@@ -14959,87 +14986,6 @@ exports[`Golden Screen Render Snapshots OrdersScreen renders snapshot on mobile 
               </View>
             </View>
             <View
-              accessibilityLabel="Confirmed filter, 0 orders"
-              accessibilityRole="button"
-              accessibilityState={
-                {
-                  "busy": undefined,
-                  "checked": undefined,
-                  "disabled": undefined,
-                  "expanded": undefined,
-                  "selected": undefined,
-                }
-              }
-              accessibilityValue={
-                {
-                  "max": undefined,
-                  "min": undefined,
-                  "now": undefined,
-                  "text": undefined,
-                }
-              }
-              accessible={true}
-              collapsable={false}
-              focusable={true}
-              onBlur={[Function]}
-              onClick={[Function]}
-              onFocus={[Function]}
-              onResponderGrant={[Function]}
-              onResponderMove={[Function]}
-              onResponderRelease={[Function]}
-              onResponderTerminate={[Function]}
-              onResponderTerminationRequest={[Function]}
-              onStartShouldSetResponder={[Function]}
-              style={
-                {
-                  "alignItems": "center",
-                  "backgroundColor": "#FFFFFF",
-                  "borderColor": "#F5D5E5",
-                  "borderRadius": 20,
-                  "borderWidth": 1,
-                  "cursor": "pointer",
-                  "flexDirection": "row",
-                  "gap": 6,
-                  "paddingHorizontal": 12,
-                  "paddingVertical": 6,
-                }
-              }
-            >
-              <Text
-                style={
-                  {
-                    "color": "#6D5D68",
-                    "fontSize": 12,
-                    "fontWeight": "500",
-                  }
-                }
-              >
-                Confirmed
-              </Text>
-              <View
-                style={
-                  {
-                    "backgroundColor": "#FCEEF5",
-                    "borderRadius": 10,
-                    "paddingHorizontal": 6,
-                    "paddingVertical": 2,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#6D5D68",
-                      "fontSize": 10,
-                      "fontWeight": "700",
-                    }
-                  }
-                >
-                  0
-                </Text>
-              </View>
-            </View>
-            <View
               accessibilityLabel="Preparing filter, 0 orders"
               accessibilityRole="button"
               accessibilityState={
@@ -15177,6 +15123,87 @@ exports[`Golden Screen Render Snapshots OrdersScreen renders snapshot on mobile 
                 }
               >
                 Ready
+              </Text>
+              <View
+                style={
+                  {
+                    "backgroundColor": "#FCEEF5",
+                    "borderRadius": 10,
+                    "paddingHorizontal": 6,
+                    "paddingVertical": 2,
+                  }
+                }
+              >
+                <Text
+                  style={
+                    {
+                      "color": "#6D5D68",
+                      "fontSize": 10,
+                      "fontWeight": "700",
+                    }
+                  }
+                >
+                  0
+                </Text>
+              </View>
+            </View>
+            <View
+              accessibilityLabel="With Rider filter, 0 orders"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": undefined,
+                  "checked": undefined,
+                  "disabled": undefined,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
+              style={
+                {
+                  "alignItems": "center",
+                  "backgroundColor": "#FFFFFF",
+                  "borderColor": "#F5D5E5",
+                  "borderRadius": 20,
+                  "borderWidth": 1,
+                  "cursor": "pointer",
+                  "flexDirection": "row",
+                  "gap": 6,
+                  "paddingHorizontal": 12,
+                  "paddingVertical": 6,
+                }
+              }
+            >
+              <Text
+                style={
+                  {
+                    "color": "#6D5D68",
+                    "fontSize": 12,
+                    "fontWeight": "500",
+                  }
+                }
+              >
+                With Rider
               </Text>
               <View
                 style={
@@ -15370,58 +15397,133 @@ exports[`Golden Screen Render Snapshots OrdersScreen renders snapshot on mobile 
     <View
       style={
         {
+          "alignItems": "center",
           "backgroundColor": "#FFFFFF",
-          "borderColor": "#F5D5E5",
+          "borderColor": "#FECACA",
           "borderRadius": 12,
           "borderWidth": 1,
-          "elevation": 1,
-          "marginBottom": 16,
-          "overflow": "hidden",
-          "padding": 24,
-          "shadowColor": "#0F172A",
-          "shadowOffset": {
-            "height": 1,
-            "width": 0,
-          },
-          "shadowOpacity": 0.03,
-          "shadowRadius": 2,
+          "justifyContent": "center",
+          "padding": 32,
         }
       }
     >
       <View
+        accessibilityRole="image"
         style={
           {
-            "padding": 20,
+            "alignItems": "center",
+            "flexShrink": 0,
+            "height": 32,
+            "justifyContent": "center",
+            "width": 32,
+          }
+        }
+      />
+      <Text
+        style={
+          {
+            "color": "#B91C1C",
+            "fontSize": 16,
+            "fontWeight": "700",
+            "marginTop": 8,
+          }
+        }
+      >
+        Failed to Load Orders
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#6D5D68",
+            "fontSize": 13,
+            "marginTop": 4,
+            "textAlign": "center",
+          }
+        }
+      >
+        Request failed (undefined)
+      </Text>
+      <View
+        style={
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "gap": 8,
           }
         }
       >
         <View
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
           style={
             {
               "alignItems": "center",
+              "backgroundColor": "transparent",
+              "borderColor": "#FF2B85",
+              "borderRadius": 8,
+              "borderWidth": 1,
+              "cursor": "pointer",
+              "flexDirection": "row",
               "justifyContent": "center",
-              "padding": 32,
+              "minHeight": 36,
+              "paddingHorizontal": 16,
+              "paddingVertical": 8,
             }
           }
         >
-          <ActivityIndicator
-            color="#FF2B85"
-            size="small"
-          />
-          <Text
+          <View
             style={
               {
-                "color": "#6D5D68",
-                "fontFamily": "System",
-                "fontSize": 11,
-                "fontWeight": "500",
-                "lineHeight": 14,
-                "marginTop": 10,
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 8,
+                "justifyContent": "center",
               }
             }
           >
-            Fetching live customer orders...
-          </Text>
+            <Text
+              style={
+                {
+                  "color": "#FF2B85",
+                  "fontFamily": "System",
+                  "fontSize": 13,
+                  "fontWeight": "500",
+                  "letterSpacing": 0,
+                  "lineHeight": 18,
+                }
+              }
+            >
+              Try Again
+            </Text>
+          </View>
         </View>
       </View>
     </View>

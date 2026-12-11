@@ -260,19 +260,6 @@ const styles = StyleSheet.create({
     color: "#94A3B8",
     fontWeight: "500",
   },
-  devOtpTag: {
-    backgroundColor: "#ECFDF5",
-    borderWidth: 1,
-    borderColor: "#A7F3D0",
-    borderRadius: 6,
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-  },
-  devOtpTagText: {
-    fontSize: 10,
-    fontWeight: "700",
-    color: "#059669",
-  },
   inputWrapper: {
     flexDirection: "row",
     alignItems: "center",
@@ -320,7 +307,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 0,
     borderWidth: 0,
     backgroundColor: "transparent",
-    ...(Platform.OS === "web" ? { outlineStyle: "none" } : {}),
+    ...(Platform.OS === "web" ? { outlineStyle: "none", outlineWidth: 0 } : {}),
   },
   otpTextInput: {
     fontSize: 16,

@@ -282,14 +282,21 @@ export default function useRecipes({ selectedStore = "ALL", onSelectStore: _onSe
     );
 
     const payload = {
+      ...(editingRecipe?.catalogueProductId
+        ? { catalogueProductId: editingRecipe.catalogueProductId }
+        : {}),
       productName: formData.productName.trim(),
       storeId: formData.storeId,
       portionSize: Number(formData.portionSize) || 1,
-      preparationTimeMinutes: formData.preparationTimeMinutes
-        ? Number(formData.preparationTimeMinutes)
-        : null,
-      estimatedFoodCost: formData.estimatedFoodCost ? Number(formData.estimatedFoodCost) : null,
-      preparationInstructions: formData.preparationInstructions.trim() || null,
+      ...(formData.preparationTimeMinutes
+        ? { preparationTimeMinutes: Number(formData.preparationTimeMinutes) }
+        : {}),
+      ...(formData.estimatedFoodCost
+        ? { estimatedFoodCost: Number(formData.estimatedFoodCost) }
+        : {}),
+      ...(formData.preparationInstructions.trim()
+        ? { preparationInstructions: formData.preparationInstructions.trim() }
+        : {}),
       isActive: formData.isActive,
       ingredients: validIngredients.map((i) => ({
         itemId: i.itemId,

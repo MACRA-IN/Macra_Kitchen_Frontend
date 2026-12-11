@@ -67,9 +67,9 @@ export default function useStaff({ selectedStore = "ALL", onSelectStore, onNavig
     storeId: "",
   });
   const [authForm, setAuthForm] = useState({
-    identifier: "9999999999",
-    otp: "0000",
-    step: "verify", // "request" | "verify"
+    identifier: "",
+    otp: "",
+    step: "request", // "request" | "verify"
   });
   const [formSubmitting, setFormSubmitting] = useState(false);
   const [formError, setFormError] = useState(null);

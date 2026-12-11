@@ -6,7 +6,7 @@ import Card from "../../../components/ui/Card";
 import styles from "../OrdersScreen.styles";
 
 export default function OrdersSummaryCards({ metrics }) {
-  const { total = 0, confirmed = 0, preparing = 0, ready = 0 } = metrics || {};
+  const { total = 0, newOrders = 0, preparing = 0, ready = 0 } = metrics || {};
 
   return (
     <View style={styles.metricsGrid}>
@@ -22,15 +22,15 @@ export default function OrdersSummaryCards({ metrics }) {
         <Text style={styles.metricSub}>Recorded orders across channels</Text>
       </Card>
 
-      {/* 2. Confirmed */}
+      {/* 2. New Orders */}
       <Card style={styles.metricCard}>
         <View style={styles.metricHeader}>
-          <Text style={styles.metricLabel}>Confirmed</Text>
+          <Text style={styles.metricLabel}>New Orders</Text>
           <View style={[styles.metricIconWrap, { backgroundColor: COLORS.infoBg }]}>
             <Icon name="check" size={18} color={COLORS.primary} />
           </View>
         </View>
-        <Text style={[styles.metricValue, { color: COLORS.primary }]}>{confirmed}</Text>
+        <Text style={[styles.metricValue, { color: COLORS.primary }]}>{newOrders}</Text>
         <Text style={styles.metricSub}>Awaiting kitchen acceptance</Text>
       </Card>
 

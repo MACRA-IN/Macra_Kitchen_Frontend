@@ -7,7 +7,7 @@ import {
   fetchStoreInventory,
 } from "../../../services/inventory.service";
 import { fetchStores } from "../../../services/stores.service";
-import { recordAdjustment } from "../../../services/stock-operations.service";
+import { recordAdjustment, recordReceipt } from "../../../services/stock-operations.service";
 import logger from "../../../utils/logger";
 
 export function useInventory({ selectedStore = "ALL" } = {}) {
@@ -237,12 +237,30 @@ export function useInventory({ selectedStore = "ALL" } = {}) {
     try {
       setAdjustSubmitting(true);
       setAdjustError("");
-      await recordAdjustment({
-        storeId: adjustStoreId,
-        itemId: adjustItem.id,
-        actualQuantity: Number(adjustActualQuantity),
-        reason: adjustReason.trim() || "Typo correction / Data entry mistake",
-      });
+      const currentQty = Number(adjustItem?.quantityOnHand ?? 0);
+      const targetQty = Number(adjustActualQuantity);
+      const delta = targetQty - currentQty;
+      if (Math.abs(delta) < 1e-6) {
+        setAdjustModalOpen(false);
+        showToast("Stock count already matches recorded quantity.");
+        return;
+      }
+      const baseReason = adjustReason.trim() || "Typo correction / Data entry mistake";
+      if (delta < 0) {
+        await recordAdjustment({
+          storeId: adjustStoreId,
+          itemId: adjustItem.id,
+          quantity: Number(Math.abs(delta).toFixed(4)),
+          reason: `${baseReason} (counted ${targetQty} vs ${currentQty})`,
+        });
+      } else {
+        await recordReceipt({
+          storeId: adjustStoreId,
+          itemId: adjustItem.id,
+          quantity: Number(delta.toFixed(4)),
+          reason: `Audit upward adjustment: ${baseReason} (counted ${targetQty} vs ${currentQty})`,
+        });
+      }
 
       setAdjustModalOpen(false);
       showToast(

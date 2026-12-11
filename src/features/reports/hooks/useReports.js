@@ -57,7 +57,12 @@ export default function useReports({ selectedStore }) {
       if (!isSilent) setLoading(true);
       setError(null);
 
-      const storeIdParam = selectedStore?.id ? String(selectedStore.id) : "ALL";
+      const storeIdParam =
+        !selectedStore || selectedStore === "ALL"
+          ? "ALL"
+          : typeof selectedStore === "object"
+            ? String(selectedStore.id || "ALL")
+            : String(selectedStore);
       const { startDate, endDate } = getDateBounds(selectedRange);
       const queryParams = { storeId: storeIdParam, startDate, endDate };
 

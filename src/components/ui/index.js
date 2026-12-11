@@ -11,6 +11,7 @@ export { default as HealthMeter } from "./HealthMeter";
 export { default as HelpModal } from "./HelpModal";
 export { default as Icon } from "./Icon";
 export { default as LoadingState } from "./LoadingState";
+export { default as KitchenSkeleton, SkeletonBox } from "./Skeleton";
 export { default as Modal } from "./Modal";
 export { default as SectionHeading } from "./SectionHeading";
 export { default as SettingsModal } from "./SettingsModal";

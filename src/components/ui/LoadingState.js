@@ -1,13 +1,11 @@
 import React from "react";
-import { View, Text, ActivityIndicator } from "react-native";
-import { COLORS } from "../../theme/colors";
-import { styles } from "./LoadingState.styles";
+import { View } from "react-native";
+import KitchenSkeleton from "./Skeleton";
 
-export default function LoadingState({ message = "Loading operational metrics...", style }) {
+export default function LoadingState({ message = "Loading...", variant = "dashboard", style }) {
   return (
-    <View style={[styles.container, style]}>
-      <ActivityIndicator size="small" color={COLORS.primary} />
-      <Text style={styles.message}>{message}</Text>
+    <View accessibilityLabel={message} style={style}>
+      <KitchenSkeleton variant={variant} />
     </View>
   );
 }
