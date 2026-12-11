@@ -1,6 +1,7 @@
 import { View as _View, Text as _Text } from "react-native";
 import Modal from "../../../components/ui/Modal";
 import { styles } from "../StoresScreen.styles";
+import StoreCoverage from "./StoreCoverage";
 
 export default function StoreDetailModal({ visible, activeStore, onClose }) {
   return (
@@ -56,6 +57,7 @@ export default function StoreDetailModal({ visible, activeStore, onClose }) {
               {new Date(activeStore.updatedAt).toLocaleString()}
             </_Text>
           </_View>
+          {activeStore.storeCode ? <StoreCoverage storeCode={activeStore.storeCode} /> : null}
         </_View>
       ) : null}
     </Modal>

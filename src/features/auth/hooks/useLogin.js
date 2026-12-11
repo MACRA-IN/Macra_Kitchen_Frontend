@@ -1,81 +1,150 @@
-import { useState } from "react";
-import { useWindowDimensions } from "react-native";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Platform, useWindowDimensions } from "react-native";
 import { requestStaffOtp, verifyStaffOtp } from "../../../services/auth.service";
 
+/** The staff OTP the backend issues and verifies (auth.service checks exactly four digits). */
+export const OTP_LENGTH = 4;
+const RESEND_SECONDS = 30;
+const PHONE_PATTERN = /^[6-9]\d{9}$/;
+
+const isOffline = () =>
+  Platform.OS === "web" && typeof navigator !== "undefined" && navigator.onLine === false;
+
+const OFFLINE_MESSAGE = "You're offline. Check your internet connection and try again.";
+
+// Transport failures ("Network Error", "Failed to fetch", timeouts) get a plain message; anything
+// the backend said (wrong code, not authorised, too many attempts) is shown as it is.
+const NETWORK_MESSAGE = "We couldn't reach Macra. Check your connection and try again.";
+const friendlyError = (err, fallback) => {
+  const message = err?.message || "";
+  if (!message) return fallback;
+  return /network error|failed to fetch|networkerror|timeout|ECONN/i.test(message)
+    ? NETWORK_MESSAGE
+    : message;
+};
+
+/**
+ * Two-step staff sign-in: mobile number -> 4-digit code.
+ * All checks and messages come from the existing auth service and backend responses.
+ */
 export default function useLogin({ onLoginSuccess } = {}) {
   const { width } = useWindowDimensions();
-  const isDesktop = width >= 900;
+  const layout = width >= 1024 ? "desktop" : width >= 768 ? "tablet" : "mobile";
 
-  // Form State
+  const [step, setStep] = useState("phone"); // "phone" | "otp"
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState(null);
+  const [phoneError, setPhoneError] = useState(null);
+  const [otpError, setOtpError] = useState(null);
+  const [notice, setNotice] = useState(null);
+  const [sending, setSending] = useState(false);
+  const [verifying, setVerifying] = useState(false);
+  const [resendIn, setResendIn] = useState(0);
+  const inFlight = useRef(false);
 
-  // Focus states for enhanced UI rings
-  const [phoneFocused, setPhoneFocused] = useState(false);
-  const [otpFocused, setOtpFocused] = useState(false);
+  useEffect(() => {
+    if (resendIn <= 0) return undefined;
+    const timer = setTimeout(() => setResendIn((s) => s - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [resendIn]);
 
-  // Handle Quick OTP Request
-  const handleRequestOtp = async () => {
-    setErrorMessage(null);
-    const cleanedPhone = phone.trim().replace(/[^0-9]/g, "");
-    if (!cleanedPhone || cleanedPhone.length !== 10) {
-      setErrorMessage("Please enter a valid 10-digit mobile number first.");
+  const updatePhone = useCallback((value) => {
+    setPhone(
+      String(value || "")
+        .replace(/\D/g, "")
+        .slice(0, 10)
+    );
+    setPhoneError(null);
+  }, []);
+
+  const updateOtp = useCallback((value) => {
+    setOtp(
+      String(value || "")
+        .replace(/\D/g, "")
+        .slice(0, OTP_LENGTH)
+    );
+    setOtpError(null);
+  }, []);
+
+  const requestOtp = useCallback(async () => {
+    if (inFlight.current) return;
+    if (!PHONE_PATTERN.test(phone)) {
+      setPhoneError("Enter a valid 10-digit mobile number.");
       return;
     }
-
+    if (isOffline()) {
+      setPhoneError(OFFLINE_MESSAGE);
+      return;
+    }
+    inFlight.current = true;
+    setSending(true);
+    setPhoneError(null);
+    setOtpError(null);
     try {
-      setLoading(true);
-      await requestStaffOtp(cleanedPhone);
-      setErrorMessage("Verification code sent to your registered mobile.");
+      await requestStaffOtp(phone);
+      setOtp("");
+      setStep("otp");
+      setResendIn(RESEND_SECONDS);
+      // The first send is explained by the OTP screen itself; only a resend needs a notice.
+      setNotice(step === "otp" ? "We sent a new code to your number." : null);
     } catch (err) {
-      setErrorMessage(err.message || "Failed to send verification code.");
+      const message = friendlyError(err, "We couldn't send the code. Please try again.");
+      if (step === "otp") setOtpError(message);
+      else setPhoneError(message);
     } finally {
-      setLoading(false);
+      inFlight.current = false;
+      setSending(false);
     }
-  };
+  }, [phone, step]);
 
-  // Handle Quick OTP Verify
-  const handleVerifyOtp = async () => {
-    setErrorMessage(null);
-    const cleanedPhone = phone.trim().replace(/[^0-9]/g, "");
-    if (!cleanedPhone || cleanedPhone.length !== 10) {
-      setErrorMessage("Please enter a valid 10-digit mobile number.");
+  const verifyOtp = useCallback(async () => {
+    if (inFlight.current) return;
+    if (otp.length !== OTP_LENGTH) {
+      setOtpError(`Enter the ${OTP_LENGTH}-digit code.`);
       return;
     }
-    if (!otp.trim()) {
-      setErrorMessage("Please enter the 4-digit verification code.");
+    if (isOffline()) {
+      setOtpError(OFFLINE_MESSAGE);
       return;
     }
-
+    inFlight.current = true;
+    setVerifying(true);
+    setOtpError(null);
+    setNotice(null);
     try {
-      setLoading(true);
-      const res = await verifyStaffOtp(cleanedPhone, otp.trim());
-      if (onLoginSuccess) {
-        onLoginSuccess(res.staff);
-      }
+      const res = await verifyStaffOtp(phone, otp);
+      if (onLoginSuccess) onLoginSuccess(res.staff);
     } catch (err) {
-      setErrorMessage(err.message || "Invalid verification code.");
+      setOtpError(friendlyError(err, "That code didn't work. Check it and try again."));
     } finally {
-      setLoading(false);
+      inFlight.current = false;
+      setVerifying(false);
     }
-  };
+  }, [otp, phone, onLoginSuccess]);
+
+  const editPhone = useCallback(() => {
+    setStep("phone");
+    setOtp("");
+    setOtpError(null);
+    setNotice(null);
+  }, []);
 
   return {
-    errorMessage,
-    handleRequestOtp,
-    handleVerifyOtp,
-    isDesktop,
-    loading,
-    otp,
-    otpFocused,
+    layout,
+    step,
     phone,
-    phoneFocused,
-    setErrorMessage,
-    setOtp,
-    setOtpFocused,
-    setPhone,
-    setPhoneFocused,
+    otp,
+    phoneError,
+    otpError,
+    notice,
+    sending,
+    verifying,
+    resendIn,
+    phoneValid: PHONE_PATTERN.test(phone),
+    updatePhone,
+    updateOtp,
+    requestOtp,
+    verifyOtp,
+    editPhone,
   };
 }

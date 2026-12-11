@@ -33,6 +33,7 @@ import ReportsScreen from "../../screens/ReportsScreen";
 import { getNavigationModules, getQuickActions } from "../../services/dashboard.service";
 import { fetchStores } from "../../services/stores.service";
 import { fetchIssues } from "../../services/kitchen-issues.service";
+import { subscribeOrderEvents } from "../../services/orders.service";
 import {
   fetchCurrentUser,
   getActiveStaffProfile,
@@ -63,6 +64,8 @@ export default function AppShell() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [stores, setStores] = useState([]);
   const [openIssuesCount, setOpenIssuesCount] = useState(0);
+  const [orderAlert, setOrderAlert] = useState(null);
+  const alertTimerRef = useRef(null);
 
   // Transition Animations
   const fadeAnim = useRef(new Animated.Value(1)).current;
@@ -113,6 +116,92 @@ export default function AppShell() {
     }
     initAuth();
   }, []);
+
+  // Global real-time order notifications across all Kitchen tabs
+  useEffect(() => {
+    if (!currentStaff) return undefined;
+    let audioCtx = null;
+    const unlockAudio = () => {
+      if (Platform.OS !== "web" || typeof window === "undefined") return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      } catch {}
+    };
+    if (Platform.OS === "web" && typeof window !== "undefined") {
+      window.addEventListener("pointerdown", unlockAudio, { once: true });
+      window.addEventListener("keydown", unlockAudio, { once: true });
+      if ("Notification" in window && window.Notification.permission === "default") {
+        window.Notification.requestPermission().catch(() => {});
+      }
+    }
+    const playTone = () => {
+      if (Platform.OS !== "web" || typeof window === "undefined") return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        const now = audioCtx.currentTime;
+        [
+          [880, 0, 0.14],
+          [1174.66, 0.16, 0.24],
+        ].forEach(([freq, offset, dur]) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + offset);
+          gain.gain.setValueAtTime(0.14, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + dur + 0.02);
+        });
+      } catch {}
+    };
+
+    const unsub = subscribeOrderEvents(({ event, payload }) => {
+      const code = payload?.orderCode || payload?.orderId || "Order";
+      const st = String(payload?.status || "").toUpperCase();
+      let title = null;
+      let subtitle = null;
+      if (event === "order:created" || (event === "order:paid" && st === "CONFIRMED")) {
+        title = `New order #${code}`;
+        subtitle =
+          payload?.totalAmount != null
+            ? `₹${payload.totalAmount} · Tap to view in Orders`
+            : "Tap to accept in Orders";
+      } else if (event === "order:ready" || st === "READY_FOR_PICKUP") {
+        title = `Order #${code} ready`;
+        subtitle = "Marked ready for rider pickup";
+      } else if (event === "order:cancelled" || st === "CANCELLED") {
+        title = `Order #${code} cancelled`;
+        subtitle = payload?.reason || "Order status updated";
+      }
+      if (!title) return;
+      playTone();
+      if (
+        Platform.OS === "web" &&
+        typeof window !== "undefined" &&
+        "Notification" in window &&
+        window.Notification.permission === "granted"
+      ) {
+        try {
+          new window.Notification(title, { body: subtitle, icon: "/favicon.ico" });
+        } catch {}
+      }
+      setOrderAlert({ title, subtitle });
+      if (alertTimerRef.current) clearTimeout(alertTimerRef.current);
+      alertTimerRef.current = setTimeout(() => setOrderAlert(null), 5000);
+    });
+    return () => {
+      unsub();
+      if (alertTimerRef.current) clearTimeout(alertTimerRef.current);
+    };
+  }, [currentStaff]);
 
   // Load stores for header filter options
   useEffect(() => {
@@ -282,6 +371,24 @@ export default function AppShell() {
             stores={stores}
             currentStaff={currentStaff}
           />
+
+          {orderAlert ? (
+            <Pressable
+              onPress={() => {
+                setOrderAlert(null);
+                handleNavigateModule("orders");
+              }}
+              style={styles.orderAlertBanner}
+              accessibilityRole="button"
+            >
+              <Icon name="bell" size={16} color="#FFFFFF" />
+              <View style={styles.orderAlertTextWrap}>
+                <Text style={styles.orderAlertTitle}>{orderAlert.title}</Text>
+                <Text style={styles.orderAlertSub}>{orderAlert.subtitle}</Text>
+              </View>
+              <Icon name="chevronRight" size={16} color="#FFFFFF" />
+            </Pressable>
+          ) : null}
 
           <Animated.View
             style={[
@@ -543,5 +650,37 @@ const styles = StyleSheet.create({
     ...TYPOGRAPHY.captionSmall,
     color: COLORS.textSecondary,
     marginTop: 2,
+  },
+  orderAlertBanner: {
+    position: "absolute",
+    top: 68,
+    right: 20,
+    zIndex: 90,
+    backgroundColor: "#111827",
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    minWidth: 260,
+    maxWidth: 360,
+    shadowColor: "#000",
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    elevation: 6,
+  },
+  orderAlertTextWrap: {
+    flex: 1,
+  },
+  orderAlertTitle: {
+    color: "#FFFFFF",
+    fontSize: 13,
+    fontWeight: "700",
+  },
+  orderAlertSub: {
+    color: "#F9A8D4",
+    fontSize: 12,
+    marginTop: 1,
   },
 });

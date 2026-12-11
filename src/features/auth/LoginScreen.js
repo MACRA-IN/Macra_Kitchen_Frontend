@@ -1,284 +1,148 @@
 import React from "react";
+import { ScrollView, Text, View } from "react-native";
+import BrandPanel, { ChefHatIcon, LogoMark } from "./components/BrandPanel";
 import {
-  View as _View,
-  Text as _Text,
-  TextInput as _TextInput,
-  TouchableOpacity as _TouchableOpacity,
-  ActivityIndicator as _ActivityIndicator,
-  ScrollView as _ScrollView,
-} from "react-native";
-import { COLORS } from "../../theme/colors";
-import _Icon from "../../components/ui/Icon";
+  AuthButton,
+  InlineError,
+  OtpInput,
+  PhoneNumberInput,
+  TextAction,
+} from "./components/AuthControls";
 import styles from "./LoginScreen.styles";
-import useLogin from "./hooks/useLogin";
+import useLogin, { OTP_LENGTH } from "./hooks/useLogin";
 
+const maskPhone = (phone) =>
+  `+91\u00A0${"•".repeat(Math.max(0, phone.length - 4))}${phone.slice(-4)}`;
+
+/** Macra Kitchen staff sign-in: mobile number, then the 4-digit code. */
 export default function LoginScreen(props) {
-  const {
-    errorMessage,
-    handleRequestOtp,
-    handleVerifyOtp,
-    isDesktop,
-    loading,
-    otp,
-    otpFocused,
-    phone,
-    phoneFocused,
-    setOtp,
-    setOtpFocused,
-    setPhone,
-    setPhoneFocused,
-  } = useLogin(props);
+  const login = useLogin(props);
+  const { layout, step } = login;
+  const isMobile = layout === "mobile";
 
   return (
-    <_View style={styles.fullPageContainer}>
-      {/* LEFT HERO PANEL (DESKTOP) */}
-      {isDesktop ? (
-        <_View style={styles.heroPanel}>
-          <_View style={styles.heroContent}>
-            {/* Brand Header */}
-            <_View style={styles.heroBrandRow}>
-              <_View style={styles.heroLogoBadge}>
-                <_Text style={styles.heroLogoText}>MK</_Text>
-              </_View>
-              <_View>
-                <_Text style={styles.heroBrandTitle}>Macra Kitchen</_Text>
-                <_Text style={styles.heroBrandSub}>Enterprise Cloud Kitchen Platform</_Text>
-              </_View>
-            </_View>
+    <View style={styles.page}>
+      {!isMobile ? <BrandPanel compact={layout === "tablet"} /> : null}
 
-            {/* Pitch Text */}
-            <_View style={styles.heroPitch}>
-              <_Text style={styles.heroPitchHeading}>
-                Centralized Operations, Multi-Branch Agility
-              </_Text>
-              <_Text style={styles.heroPitchBody}>
-                Real-time kitchen telemetry, dynamic branch roster reassignments, standardized Bill
-                of Materials (BOM) costing, and digital HACCP food safety checklists across dark
-                stores.
-              </_Text>
-            </_View>
-
-            {/* Feature Highlight Cards */}
-            <_View style={styles.featureList}>
-              <_View style={styles.featureItem}>
-                <_View style={styles.featureIconWrap}>
-                  <_Icon name="store" size={18} color="#60A5FA" />
-                </_View>
-                <_View style={{ flex: 1 }}>
-                  <_Text style={styles.featureTitle}>Dynamic Branch Scoping</_Text>
-                  <_Text style={styles.featureDesc}>
-                    Chefs and kitchen managers instantly access assigned outlets with automated
-                    permission gating.
-                  </_Text>
-                </_View>
-              </_View>
-
-              <_View style={styles.featureItem}>
-                <_View style={styles.featureIconWrap}>
-                  <_Icon name="check-square" size={18} color="#34D399" />
-                </_View>
-                <_View style={{ flex: 1 }}>
-                  <_Text style={styles.featureTitle}>Digital Compliance & Audits</_Text>
-                  <_Text style={styles.featureDesc}>
-                    Live opening, prep, and closing hygiene checklists with photo verification.
-                  </_Text>
-                </_View>
-              </_View>
-
-              <_View style={styles.featureItem}>
-                <_View style={styles.featureIconWrap}>
-                  <_Icon name="activity" size={18} color="#FBBF24" />
-                </_View>
-                <_View style={{ flex: 1 }}>
-                  <_Text style={styles.featureTitle}>Atomic Stock Tracking</_Text>
-                  <_Text style={styles.featureDesc}>
-                    Automatic ingredient deduction on batch prep, real-time wastage logs, and
-                    shelf-life monitoring.
-                  </_Text>
-                </_View>
-              </_View>
-            </_View>
-
-            {/* Footer Trust Indicators */}
-            <_View style={styles.heroFooter}>
-              <_View style={styles.liveIndicator}>
-                <_View style={styles.liveDot} />
-                <_Text style={styles.liveText}>Cloud Kitchen Network Active</_Text>
-              </_View>
-              <_Text style={styles.heroCopyright}>v2.4.0 • Enterprise Edition</_Text>
-            </_View>
-          </_View>
-        </_View>
-      ) : null}
-
-      {/* RIGHT LOGIN FORM PANEL */}
-      <_View style={styles.formPanel}>
-        <_ScrollView
-          contentContainerStyle={styles.formScrollContent}
-          showsVerticalScrollIndicator={false}
+      <View style={styles.authSide}>
+        <ScrollView
+          contentContainerStyle={[styles.scroll, isMobile && styles.scrollMobile]}
           keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
         >
-          <_View style={styles.formCard}>
-            {/* Header / Title */}
-            <_View style={styles.formHeader}>
-              <_View style={styles.brandBadgeHeader}>
-                <_View style={styles.heroLogoBadgeSmall}>
-                  <_Text style={styles.heroLogoTextSmall}>MK</_Text>
-                </_View>
-                <_View>
-                  <_Text style={styles.brandTitleText}>Macra Kitchen</_Text>
-                  <_Text style={styles.brandSubtitleText}>Kitchen Terminal Workstation</_Text>
-                </_View>
-              </_View>
+          {isMobile ? (
+            <View style={styles.mobileBrand}>
+              <LogoMark size={40} />
+              <View style={{ marginLeft: 12 }}>
+                <Text style={styles.mobileBrandName}>Macra Kitchen</Text>
+                <Text style={styles.mobileBrandTagline}>Kitchen Operations Workspace</Text>
+              </View>
+            </View>
+          ) : null}
 
-              <_Text style={styles.welcomeHeading}>Sign In</_Text>
-              <_Text style={styles.welcomeSubtitle}>
-                Authenticate with your registered workstation mobile number to manage kitchen
-                inventory, batches, and checklists.
-              </_Text>
-            </_View>
-
-            {/* Error / Notice Banner */}
-            {errorMessage ? (
-              <_View
-                style={[
-                  styles.noticeBanner,
-                  errorMessage.startsWith("Verification") ? styles.infoNotice : styles.errorNotice,
-                ]}
-              >
-                <_Icon
-                  name={errorMessage.startsWith("Verification") ? "info" : "alert-circle"}
-                  size={16}
-                  color={errorMessage.startsWith("Verification") ? COLORS.primary : COLORS.danger}
-                />
-                <_Text
-                  style={[
-                    styles.noticeText,
-                    errorMessage.startsWith("Verification")
-                      ? styles.infoNoticeText
-                      : styles.errorNoticeText,
-                  ]}
-                >
-                  {errorMessage}
-                </_Text>
-              </_View>
-            ) : null}
-
-            {/* Field 1: Registered Mobile Number */}
-            <_View style={styles.formGroup}>
-              <_View style={styles.labelRow}>
-                <_Text style={styles.fieldLabel}>Registered Mobile Number</_Text>
-                <_Text style={styles.fieldHint}>10 Digits</_Text>
-              </_View>
-              <_View style={[styles.inputWrapper, phoneFocused && styles.inputWrapperFocused]}>
-                {/* Country Code Prefix Pill */}
-                <_View style={styles.countryCodePill}>
-                  <_Text style={styles.countryCodeText}>+91</_Text>
-                </_View>
-                <_View style={styles.verticalDivider} />
-                <_Icon
-                  name="phone"
-                  size={17}
-                  color={phoneFocused ? COLORS.primary : "#64748B"}
-                  style={styles.inputIcon}
-                />
-                <_TextInput
-                  style={styles.textInput}
-                  placeholder="Enter 10-digit mobile number"
-                  placeholderTextColor="#94A3B8"
-                  value={phone}
-                  onChangeText={(val) => {
-                    const digits = val.replace(/[^0-9]/g, "").slice(0, 10);
-                    setPhone(digits);
-                  }}
-                  onFocus={() => setPhoneFocused(true)}
-                  onBlur={() => setPhoneFocused(false)}
-                  keyboardType="phone-pad"
-                  maxLength={10}
-                  autoCapitalize="none"
-                />
-                {phone.length === 10 ? (
-                  <_View style={styles.validCheckBadge}>
-                    <_Icon name="check" size={13} color="#16A34A" />
-                  </_View>
-                ) : phone.length > 0 ? (
-                  <_Text style={styles.charCountBadge}>{phone.length}/10</_Text>
-                ) : null}
-              </_View>
-            </_View>
-
-            {/* Field 2: 4-Digit Verification Code */}
-            <_View style={styles.formGroup}>
-              <_View style={styles.labelRow}>
-                <_Text style={styles.fieldLabel}>4-Digit Verification Code</_Text>
-              </_View>
-              <_View style={styles.otpRow}>
-                <_View
-                  style={[
-                    styles.inputWrapper,
-                    { flex: 1 },
-                    otpFocused && styles.inputWrapperFocused,
-                  ]}
-                >
-                  <_Icon
-                    name="key"
-                    size={17}
-                    color={otpFocused ? COLORS.primary : "#64748B"}
-                    style={styles.inputIcon}
-                  />
-                  <_TextInput
-                    style={[styles.textInput, styles.otpTextInput]}
-                    placeholder="• • • •"
-                    placeholderTextColor="#CBD5E1"
-                    value={otp}
-                    onChangeText={(val) => {
-                      const digits = val.replace(/[^0-9]/g, "").slice(0, 4);
-                      setOtp(digits);
-                    }}
-                    onFocus={() => setOtpFocused(true)}
-                    onBlur={() => setOtpFocused(false)}
-                    keyboardType="number-pad"
-                    maxLength={4}
-                  />
-                </_View>
-                <_TouchableOpacity
-                  style={styles.otpRequestBtn}
-                  onPress={handleRequestOtp}
-                  disabled={loading}
-                  activeOpacity={0.8}
-                >
-                  <_Text style={styles.otpRequestBtnText}>Send Code</_Text>
-                </_TouchableOpacity>
-              </_View>
-            </_View>
-
-            {/* Submit Button */}
-            <_TouchableOpacity
-              style={[styles.submitButton, loading && styles.submitButtonDisabled]}
-              onPress={handleVerifyOtp}
-              disabled={loading}
-              activeOpacity={0.85}
-            >
-              {loading ? (
-                <_ActivityIndicator color="#FFFFFF" size="small" />
+          <View style={[styles.card, isMobile && styles.cardMobile]}>
+            <View style={styles.cardHeader}>
+              <ChefHatIcon size={44} />
+              {step === "phone" ? (
+                <>
+                  <Text
+                    style={[styles.heading, isMobile && styles.headingMobile]}
+                    accessibilityRole="header"
+                  >
+                    Welcome back
+                  </Text>
+                  <Text style={styles.subheading}>Sign in to your Macra Kitchen account.</Text>
+                </>
               ) : (
-                <_View style={styles.submitBtnContent}>
-                  <_Text style={styles.submitButtonText}>Sign In</_Text>
-                  <_Icon name="arrow-right" size={16} color="#FFFFFF" style={{ marginLeft: 8 }} />
-                </_View>
+                <>
+                  <Text
+                    style={[styles.heading, isMobile && styles.headingMobile]}
+                    accessibilityRole="header"
+                  >
+                    Verify your mobile number
+                  </Text>
+                  <Text style={styles.subheading}>
+                    Enter the verification code sent to{" "}
+                    <Text style={styles.subheadingStrong}>{maskPhone(login.phone)}</Text>
+                  </Text>
+                </>
               )}
-            </_TouchableOpacity>
+            </View>
 
-            {/* Security Guarantee Note */}
-            <_View style={styles.securityNote}>
-              <_Icon name="shield" size={13} color="#64748B" />
-              <_Text style={styles.securityNoteText}>
-                Encrypted terminal connection • Authorized staff access only
-              </_Text>
-            </_View>
-          </_View>
-        </_ScrollView>
-      </_View>
-    </_View>
+            {step === "phone" ? (
+              <View key="phone" style={styles.form}>
+                <PhoneNumberInput
+                  value={login.phone}
+                  onChangeText={login.updatePhone}
+                  onSubmit={login.requestOtp}
+                  error={login.phoneError}
+                  autoFocus={!isMobile}
+                />
+                <AuthButton
+                  label="Send OTP"
+                  showArrow
+                  onPress={login.requestOtp}
+                  loading={login.sending}
+                  accessibilityLabel={login.sending ? "Sending code" : "Send OTP"}
+                />
+              </View>
+            ) : (
+              <View key="otp" style={styles.form}>
+                <OtpInput
+                  length={OTP_LENGTH}
+                  value={login.otp}
+                  onChangeText={login.updateOtp}
+                  error={login.otpError}
+                  autoFocus
+                />
+                <InlineError message={!login.otpError ? login.notice : null} tone="success" />
+                <View style={styles.otpActions}>
+                  <TextAction
+                    label="Edit mobile number"
+                    onPress={login.editPhone}
+                    disabled={login.verifying}
+                  />
+                  {login.resendIn > 0 ? (
+                    <Text style={styles.countdown} accessibilityLiveRegion="polite">
+                      Resend code in {login.resendIn}s
+                    </Text>
+                  ) : (
+                    <TextAction
+                      label={login.sending ? "Sending…" : "Resend code"}
+                      onPress={login.requestOtp}
+                      disabled={login.sending || login.verifying}
+                    />
+                  )}
+                </View>
+                <AuthButton
+                  label="Verify & Sign In"
+                  onPress={login.verifyOtp}
+                  loading={login.verifying}
+                  disabled={login.otp.length !== OTP_LENGTH}
+                  accessibilityLabel={login.verifying ? "Verifying code" : "Verify and sign in"}
+                />
+              </View>
+            )}
+
+            <View style={styles.dividerRow}>
+              <View style={styles.dividerLine} />
+              <Text style={styles.dividerText}>or</Text>
+              <View style={styles.dividerLine} />
+            </View>
+            {/* No verified support contact exists yet, so this is guidance, not a link. */}
+            <Text style={styles.support}>
+              Need help? <Text style={styles.supportStrong}>Contact your kitchen manager.</Text>
+            </Text>
+          </View>
+
+          <View style={[styles.footer, isMobile && styles.footerMobile]}>
+            <Text style={styles.footerText}>
+              © {new Date().getFullYear()} Macra Technologies Pvt. Ltd.
+            </Text>
+            <Text style={styles.footerText}>Authorized personnel only</Text>
+          </View>
+        </ScrollView>
+      </View>
+    </View>
   );
 }

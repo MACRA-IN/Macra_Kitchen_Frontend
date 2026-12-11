@@ -90,6 +90,7 @@ export const ORDER_STATUS_CONFIG = {
 
 // ── Live updates ──────────────────────────────────────────────────────────────
 const _subscribers = new Set();
+const _eventSubscribers = new Set();
 let _socket = null;
 let _lastQuery = {};
 let _refreshTimer = null;
@@ -122,6 +123,14 @@ function scheduleRefresh() {
   }, 400);
 }
 
+function dispatchOrderEvent(event, payload) {
+  _eventSubscribers.forEach((fn) => {
+    try {
+      fn({ event, payload });
+    } catch {}
+  });
+}
+
 function ensureSocket() {
   if (_socket) return;
   const token = getAccessToken();
@@ -132,11 +141,14 @@ function ensureSocket() {
     reconnection: true,
     reconnectionDelayMax: 10000,
   });
-  const onEvent = () => scheduleRefresh();
   ["order:created", "order:paid", "order:ready", "order:updated", "order:cancelled"].forEach(
-    (evt) => _socket.on(evt, onEvent)
+    (evt) =>
+      _socket.on(evt, (payload) => {
+        scheduleRefresh();
+        dispatchOrderEvent(evt, payload);
+      })
   );
-  _socket.on("connect", onEvent); // catch up on anything missed while disconnected
+  _socket.on("connect", () => scheduleRefresh()); // catch up on anything missed while disconnected
 }
 
 function closeSocket() {
@@ -158,7 +170,17 @@ export function subscribeOrders(fn) {
   ensureSocket();
   return () => {
     _subscribers.delete(fn);
-    if (_subscribers.size === 0) closeSocket();
+    if (_subscribers.size === 0 && _eventSubscribers.size === 0) closeSocket();
+  };
+}
+
+/** Subscribe to raw Socket.IO order events for toast/alert notifications across all screens. */
+export function subscribeOrderEvents(fn) {
+  _eventSubscribers.add(fn);
+  ensureSocket();
+  return () => {
+    _eventSubscribers.delete(fn);
+    if (_subscribers.size === 0 && _eventSubscribers.size === 0) closeSocket();
   };
 }
 

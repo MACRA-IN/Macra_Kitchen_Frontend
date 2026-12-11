@@ -8,12 +8,35 @@ import { Platform } from "react-native";
 export function injectGlobalWebStyles() {
   if (Platform.OS !== "web" || typeof document === "undefined") return;
 
+  // Inter (the Macra brand typeface); falls back to the system UI font until it loads.
+  if (!document.getElementById("macra-inter-font")) {
+    const preconnect = document.createElement("link");
+    preconnect.rel = "preconnect";
+    preconnect.href = "https://fonts.gstatic.com";
+    preconnect.crossOrigin = "anonymous";
+    document.head.appendChild(preconnect);
+    const font = document.createElement("link");
+    font.id = "macra-inter-font";
+    font.rel = "stylesheet";
+    font.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap";
+    document.head.appendChild(font);
+  }
+
   const styleId = "macra-enterprise-transitions";
   if (document.getElementById(styleId)) return;
 
   const style = document.createElement("style");
   style.id = styleId;
   style.textContent = `
+    /* === ACCESSIBILITY: honour reduced-motion preferences === */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     /* === FULL-PAGE VIEWPORT RESET === */
     html, body, #root {
       width: 100% !important;

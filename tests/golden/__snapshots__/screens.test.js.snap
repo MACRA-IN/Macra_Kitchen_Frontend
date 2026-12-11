@@ -10459,12 +10459,10 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on desktop 
 <View
   style={
     {
-      "backgroundColor": "#F8FAFC",
+      "backgroundColor": "#FFFBFC",
       "flex": 1,
       "flexDirection": "row",
-      "height": "100%",
       "minHeight": "100%",
-      "overflow": "hidden",
       "width": "100%",
     }
   }
@@ -10472,21 +10470,22 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on desktop 
   <View
     style={
       {
-        "backgroundColor": "#0B1329",
-        "borderRightColor": "#1E293B",
-        "borderRightWidth": 1,
-        "flex": 1,
-        "justifyContent": "center",
-        "padding": 56,
+        "backgroundColor": "#FFF2F7",
+        "flexBasis": "45%",
+        "flexGrow": 0,
+        "flexShrink": 0,
+        "overflow": "hidden",
+        "paddingHorizontal": 56,
+        "paddingTop": 48,
+        "position": "relative",
       }
     }
   >
     <View
       style={
         {
-          "alignSelf": "center",
-          "maxWidth": 520,
-          "width": "100%",
+          "alignItems": "center",
+          "flexDirection": "row",
         }
       }
     >
@@ -10494,382 +10493,205 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on desktop 
         style={
           {
             "alignItems": "center",
-            "flexDirection": "row",
-            "gap": 16,
-            "marginBottom": 40,
-          }
-        }
-      >
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "backgroundColor": "#FF2B85",
-              "borderRadius": 12,
-              "height": 48,
-              "justifyContent": "center",
-              "shadowColor": "#FF2B85",
-              "shadowOffset": {
-                "height": 6,
-                "width": 0,
-              },
-              "shadowOpacity": 0.4,
-              "shadowRadius": 12,
-              "width": 48,
-            }
-          }
-        >
-          <Text
-            style={
-              {
-                "color": "#FFFFFF",
-                "fontSize": 20,
-                "fontWeight": "800",
-                "letterSpacing": 0.5,
-              }
-            }
-          >
-            MK
-          </Text>
-        </View>
-        <View>
-          <Text
-            style={
-              {
-                "color": "#FFFFFF",
-                "fontSize": 24,
-                "fontWeight": "700",
-                "letterSpacing": -0.3,
-              }
-            }
-          >
-            Macra Kitchen
-          </Text>
-          <Text
-            style={
-              {
-                "color": "#94A3B8",
-                "fontSize": 13,
-                "marginTop": 2,
-              }
-            }
-          >
-            Enterprise Cloud Kitchen Platform
-          </Text>
-        </View>
-      </View>
-      <View
-        style={
-          {
-            "marginBottom": 36,
+            "backgroundColor": "#FF2B85",
+            "borderRadius": 11.96,
+            "height": 52,
+            "justifyContent": "center",
+            "width": 52,
           }
         }
       >
         <Text
+          accessibilityElementsHidden={true}
           style={
             {
-              "color": "#F1F5F9",
-              "fontSize": 28,
-              "fontWeight": "800",
-              "letterSpacing": -0.5,
-              "lineHeight": 36,
-              "marginBottom": 14,
+              "color": "#FFFFFF",
+              "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+              "fontSize": 18.72,
+              "fontWeight": "700",
+              "letterSpacing": 0.5,
             }
           }
         >
-          Centralized Operations, Multi-Branch Agility
-        </Text>
-        <Text
-          style={
-            {
-              "color": "#94A3B8",
-              "fontSize": 15,
-              "lineHeight": 24,
-            }
-          }
-        >
-          Real-time kitchen telemetry, dynamic branch roster reassignments, standardized Bill of Materials (BOM) costing, and digital HACCP food safety checklists across dark stores.
+          MK
         </Text>
       </View>
       <View
         style={
           {
-            "gap": 20,
-            "marginBottom": 48,
+            "marginLeft": 14,
           }
         }
       >
-        <View
-          style={
-            {
-              "alignItems": "flex-start",
-              "flexDirection": "row",
-              "gap": 14,
-            }
-          }
-        >
-          <View
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "rgba(255, 255, 255, 0.06)",
-                "borderColor": "rgba(255, 255, 255, 0.08)",
-                "borderRadius": 8,
-                "borderWidth": 1,
-                "height": 38,
-                "justifyContent": "center",
-                "marginTop": 2,
-                "width": 38,
-              }
-            }
-          >
-            <View
-              accessibilityRole="image"
-              style={
-                {
-                  "alignItems": "center",
-                  "flexShrink": 0,
-                  "height": 18,
-                  "justifyContent": "center",
-                  "width": 18,
-                }
-              }
-            />
-          </View>
-          <View
-            style={
-              {
-                "flex": 1,
-              }
-            }
-          >
-            <Text
-              style={
-                {
-                  "color": "#F8FAFC",
-                  "fontSize": 14,
-                  "fontWeight": "600",
-                  "marginBottom": 2,
-                }
-              }
-            >
-              Dynamic Branch Scoping
-            </Text>
-            <Text
-              style={
-                {
-                  "color": "#64748B",
-                  "fontSize": 12,
-                  "lineHeight": 18,
-                }
-              }
-            >
-              Chefs and kitchen managers instantly access assigned outlets with automated permission gating.
-            </Text>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "flex-start",
-              "flexDirection": "row",
-              "gap": 14,
-            }
-          }
-        >
-          <View
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "rgba(255, 255, 255, 0.06)",
-                "borderColor": "rgba(255, 255, 255, 0.08)",
-                "borderRadius": 8,
-                "borderWidth": 1,
-                "height": 38,
-                "justifyContent": "center",
-                "marginTop": 2,
-                "width": 38,
-              }
-            }
-          >
-            <View
-              accessibilityRole="image"
-              style={
-                {
-                  "alignItems": "center",
-                  "flexShrink": 0,
-                  "height": 18,
-                  "justifyContent": "center",
-                  "width": 18,
-                }
-              }
-            />
-          </View>
-          <View
-            style={
-              {
-                "flex": 1,
-              }
-            }
-          >
-            <Text
-              style={
-                {
-                  "color": "#F8FAFC",
-                  "fontSize": 14,
-                  "fontWeight": "600",
-                  "marginBottom": 2,
-                }
-              }
-            >
-              Digital Compliance & Audits
-            </Text>
-            <Text
-              style={
-                {
-                  "color": "#64748B",
-                  "fontSize": 12,
-                  "lineHeight": 18,
-                }
-              }
-            >
-              Live opening, prep, and closing hygiene checklists with photo verification.
-            </Text>
-          </View>
-        </View>
-        <View
-          style={
-            {
-              "alignItems": "flex-start",
-              "flexDirection": "row",
-              "gap": 14,
-            }
-          }
-        >
-          <View
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "rgba(255, 255, 255, 0.06)",
-                "borderColor": "rgba(255, 255, 255, 0.08)",
-                "borderRadius": 8,
-                "borderWidth": 1,
-                "height": 38,
-                "justifyContent": "center",
-                "marginTop": 2,
-                "width": 38,
-              }
-            }
-          >
-            <View
-              accessibilityRole="image"
-              style={
-                {
-                  "alignItems": "center",
-                  "flexShrink": 0,
-                  "height": 18,
-                  "justifyContent": "center",
-                  "width": 18,
-                }
-              }
-            />
-          </View>
-          <View
-            style={
-              {
-                "flex": 1,
-              }
-            }
-          >
-            <Text
-              style={
-                {
-                  "color": "#F8FAFC",
-                  "fontSize": 14,
-                  "fontWeight": "600",
-                  "marginBottom": 2,
-                }
-              }
-            >
-              Atomic Stock Tracking
-            </Text>
-            <Text
-              style={
-                {
-                  "color": "#64748B",
-                  "fontSize": 12,
-                  "lineHeight": 18,
-                }
-              }
-            >
-              Automatic ingredient deduction on batch prep, real-time wastage logs, and shelf-life monitoring.
-            </Text>
-          </View>
-        </View>
-      </View>
-      <View
-        style={
-          {
-            "alignItems": "center",
-            "borderTopColor": "rgba(255, 255, 255, 0.08)",
-            "borderTopWidth": 1,
-            "flexDirection": "row",
-            "justifyContent": "space-between",
-            "paddingTop": 24,
-          }
-        }
-      >
-        <View
-          style={
-            {
-              "alignItems": "center",
-              "flexDirection": "row",
-              "gap": 8,
-            }
-          }
-        >
-          <View
-            style={
-              {
-                "backgroundColor": "#10B981",
-                "borderRadius": 4,
-                "height": 8,
-                "width": 8,
-              }
-            }
-          />
-          <Text
-            style={
-              {
-                "color": "#10B981",
-                "fontSize": 12,
-                "fontWeight": "500",
-              }
-            }
-          >
-            Cloud Kitchen Network Active
-          </Text>
-        </View>
         <Text
           style={
             {
-              "color": "#475569",
-              "fontSize": 12,
+              "color": "#18181B",
+              "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+              "fontSize": 22,
+              "fontWeight": "700",
+              "lineHeight": 28,
             }
           }
         >
-          v2.4.0 • Enterprise Edition
+          Macra Kitchen
+        </Text>
+        <Text
+          style={
+            {
+              "color": "#6B6B74",
+              "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+              "fontSize": 14,
+              "lineHeight": 20,
+            }
+          }
+        >
+          Kitchen Operations Workspace
         </Text>
       </View>
     </View>
+    <View
+      style={
+        {
+          "marginTop": 72,
+          "maxWidth": 440,
+          "zIndex": 1,
+        }
+      }
+    >
+      <Text
+        accessibilityRole="header"
+        style={
+          {
+            "color": "#18181B",
+            "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+            "fontSize": 44,
+            "fontWeight": "700",
+            "letterSpacing": -0.8,
+            "lineHeight": 52,
+          }
+        }
+      >
+        Cook. Serve. 
+        <Text
+          style={
+            {
+              "color": "#FF2B85",
+            }
+          }
+        >
+          Grow.
+        </Text>
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#18181B",
+            "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+            "fontSize": 17,
+            "fontWeight": "400",
+            "lineHeight": 26,
+            "marginTop": 16,
+            "opacity": 0.85,
+          }
+        }
+      >
+        Manage your kitchen operations with Macra.
+      </Text>
+      <View
+        style={
+          {
+            "gap": 14,
+            "marginTop": 32,
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 12,
+            }
+          }
+        >
+          <Text
+            style={
+              {
+                "color": "#18181B",
+                "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                "fontSize": 15,
+                "lineHeight": 22,
+              }
+            }
+          >
+            Track orders in real time.
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 12,
+            }
+          }
+        >
+          <Text
+            style={
+              {
+                "color": "#18181B",
+                "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                "fontSize": 15,
+                "lineHeight": 22,
+              }
+            }
+          >
+            Manage inventory and availability.
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flexDirection": "row",
+              "gap": 12,
+            }
+          }
+        >
+          <Text
+            style={
+              {
+                "color": "#18181B",
+                "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                "fontSize": 15,
+                "lineHeight": 22,
+              }
+            }
+          >
+            Monitor kitchen performance.
+          </Text>
+        </View>
+      </View>
+    </View>
+    <View
+      style={
+        {
+          "bottom": 0,
+          "height": 300,
+          "left": -56,
+          "pointerEvents": "none",
+          "position": "absolute",
+          "right": -56,
+        }
+      }
+    />
   </View>
   <View
     style={
       {
-        "alignItems": "center",
-        "backgroundColor": "#F8FAFC",
+        "backgroundColor": "#FFFBFC",
         "flex": 1,
-        "justifyContent": "center",
       }
     }
   >
@@ -10879,8 +10701,9 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on desktop 
           "alignItems": "center",
           "flexGrow": 1,
           "justifyContent": "center",
-          "padding": 32,
-          "width": "100%",
+          "paddingBottom": 24,
+          "paddingHorizontal": 40,
+          "paddingTop": 48,
         }
       }
       keyboardShouldPersistTaps="handled"
@@ -10891,19 +10714,12 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on desktop 
           style={
             {
               "backgroundColor": "#FFFFFF",
-              "borderColor": "#E2E8F0",
-              "borderRadius": 20,
+              "borderColor": "#F1E5EB",
+              "borderRadius": 16,
               "borderWidth": 1,
-              "elevation": 4,
-              "maxWidth": 460,
-              "padding": 36,
-              "shadowColor": "#0F172A",
-              "shadowOffset": {
-                "height": 16,
-                "width": 0,
-              },
-              "shadowOpacity": 0.07,
-              "shadowRadius": 32,
+              "maxWidth": 480,
+              "paddingHorizontal": 40,
+              "paddingVertical": 40,
               "width": "100%",
             }
           }
@@ -10911,17 +10727,191 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on desktop 
           <View
             style={
               {
-                "marginBottom": 24,
+                "alignItems": "center",
+                "marginBottom": 32,
               }
             }
           >
+            <Text
+              accessibilityRole="header"
+              style={
+                {
+                  "color": "#18181B",
+                  "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "fontSize": 30,
+                  "fontWeight": "600",
+                  "letterSpacing": -0.4,
+                  "lineHeight": 38,
+                  "marginTop": 16,
+                  "textAlign": "center",
+                }
+              }
+            >
+              Welcome back
+            </Text>
+            <Text
+              style={
+                {
+                  "color": "#71717A",
+                  "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "fontSize": 15,
+                  "fontWeight": "400",
+                  "lineHeight": 22,
+                  "marginTop": 8,
+                  "textAlign": "center",
+                }
+              }
+            >
+              Sign in to your Macra Kitchen account.
+            </Text>
+          </View>
+          <View
+            style={
+              {
+                "gap": 20,
+              }
+            }
+          >
+            <View>
+              <Text
+                nativeID="phone-label"
+                style={
+                  {
+                    "color": "#18181B",
+                    "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                    "fontSize": 14,
+                    "fontWeight": "500",
+                    "lineHeight": 20,
+                    "marginBottom": 8,
+                  }
+                }
+              >
+                Mobile number 
+                <Text
+                  style={
+                    {
+                      "color": "#D81B60",
+                    }
+                  }
+                >
+                  *
+                </Text>
+              </Text>
+              <View
+                style={
+                  {
+                    "flexDirection": "row",
+                    "gap": 8,
+                  }
+                }
+              >
+                <View
+                  accessibilityLabel="Country code plus 91"
+                  style={
+                    {
+                      "alignItems": "center",
+                      "backgroundColor": "#F4F4F5",
+                      "borderColor": "#E4E4E7",
+                      "borderRadius": 10,
+                      "borderWidth": 1,
+                      "height": 48,
+                      "justifyContent": "center",
+                      "minWidth": 58,
+                      "paddingHorizontal": 14,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      {
+                        "color": "#18181B",
+                        "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "fontSize": 15,
+                        "fontWeight": "500",
+                      }
+                    }
+                  >
+                    +91
+                  </Text>
+                </View>
+                <TextInput
+                  accessibilityLabel="Mobile number"
+                  aria-invalid={false}
+                  aria-labelledby="phone-label"
+                  autoComplete="tel-national"
+                  autoFocus={true}
+                  inputMode="numeric"
+                  keyboardType="phone-pad"
+                  maxLength={10}
+                  onBlur={[Function]}
+                  onChangeText={[Function]}
+                  onFocus={[Function]}
+                  onSubmitEditing={[Function]}
+                  placeholder="Enter your mobile number"
+                  placeholderTextColor="#9CA3AF"
+                  returnKeyType="go"
+                  style={
+                    {
+                      "backgroundColor": "#FFFFFF",
+                      "borderColor": "#E4E4E7",
+                      "borderRadius": 10,
+                      "borderWidth": 1,
+                      "color": "#18181B",
+                      "flex": 1,
+                      "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                      "fontSize": 16,
+                      "fontWeight": "400",
+                      "height": 48,
+                      "lineHeight": 22,
+                      "minWidth": 0,
+                      "paddingHorizontal": 14,
+                    }
+                  }
+                  textContentType="telephoneNumber"
+                  value=""
+                />
+              </View>
+            </View>
             <View
+              accessibilityLabel="Send OTP"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": false,
+                  "checked": undefined,
+                  "disabled": false,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
               style={
                 {
                   "alignItems": "center",
-                  "flexDirection": "row",
-                  "gap": 12,
-                  "marginBottom": 16,
+                  "backgroundColor": "#D81B60",
+                  "borderRadius": 10,
+                  "height": 50,
+                  "justifyContent": "center",
+                  "paddingHorizontal": 20,
                 }
               }
             >
@@ -10929,18 +10919,8 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on desktop 
                 style={
                   {
                     "alignItems": "center",
-                    "backgroundColor": "#FF2B85",
-                    "borderRadius": 10,
-                    "height": 38,
-                    "justifyContent": "center",
-                    "shadowColor": "#FF2B85",
-                    "shadowOffset": {
-                      "height": 3,
-                      "width": 0,
-                    },
-                    "shadowOpacity": 0.3,
-                    "shadowRadius": 6,
-                    "width": 38,
+                    "flexDirection": "row",
+                    "gap": 8,
                   }
                 }
               >
@@ -10948,412 +10928,16 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on desktop 
                   style={
                     {
                       "color": "#FFFFFF",
-                      "fontSize": 16,
-                      "fontWeight": "800",
+                      "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                      "fontSize": 15,
+                      "fontWeight": "600",
+                      "lineHeight": 20,
                     }
                   }
                 >
-                  MK
+                  Send OTP
                 </Text>
               </View>
-              <View>
-                <Text
-                  style={
-                    {
-                      "color": "#0F172A",
-                      "fontSize": 17,
-                      "fontWeight": "700",
-                    }
-                  }
-                >
-                  Macra Kitchen
-                </Text>
-                <Text
-                  style={
-                    {
-                      "color": "#64748B",
-                      "fontSize": 12,
-                    }
-                  }
-                >
-                  Kitchen Terminal Workstation
-                </Text>
-              </View>
-            </View>
-            <Text
-              style={
-                {
-                  "color": "#0F172A",
-                  "fontSize": 22,
-                  "fontWeight": "800",
-                  "letterSpacing": -0.4,
-                }
-              }
-            >
-              Sign In
-            </Text>
-            <Text
-              style={
-                {
-                  "color": "#64748B",
-                  "fontSize": 13,
-                  "lineHeight": 19,
-                  "marginTop": 6,
-                }
-              }
-            >
-              Authenticate with your registered workstation mobile number to manage kitchen inventory, batches, and checklists.
-            </Text>
-          </View>
-          <View
-            style={
-              {
-                "marginBottom": 18,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "flexDirection": "row",
-                  "justifyContent": "space-between",
-                  "marginBottom": 7,
-                }
-              }
-            >
-              <Text
-                style={
-                  {
-                    "color": "#1E293B",
-                    "fontSize": 13,
-                    "fontWeight": "600",
-                  }
-                }
-              >
-                Registered Mobile Number
-              </Text>
-              <Text
-                style={
-                  {
-                    "color": "#94A3B8",
-                    "fontSize": 11,
-                    "fontWeight": "500",
-                  }
-                }
-              >
-                10 Digits
-              </Text>
-            </View>
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "backgroundColor": "#FFFFFF",
-                  "borderColor": "#CBD5E1",
-                  "borderRadius": 10,
-                  "borderWidth": 1.5,
-                  "flexDirection": "row",
-                  "height": 48,
-                  "paddingHorizontal": 12,
-                }
-              }
-            >
-              <View
-                style={
-                  {
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "paddingRight": 8,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#475569",
-                      "fontSize": 13,
-                      "fontWeight": "700",
-                    }
-                  }
-                >
-                  +91
-                </Text>
-              </View>
-              <View
-                style={
-                  {
-                    "backgroundColor": "#E2E8F0",
-                    "height": 20,
-                    "marginRight": 10,
-                    "width": 1,
-                  }
-                }
-              />
-              <View
-                accessibilityRole="image"
-                style={
-                  {
-                    "alignItems": "center",
-                    "flexShrink": 0,
-                    "height": 17,
-                    "justifyContent": "center",
-                    "marginRight": 10,
-                    "width": 17,
-                  }
-                }
-              />
-              <TextInput
-                autoCapitalize="none"
-                keyboardType="phone-pad"
-                maxLength={10}
-                onBlur={[Function]}
-                onChangeText={[Function]}
-                onFocus={[Function]}
-                placeholder="Enter 10-digit mobile number"
-                placeholderTextColor="#94A3B8"
-                style={
-                  {
-                    "backgroundColor": "transparent",
-                    "borderWidth": 0,
-                    "color": "#0F172A",
-                    "flex": 1,
-                    "fontSize": 14,
-                    "height": "100%",
-                    "paddingHorizontal": 0,
-                    "paddingVertical": 4,
-                  }
-                }
-                value=""
-              />
-            </View>
-          </View>
-          <View
-            style={
-              {
-                "marginBottom": 18,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "flexDirection": "row",
-                  "justifyContent": "space-between",
-                  "marginBottom": 7,
-                }
-              }
-            >
-              <Text
-                style={
-                  {
-                    "color": "#1E293B",
-                    "fontSize": 13,
-                    "fontWeight": "600",
-                  }
-                }
-              >
-                4-Digit Verification Code
-              </Text>
-            </View>
-            <View
-              style={
-                {
-                  "flexDirection": "row",
-                  "gap": 8,
-                }
-              }
-            >
-              <View
-                style={
-                  {
-                    "alignItems": "center",
-                    "backgroundColor": "#FFFFFF",
-                    "borderColor": "#CBD5E1",
-                    "borderRadius": 10,
-                    "borderWidth": 1.5,
-                    "flex": 1,
-                    "flexDirection": "row",
-                    "height": 48,
-                    "paddingHorizontal": 12,
-                  }
-                }
-              >
-                <View
-                  accessibilityRole="image"
-                  style={
-                    {
-                      "alignItems": "center",
-                      "flexShrink": 0,
-                      "height": 17,
-                      "justifyContent": "center",
-                      "marginRight": 10,
-                      "width": 17,
-                    }
-                  }
-                />
-                <TextInput
-                  keyboardType="number-pad"
-                  maxLength={4}
-                  onBlur={[Function]}
-                  onChangeText={[Function]}
-                  onFocus={[Function]}
-                  placeholder="• • • •"
-                  placeholderTextColor="#CBD5E1"
-                  style={
-                    {
-                      "backgroundColor": "transparent",
-                      "borderWidth": 0,
-                      "color": "#0F172A",
-                      "flex": 1,
-                      "fontSize": 16,
-                      "fontWeight": "700",
-                      "height": "100%",
-                      "letterSpacing": 4,
-                      "paddingHorizontal": 0,
-                      "paddingVertical": 4,
-                    }
-                  }
-                  value=""
-                />
-              </View>
-              <View
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": false,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                onClick={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
-                style={
-                  {
-                    "backgroundColor": "#F1F5F9",
-                    "borderColor": "#CBD5E1",
-                    "borderRadius": 10,
-                    "borderWidth": 1.5,
-                    "justifyContent": "center",
-                    "opacity": 1,
-                    "paddingHorizontal": 16,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#FF2B85",
-                      "fontSize": 13,
-                      "fontWeight": "700",
-                    }
-                  }
-                >
-                  Send Code
-                </Text>
-              </View>
-            </View>
-          </View>
-          <View
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": false,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={true}
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "#FF2B85",
-                "borderRadius": 10,
-                "elevation": 3,
-                "height": 48,
-                "justifyContent": "center",
-                "marginTop": 6,
-                "opacity": 1,
-                "shadowColor": "#FF2B85",
-                "shadowOffset": {
-                  "height": 4,
-                  "width": 0,
-                },
-                "shadowOpacity": 0.25,
-                "shadowRadius": 10,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "flexDirection": "row",
-                  "justifyContent": "center",
-                }
-              }
-            >
-              <Text
-                style={
-                  {
-                    "color": "#FFFFFF",
-                    "fontSize": 15,
-                    "fontWeight": "700",
-                    "letterSpacing": 0.2,
-                  }
-                }
-              >
-                Sign In
-              </Text>
-              <View
-                accessibilityRole="image"
-                style={
-                  {
-                    "alignItems": "center",
-                    "flexShrink": 0,
-                    "height": 16,
-                    "justifyContent": "center",
-                    "marginLeft": 8,
-                    "width": 16,
-                  }
-                }
-              />
             </View>
           </View>
           <View
@@ -11361,36 +10945,106 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on desktop 
               {
                 "alignItems": "center",
                 "flexDirection": "row",
-                "gap": 6,
-                "justifyContent": "center",
-                "marginTop": 18,
+                "gap": 14,
+                "marginBottom": 20,
+                "marginTop": 28,
               }
             }
           >
             <View
-              accessibilityRole="image"
               style={
                 {
-                  "alignItems": "center",
-                  "flexShrink": 0,
-                  "height": 13,
-                  "justifyContent": "center",
-                  "width": 13,
+                  "backgroundColor": "#EDEDEF",
+                  "flex": 1,
+                  "height": 1,
                 }
               }
             />
             <Text
               style={
                 {
-                  "color": "#94A3B8",
-                  "fontSize": 11,
-                  "textAlign": "center",
+                  "color": "#71717A",
+                  "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "fontSize": 13,
                 }
               }
             >
-              Encrypted terminal connection • Authorized staff access only
+              or
             </Text>
+            <View
+              style={
+                {
+                  "backgroundColor": "#EDEDEF",
+                  "flex": 1,
+                  "height": 1,
+                }
+              }
+            />
           </View>
+          <Text
+            style={
+              {
+                "color": "#71717A",
+                "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                "fontSize": 14,
+                "lineHeight": 20,
+                "textAlign": "center",
+              }
+            }
+          >
+            Need help? 
+            <Text
+              style={
+                {
+                  "color": "#18181B",
+                  "fontWeight": "500",
+                }
+              }
+            >
+              Contact your kitchen manager.
+            </Text>
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "flexDirection": "row",
+              "gap": 12,
+              "justifyContent": "space-between",
+              "marginTop": 48,
+              "maxWidth": 560,
+              "width": "100%",
+            }
+          }
+        >
+          <Text
+            style={
+              {
+                "color": "#71717A",
+                "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                "fontSize": 12,
+                "fontWeight": "400",
+                "lineHeight": 16,
+              }
+            }
+          >
+            © 
+            2026
+             Macra Technologies Pvt. Ltd.
+          </Text>
+          <Text
+            style={
+              {
+                "color": "#71717A",
+                "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                "fontSize": 12,
+                "fontWeight": "400",
+                "lineHeight": 16,
+              }
+            }
+          >
+            Authorized personnel only
+          </Text>
         </View>
       </View>
     </RCTScrollView>
@@ -11402,12 +11056,10 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on mobile (
 <View
   style={
     {
-      "backgroundColor": "#F8FAFC",
+      "backgroundColor": "#FFFBFC",
       "flex": 1,
       "flexDirection": "row",
-      "height": "100%",
       "minHeight": "100%",
-      "overflow": "hidden",
       "width": "100%",
     }
   }
@@ -11415,10 +11067,8 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on mobile (
   <View
     style={
       {
-        "alignItems": "center",
-        "backgroundColor": "#F8FAFC",
+        "backgroundColor": "#FFFBFC",
         "flex": 1,
-        "justifyContent": "center",
       }
     }
   >
@@ -11427,9 +11077,10 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on mobile (
         {
           "alignItems": "center",
           "flexGrow": 1,
-          "justifyContent": "center",
-          "padding": 32,
-          "width": "100%",
+          "justifyContent": "flex-start",
+          "paddingBottom": 24,
+          "paddingHorizontal": 24,
+          "paddingTop": 32,
         }
       }
       keyboardShouldPersistTaps="handled"
@@ -11439,20 +11090,84 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on mobile (
         <View
           style={
             {
-              "backgroundColor": "#FFFFFF",
-              "borderColor": "#E2E8F0",
-              "borderRadius": 20,
-              "borderWidth": 1,
-              "elevation": 4,
-              "maxWidth": 460,
-              "padding": 36,
-              "shadowColor": "#0F172A",
-              "shadowOffset": {
-                "height": 16,
-                "width": 0,
-              },
-              "shadowOpacity": 0.07,
-              "shadowRadius": 32,
+              "alignItems": "center",
+              "alignSelf": "stretch",
+              "flexDirection": "row",
+              "marginBottom": 32,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "backgroundColor": "#FF2B85",
+                "borderRadius": 9.200000000000001,
+                "height": 40,
+                "justifyContent": "center",
+                "width": 40,
+              }
+            }
+          >
+            <Text
+              accessibilityElementsHidden={true}
+              style={
+                {
+                  "color": "#FFFFFF",
+                  "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "fontSize": 14.399999999999999,
+                  "fontWeight": "700",
+                  "letterSpacing": 0.5,
+                }
+              }
+            >
+              MK
+            </Text>
+          </View>
+          <View
+            style={
+              {
+                "marginLeft": 12,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#18181B",
+                  "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "fontSize": 18,
+                  "fontWeight": "700",
+                  "lineHeight": 24,
+                }
+              }
+            >
+              Macra Kitchen
+            </Text>
+            <Text
+              style={
+                {
+                  "color": "#71717A",
+                  "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "fontSize": 13,
+                  "lineHeight": 18,
+                }
+              }
+            >
+              Kitchen Operations Workspace
+            </Text>
+          </View>
+        </View>
+        <View
+          style={
+            {
+              "backgroundColor": "transparent",
+              "borderColor": "#F1E5EB",
+              "borderRadius": 16,
+              "borderWidth": 0,
+              "maxWidth": 480,
+              "paddingHorizontal": 0,
+              "paddingVertical": 0,
               "width": "100%",
             }
           }
@@ -11460,17 +11175,191 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on mobile (
           <View
             style={
               {
-                "marginBottom": 24,
+                "alignItems": "center",
+                "marginBottom": 32,
               }
             }
           >
+            <Text
+              accessibilityRole="header"
+              style={
+                {
+                  "color": "#18181B",
+                  "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "fontSize": 26,
+                  "fontWeight": "600",
+                  "letterSpacing": -0.3,
+                  "lineHeight": 34,
+                  "marginTop": 16,
+                  "textAlign": "center",
+                }
+              }
+            >
+              Welcome back
+            </Text>
+            <Text
+              style={
+                {
+                  "color": "#71717A",
+                  "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "fontSize": 15,
+                  "fontWeight": "400",
+                  "lineHeight": 22,
+                  "marginTop": 8,
+                  "textAlign": "center",
+                }
+              }
+            >
+              Sign in to your Macra Kitchen account.
+            </Text>
+          </View>
+          <View
+            style={
+              {
+                "gap": 20,
+              }
+            }
+          >
+            <View>
+              <Text
+                nativeID="phone-label"
+                style={
+                  {
+                    "color": "#18181B",
+                    "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                    "fontSize": 14,
+                    "fontWeight": "500",
+                    "lineHeight": 20,
+                    "marginBottom": 8,
+                  }
+                }
+              >
+                Mobile number 
+                <Text
+                  style={
+                    {
+                      "color": "#D81B60",
+                    }
+                  }
+                >
+                  *
+                </Text>
+              </Text>
+              <View
+                style={
+                  {
+                    "flexDirection": "row",
+                    "gap": 8,
+                  }
+                }
+              >
+                <View
+                  accessibilityLabel="Country code plus 91"
+                  style={
+                    {
+                      "alignItems": "center",
+                      "backgroundColor": "#F4F4F5",
+                      "borderColor": "#E4E4E7",
+                      "borderRadius": 10,
+                      "borderWidth": 1,
+                      "height": 48,
+                      "justifyContent": "center",
+                      "minWidth": 58,
+                      "paddingHorizontal": 14,
+                    }
+                  }
+                >
+                  <Text
+                    style={
+                      {
+                        "color": "#18181B",
+                        "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "fontSize": 15,
+                        "fontWeight": "500",
+                      }
+                    }
+                  >
+                    +91
+                  </Text>
+                </View>
+                <TextInput
+                  accessibilityLabel="Mobile number"
+                  aria-invalid={false}
+                  aria-labelledby="phone-label"
+                  autoComplete="tel-national"
+                  autoFocus={false}
+                  inputMode="numeric"
+                  keyboardType="phone-pad"
+                  maxLength={10}
+                  onBlur={[Function]}
+                  onChangeText={[Function]}
+                  onFocus={[Function]}
+                  onSubmitEditing={[Function]}
+                  placeholder="Enter your mobile number"
+                  placeholderTextColor="#9CA3AF"
+                  returnKeyType="go"
+                  style={
+                    {
+                      "backgroundColor": "#FFFFFF",
+                      "borderColor": "#E4E4E7",
+                      "borderRadius": 10,
+                      "borderWidth": 1,
+                      "color": "#18181B",
+                      "flex": 1,
+                      "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                      "fontSize": 16,
+                      "fontWeight": "400",
+                      "height": 48,
+                      "lineHeight": 22,
+                      "minWidth": 0,
+                      "paddingHorizontal": 14,
+                    }
+                  }
+                  textContentType="telephoneNumber"
+                  value=""
+                />
+              </View>
+            </View>
             <View
+              accessibilityLabel="Send OTP"
+              accessibilityRole="button"
+              accessibilityState={
+                {
+                  "busy": false,
+                  "checked": undefined,
+                  "disabled": false,
+                  "expanded": undefined,
+                  "selected": undefined,
+                }
+              }
+              accessibilityValue={
+                {
+                  "max": undefined,
+                  "min": undefined,
+                  "now": undefined,
+                  "text": undefined,
+                }
+              }
+              accessible={true}
+              collapsable={false}
+              focusable={true}
+              onBlur={[Function]}
+              onClick={[Function]}
+              onFocus={[Function]}
+              onResponderGrant={[Function]}
+              onResponderMove={[Function]}
+              onResponderRelease={[Function]}
+              onResponderTerminate={[Function]}
+              onResponderTerminationRequest={[Function]}
+              onStartShouldSetResponder={[Function]}
               style={
                 {
                   "alignItems": "center",
-                  "flexDirection": "row",
-                  "gap": 12,
-                  "marginBottom": 16,
+                  "backgroundColor": "#D81B60",
+                  "borderRadius": 10,
+                  "height": 50,
+                  "justifyContent": "center",
+                  "paddingHorizontal": 20,
                 }
               }
             >
@@ -11478,18 +11367,8 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on mobile (
                 style={
                   {
                     "alignItems": "center",
-                    "backgroundColor": "#FF2B85",
-                    "borderRadius": 10,
-                    "height": 38,
-                    "justifyContent": "center",
-                    "shadowColor": "#FF2B85",
-                    "shadowOffset": {
-                      "height": 3,
-                      "width": 0,
-                    },
-                    "shadowOpacity": 0.3,
-                    "shadowRadius": 6,
-                    "width": 38,
+                    "flexDirection": "row",
+                    "gap": 8,
                   }
                 }
               >
@@ -11497,412 +11376,16 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on mobile (
                   style={
                     {
                       "color": "#FFFFFF",
-                      "fontSize": 16,
-                      "fontWeight": "800",
+                      "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                      "fontSize": 15,
+                      "fontWeight": "600",
+                      "lineHeight": 20,
                     }
                   }
                 >
-                  MK
+                  Send OTP
                 </Text>
               </View>
-              <View>
-                <Text
-                  style={
-                    {
-                      "color": "#0F172A",
-                      "fontSize": 17,
-                      "fontWeight": "700",
-                    }
-                  }
-                >
-                  Macra Kitchen
-                </Text>
-                <Text
-                  style={
-                    {
-                      "color": "#64748B",
-                      "fontSize": 12,
-                    }
-                  }
-                >
-                  Kitchen Terminal Workstation
-                </Text>
-              </View>
-            </View>
-            <Text
-              style={
-                {
-                  "color": "#0F172A",
-                  "fontSize": 22,
-                  "fontWeight": "800",
-                  "letterSpacing": -0.4,
-                }
-              }
-            >
-              Sign In
-            </Text>
-            <Text
-              style={
-                {
-                  "color": "#64748B",
-                  "fontSize": 13,
-                  "lineHeight": 19,
-                  "marginTop": 6,
-                }
-              }
-            >
-              Authenticate with your registered workstation mobile number to manage kitchen inventory, batches, and checklists.
-            </Text>
-          </View>
-          <View
-            style={
-              {
-                "marginBottom": 18,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "flexDirection": "row",
-                  "justifyContent": "space-between",
-                  "marginBottom": 7,
-                }
-              }
-            >
-              <Text
-                style={
-                  {
-                    "color": "#1E293B",
-                    "fontSize": 13,
-                    "fontWeight": "600",
-                  }
-                }
-              >
-                Registered Mobile Number
-              </Text>
-              <Text
-                style={
-                  {
-                    "color": "#94A3B8",
-                    "fontSize": 11,
-                    "fontWeight": "500",
-                  }
-                }
-              >
-                10 Digits
-              </Text>
-            </View>
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "backgroundColor": "#FFFFFF",
-                  "borderColor": "#CBD5E1",
-                  "borderRadius": 10,
-                  "borderWidth": 1.5,
-                  "flexDirection": "row",
-                  "height": 48,
-                  "paddingHorizontal": 12,
-                }
-              }
-            >
-              <View
-                style={
-                  {
-                    "alignItems": "center",
-                    "justifyContent": "center",
-                    "paddingRight": 8,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#475569",
-                      "fontSize": 13,
-                      "fontWeight": "700",
-                    }
-                  }
-                >
-                  +91
-                </Text>
-              </View>
-              <View
-                style={
-                  {
-                    "backgroundColor": "#E2E8F0",
-                    "height": 20,
-                    "marginRight": 10,
-                    "width": 1,
-                  }
-                }
-              />
-              <View
-                accessibilityRole="image"
-                style={
-                  {
-                    "alignItems": "center",
-                    "flexShrink": 0,
-                    "height": 17,
-                    "justifyContent": "center",
-                    "marginRight": 10,
-                    "width": 17,
-                  }
-                }
-              />
-              <TextInput
-                autoCapitalize="none"
-                keyboardType="phone-pad"
-                maxLength={10}
-                onBlur={[Function]}
-                onChangeText={[Function]}
-                onFocus={[Function]}
-                placeholder="Enter 10-digit mobile number"
-                placeholderTextColor="#94A3B8"
-                style={
-                  {
-                    "backgroundColor": "transparent",
-                    "borderWidth": 0,
-                    "color": "#0F172A",
-                    "flex": 1,
-                    "fontSize": 14,
-                    "height": "100%",
-                    "paddingHorizontal": 0,
-                    "paddingVertical": 4,
-                  }
-                }
-                value=""
-              />
-            </View>
-          </View>
-          <View
-            style={
-              {
-                "marginBottom": 18,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "flexDirection": "row",
-                  "justifyContent": "space-between",
-                  "marginBottom": 7,
-                }
-              }
-            >
-              <Text
-                style={
-                  {
-                    "color": "#1E293B",
-                    "fontSize": 13,
-                    "fontWeight": "600",
-                  }
-                }
-              >
-                4-Digit Verification Code
-              </Text>
-            </View>
-            <View
-              style={
-                {
-                  "flexDirection": "row",
-                  "gap": 8,
-                }
-              }
-            >
-              <View
-                style={
-                  {
-                    "alignItems": "center",
-                    "backgroundColor": "#FFFFFF",
-                    "borderColor": "#CBD5E1",
-                    "borderRadius": 10,
-                    "borderWidth": 1.5,
-                    "flex": 1,
-                    "flexDirection": "row",
-                    "height": 48,
-                    "paddingHorizontal": 12,
-                  }
-                }
-              >
-                <View
-                  accessibilityRole="image"
-                  style={
-                    {
-                      "alignItems": "center",
-                      "flexShrink": 0,
-                      "height": 17,
-                      "justifyContent": "center",
-                      "marginRight": 10,
-                      "width": 17,
-                    }
-                  }
-                />
-                <TextInput
-                  keyboardType="number-pad"
-                  maxLength={4}
-                  onBlur={[Function]}
-                  onChangeText={[Function]}
-                  onFocus={[Function]}
-                  placeholder="• • • •"
-                  placeholderTextColor="#CBD5E1"
-                  style={
-                    {
-                      "backgroundColor": "transparent",
-                      "borderWidth": 0,
-                      "color": "#0F172A",
-                      "flex": 1,
-                      "fontSize": 16,
-                      "fontWeight": "700",
-                      "height": "100%",
-                      "letterSpacing": 4,
-                      "paddingHorizontal": 0,
-                      "paddingVertical": 4,
-                    }
-                  }
-                  value=""
-                />
-              </View>
-              <View
-                accessibilityState={
-                  {
-                    "busy": undefined,
-                    "checked": undefined,
-                    "disabled": false,
-                    "expanded": undefined,
-                    "selected": undefined,
-                  }
-                }
-                accessibilityValue={
-                  {
-                    "max": undefined,
-                    "min": undefined,
-                    "now": undefined,
-                    "text": undefined,
-                  }
-                }
-                accessible={true}
-                collapsable={false}
-                focusable={true}
-                onClick={[Function]}
-                onResponderGrant={[Function]}
-                onResponderMove={[Function]}
-                onResponderRelease={[Function]}
-                onResponderTerminate={[Function]}
-                onResponderTerminationRequest={[Function]}
-                onStartShouldSetResponder={[Function]}
-                style={
-                  {
-                    "backgroundColor": "#F1F5F9",
-                    "borderColor": "#CBD5E1",
-                    "borderRadius": 10,
-                    "borderWidth": 1.5,
-                    "justifyContent": "center",
-                    "opacity": 1,
-                    "paddingHorizontal": 16,
-                  }
-                }
-              >
-                <Text
-                  style={
-                    {
-                      "color": "#FF2B85",
-                      "fontSize": 13,
-                      "fontWeight": "700",
-                    }
-                  }
-                >
-                  Send Code
-                </Text>
-              </View>
-            </View>
-          </View>
-          <View
-            accessibilityState={
-              {
-                "busy": undefined,
-                "checked": undefined,
-                "disabled": false,
-                "expanded": undefined,
-                "selected": undefined,
-              }
-            }
-            accessibilityValue={
-              {
-                "max": undefined,
-                "min": undefined,
-                "now": undefined,
-                "text": undefined,
-              }
-            }
-            accessible={true}
-            collapsable={false}
-            focusable={true}
-            onClick={[Function]}
-            onResponderGrant={[Function]}
-            onResponderMove={[Function]}
-            onResponderRelease={[Function]}
-            onResponderTerminate={[Function]}
-            onResponderTerminationRequest={[Function]}
-            onStartShouldSetResponder={[Function]}
-            style={
-              {
-                "alignItems": "center",
-                "backgroundColor": "#FF2B85",
-                "borderRadius": 10,
-                "elevation": 3,
-                "height": 48,
-                "justifyContent": "center",
-                "marginTop": 6,
-                "opacity": 1,
-                "shadowColor": "#FF2B85",
-                "shadowOffset": {
-                  "height": 4,
-                  "width": 0,
-                },
-                "shadowOpacity": 0.25,
-                "shadowRadius": 10,
-              }
-            }
-          >
-            <View
-              style={
-                {
-                  "alignItems": "center",
-                  "flexDirection": "row",
-                  "justifyContent": "center",
-                }
-              }
-            >
-              <Text
-                style={
-                  {
-                    "color": "#FFFFFF",
-                    "fontSize": 15,
-                    "fontWeight": "700",
-                    "letterSpacing": 0.2,
-                  }
-                }
-              >
-                Sign In
-              </Text>
-              <View
-                accessibilityRole="image"
-                style={
-                  {
-                    "alignItems": "center",
-                    "flexShrink": 0,
-                    "height": 16,
-                    "justifyContent": "center",
-                    "marginLeft": 8,
-                    "width": 16,
-                  }
-                }
-              />
             </View>
           </View>
           <View
@@ -11910,36 +11393,107 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on mobile (
               {
                 "alignItems": "center",
                 "flexDirection": "row",
-                "gap": 6,
-                "justifyContent": "center",
-                "marginTop": 18,
+                "gap": 14,
+                "marginBottom": 20,
+                "marginTop": 28,
               }
             }
           >
             <View
-              accessibilityRole="image"
               style={
                 {
-                  "alignItems": "center",
-                  "flexShrink": 0,
-                  "height": 13,
-                  "justifyContent": "center",
-                  "width": 13,
+                  "backgroundColor": "#EDEDEF",
+                  "flex": 1,
+                  "height": 1,
                 }
               }
             />
             <Text
               style={
                 {
-                  "color": "#94A3B8",
-                  "fontSize": 11,
-                  "textAlign": "center",
+                  "color": "#71717A",
+                  "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "fontSize": 13,
                 }
               }
             >
-              Encrypted terminal connection • Authorized staff access only
+              or
             </Text>
+            <View
+              style={
+                {
+                  "backgroundColor": "#EDEDEF",
+                  "flex": 1,
+                  "height": 1,
+                }
+              }
+            />
           </View>
+          <Text
+            style={
+              {
+                "color": "#71717A",
+                "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                "fontSize": 14,
+                "lineHeight": 20,
+                "textAlign": "center",
+              }
+            }
+          >
+            Need help? 
+            <Text
+              style={
+                {
+                  "color": "#18181B",
+                  "fontWeight": "500",
+                }
+              }
+            >
+              Contact your kitchen manager.
+            </Text>
+          </Text>
+        </View>
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "flexDirection": "column",
+              "gap": 4,
+              "justifyContent": "space-between",
+              "marginTop": 40,
+              "maxWidth": 560,
+              "width": "100%",
+            }
+          }
+        >
+          <Text
+            style={
+              {
+                "color": "#71717A",
+                "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                "fontSize": 12,
+                "fontWeight": "400",
+                "lineHeight": 16,
+              }
+            }
+          >
+            © 
+            2026
+             Macra Technologies Pvt. Ltd.
+          </Text>
+          <Text
+            style={
+              {
+                "color": "#71717A",
+                "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                "fontSize": 12,
+                "fontWeight": "400",
+                "lineHeight": 16,
+              }
+            }
+          >
+            Authorized personnel only
+          </Text>
         </View>
       </View>
     </RCTScrollView>
