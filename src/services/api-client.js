@@ -16,11 +16,39 @@ import { API_BASE_URL, API_TIMEOUT_MS } from "../config/api";
 
 // ── Token store ───────────────────────────────────────────────────────────────
 // Access token: always in-memory only (never persisted)
-let _accessToken = null;
-let _staff = null;
-const _authListeners = new Set();
-
+const ACCESS_KEY = "macra_kitchen_access_token";
+const STAFF_KEY = "macra_kitchen_staff";
 const REFRESH_KEY = "macra_refresh_token";
+
+function readWebStorage(key) {
+  if (Platform.OS !== "web" || typeof window === "undefined" || !window.sessionStorage) return null;
+  try {
+    if (window.localStorage) window.localStorage.removeItem(key);
+    return window.sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeWebStorage(key, value) {
+  if (Platform.OS !== "web" || typeof window === "undefined" || !window.sessionStorage) return;
+  try {
+    if (value == null) window.sessionStorage.removeItem(key);
+    else window.sessionStorage.setItem(key, value);
+  } catch {}
+}
+
+let _accessToken = readWebStorage(ACCESS_KEY);
+let _staff = (() => {
+  const raw = readWebStorage(STAFF_KEY);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+})();
+const _authListeners = new Set();
 
 // ── In-Memory Fast Read Cache (Sub-millisecond responses) ─────────────────────
 const _readCache = new Map();
@@ -52,19 +80,19 @@ async function getSecureStore() {
 async function getStoredRefreshToken() {
   const store = await getSecureStore();
   if (store) return store.getItemAsync(REFRESH_KEY);
-  // Web: refresh token is in httpOnly cookie — no JS access needed
-  return null;
+  return readWebStorage(REFRESH_KEY);
 }
 
 async function storeRefreshToken(token) {
   const store = await getSecureStore();
   if (store && token) await store.setItemAsync(REFRESH_KEY, token);
-  // Web: token is set by server as httpOnly cookie — nothing to store here
+  if (Platform.OS === "web" && token) writeWebStorage(REFRESH_KEY, token);
 }
 
 async function removeRefreshToken() {
   const store = await getSecureStore();
   if (store) await store.deleteItemAsync(REFRESH_KEY);
+  if (Platform.OS === "web") writeWebStorage(REFRESH_KEY, null);
 }
 
 // ── Auth event bus ────────────────────────────────────────────────────────────
@@ -82,18 +110,38 @@ function notifyAuth(staff) {
 }
 
 export function setAuthSession(accessToken, staff, refreshToken) {
-  _accessToken = accessToken;
-  _staff = staff;
+  if (accessToken !== undefined && accessToken !== null) {
+    _accessToken = accessToken;
+    writeWebStorage(ACCESS_KEY, accessToken);
+  }
+  if (staff !== undefined) {
+    _staff = staff;
+    writeWebStorage(STAFF_KEY, staff ? JSON.stringify(staff) : null);
+  }
   if (refreshToken) storeRefreshToken(refreshToken);
-  notifyAuth(staff);
+  notifyAuth(_staff);
 }
 
 export function clearAuthSession() {
   _accessToken = null;
   _staff = null;
+  writeWebStorage(ACCESS_KEY, null);
+  writeWebStorage(STAFF_KEY, null);
   _readCache.clear();
   removeRefreshToken();
   notifyAuth(null);
+}
+
+export function hydrateWebAuth() {
+  if (Platform.OS !== "web") return;
+  const tok = readWebStorage(ACCESS_KEY);
+  const rawStaff = readWebStorage(STAFF_KEY);
+  if (tok && !_accessToken) _accessToken = tok;
+  if (rawStaff && !_staff) {
+    try {
+      _staff = JSON.parse(rawStaff);
+    } catch {}
+  }
 }
 
 /** Current in-memory access token (for the Socket.IO handshake). */

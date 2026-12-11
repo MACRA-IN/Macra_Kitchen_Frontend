@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Modal as RNModal,
   View,
@@ -8,15 +8,32 @@ import {
   Image,
   Platform,
   Linking,
+  TextInput,
 } from "react-native";
 import { COLORS } from "../../../theme/colors";
 import Icon from "../../../components/ui/Icon";
 import Button from "../../../components/ui/Button";
-import { formatINR, ORDER_STATUS_CONFIG } from "../../../services/orders.service";
+import {
+  formatINR,
+  ORDER_STATUS_CONFIG,
+  REJECTABLE_STATUSES,
+  REJECTION_REASONS,
+  isDeliveryFailed,
+  paymentText,
+} from "../../../services/orders.service";
 import styles from "../OrdersScreen.styles";
 
 export default function OrderDetailsDrawer({ visible, order, onClose, onUpdateStatus }) {
   const [itemImageErrors, setItemImageErrors] = useState({});
+  const [rejecting, setRejecting] = useState(false);
+  const [rejectReason, setRejectReason] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    setRejecting(false);
+    setRejectReason("");
+    setSubmitting(false);
+  }, [order?.id, visible]);
 
   if (!visible || !order) return null;
 
@@ -38,8 +55,8 @@ export default function OrderDetailsDrawer({ visible, order, onClose, onUpdateSt
     }
   };
 
-  const handleItemImageError = (dishId) => {
-    setItemImageErrors((prev) => ({ ...prev, [dishId]: true }));
+  const handleItemImageError = (itemKey) => {
+    setItemImageErrors((prev) => ({ ...prev, [itemKey]: true }));
   };
 
   return (
@@ -123,16 +140,19 @@ export default function OrderDetailsDrawer({ visible, order, onClose, onUpdateSt
             <View style={styles.drawerSection}>
               <Text style={styles.drawerSectionTitle}>Ordered Items ({order.items.length})</Text>
               <View style={styles.drawerDishesList}>
-                {order.items.map((item) => {
-                  const hasImgError = itemImageErrors[item.dishId];
+                {order.items.map((item, idx) => {
+                  const itemKey = item.id || item.dishId || item.productId || idx;
+                  const unitPrice = item.unitPrice ?? item.price ?? 0;
+                  const lineTotal = item.total ?? (item.quantity || 1) * unitPrice;
+                  const hasImgError = itemImageErrors[itemKey];
                   return (
-                    <View key={item.dishId} style={styles.drawerDishItem}>
+                    <View key={itemKey} style={styles.drawerDishItem}>
                       <View style={styles.drawerDishThumb}>
                         {item.image && !hasImgError ? (
                           <Image
                             source={{ uri: item.image }}
                             style={styles.drawerDishThumbImg}
-                            onError={() => handleItemImageError(item.dishId)}
+                            onError={() => handleItemImageError(itemKey)}
                             resizeMode="cover"
                             accessibilityLabel={item.name}
                           />
@@ -145,12 +165,10 @@ export default function OrderDetailsDrawer({ visible, order, onClose, onUpdateSt
                       <View style={styles.drawerDishInfo}>
                         <Text style={styles.drawerDishName}>{item.name}</Text>
                         <Text style={styles.drawerDishPricing}>
-                          {item.quantity} × {formatINR(item.price)}
+                          {item.quantity} × {formatINR(unitPrice)}
                         </Text>
                       </View>
-                      <Text style={styles.drawerDishTotal}>
-                        {formatINR(item.quantity * item.price)}
-                      </Text>
+                      <Text style={styles.drawerDishTotal}>{formatINR(lineTotal)}</Text>
                     </View>
                   );
                 })}
@@ -188,6 +206,20 @@ export default function OrderDetailsDrawer({ visible, order, onClose, onUpdateSt
                   <Text style={styles.billTotalLabel}>Final Amount</Text>
                   <Text style={styles.billTotalValue}>{formatINR(order.pricing.total)}</Text>
                 </View>
+                <View style={styles.billRow}>
+                  <Text style={styles.billLabel}>Payment</Text>
+                  <Text style={styles.billValue}>{paymentText(order)}</Text>
+                </View>
+                {isDeliveryFailed(order) ? (
+                  <Text style={[styles.billLabel, { color: COLORS.danger, marginTop: 6 }]}>
+                    The rider reported this delivery as failed.
+                  </Text>
+                ) : null}
+                {order.rejectionReason ? (
+                  <Text style={[styles.billLabel, { color: COLORS.danger, marginTop: 6 }]}>
+                    Rejected: {order.rejectionReason}
+                  </Text>
+                ) : null}
               </View>
             </View>
 
@@ -229,63 +261,275 @@ export default function OrderDetailsDrawer({ visible, order, onClose, onUpdateSt
               <Text style={styles.drawerSectionTitle}>Order Timeline</Text>
               <View style={styles.timelineContainer}>
                 {order.timeline?.map((step, idx) => {
-                  const isCompleted = step.status === "COMPLETED";
-                  const isActive = step.status === "ACTIVE";
-                  const isPending = step.status === "PENDING";
+                  const isCancelledStep = Boolean(step.cancelled) || step.stage === "Cancelled";
+                  const isCompleted = Boolean(step.completed) || step.status === "COMPLETED";
+                  const isActive =
+                    !isCompleted && (Boolean(step.active) || step.status === "ACTIVE");
+                  const isPending = !isCompleted && !isActive;
                   const isLast = idx === order.timeline.length - 1;
 
                   return (
                     <View key={step.stage} style={styles.timelineStep}>
                       <View style={styles.timelineIndicatorBox}>
-                        {isCompleted && (
+                        {isCancelledStep ? (
+                          <View style={styles.timelineDotCancelled}>
+                            <Icon name="x" size={10} color={COLORS.textInverse} />
+                          </View>
+                        ) : isCompleted ? (
                           <View style={styles.timelineDotCompleted}>
                             <Icon name="check" size={10} color={COLORS.textInverse} />
                           </View>
+                        ) : isActive ? (
+                          <View style={styles.timelineDotActive}>
+                            <View style={styles.timelineDotActiveCore} />
+                          </View>
+                        ) : (
+                          <View style={styles.timelineDotPending} />
                         )}
-                        {isActive && <View style={styles.timelineDotActive} />}
-                        {isPending && <View style={styles.timelineDotPending} />}
-                        {!isLast && <View style={styles.timelineLine} />}
+                        {!isLast && (
+                          <View
+                            style={[
+                              styles.timelineLine,
+                              isCompleted && !isCancelledStep && styles.timelineLineCompleted,
+                            ]}
+                          />
+                        )}
                       </View>
 
-                      <View style={styles.timelineStepContent}>
-                        <Text
-                          style={[
-                            styles.timelineStepTitle,
-                            isActive && styles.timelineStepTitleActive,
-                            isPending && styles.timelineStepTitlePending,
-                          ]}
-                        >
-                          {step.stage}
-                        </Text>
-                        {step.time && <Text style={styles.timelineStepTime}>{step.time}</Text>}
+                      <View
+                        style={[
+                          styles.timelineStepContent,
+                          isLast && styles.timelineStepContentLast,
+                        ]}
+                      >
+                        <View style={styles.timelineStepTextCol}>
+                          <Text
+                            style={[
+                              styles.timelineStepTitle,
+                              isActive && styles.timelineStepTitleActive,
+                              isPending && styles.timelineStepTitlePending,
+                              isCancelledStep && styles.timelineStepTitleCancelled,
+                            ]}
+                          >
+                            {step.stage}
+                          </Text>
+                          {isActive && (
+                            <Text style={styles.timelineStepSubActive}>In progress</Text>
+                          )}
+                        </View>
+                        {step.time ? (
+                          <Text style={styles.timelineStepTime}>{step.time}</Text>
+                        ) : null}
                       </View>
                     </View>
                   );
                 })}
               </View>
             </View>
+            {/* Section H: Customer Review (when submitted) */}
+            {order.review ? (
+              <View style={styles.drawerSection}>
+                <Text style={styles.drawerSectionTitle}>Customer Review</Text>
+                <View style={styles.customerCard}>
+                  <View style={styles.billRow}>
+                    <Text style={styles.billLabel}>Food Rating</Text>
+                    <Text style={[styles.billValue, { color: COLORS.warningText }]}>
+                      {order.review.foodRating != null
+                        ? `${order.review.foodRating} / 5`
+                        : "Not rated"}
+                    </Text>
+                  </View>
+                  <View style={styles.billRow}>
+                    <Text style={styles.billLabel}>Rider Rating</Text>
+                    <Text style={styles.billValue}>
+                      {order.review.riderRating != null
+                        ? `${order.review.riderRating} / 5`
+                        : "Not rated"}
+                    </Text>
+                  </View>
+                  {Array.isArray(order.review.foodTags) && order.review.foodTags.length > 0 ? (
+                    <Text style={[styles.billLabel, { marginTop: 4 }]}>
+                      Tags: {order.review.foodTags.join(" · ")}
+                    </Text>
+                  ) : null}
+                  {order.review.comment ? (
+                    <Text style={[styles.instructionsText, { marginTop: 6, fontStyle: "italic" }]}>
+                      "{order.review.comment}"
+                    </Text>
+                  ) : null}
+                </View>
+              </View>
+            ) : null}
           </ScrollView>
 
           {/* Section H: Kitchen Actions Footer */}
           <View style={styles.drawerFooter}>
+            {!rejecting &&
+            ["NEW", "CONFIRMED", "PREPARING"].includes(order.status) &&
+            order.delivery?.status === "AT_PICKUP" ? (
+              <View
+                style={[
+                  styles.instructionsCallout,
+                  {
+                    marginBottom: 10,
+                    backgroundColor: COLORS.warningBg,
+                    borderColor: COLORS.warning,
+                  },
+                ]}
+              >
+                <Icon name="clock" size={16} color={COLORS.warningText} />
+                <Text style={[styles.instructionsText, { color: COLORS.warningText }]}>
+                  {order.delivery?.riderName
+                    ? `Rider ${order.delivery.riderName} arrived · Waiting for kitchen to mark order ready before pickup.`
+                    : "Rider arrived · Waiting for kitchen to mark order ready before pickup."}
+                </Text>
+              </View>
+            ) : null}
+            {!rejecting && order.status === "READY" ? (
+              <View
+                style={[
+                  styles.instructionsCallout,
+                  {
+                    marginBottom: 10,
+                    backgroundColor: COLORS.successBg,
+                    borderColor: COLORS.successBorder,
+                  },
+                ]}
+              >
+                <Icon name="truck" size={16} color={COLORS.success} />
+                <Text style={[styles.instructionsText, { color: COLORS.successText }]}>
+                  {order.delivery?.riderName
+                    ? `Ready for pickup · Waiting for ${order.delivery.riderName} (${order.delivery.riderPhone || "Rider"}) to collect.`
+                    : "Ready for pickup · Assigning / waiting for a rider to collect."}
+                </Text>
+              </View>
+            ) : null}
+            {!rejecting && order.status === "OUT_FOR_DELIVERY" ? (
+              <View
+                style={[
+                  styles.instructionsCallout,
+                  {
+                    marginBottom: 10,
+                    backgroundColor: COLORS.infoBg,
+                    borderColor: COLORS.infoBorder,
+                  },
+                ]}
+              >
+                <Icon name="truck" size={16} color={COLORS.primaryHover} />
+                <Text style={[styles.instructionsText, { color: COLORS.primaryHover }]}>
+                  Picked up by {order.delivery?.riderName || "rider"} and out for delivery.
+                </Text>
+              </View>
+            ) : null}
+            {rejecting ? (
+              <View style={{ marginBottom: 10 }}>
+                <Text style={styles.drawerSectionTitle}>
+                  Reason for rejecting (shown to the customer)
+                </Text>
+                <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginVertical: 8 }}>
+                  {REJECTION_REASONS.map((preset) => (
+                    <Pressable
+                      key={preset}
+                      onPress={() => setRejectReason(preset)}
+                      accessibilityRole="button"
+                      style={{
+                        paddingHorizontal: 10,
+                        paddingVertical: 6,
+                        borderRadius: 14,
+                        borderWidth: 1,
+                        borderColor: rejectReason === preset ? COLORS.danger : COLORS.border,
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontSize: 12,
+                          color: rejectReason === preset ? COLORS.danger : COLORS.textPrimary,
+                        }}
+                      >
+                        {preset}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </View>
+                <View style={styles.searchInputWrap}>
+                  <TextInput
+                    value={rejectReason}
+                    onChangeText={setRejectReason}
+                    placeholder="Or type a reason"
+                    maxLength={300}
+                    style={styles.searchInput}
+                    accessibilityLabel="Rejection reason"
+                  />
+                </View>
+              </View>
+            ) : null}
             <View style={styles.drawerActionRow}>
-              {statusConfig.nextAction && statusConfig.nextStatus ? (
+              {rejecting ? (
+                <>
+                  <Button
+                    title={submitting ? "Rejecting..." : "Confirm Reject"}
+                    variant="danger"
+                    size="md"
+                    disabled={!rejectReason.trim() || submitting}
+                    onPress={async () => {
+                      setSubmitting(true);
+                      const updated = await onUpdateStatus(order.id, "CANCELLED", {
+                        reason: rejectReason.trim(),
+                      });
+                      setSubmitting(false);
+                      if (updated) {
+                        setRejecting(false);
+                        setRejectReason("");
+                      }
+                    }}
+                    style={styles.drawerPrimaryBtn}
+                  />
+                  <Button
+                    title="Back"
+                    variant="secondary"
+                    size="md"
+                    onPress={() => setRejecting(false)}
+                    style={styles.drawerCloseOutlineBtn}
+                  />
+                </>
+              ) : null}
+              {!rejecting && statusConfig.nextAction && statusConfig.nextStatus ? (
                 <Button
                   title={statusConfig.nextAction}
                   variant="primary"
                   iconLeft="check"
                   size="md"
-                  onPress={() => onUpdateStatus(order.id, statusConfig.nextStatus)}
+                  loading={submitting}
+                  disabled={submitting}
+                  onPress={async () => {
+                    setSubmitting(true);
+                    try {
+                      await onUpdateStatus(order.id, statusConfig.nextStatus);
+                    } finally {
+                      setSubmitting(false);
+                    }
+                  }}
                   style={styles.drawerPrimaryBtn}
                 />
               ) : null}
-              <Button
-                title="Close"
-                variant="secondary"
-                size="md"
-                onPress={onClose}
-                style={styles.drawerCloseOutlineBtn}
-              />
+              {!rejecting && REJECTABLE_STATUSES.includes(order.status) ? (
+                <Button
+                  title="Reject"
+                  variant="secondary"
+                  size="md"
+                  onPress={() => setRejecting(true)}
+                  style={styles.drawerCloseOutlineBtn}
+                />
+              ) : null}
+              {!rejecting ? (
+                <Button
+                  title="Close"
+                  variant="secondary"
+                  size="md"
+                  onPress={onClose}
+                  style={styles.drawerCloseOutlineBtn}
+                />
+              ) : null}
             </View>
           </View>
         </View>

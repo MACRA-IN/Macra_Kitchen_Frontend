@@ -57,7 +57,7 @@ export default function usePreparedComponents({ selectedStore }) {
     quantityPrepared: "",
     hoursValid: "48",
     recipeId: "",
-    consumeIngredients: false,
+    consumeIngredients: true,
   });
   const [batchSubmitting, setBatchSubmitting] = useState(false);
   const [batchError, setBatchError] = useState(null);
@@ -263,16 +263,16 @@ export default function usePreparedComponents({ selectedStore }) {
         componentId: batchForm.componentId,
         storeId: batchForm.storeId,
         quantityPrepared: Number(batchForm.quantityPrepared),
-        useByAt,
+        ...(useByAt ? { useByAt } : {}),
         recipeId: batchForm.recipeId || undefined,
-        consumeIngredients: batchForm.consumeIngredients,
+        consumeIngredients: true,
       });
 
       setStartBatchModalOpen(false);
       setBatchForm((p) => ({
         ...p,
         quantityPrepared: "",
-        consumeIngredients: false,
+        consumeIngredients: true,
       }));
       loadBatches();
       loadComponents();

@@ -28,7 +28,7 @@ export default function useLogin({ onLoginSuccess } = {}) {
     try {
       setLoading(true);
       await requestStaffOtp(cleanedPhone);
-      setErrorMessage("Verification code sent to your registered mobile (Test OTP: 0000).");
+      setErrorMessage("Verification code sent to your registered mobile.");
     } catch (err) {
       setErrorMessage(err.message || "Failed to send verification code.");
     } finally {

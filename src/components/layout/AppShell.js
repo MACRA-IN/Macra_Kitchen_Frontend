@@ -40,6 +40,7 @@ import {
   logoutStaff,
   subscribeAuth,
 } from "../../services/auth.service";
+import { hydrateWebAuth } from "../../services/api-client";
 import { injectGlobalWebStyles } from "../../theme/injectGlobalStyles";
 import MobileDrawer from "./MobileDrawer";
 import Header from "./Header";
@@ -83,6 +84,9 @@ export default function AppShell() {
   // Verify and refresh live user context from backend on mount
   useEffect(() => {
     async function initAuth() {
+      hydrateWebAuth();
+      const restored = getActiveStaffProfile();
+      if (restored) setCurrentStaff(restored);
       if (isAuthenticated()) {
         try {
           const freshStaff = await fetchCurrentUser();
@@ -95,10 +99,12 @@ export default function AppShell() {
           ) {
             setSelectedStore(freshStaff.currentStoreId);
           }
-        } catch {
-          // Token expired or invalid
-          logoutStaff();
-          setCurrentStaff(null);
+        } catch (err) {
+          // Only clear session on actual auth rejection, not transient network blips on reload
+          if (err?.status === 401 || err?.status === 403) {
+            logoutStaff();
+            setCurrentStaff(null);
+          }
         }
       } else {
         setCurrentStaff(null);

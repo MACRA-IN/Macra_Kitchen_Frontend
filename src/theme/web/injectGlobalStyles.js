@@ -156,12 +156,25 @@ export function injectGlobalWebStyles() {
       transition: border-color 0.15s cubic-bezier(0.22, 1, 0.36, 1),
                   box-shadow 0.15s cubic-bezier(0.22, 1, 0.36, 1),
                   background-color 0.15s ease !important;
+      outline: none !important;
     }
 
-    input:focus, textarea:focus, select:focus {
-      border-color: #FF2B85 !important;
-      box-shadow: 0 0 0 2px rgba(255, 43, 133, 0.18) !important;
+    input:focus, textarea:focus, select:focus,
+    input:focus-visible, textarea:focus-visible, select:focus-visible {
+      box-shadow: none !important;
       outline: none !important;
+    }
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    textarea:-webkit-autofill,
+    textarea:-webkit-autofill:hover,
+    textarea:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+      box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+      -webkit-text-fill-color: inherit !important;
+      transition: background-color 5000s ease-in-out 0s;
     }
 
     /* === FILTER PILLS & TABS === */

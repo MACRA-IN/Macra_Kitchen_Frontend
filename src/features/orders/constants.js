@@ -1,9 +1,9 @@
 export const ORDER_STATUS_TABS = [
   { value: "ALL", label: "All Orders" },
   { value: "NEW", label: "New" },
-  { value: "CONFIRMED", label: "Confirmed" },
   { value: "PREPARING", label: "Preparing" },
   { value: "READY", label: "Ready" },
+  { value: "OUT_FOR_DELIVERY", label: "With Rider" },
   { value: "DELIVERED", label: "Delivered" },
   { value: "CANCELLED", label: "Cancelled" },
 ];

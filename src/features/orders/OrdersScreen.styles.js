@@ -585,6 +585,17 @@ const styles = StyleSheet.create({
     color: COLORS.successText,
   },
 
+  statusBadge_OUT_FOR_DELIVERY: {
+    backgroundColor: COLORS.infoBg,
+    borderColor: COLORS.infoBorder,
+  },
+  statusDot_OUT_FOR_DELIVERY: {
+    backgroundColor: COLORS.primaryHover,
+  },
+  statusText_OUT_FOR_DELIVERY: {
+    color: COLORS.primaryHover,
+  },
+
   statusBadge_DELIVERED: {
     backgroundColor: COLORS.successBg,
     borderColor: COLORS.successBorder,
@@ -851,55 +862,83 @@ const styles = StyleSheet.create({
   // Vertical Timeline
   timelineContainer: {
     paddingVertical: 6,
-    gap: 16,
   },
   timelineStep: {
     flexDirection: "row",
-    alignItems: "flex-start",
+    alignItems: "stretch",
     gap: 12,
-    position: "relative",
   },
   timelineIndicatorBox: {
     alignItems: "center",
     width: 20,
+    flexShrink: 0,
+    paddingTop: 1,
   },
   timelineDotCompleted: {
-    width: 16,
-    height: 16,
-    borderRadius: 8,
+    width: 18,
+    height: 18,
+    borderRadius: 9,
     backgroundColor: COLORS.success,
     alignItems: "center",
     justifyContent: "center",
   },
   timelineDotActive: {
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    backgroundColor: COLORS.primaryLight,
+    borderWidth: 2,
+    borderColor: COLORS.primary,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  timelineDotActiveCore: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: COLORS.primary,
+  },
+  timelineDotCancelled: {
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    backgroundColor: COLORS.danger,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  timelineDotPending: {
     width: 16,
     height: 16,
     borderRadius: 8,
-    backgroundColor: COLORS.primary,
-    borderWidth: 3,
-    borderColor: COLORS.primaryLight,
-  },
-  timelineDotPending: {
-    width: 14,
-    height: 14,
-    borderRadius: 7,
     borderWidth: 2,
     borderColor: COLORS.borderStrong,
     backgroundColor: COLORS.surface,
+    marginVertical: 1,
   },
   timelineLine: {
-    position: "absolute",
-    top: 18,
-    bottom: -16,
-    left: 9,
     width: 2,
+    flex: 1,
+    minHeight: 16,
+    marginVertical: 3,
     backgroundColor: COLORS.border,
+    borderRadius: 1,
+  },
+  timelineLineCompleted: {
+    backgroundColor: COLORS.successBorder,
   },
   timelineStepContent: {
     flex: 1,
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "center",
+    alignItems: "flex-start",
+    paddingBottom: 16,
+  },
+  timelineStepContentLast: {
+    paddingBottom: 0,
+  },
+  timelineStepTextCol: {
+    flex: 1,
+    paddingRight: 8,
   },
   timelineStepTitle: {
     fontSize: 13,
@@ -914,9 +953,20 @@ const styles = StyleSheet.create({
     color: COLORS.textMuted,
     fontWeight: "500",
   },
+  timelineStepTitleCancelled: {
+    color: COLORS.danger,
+    fontWeight: "700",
+  },
+  timelineStepSubActive: {
+    fontSize: 11,
+    color: COLORS.primary,
+    marginTop: 2,
+    fontWeight: "500",
+  },
   timelineStepTime: {
     fontSize: 11,
     color: COLORS.textMuted,
+    fontWeight: "500",
   },
 
   // Drawer Footer & Action Bar
