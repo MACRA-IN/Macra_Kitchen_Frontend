@@ -180,6 +180,9 @@ export default function AppShell() {
       } else if (event === "order:cancelled" || st === "CANCELLED") {
         title = `Order #${code} cancelled`;
         subtitle = payload?.reason || "Order status updated";
+      } else if (event === "kitchen:alert") {
+        title = payload?.title || "Admin Kitchen Alert";
+        subtitle = payload?.body || "New operational alert from Admin";
       }
       if (!title) return;
       playTone();

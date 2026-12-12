@@ -141,12 +141,18 @@ function ensureSocket() {
     reconnection: true,
     reconnectionDelayMax: 10000,
   });
-  ["order:created", "order:paid", "order:ready", "order:updated", "order:cancelled"].forEach(
-    (evt) =>
-      _socket.on(evt, (payload) => {
-        scheduleRefresh();
-        dispatchOrderEvent(evt, payload);
-      })
+  [
+    "order:created",
+    "order:paid",
+    "order:ready",
+    "order:updated",
+    "order:cancelled",
+    "kitchen:alert",
+  ].forEach((evt) =>
+    _socket.on(evt, (payload) => {
+      if (evt !== "kitchen:alert") scheduleRefresh();
+      dispatchOrderEvent(evt, payload);
+    })
   );
   _socket.on("connect", () => scheduleRefresh()); // catch up on anything missed while disconnected
 }
