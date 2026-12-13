@@ -8,12 +8,7 @@
 
 const getApiBaseUrl = () => {
   if (process.env.EXPO_PUBLIC_API_URL) return process.env.EXPO_PUBLIC_API_URL;
-  if (typeof window !== "undefined" && window.location?.hostname) {
-    const { hostname } = window.location;
-    // In dev browser, backend runs on same host, port 3000
-    return `http://${hostname}:3000`;
-  }
-  return "http://localhost:3000";
+  return "https://api.34-100-197-170.sslip.io";
 };
 
 export const API_BASE_URL = getApiBaseUrl();
