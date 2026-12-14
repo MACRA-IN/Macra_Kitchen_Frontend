@@ -159,7 +159,7 @@ export function isAuthenticated() {
 // ── Silent token refresh ──────────────────────────────────────────────────────
 let _refreshPromise = null;
 
-async function silentRefresh() {
+export async function silentRefresh() {
   if (_refreshPromise) return _refreshPromise;
   _refreshPromise = (async () => {
     try {

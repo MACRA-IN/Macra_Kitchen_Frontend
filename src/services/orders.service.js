@@ -9,7 +9,7 @@
 import { io } from "socket.io-client";
 import { COLORS } from "../theme/colors";
 import { API_BASE_URL } from "../config/api";
-import { apiClient, getAccessToken, subscribeAuth } from "./api-client";
+import { apiClient, getAccessToken, silentRefresh, subscribeAuth } from "./api-client";
 
 export const ORDER_STATUSES = {
   ALL: "ALL",
@@ -92,6 +92,7 @@ export const ORDER_STATUS_CONFIG = {
 const _subscribers = new Set();
 const _eventSubscribers = new Set();
 let _socket = null;
+let _socketRefreshing = null;
 let _lastQuery = {};
 let _refreshTimer = null;
 let _suppressRefreshUntil = 0;
@@ -136,7 +137,7 @@ function ensureSocket() {
   const token = getAccessToken();
   if (!token) return;
   _socket = io(socketOrigin(), {
-    transports: ["websocket", "polling"],
+    transports: ["polling", "websocket"],
     auth: (cb) => cb({ token: getAccessToken() }),
     reconnection: true,
     reconnectionDelayMax: 10000,
@@ -155,6 +156,19 @@ function ensureSocket() {
     })
   );
   _socket.on("connect", () => scheduleRefresh()); // catch up on anything missed while disconnected
+  _socket.on("connect_error", (err) => {
+    const msg = String(err?.message || "").toLowerCase();
+    if ((msg.includes("token") || msg.includes("auth")) && !_socketRefreshing) {
+      _socketRefreshing = silentRefresh()
+        .then((ok) => {
+          if (!ok) closeSocket();
+        })
+        .catch(() => closeSocket())
+        .finally(() => {
+          _socketRefreshing = null;
+        });
+    }
+  });
 }
 
 function closeSocket() {
