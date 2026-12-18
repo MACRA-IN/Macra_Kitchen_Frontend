@@ -23,16 +23,24 @@ import {
 } from "../../../services/orders.service";
 import styles from "../OrdersScreen.styles";
 
-export default function OrderDetailsDrawer({ visible, order, onClose, onUpdateStatus }) {
+export default function OrderDetailsDrawer({
+  visible,
+  order,
+  actionError,
+  onClose,
+  onUpdateStatus,
+}) {
   const [itemImageErrors, setItemImageErrors] = useState({});
   const [rejecting, setRejecting] = useState(false);
   const [rejectReason, setRejectReason] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [localError, setLocalError] = useState(null);
 
   useEffect(() => {
     setRejecting(false);
     setRejectReason("");
     setSubmitting(false);
+    setLocalError(null);
   }, [order?.id, visible]);
 
   if (!visible || !order) return null;
@@ -463,6 +471,23 @@ export default function OrderDetailsDrawer({ visible, order, onClose, onUpdateSt
                 </View>
               </View>
             ) : null}
+            {actionError || localError ? (
+              <View
+                style={{
+                  backgroundColor: COLORS.dangerBg,
+                  borderWidth: 1,
+                  borderColor: COLORS.dangerBorder,
+                  borderRadius: 10,
+                  paddingHorizontal: 12,
+                  paddingVertical: 8,
+                  marginBottom: 10,
+                }}
+              >
+                <Text style={{ color: COLORS.danger, fontSize: 12, fontWeight: "600" }}>
+                  {actionError || localError}
+                </Text>
+              </View>
+            ) : null}
             <View style={styles.drawerActionRow}>
               {rejecting ? (
                 <>
@@ -473,13 +498,23 @@ export default function OrderDetailsDrawer({ visible, order, onClose, onUpdateSt
                     disabled={!rejectReason.trim() || submitting}
                     onPress={async () => {
                       setSubmitting(true);
-                      const updated = await onUpdateStatus(order.id, "CANCELLED", {
-                        reason: rejectReason.trim(),
-                      });
-                      setSubmitting(false);
-                      if (updated) {
-                        setRejecting(false);
-                        setRejectReason("");
+                      setLocalError(null);
+                      try {
+                        const updated = await onUpdateStatus(order.id, "CANCELLED", {
+                          reason: rejectReason.trim(),
+                        });
+                        if (updated) {
+                          setRejecting(false);
+                          setRejectReason("");
+                        } else if (!actionError) {
+                          setLocalError("Could not reject the order. Please try again.");
+                        }
+                      } catch (err) {
+                        setLocalError(
+                          err?.message || "Could not reject the order. Please try again."
+                        );
+                      } finally {
+                        setSubmitting(false);
                       }
                     }}
                     style={styles.drawerPrimaryBtn}
@@ -488,7 +523,10 @@ export default function OrderDetailsDrawer({ visible, order, onClose, onUpdateSt
                     title="Back"
                     variant="secondary"
                     size="md"
-                    onPress={() => setRejecting(false)}
+                    onPress={() => {
+                      setLocalError(null);
+                      setRejecting(false);
+                    }}
                     style={styles.drawerCloseOutlineBtn}
                   />
                 </>
