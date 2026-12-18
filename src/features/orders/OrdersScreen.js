@@ -21,6 +21,7 @@ export default function OrdersScreen({
     loading,
     refreshing,
     error,
+    actionError,
     search,
     setSearch,
     statusFilter,
@@ -111,6 +112,7 @@ export default function OrdersScreen({
       <OrderDetailsDrawer
         visible={drawerOpen}
         order={selectedOrder}
+        actionError={actionError}
         onClose={handleCloseDetails}
         onUpdateStatus={handleStatusUpdate}
       />

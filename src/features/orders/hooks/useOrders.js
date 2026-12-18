@@ -56,6 +56,7 @@ export default function useOrders({ selectedStore = "ALL" } = {}) {
   // Selected Order for Details Drawer
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [actionError, setActionError] = useState(null);
 
   // Normalize store ID from selectedStore (can be string or store object)
   const activeStoreId = useMemo(() => {
@@ -179,6 +180,7 @@ export default function useOrders({ selectedStore = "ALL" } = {}) {
   }, [loadOrders]);
 
   const handleOpenDetails = useCallback((order) => {
+    setActionError(null);
     setSelectedOrder(order);
     setDrawerOpen(true);
     if (order?.id) {
@@ -210,6 +212,7 @@ export default function useOrders({ selectedStore = "ALL" } = {}) {
   }, [drawerOpen, selectedOrder?.id, selectedOrder?.status]);
 
   const handleCloseDetails = useCallback(() => {
+    setActionError(null);
     setDrawerOpen(false);
     setSelectedOrder(null);
   }, []);
@@ -233,6 +236,7 @@ export default function useOrders({ selectedStore = "ALL" } = {}) {
       });
       try {
         setError(null);
+        setActionError(null);
         const updated = await updateOrderStatus(orderId, newStatus, options);
         if (updated) {
           setOrders((current) => current.map((o) => (o.id === updated.id ? updated : o)));
@@ -242,9 +246,19 @@ export default function useOrders({ selectedStore = "ALL" } = {}) {
       } catch (err) {
         if (snapshot) setOrders(snapshot);
         if (selectedSnapshot) setSelectedOrder(selectedSnapshot);
-        setError(err.message || "Could not update the order status.");
-        // Re-sync: another device may have moved the order already.
-        loadOrders();
+        const msg = err.message || "Could not update the order status.";
+        setError(msg);
+        setActionError(msg);
+        // Re-sync silently without wiping actionError
+        fetchOrders({
+          storeId: activeStoreId,
+          status: "ALL",
+          search: "",
+          timeSlot: "ALL",
+          dateRange: dateFilter,
+        })
+          .then((data) => setOrders(data))
+          .catch(() => {});
         return null;
       }
     },
@@ -257,6 +271,8 @@ export default function useOrders({ selectedStore = "ALL" } = {}) {
     loading,
     refreshing,
     error,
+    actionError,
+    setActionError,
     search,
     setSearch,
     statusFilter,
