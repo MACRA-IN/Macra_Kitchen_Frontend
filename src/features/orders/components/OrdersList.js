@@ -16,6 +16,7 @@ export default function OrdersList({
   statusFilter,
   selectedOrderId,
   onSelectOrder,
+  onOpenKot,
   onResetFilters,
   onRetry,
 }) {
@@ -81,6 +82,7 @@ export default function OrdersList({
           order={order}
           isSelected={selectedOrderId === order.id}
           onSelect={onSelectOrder}
+          onOpenKot={onOpenKot}
         />
       ))}
     </View>

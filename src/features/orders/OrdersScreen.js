@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, ScrollView } from "react-native";
 import Icon from "../../components/ui/Icon";
 import Button from "../../components/ui/Button";
@@ -7,15 +7,17 @@ import OrdersSummaryCards from "./components/OrdersSummaryCards";
 import OrdersFilters from "./components/OrdersFilters";
 import OrdersList from "./components/OrdersList";
 import OrderDetailsDrawer from "./components/OrderDetailsDrawer";
+import KotPreviewModal from "./components/KotPreviewModal";
 import styles from "./OrdersScreen.styles";
 
 export default function OrdersScreen({
   selectedStore,
   onSelectStore: _onSelectStore,
-  onNavigateModule: _onNavigateModule,
+  onNavigateModule,
   currentStaff: _currentStaff,
   isRefreshing,
 }) {
+  const [kotOrder, setKotOrder] = useState(null);
   const {
     filteredOrders,
     loading,
@@ -70,6 +72,14 @@ export default function OrdersScreen({
           </View>
 
           <Button
+            title="Printer Settings"
+            variant="outline"
+            size="sm"
+            onPress={() => onNavigateModule && onNavigateModule("printers")}
+            accessibilityLabel="Open printer settings"
+          />
+
+          <Button
             title="Refresh"
             iconLeft="refresh"
             variant="secondary"
@@ -104,6 +114,7 @@ export default function OrdersScreen({
         statusFilter={statusFilter}
         selectedOrderId={drawerOpen ? selectedOrder?.id : null}
         onSelectOrder={handleOpenDetails}
+        onOpenKot={(ord) => setKotOrder(ord)}
         onResetFilters={handleResetFilters}
         onRetry={loadOrders}
       />
@@ -114,7 +125,15 @@ export default function OrdersScreen({
         order={selectedOrder}
         actionError={actionError}
         onClose={handleCloseDetails}
+        onOpenKot={(ord) => setKotOrder(ord)}
         onUpdateStatus={handleStatusUpdate}
+      />
+
+      {/* ── Thermal KOT Preview & Print Modal ───────────────────────────────── */}
+      <KotPreviewModal
+        visible={Boolean(kotOrder)}
+        order={kotOrder}
+        onClose={() => setKotOrder(null)}
       />
     </ScrollView>
   );

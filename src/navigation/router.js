@@ -6,6 +6,7 @@ import { Platform } from "react-native";
 export const ROUTES = {
   dashboard: "/dashboard",
   orders: "/orders",
+  printers: "/printers",
   kitchens: "/kitchens",
   inventory: "/inventory",
   "stock-operations": "/stock-operations",
@@ -57,6 +58,9 @@ const ALIAS_MAP = {
 
   orders: "orders",
   order: "orders",
+  printers: "printers",
+  printer: "printers",
+  "printer-settings": "printers",
   customerorders: "orders",
 
   recipes: "recipes",
@@ -90,6 +94,7 @@ const ALIAS_MAP = {
 const TITLES = {
   dashboard: "Dashboard",
   orders: "Orders Management",
+  printers: "Printer Settings",
   kitchens: "Kitchens & Stores",
   inventory: "Inventory",
   "stock-operations": "Stock Operations",

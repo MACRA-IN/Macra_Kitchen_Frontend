@@ -18,6 +18,7 @@ import Icon from "../ui/Icon";
 import LoginScreen from "../../screens/LoginScreen";
 import DashboardScreen from "../../screens/DashboardScreen";
 import OrdersScreen from "../../screens/OrdersScreen";
+import PrinterSettingsScreen from "../../features/printers/PrinterSettingsScreen";
 import StoresScreen from "../../screens/StoresScreen";
 import InventoryScreen from "../../screens/InventoryScreen";
 import StockOperationsScreen from "../../screens/StockOperationsScreen";
@@ -421,6 +422,7 @@ export default function AppShell() {
                 isRefreshing={isRefreshing}
               />
             )}
+            {activeModule.id === "printers" && <PrinterSettingsScreen />}
             {activeModule.id === "kitchens" && (
               <StoresScreen
                 selectedStore={selectedStore}

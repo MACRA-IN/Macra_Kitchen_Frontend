@@ -28,6 +28,7 @@ export default function OrderDetailsDrawer({
   order,
   actionError,
   onClose,
+  onOpenKot,
   onUpdateStatus,
 }) {
   const [itemImageErrors, setItemImageErrors] = useState({});
@@ -556,6 +557,15 @@ export default function OrderDetailsDrawer({
                   variant="secondary"
                   size="md"
                   onPress={() => setRejecting(true)}
+                  style={styles.drawerCloseOutlineBtn}
+                />
+              ) : null}
+              {!rejecting && onOpenKot ? (
+                <Button
+                  title="KOT / Print"
+                  variant="outline"
+                  size="md"
+                  onPress={() => onOpenKot(order)}
                   style={styles.drawerCloseOutlineBtn}
                 />
               ) : null}

@@ -12,7 +12,7 @@ import {
 } from "../../../services/orders.service";
 import styles from "../OrdersScreen.styles";
 
-export default function OrderCard({ order, isSelected, onSelect }) {
+export default function OrderCard({ order, isSelected, onSelect, onOpenKot }) {
   const [imageError, setImageError] = useState(false);
 
   const statusConfig = ORDER_STATUS_CONFIG[order.status] || ORDER_STATUS_CONFIG.NEW;
@@ -113,15 +113,28 @@ export default function OrderCard({ order, isSelected, onSelect }) {
             </Text>
           </View>
 
-          <Button
-            title="View Details"
-            variant="outline"
-            size="sm"
-            iconRight="chevron-right"
-            onPress={() => onSelect(order)}
-            style={styles.viewDetailsBtn}
-            accessibilityLabel={`View details for ${order.id}`}
-          />
+          <View
+            style={{ flexDirection: "row", gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}
+          >
+            {onOpenKot ? (
+              <Button
+                title="KOT"
+                variant="secondary"
+                size="sm"
+                onPress={() => onOpenKot(order)}
+                accessibilityLabel={`Open KOT for ${order.id}`}
+              />
+            ) : null}
+            <Button
+              title="View Details"
+              variant="outline"
+              size="sm"
+              iconRight="chevron-right"
+              onPress={() => onSelect(order)}
+              style={styles.viewDetailsBtn}
+              accessibilityLabel={`View details for ${order.id}`}
+            />
+          </View>
         </View>
       </View>
     </Card>

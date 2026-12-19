@@ -27,6 +27,16 @@ export const NAVIGATION_MODULES = [
     description: "Manage and track customer orders received through the Macra application.",
   },
   {
+    id: "printers",
+    title: "Printer Settings",
+    category: "Operations & Compliance",
+    icon: "clipboard",
+    implemented: true,
+    backendEntity: "KitchenPrinter & PrintAgent",
+    description:
+      "Configure KOT thermal printers, paper widths, auto-printing, and local Print Agents.",
+  },
+  {
     id: "kitchens",
     title: "Kitchens / Stores",
     category: "Stores & Inventory",
@@ -195,6 +205,7 @@ export function getNavigationModules(staff = null) {
         "kitchen-issues",
         "sops-checklists",
         "reports-alerts",
+        "printers",
       ].includes(module.id);
     }
 
