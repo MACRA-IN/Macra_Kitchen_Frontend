@@ -1,5 +1,5 @@
 import React from "react";
-import { ScrollView, Text, View } from "react-native";
+import { Linking, Pressable, ScrollView, Text, View } from "react-native";
 import BrandPanel, { ChefHatIcon, LogoMark } from "./components/BrandPanel";
 import {
   AuthButton,
@@ -129,10 +129,30 @@ export default function LoginScreen(props) {
               <Text style={styles.dividerText}>or</Text>
               <View style={styles.dividerLine} />
             </View>
-            {/* No verified support contact exists yet, so this is guidance, not a link. */}
             <Text style={styles.support}>
-              Need help? <Text style={styles.supportStrong}>Contact your kitchen manager.</Text>
+              <Text style={styles.supportStrong}>Unable to access your account?</Text>
+              {"\n"}This application is exclusively available to authorized Macra team members.
+              Please contact the Macra team for assistance with account access.
             </Text>
+            <Pressable
+              accessibilityRole="link"
+              accessibilityLabel="Contact Macra at support@macrafood.in"
+              onPress={() =>
+                Linking.openURL(
+                  "mailto:support@macrafood.in?subject=Macra%20Kitchen%20Access%20Support"
+                ).catch(() => {})
+              }
+              style={{
+                marginTop: 8,
+                alignSelf: "center",
+                paddingVertical: 6,
+                paddingHorizontal: 10,
+              }}
+            >
+              <Text style={[styles.supportStrong, { textDecorationLine: "underline" }]}>
+                Contact Macra: support@macrafood.in
+              </Text>
+            </Pressable>
           </View>
 
           <View style={[styles.footer, isMobile && styles.footerMobile]}>

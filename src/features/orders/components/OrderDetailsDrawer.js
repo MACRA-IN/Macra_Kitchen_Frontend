@@ -498,6 +498,7 @@ export default function OrderDetailsDrawer({
                     size="md"
                     disabled={!rejectReason.trim() || submitting}
                     onPress={async () => {
+                      if (submitting) return;
                       setSubmitting(true);
                       setLocalError(null);
                       try {
@@ -541,6 +542,7 @@ export default function OrderDetailsDrawer({
                   loading={submitting}
                   disabled={submitting}
                   onPress={async () => {
+                    if (submitting) return;
                     setSubmitting(true);
                     try {
                       await onUpdateStatus(order.id, statusConfig.nextStatus);
@@ -556,6 +558,7 @@ export default function OrderDetailsDrawer({
                   title="Reject"
                   variant="secondary"
                   size="md"
+                  disabled={submitting}
                   onPress={() => setRejecting(true)}
                   style={styles.drawerCloseOutlineBtn}
                 />

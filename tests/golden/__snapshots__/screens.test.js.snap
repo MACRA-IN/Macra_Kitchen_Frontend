@@ -10992,7 +10992,6 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on desktop 
               }
             }
           >
-            Need help? 
             <Text
               style={
                 {
@@ -11001,9 +11000,65 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on desktop 
                 }
               }
             >
-              Contact your kitchen manager.
+              Unable to access your account?
             </Text>
+            
+
+            This application is exclusively available to authorized Macra team members. Please contact the Macra team for assistance with account access.
           </Text>
+          <View
+            accessibilityLabel="Contact Macra at support@macrafood.in"
+            accessibilityRole="link"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignSelf": "center",
+                "marginTop": 8,
+                "paddingHorizontal": 10,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#18181B",
+                  "fontWeight": "500",
+                  "textDecorationLine": "underline",
+                }
+              }
+            >
+              Contact Macra: support@macrafood.in
+            </Text>
+          </View>
         </View>
         <View
           style={
@@ -11440,7 +11495,6 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on mobile (
               }
             }
           >
-            Need help? 
             <Text
               style={
                 {
@@ -11449,9 +11503,65 @@ exports[`Golden Screen Render Snapshots LoginScreen renders snapshot on mobile (
                 }
               }
             >
-              Contact your kitchen manager.
+              Unable to access your account?
             </Text>
+            
+
+            This application is exclusively available to authorized Macra team members. Please contact the Macra team for assistance with account access.
           </Text>
+          <View
+            accessibilityLabel="Contact Macra at support@macrafood.in"
+            accessibilityRole="link"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignSelf": "center",
+                "marginTop": 8,
+                "paddingHorizontal": 10,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#18181B",
+                  "fontWeight": "500",
+                  "textDecorationLine": "underline",
+                }
+              }
+            >
+              Contact Macra: support@macrafood.in
+            </Text>
+          </View>
         </View>
         <View
           style={
@@ -11605,6 +11715,79 @@ exports[`Golden Screen Render Snapshots OrdersScreen renders snapshot on desktop
           >
             Live Sync
           </Text>
+        </View>
+        <View
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "transparent",
+              "borderColor": "#FF2B85",
+              "borderRadius": 8,
+              "borderWidth": 1,
+              "cursor": "pointer",
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "minHeight": 32,
+              "paddingHorizontal": 12,
+              "paddingVertical": 6,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 8,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#FF2B85",
+                  "fontFamily": "System",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                  "letterSpacing": 0,
+                  "lineHeight": 16,
+                }
+              }
+            >
+              Printer Settings
+            </Text>
+          </View>
         </View>
         <View
           accessibilityRole="button"
@@ -13397,6 +13580,79 @@ exports[`Golden Screen Render Snapshots OrdersScreen renders snapshot on mobile 
           >
             Live Sync
           </Text>
+        </View>
+        <View
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "transparent",
+              "borderColor": "#FF2B85",
+              "borderRadius": 8,
+              "borderWidth": 1,
+              "cursor": "pointer",
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "minHeight": 32,
+              "paddingHorizontal": 12,
+              "paddingVertical": 6,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 8,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#FF2B85",
+                  "fontFamily": "System",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                  "letterSpacing": 0,
+                  "lineHeight": 16,
+                }
+              }
+            >
+              Printer Settings
+            </Text>
+          </View>
         </View>
         <View
           accessibilityRole="button"

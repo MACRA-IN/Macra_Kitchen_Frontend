@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import {
   fetchOrder,
   fetchOrders,
@@ -211,14 +211,37 @@ export default function useOrders({ selectedStore = "ALL" } = {}) {
     return () => clearInterval(timer);
   }, [drawerOpen, selectedOrder?.id, selectedOrder?.status]);
 
+  // Fallback list poll (20s) so missed incoming orders recover even if Socket.IO drops
+  useEffect(() => {
+    if (!activeStoreId) return undefined;
+    const timer = setInterval(() => {
+      fetchOrders({
+        storeId: activeStoreId,
+        status: "ALL",
+        search: "",
+        timeSlot: "ALL",
+        dateRange: dateFilter,
+      })
+        .then((data) => {
+          if (Array.isArray(data)) setOrders(data);
+        })
+        .catch(() => {});
+    }, 20000);
+    return () => clearInterval(timer);
+  }, [activeStoreId, dateFilter]);
+
   const handleCloseDetails = useCallback(() => {
     setActionError(null);
     setDrawerOpen(false);
     setSelectedOrder(null);
   }, []);
 
+  const inFlightOrdersRef = useRef(new Set());
+
   const handleStatusUpdate = useCallback(
     async (orderId, newStatus, options) => {
+      if (inFlightOrdersRef.current.has(orderId)) return null;
+      inFlightOrdersRef.current.add(orderId);
       let snapshot = null;
       let selectedSnapshot = null;
       const normalizedStatus = newStatus === "REJECTED" ? "CANCELLED" : newStatus;
@@ -260,9 +283,11 @@ export default function useOrders({ selectedStore = "ALL" } = {}) {
           .then((data) => setOrders(data))
           .catch(() => {});
         return null;
+      } finally {
+        inFlightOrdersRef.current.delete(orderId);
       }
     },
-    [loadOrders]
+    [activeStoreId, dateFilter]
   );
 
   return {

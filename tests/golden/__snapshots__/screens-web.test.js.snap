@@ -5842,7 +5842,6 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Login
               }
             }
           >
-            Need help? 
             <Text
               style={
                 {
@@ -5851,9 +5850,67 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Login
                 }
               }
             >
-              Contact your kitchen manager.
+              Unable to access your account?
             </Text>
+            
+
+            This application is exclusively available to authorized Macra team members. Please contact the Macra team for assistance with account access.
           </Text>
+          <View
+            accessibilityLabel="Contact Macra at support@macrafood.in"
+            accessibilityRole="link"
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onBlur={[Function]}
+            onClick={[Function]}
+            onFocus={[Function]}
+            onMouseEnter={[Function]}
+            onMouseLeave={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "alignSelf": "center",
+                "marginTop": 8,
+                "paddingHorizontal": 10,
+                "paddingVertical": 6,
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#18181B",
+                  "fontWeight": "500",
+                  "textDecorationLine": "underline",
+                }
+              }
+            >
+              Contact Macra: support@macrafood.in
+            </Text>
+          </View>
         </View>
         <View
           style={
@@ -6006,6 +6063,81 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Order
           >
             Live Sync
           </Text>
+        </View>
+        <View
+          accessibilityRole="button"
+          accessibilityState={
+            {
+              "busy": undefined,
+              "checked": undefined,
+              "disabled": false,
+              "expanded": undefined,
+              "selected": undefined,
+            }
+          }
+          accessibilityValue={
+            {
+              "max": undefined,
+              "min": undefined,
+              "now": undefined,
+              "text": undefined,
+            }
+          }
+          accessible={true}
+          collapsable={false}
+          focusable={true}
+          onBlur={[Function]}
+          onClick={[Function]}
+          onFocus={[Function]}
+          onMouseEnter={[Function]}
+          onMouseLeave={[Function]}
+          onResponderGrant={[Function]}
+          onResponderMove={[Function]}
+          onResponderRelease={[Function]}
+          onResponderTerminate={[Function]}
+          onResponderTerminationRequest={[Function]}
+          onStartShouldSetResponder={[Function]}
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "transparent",
+              "borderColor": "#FF2B85",
+              "borderRadius": 8,
+              "borderWidth": 1,
+              "cursor": "pointer",
+              "flexDirection": "row",
+              "justifyContent": "center",
+              "minHeight": 32,
+              "paddingHorizontal": 12,
+              "paddingVertical": 6,
+            }
+          }
+        >
+          <View
+            style={
+              {
+                "alignItems": "center",
+                "flexDirection": "row",
+                "gap": 8,
+                "justifyContent": "center",
+              }
+            }
+          >
+            <Text
+              style={
+                {
+                  "color": "#FF2B85",
+                  "fontFamily": "System",
+                  "fontSize": 12,
+                  "fontWeight": "500",
+                  "letterSpacing": 0,
+                  "lineHeight": 16,
+                }
+              }
+            >
+              Printer Settings
+            </Text>
+          </View>
         </View>
         <View
           accessibilityRole="button"
@@ -13434,7 +13566,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Repor
                           x={45}
                           y={170}
                         >
-                          5 Dec
+                          16 Dec
                         </text>
                       </g>
                       <g>
@@ -13456,7 +13588,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Repor
                           x={134.16666666666666}
                           y={170}
                         >
-                          6 Dec
+                          17 Dec
                         </text>
                       </g>
                       <g>
@@ -13478,7 +13610,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Repor
                           x={223.33333333333331}
                           y={170}
                         >
-                          7 Dec
+                          18 Dec
                         </text>
                       </g>
                       <g>
@@ -13500,7 +13632,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Repor
                           x={312.5}
                           y={170}
                         >
-                          8 Dec
+                          19 Dec
                         </text>
                       </g>
                       <g>
@@ -13522,7 +13654,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Repor
                           x={401.66666666666663}
                           y={170}
                         >
-                          9 Dec
+                          20 Dec
                         </text>
                       </g>
                       <g>
@@ -13544,7 +13676,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Repor
                           x={490.83333333333337}
                           y={170}
                         >
-                          10 Dec
+                          21 Dec
                         </text>
                       </g>
                       <g>
@@ -13566,7 +13698,7 @@ exports[`Web Platform Coverage (Platform.OS = web, 1280px Desktop) renders Repor
                           x={580}
                           y={170}
                         >
-                          11 Dec
+                          22 Dec
                         </text>
                       </g>
                     </svg>
