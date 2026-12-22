@@ -136,10 +136,10 @@ export default function LoginScreen(props) {
             </Text>
             <Pressable
               accessibilityRole="link"
-              accessibilityLabel="Contact Macra at support@macrafood.in"
+              accessibilityLabel="Contact Macra at support@macra.in"
               onPress={() =>
                 Linking.openURL(
-                  "mailto:support@macrafood.in?subject=Macra%20Kitchen%20Access%20Support"
+                  "mailto:support@macra.in?subject=Macra%20Kitchen%20Access%20Support"
                 ).catch(() => {})
               }
               style={{
@@ -150,7 +150,7 @@ export default function LoginScreen(props) {
               }}
             >
               <Text style={[styles.supportStrong, { textDecorationLine: "underline" }]}>
-                Contact Macra: support@macrafood.in
+                Contact Macra: support@macra.in
               </Text>
             </Pressable>
           </View>
