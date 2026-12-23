@@ -8,6 +8,7 @@ import OrdersFilters from "./components/OrdersFilters";
 import OrdersList from "./components/OrdersList";
 import OrderDetailsDrawer from "./components/OrderDetailsDrawer";
 import KotPreviewModal from "./components/KotPreviewModal";
+import { useWakeLock } from "../../hooks/useWakeLock";
 import styles from "./OrdersScreen.styles";
 
 export default function OrdersScreen({
@@ -18,6 +19,7 @@ export default function OrdersScreen({
   isRefreshing,
 }) {
   const [kotOrder, setKotOrder] = useState(null);
+  useWakeLock(true);
   const {
     filteredOrders,
     loading,
