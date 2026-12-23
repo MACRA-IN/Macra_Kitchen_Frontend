@@ -56,31 +56,35 @@ export default function Header({
           ) : null}
 
           <View style={styles.titleInfo}>
-            <View style={styles.breadcrumb}>
-              <Text style={styles.breadcrumbRoot}>Operations</Text>
-              <Text style={styles.breadcrumbDivider}>/</Text>
-              <Text style={styles.breadcrumbCurrent}>{activeTitle}</Text>
-            </View>
-            <Text style={styles.screenHeading}>{activeTitle}</Text>
+            {!isMobile ? (
+              <View style={styles.breadcrumb}>
+                <Text style={styles.breadcrumbRoot}>Operations</Text>
+                <Text style={styles.breadcrumbDivider}>/</Text>
+                <Text style={styles.breadcrumbCurrent}>{activeTitle}</Text>
+              </View>
+            ) : null}
+            <Text style={styles.screenHeading} numberOfLines={1}>{activeTitle}</Text>
           </View>
         </View>
 
         {/* Right Actions */}
         <View style={styles.rightArea}>
           {/* Active Kitchen / Live Sync status chip */}
-          <View style={styles.syncStatusChip}>
-            <View style={styles.syncPulseDot} />
-            <Text style={styles.syncStatusText}>
-              {!isSuperOrOrgAdmin && availableStores.length > 0
-                ? availableStores[0].storeName
-                : "Live Sync"}
-            </Text>
-          </View>
+          {!isMobile ? (
+            <View style={styles.syncStatusChip}>
+              <View style={styles.syncPulseDot} />
+              <Text style={styles.syncStatusText}>
+                {!isSuperOrOrgAdmin && availableStores.length > 0
+                  ? availableStores[0].storeName
+                  : "Live Sync"}
+              </Text>
+            </View>
+          ) : null}
 
           {/* Quick Action Button */}
           {onOpenQuickAction ? (
             <Button
-              title="Quick Action"
+              title={isMobile ? "Action" : "Quick Action"}
               variant="primary"
               size="sm"
               iconLeft="plus"
@@ -169,15 +173,21 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   menuButton: {
-    padding: 6,
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
     marginRight: 8,
-    borderRadius: 6,
+    borderRadius: 8,
     borderWidth: 1,
     borderColor: COLORS.border,
     backgroundColor: COLORS.surface,
+    flexShrink: 0,
   },
   titleInfo: {
     justifyContent: "center",
+    flex: 1,
+    minWidth: 0,
   },
   breadcrumb: {
     flexDirection: "row",
