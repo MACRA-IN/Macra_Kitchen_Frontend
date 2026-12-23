@@ -21,20 +21,36 @@ const STAFF_KEY = "macra_kitchen_staff";
 const REFRESH_KEY = "macra_refresh_token";
 
 function readWebStorage(key) {
-  if (Platform.OS !== "web" || typeof window === "undefined" || !window.sessionStorage) return null;
+  if (Platform.OS !== "web" || typeof window === "undefined") return null;
   try {
-    if (window.localStorage) window.localStorage.removeItem(key);
-    return window.sessionStorage.getItem(key);
+    const store = window.localStorage || window.sessionStorage;
+    if (!store) return null;
+    const val = store.getItem(key);
+    if (val != null) return val;
+    // One-time migration from legacy sessionStorage if present
+    const legacy = window.sessionStorage?.getItem(key);
+    if (legacy != null && window.localStorage) {
+      window.localStorage.setItem(key, legacy);
+      window.sessionStorage.removeItem(key);
+      return legacy;
+    }
+    return null;
   } catch {
     return null;
   }
 }
 
 function writeWebStorage(key, value) {
-  if (Platform.OS !== "web" || typeof window === "undefined" || !window.sessionStorage) return;
+  if (Platform.OS !== "web" || typeof window === "undefined") return;
   try {
-    if (value == null) window.sessionStorage.removeItem(key);
-    else window.sessionStorage.setItem(key, value);
+    if (value == null) {
+      window.localStorage?.removeItem(key);
+      window.sessionStorage?.removeItem(key);
+    } else if (window.localStorage) {
+      window.localStorage.setItem(key, value);
+    } else {
+      window.sessionStorage?.setItem(key, value);
+    }
   } catch {}
 }
 
@@ -205,6 +221,13 @@ export async function apiClient(path, options = {}) {
 
   const method = (options.method || "GET").toUpperCase();
   const isGet = method === "GET";
+
+  // Hard-block order/stock/KOT mutations while offline (no offline queue)
+  if (!isGet && method !== "HEAD" && typeof navigator !== "undefined" && navigator.onLine === false) {
+    const err = new Error("You are offline. Reconnect to perform this action.");
+    err.code = "OFFLINE";
+    throw err;
+  }
   const url = `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
   const cacheKey = `${method}:${url}:${_accessToken || "anon"}`;
 

@@ -17,18 +17,18 @@ export const styles = StyleSheet.create({
   },
   sm: {
     paddingHorizontal: 12,
-    paddingVertical: 6,
-    minHeight: 32,
+    paddingVertical: 8,
+    minHeight: 44,
   },
   md: {
     paddingHorizontal: 16,
-    paddingVertical: 8,
-    minHeight: 36,
+    paddingVertical: 10,
+    minHeight: 44,
   },
   lg: {
     paddingHorizontal: 20,
-    paddingVertical: 10,
-    minHeight: 44,
+    paddingVertical: 12,
+    minHeight: 48,
   },
   contentRow: {
     flexDirection: "row",

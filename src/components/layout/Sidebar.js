@@ -375,9 +375,9 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   iconActionButton: {
-    width: 28,
-    height: 28,
-    borderRadius: 6,
+    width: 44,
+    height: 44,
+    borderRadius: 8,
     backgroundColor: "#F1F5F9",
     alignItems: "center",
     justifyContent: "center",

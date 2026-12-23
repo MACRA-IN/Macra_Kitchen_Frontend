@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
   },
   batchCard: {
     width: Platform.OS === "web" ? "calc(50% - 8px)" : "100%",
-    minWidth: 320,
+    minWidth: 0,
     maxWidth: Platform.OS === "web" ? "calc(50% - 8px)" : "100%",
     padding: 16,
     justifyContent: "space-between",

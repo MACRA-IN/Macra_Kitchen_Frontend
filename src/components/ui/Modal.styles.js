@@ -73,7 +73,9 @@ export const styles = StyleSheet.create({
   },
   footerActionsRight: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
+    justifyContent: "flex-end",
     gap: 10,
     marginLeft: "auto",
   },

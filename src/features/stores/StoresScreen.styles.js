@@ -165,7 +165,7 @@ export const styles = StyleSheet.create({
   },
   storeCard: {
     flex: 1,
-    minWidth: 320,
+    minWidth: 0,
     maxWidth: "100%",
     backgroundColor: COLORS.surface,
   },

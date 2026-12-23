@@ -122,13 +122,60 @@ export function registerPrintAgent(payload) {
   });
 }
 
+let _lastBrowserPrintAt = 0;
+
+function printViaHiddenIframe(html) {
+  if (typeof document === "undefined") {
+    return { ok: false, message: "Document unavailable for printing." };
+  }
+  try {
+    const iframe = document.createElement("iframe");
+    iframe.setAttribute("aria-hidden", "true");
+    iframe.style.position = "fixed";
+    iframe.style.right = "0";
+    iframe.style.bottom = "0";
+    iframe.style.width = "0";
+    iframe.style.height = "0";
+    iframe.style.border = "0";
+    document.body.appendChild(iframe);
+
+    const frameDoc = iframe.contentWindow?.document;
+    if (!frameDoc) {
+      iframe.remove();
+      return { ok: false, message: "Could not open print frame. Try downloading the PDF instead." };
+    }
+    frameDoc.open();
+    frameDoc.write(html);
+    frameDoc.close();
+
+    setTimeout(() => {
+      try {
+        iframe.contentWindow?.focus();
+        iframe.contentWindow?.print();
+      } catch {}
+      setTimeout(() => iframe.remove(), 2000);
+    }, 300);
+
+    return { ok: true, method: "iframe" };
+  } catch {
+    return { ok: false, message: "Printing failed. Please download the KOT PDF instead." };
+  }
+}
+
 export function printHtmlInBrowser(html) {
   if (Platform.OS !== "web" || typeof window === "undefined") {
     return { ok: false, message: "Browser printing is available on Kitchen Web." };
   }
+  // Prevent duplicate prints from accidental double taps
+  const now = Date.now();
+  if (now - _lastBrowserPrintAt < 1500) {
+    return { ok: false, deduplicated: true, message: "Print already in progress..." };
+  }
+  _lastBrowserPrintAt = now;
+
   const win = window.open("", "_blank", "width=420,height=680");
   if (!win) {
-    return { ok: false, message: "Popup blocked. Allow popups to print." };
+    return printViaHiddenIframe(html);
   }
   win.document.open();
   win.document.write(html);
@@ -139,7 +186,7 @@ export function printHtmlInBrowser(html) {
       win.print();
     } catch {}
   }, 250);
-  return { ok: true };
+  return { ok: true, method: "popup" };
 }
 
 export async function downloadKotPdf(orderId, { paperWidthMm = 80, reprint = false } = {}) {

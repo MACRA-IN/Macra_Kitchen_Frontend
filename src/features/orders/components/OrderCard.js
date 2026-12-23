@@ -75,11 +75,13 @@ export default function OrderCard({ order, isSelected, onSelect, onOpenKot }) {
         {/* Customer Column */}
         <View style={styles.customerBlock}>
           <Text style={styles.customerNameText} numberOfLines={1}>
-            {order.customer.name}
+            {order.customer?.name || order.customerName || "Customer"}
           </Text>
-          <Text style={styles.customerPhoneText}>{order.customer.phone}</Text>
+          <Text style={styles.customerPhoneText}>
+            {order.customer?.phone || order.customerPhone || "—"}
+          </Text>
           <Text style={styles.customerAddressText} numberOfLines={1}>
-            {order.customer.area || order.customer.address}
+            {order.customer?.area || order.customer?.address || order.deliveryAddress || ""}
           </Text>
         </View>
 

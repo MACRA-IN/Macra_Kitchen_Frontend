@@ -179,6 +179,23 @@ function closeSocket() {
   }
 }
 
+// Reconnect Socket.IO and refetch missed orders when returning to foreground or back online
+if (typeof window !== "undefined") {
+  const handleResume = () => {
+    if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    if (getAccessToken()) {
+      ensureSocket();
+      if (_socket && !_socket.connected) _socket.connect();
+      scheduleRefresh();
+    }
+  };
+  window.addEventListener("online", handleResume);
+  if (typeof document !== "undefined") {
+    document.addEventListener("visibilitychange", handleResume);
+  }
+}
+
 // Logout (staff becomes null) closes the socket; the next subscriber reconnects with the new token.
 subscribeAuth((staff) => {
   if (!staff) closeSocket();

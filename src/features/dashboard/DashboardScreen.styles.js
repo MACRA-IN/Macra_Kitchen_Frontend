@@ -166,7 +166,7 @@ export const styles = StyleSheet.create({
   },
   kitchenCard: {
     flex: 1,
-    minWidth: 300,
+    minWidth: 260,
     maxWidth: "100%",
   },
   kitchenCardSelected: {
@@ -235,7 +235,7 @@ export const styles = StyleSheet.create({
   },
   columnArea: {
     flex: 1,
-    minWidth: 320,
+    minWidth: 0,
     gap: 16,
   },
   tableItemName: {

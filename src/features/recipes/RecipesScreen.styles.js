@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   },
   recipeCard: {
     flex: 1,
-    minWidth: 320,
+    minWidth: 0,
     maxWidth: 540,
     padding: 16,
     justifyContent: "space-between",
