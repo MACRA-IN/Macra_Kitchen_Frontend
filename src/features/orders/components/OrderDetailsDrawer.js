@@ -115,21 +115,21 @@ export default function OrderDetailsDrawer({
               <View style={styles.customerCard}>
                 <View style={styles.customerCardRow}>
                   <View>
-                    <Text style={styles.customerNameText}>{order.customer.name}</Text>
-                    <Text style={styles.customerPhoneText}>{order.customer.phone}</Text>
+                    <Text style={styles.customerNameText}>{order.customer?.name || order.customerName || "Customer"}</Text>
+                    <Text style={styles.customerPhoneText}>{order.customer?.phone || order.customerPhone || "—"}</Text>
                   </View>
                   <Pressable
                     onPress={handleCall}
                     style={styles.customerPhoneLink}
                     accessibilityRole="button"
-                    accessibilityLabel={`Call ${order.customer.name}`}
+                    accessibilityLabel={`Call ${order.customer?.name || order.customerName || "Customer"}`}
                   >
                     <Icon name="phone" size={12} color={COLORS.primary} />
                     <Text style={styles.customerPhoneLinkText}>Call Customer</Text>
                   </Pressable>
                 </View>
                 <Text style={styles.customerAddressText}>
-                  {order.delivery?.address || order.customer.address}
+                  {order.delivery?.address || order.customer?.address || order.deliveryAddress || ""}
                 </Text>
               </View>
             </View>
