@@ -221,6 +221,13 @@ export async function apiClient(path, options = {}) {
 
   const method = (options.method || "GET").toUpperCase();
   const isGet = method === "GET";
+
+  // Hard-block order/stock/KOT mutations while offline (no offline queue)
+  if (!isGet && method !== "HEAD" && typeof navigator !== "undefined" && navigator.onLine === false) {
+    const err = new Error("You are offline. Reconnect to perform this action.");
+    err.code = "OFFLINE";
+    throw err;
+  }
   const url = `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
   const cacheKey = `${method}:${url}:${_accessToken || "anon"}`;
 

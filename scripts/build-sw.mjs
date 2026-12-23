@@ -22,7 +22,6 @@ const result = await generateSW({
     /^\/api\//,
     /^\/socket\.io/,
     /^\/kitchen\//,
-    /^\/auth\//,
     /^\/manifest\.json$/,
     /^\/sw\.js$/,
     /^\/sw-extra\.js$/,
@@ -30,17 +29,17 @@ const result = await generateSW({
   importScripts: ['/sw-extra.js'],
   runtimeCaching: [
     {
-      // Never cache API, auth, Socket.IO, order, stock or payment requests
-      urlPattern: ({ url }) =>
-        url.pathname.startsWith('/api/') ||
-        url.pathname.startsWith('/socket.io') ||
-        url.pathname.startsWith('/kitchen/') ||
-        url.pathname.startsWith('/auth/') ||
-        url.pathname.includes('/orders') ||
-        url.pathname.includes('/deliveries') ||
-        url.pathname.includes('/payments') ||
-        url.pathname.includes('/inventory') ||
-        url.hostname.endsWith('.sslip.io'),
+      // Never cache API, auth, Socket.IO or backend requests — NEVER intercept page navigations
+      urlPattern: ({ request, url }) => {
+        if (request.mode === 'navigate') return false;
+        return (
+          url.pathname.startsWith('/api/') ||
+          url.pathname.startsWith('/socket.io') ||
+          url.pathname.startsWith('/kitchen/') ||
+          url.pathname.startsWith('/auth/') ||
+          url.hostname.endsWith('.sslip.io')
+        );
+      },
       handler: 'NetworkOnly',
     },
   ],

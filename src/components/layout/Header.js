@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
     color: COLORS.success,
   },
   quickActionBtn: {
-    minHeight: 40,
+    minHeight: 44,
     paddingHorizontal: 12,
   },
   iconBtn: {

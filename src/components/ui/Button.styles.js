@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
   sm: {
     paddingHorizontal: 12,
     paddingVertical: 8,
-    minHeight: 38,
+    minHeight: 44,
   },
   md: {
     paddingHorizontal: 16,
