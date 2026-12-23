@@ -1,4 +1,4 @@
-﻿import { StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 import { COLORS } from "../../theme/colors";
 
 const styles = StyleSheet.create({
@@ -302,7 +302,7 @@ const styles = StyleSheet.create({
   },
   sopCard: {
     flex: 1,
-    minWidth: 320,
+    minWidth: 0,
     backgroundColor: COLORS.surface,
     borderRadius: 12,
     borderWidth: 1,

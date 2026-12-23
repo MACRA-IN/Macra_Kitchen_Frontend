@@ -43,6 +43,7 @@ import {
   subscribeAuth,
 } from "../../services/auth.service";
 import { hydrateWebAuth } from "../../services/api-client";
+import { getInitialModuleId, navigateTo, subscribeToPopState } from "../../navigation/router";
 import { injectGlobalWebStyles } from "../../theme/injectGlobalStyles";
 import MobileDrawer from "./MobileDrawer";
 import Header from "./Header";
@@ -57,7 +58,13 @@ export default function AppShell() {
   const [currentStaff, setCurrentStaff] = useState(getActiveStaffProfile());
 
   // Operations State
-  const [activeModuleId, setActiveModuleId] = useState("dashboard");
+  const [activeModuleId, setActiveModuleIdState] = useState(() => getInitialModuleId());
+  const setActiveModuleId = useCallback((nextId) => {
+    setActiveModuleIdState(nextId);
+    if (nextId && nextId !== "login") {
+      navigateTo(nextId);
+    }
+  }, []);
   const [selectedStore, setSelectedStore] = useState("ALL");
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [quickActionModalOpen, setQuickActionModalOpen] = useState(false);
@@ -72,9 +79,15 @@ export default function AppShell() {
   const fadeAnim = useRef(new Animated.Value(1)).current;
   const slideAnim = useRef(new Animated.Value(0)).current;
 
-  // Initialize global web transitions & landing effects
+  // Initialize global web transitions & landing effects + URL history sync
   useEffect(() => {
     injectGlobalWebStyles();
+    const unsubPop = subscribeToPopState((moduleId) => {
+      if (moduleId && moduleId !== "login") {
+        setActiveModuleIdState(moduleId);
+      }
+    });
+    return unsubPop;
   }, []);
 
   // Listen to auth state changes
@@ -194,7 +207,7 @@ export default function AppShell() {
         window.Notification.permission === "granted"
       ) {
         try {
-          new window.Notification(title, { body: subtitle, icon: "/favicon.ico" });
+          new window.Notification(title, { body: subtitle, icon: "/icons/icon-192.png" });
         } catch {}
       }
       setOrderAlert({ title, subtitle });
@@ -659,7 +672,9 @@ const styles = StyleSheet.create({
   orderAlertBanner: {
     position: "absolute",
     top: 68,
-    right: 20,
+    left: 16,
+    right: 16,
+    marginLeft: "auto",
     zIndex: 90,
     backgroundColor: "#111827",
     borderRadius: 10,
@@ -668,8 +683,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    minWidth: 260,
-    maxWidth: 360,
+    maxWidth: 380,
     shadowColor: "#000",
     shadowOpacity: 0.2,
     shadowRadius: 8,

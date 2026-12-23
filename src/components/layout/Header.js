@@ -237,13 +237,13 @@ const styles = StyleSheet.create({
     color: COLORS.success,
   },
   quickActionBtn: {
-    height: 32,
+    minHeight: 40,
     paddingHorizontal: 12,
   },
   iconBtn: {
-    width: 32,
-    height: 32,
-    borderRadius: 6,
+    width: 44,
+    height: 44,
+    borderRadius: 8,
     borderWidth: 1,
     borderColor: COLORS.border,
     backgroundColor: COLORS.surface,
