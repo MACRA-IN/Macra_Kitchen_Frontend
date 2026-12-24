@@ -1,5 +1,6 @@
 import { StyleSheet } from "react-native";
 import { COLORS } from "../../theme/colors";
+import { LAYOUT } from "../../theme/layout";
 import { TYPOGRAPHY } from "../../theme/typography";
 
 const styles = StyleSheet.create({
@@ -20,7 +21,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   headerLeft: {
-    minWidth: 260,
+    ...LAYOUT.shrinkText,
   },
   pageTitle: {
     fontSize: 20,
@@ -36,13 +37,12 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   headerActions: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    ...LAYOUT.wrapRow,
     alignItems: "center",
     gap: 8,
   },
   filterChipGroup: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     alignItems: "center",
     backgroundColor: COLORS.background,
     borderRadius: 8,
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   tabNav: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.border,
     gap: 8,

@@ -1,5 +1,6 @@
 import { StyleSheet } from "react-native";
 import { COLORS, SHADOWS } from "../../theme/colors";
+import { LAYOUT } from "../../theme/layout";
 import { TYPOGRAPHY } from "../../theme/typography";
 
 export const styles = StyleSheet.create({
@@ -25,8 +26,7 @@ export const styles = StyleSheet.create({
     marginBottom: 24,
   },
   heroTextGroup: {
-    flex: 1,
-    minWidth: 280,
+    ...LAYOUT.shrinkText,
   },
   heroTagRow: {
     flexDirection: "row",
@@ -110,8 +110,7 @@ export const styles = StyleSheet.create({
     marginBottom: 24,
   },
   quickActionCard: {
-    flex: 1,
-    minWidth: 220,
+    ...LAYOUT.kpiItem,
     backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
@@ -165,8 +164,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 0,
   },
   kitchenCard: {
-    flex: 1,
-    minWidth: 260,
+    ...LAYOUT.gridItem,
     maxWidth: "100%",
   },
   kitchenCardSelected: {

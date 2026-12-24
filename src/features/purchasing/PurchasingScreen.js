@@ -398,7 +398,7 @@ export default function PurchasingScreen({
     >
       {/* Page Header */}
       <_View style={styles.pageHeader}>
-        <_View>
+        <_View style={styles.pageHeaderText}>
           <_Text style={styles.pageTitle}>Purchasing & Procurement</_Text>
           <_Text style={styles.pageSubtitle}>
             Full procurement lifecycle: Formulation, Vendor Ordering, Multi-Stage Goods Receiving,

@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, Pressable, useWindowDimensions } from "react-native";
+import { View, Text, Pressable, ScrollView, useWindowDimensions } from "react-native";
 import EmptyState from "./EmptyState";
 import { styles } from "./DataTable.styles";
 
@@ -36,9 +36,50 @@ export default function DataTable({
     );
   }
 
-  // Desktop / Tablet table
-  return (
-    <View style={[styles.tableContainer, style]}>
+  // Phones without a custom card: build a readable card from the column definitions.
+  // First column is the card title, the actions column spans the bottom, the rest are label/value rows.
+  if (isMobile) {
+    const isActions = (col) => col.key === "actions" || /^actions?$/i.test(String(col.title || ""));
+    const [titleCol, ...restCols] = columns;
+    const fieldCols = restCols.filter((col) => !isActions(col));
+    const actionCols = restCols.filter(isActions);
+    const renderValue = (col, item, rowIdx) =>
+      col.render ? (
+        col.render(item, rowIdx)
+      ) : (
+        <Text style={styles.cellText}>{item[col.dataIndex] ?? "—"}</Text>
+      );
+    return (
+      <View style={[styles.mobileList, style]}>
+        {data.map((item, rowIdx) => (
+          <View key={keyExtractor(item, rowIdx)} style={styles.autoCard}>
+            {titleCol ? (
+              <View style={styles.autoCardTitle}>{renderValue(titleCol, item, rowIdx)}</View>
+            ) : null}
+            {fieldCols.map((col, colIdx) => (
+              <View key={col.key || colIdx} style={styles.autoCardRow}>
+                <Text style={styles.autoCardLabel}>{col.title}</Text>
+                <View style={styles.autoCardValue}>{renderValue(col, item, rowIdx)}</View>
+              </View>
+            ))}
+            {actionCols.map((col, colIdx) => (
+              <View key={col.key || `actions-${colIdx}`} style={styles.autoCardActions}>
+                {renderValue(col, item, rowIdx)}
+              </View>
+            ))}
+          </View>
+        ))}
+      </View>
+    );
+  }
+
+  // Desktop / Tablet table. When the columns need more room than the screen has (tablets),
+  // the table scrolls sideways inside its card instead of clipping columns and actions.
+  const minTableWidth =
+    columns.reduce((sum, col) => sum + (col.flex ? col.minWidth || 120 : col.width || 120), 0) + 28;
+  const needsScroll = width < minTableWidth + 64;
+  const table = (
+    <View style={[styles.tableContainer, needsScroll ? { minWidth: minTableWidth } : style]}>
       {/* Table Header */}
       <View style={styles.tableHeaderRow}>
         {columns.map((col, idx) => (
@@ -98,5 +139,16 @@ export default function DataTable({
         );
       })}
     </View>
+  );
+
+  if (!needsScroll) return table;
+  return (
+    <ScrollView
+      horizontal
+      style={[styles.tableScroller, style]}
+      contentContainerStyle={styles.tableScrollContent}
+    >
+      {table}
+    </ScrollView>
   );
 }

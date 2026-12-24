@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { COLORS, SHADOWS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
 
@@ -11,6 +11,12 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     padding: 16,
   },
+  // Phones: bottom sheet that uses the full width and nearly all of the visible height.
+  overlayPhone: {
+    justifyContent: "flex-end",
+    padding: 0,
+    paddingTop: 24,
+  },
   backdrop: {
     ...StyleSheet.absoluteFillObject,
   },
@@ -22,6 +28,12 @@ export const styles = StyleSheet.create({
     borderColor: COLORS.border,
     overflow: "hidden",
     maxHeight: "92%",
+  },
+  dialogPhone: {
+    maxHeight: "100%",
+    borderBottomLeftRadius: 0,
+    borderBottomRightRadius: 0,
+    borderBottomWidth: 0,
   },
   header: {
     flexDirection: "row",
@@ -48,8 +60,13 @@ export const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   closeBtn: {
-    padding: 6,
-    borderRadius: 6,
+    width: 44,
+    height: 44,
+    marginTop: -10,
+    marginRight: -12,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 8,
   },
   body: {
     padding: 20,
@@ -67,6 +84,22 @@ export const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: COLORS.borderSubtle,
   },
+  // Phones: actions stack full-width and clear the home indicator.
+  footerPhone: {
+    flexDirection: "column-reverse",
+    alignItems: "stretch",
+    paddingHorizontal: 16,
+    ...Platform.select({
+      web: { paddingBottom: "max(14px, env(safe-area-inset-bottom))" },
+      default: {},
+    }),
+  },
+  footerGroupPhone: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginLeft: 0,
+    width: "100%",
+  },
   destructiveArea: {
     flexDirection: "row",
     alignItems: "center",
@@ -81,6 +114,10 @@ export const styles = StyleSheet.create({
   },
   actionBtn: {
     minWidth: 84,
+  },
+  actionBtnPhone: {
+    flexGrow: 1,
+    flexBasis: 120,
   },
 });
 

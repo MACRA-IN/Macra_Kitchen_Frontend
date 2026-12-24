@@ -1,6 +1,7 @@
 import { StyleSheet, Platform } from "react-native";
 import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
+import { LAYOUT } from "../../theme/layout";
 
 const styles = StyleSheet.create({
   container: {
@@ -20,8 +21,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   titleArea: {
-    flex: 1,
-    minWidth: 260,
+    ...LAYOUT.shrinkText,
   },
   screenTitle: {
     ...TYPOGRAPHY.pageTitle,
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   headerActions: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     gap: 8,
   },
   filterCard: {
@@ -49,6 +49,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   searchBox: {
+    ...LAYOUT.fieldItem,
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: COLORS.surfaceSubtle,
@@ -57,8 +58,6 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     paddingHorizontal: 10,
     height: 36,
-    flex: 1,
-    minWidth: 220,
   },
   searchInput: {
     flex: 1,
@@ -68,7 +67,7 @@ const styles = StyleSheet.create({
     outlineWidth: 0,
   },
   statusButtons: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     gap: 6,
   },
   storeFilterBar: {
@@ -114,8 +113,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   recipeCard: {
-    flex: 1,
-    minWidth: 0,
+    ...LAYOUT.gridItem,
     maxWidth: 540,
     padding: 16,
     justifyContent: "space-between",

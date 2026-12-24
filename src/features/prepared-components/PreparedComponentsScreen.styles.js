@@ -1,6 +1,7 @@
 import { StyleSheet, Platform } from "react-native";
 import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
+import { LAYOUT } from "../../theme/layout";
 
 const styles = StyleSheet.create({
   container: {
@@ -20,8 +21,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   titleArea: {
-    flex: 1,
-    minWidth: 260,
+    ...LAYOUT.shrinkText,
   },
   screenTitle: {
     ...TYPOGRAPHY.pageTitle,
@@ -34,11 +34,11 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   headerActions: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     gap: 8,
   },
   tabsContainer: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     gap: 8,
     marginBottom: 16,
     borderBottomWidth: 1,
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   statusButtons: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     gap: 6,
   },
   filterChip: {
@@ -131,9 +131,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   batchCard: {
-    width: Platform.OS === "web" ? "calc(50% - 8px)" : "100%",
-    minWidth: 0,
-    maxWidth: Platform.OS === "web" ? "calc(50% - 8px)" : "100%",
+    ...LAYOUT.gridItemWide,
     padding: 16,
     justifyContent: "space-between",
   },

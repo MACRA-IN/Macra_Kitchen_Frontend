@@ -1,6 +1,8 @@
 import React, { useRef, useEffect } from "react";
 import { Modal as RNModal, View, Text, Pressable, Animated, Platform } from "react-native";
 import { COLORS } from "../../theme/colors";
+import { useBreakpoint } from "../../theme/breakpoints";
+import useVisualViewport from "../../hooks/useVisualViewport";
 import Icon from "./Icon";
 import Button from "./Button";
 import { styles, SHADOWS } from "./Modal.styles";
@@ -25,6 +27,9 @@ export default function Modal({
   destructiveActionDisabled = false,
   maxWidth = 480,
 }) {
+  const { isPhone } = useBreakpoint();
+  // Follow the visible viewport so the keyboard never hides the header or the Save/Cancel footer.
+  const viewport = useVisualViewport(visible);
   const scaleAnim = useRef(new Animated.Value(0.94)).current;
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
@@ -52,11 +57,24 @@ export default function Modal({
 
   return (
     <RNModal transparent animationType="fade" visible={visible} onRequestClose={onClose}>
-      <View style={styles.overlay}>
+      <View
+        style={[
+          styles.overlay,
+          isPhone && styles.overlayPhone,
+          viewport && {
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: viewport.offsetTop,
+            height: viewport.height,
+          },
+        ]}
+      >
         <Pressable style={styles.backdrop} onPress={onClose} />
         <Animated.View
           style={[
             styles.dialog,
+            isPhone && styles.dialogPhone,
             SHADOWS.lg,
             {
               maxWidth,
@@ -76,7 +94,7 @@ export default function Modal({
               accessibilityRole="button"
               accessibilityLabel="Close dialog"
             >
-              <Icon name="close" size={16} color={COLORS.textSecondary} />
+              <Icon name="close" size={18} color={COLORS.textSecondary} />
             </Pressable>
           </View>
 
@@ -86,9 +104,9 @@ export default function Modal({
           primaryActionTitle ||
           tertiaryActionTitle ||
           destructiveActionTitle ? (
-            <View style={styles.footer}>
+            <View style={[styles.footer, isPhone && styles.footerPhone]}>
               {destructiveActionTitle && onDestructiveAction ? (
-                <View style={styles.destructiveArea}>
+                <View style={[styles.destructiveArea, isPhone && styles.footerGroupPhone]}>
                   <Button
                     title={destructiveActionTitle}
                     variant="danger"
@@ -96,18 +114,18 @@ export default function Modal({
                     loading={destructiveActionLoading}
                     disabled={destructiveActionDisabled}
                     onPress={onDestructiveAction}
-                    style={styles.actionBtn}
+                    style={[styles.actionBtn, isPhone && styles.actionBtnPhone]}
                   />
                 </View>
               ) : null}
-              <View style={styles.footerActionsRight}>
+              <View style={[styles.footerActionsRight, isPhone && styles.footerGroupPhone]}>
                 {secondaryActionTitle ? (
                   <Button
                     title={secondaryActionTitle}
                     variant="secondary"
                     size="md"
                     onPress={onClose}
-                    style={styles.actionBtn}
+                    style={[styles.actionBtn, isPhone && styles.actionBtnPhone]}
                   />
                 ) : null}
                 {tertiaryActionTitle && onTertiaryAction ? (
@@ -116,7 +134,7 @@ export default function Modal({
                     variant="secondary"
                     size="md"
                     onPress={onTertiaryAction}
-                    style={styles.actionBtn}
+                    style={[styles.actionBtn, isPhone && styles.actionBtnPhone]}
                   />
                 ) : null}
                 {primaryActionTitle && onPrimaryAction ? (
@@ -127,7 +145,7 @@ export default function Modal({
                     loading={primaryActionLoading}
                     disabled={primaryActionDisabled}
                     onPress={onPrimaryAction}
-                    style={styles.actionBtn}
+                    style={[styles.actionBtn, isPhone && styles.actionBtnPhone]}
                   />
                 ) : null}
               </View>

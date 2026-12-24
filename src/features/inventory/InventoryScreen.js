@@ -21,6 +21,10 @@ import InventoryDetailModal from "./components/InventoryDetailModal";
 import InventoryAdjustModal from "./components/InventoryAdjustModal";
 import { styles } from "./InventoryScreen.styles";
 
+// Display only: sums of decimal stock can carry float noise (9.600000000000001).
+const formatQty = (value) =>
+  Number(value || 0).toLocaleString("en-IN", { maximumFractionDigits: 3 });
+
 export default function InventoryScreen({
   selectedStore = "ALL",
   onSelectStore,
@@ -225,7 +229,7 @@ export default function InventoryScreen({
                 }
                 return (
                   <_Text style={styles.qtyVal}>
-                    {item.totalOnHand} {item.stockUnit}
+                    {formatQty(item.totalOnHand)} {item.stockUnit}
                   </_Text>
                 );
               },
@@ -306,7 +310,7 @@ export default function InventoryScreen({
                 <_Text style={styles.mobileMetaLabel}>Balance:</_Text>
                 <_Text style={styles.mobileMetaVal}>
                   {item.hasStockRecord
-                    ? `${item.totalOnHand} ${item.stockUnit}`
+                    ? `${formatQty(item.totalOnHand)} ${item.stockUnit}`
                     : "No stock record"}
                 </_Text>
               </_View>

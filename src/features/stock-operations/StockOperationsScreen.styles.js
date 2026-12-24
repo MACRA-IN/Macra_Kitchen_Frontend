@@ -1,5 +1,6 @@
 import { StyleSheet } from "react-native";
 import { COLORS } from "../../theme/colors";
+import { LAYOUT } from "../../theme/layout";
 import { TYPOGRAPHY } from "../../theme/typography";
 
 export const styles = StyleSheet.create({
@@ -25,8 +26,7 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
   },
   headerTextGroup: {
-    flex: 1,
-    minWidth: 260,
+    ...LAYOUT.shrinkText,
   },
   tagRow: {
     flexDirection: "row",
@@ -63,10 +63,9 @@ export const styles = StyleSheet.create({
     maxWidth: 620,
   },
   headerActionRow: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     alignItems: "center",
     gap: 10,
-    flexWrap: "wrap",
   },
   operationsGrid: {
     flexDirection: "row",
@@ -75,8 +74,7 @@ export const styles = StyleSheet.create({
     marginBottom: 24,
   },
   opCard: {
-    flex: 1,
-    minWidth: 240,
+    ...LAYOUT.fieldItem,
     backgroundColor: COLORS.surface,
     borderRadius: 8,
     borderWidth: 1,
@@ -104,6 +102,8 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: 6,
     marginBottom: 4,
   },
   opTitle: {
@@ -137,8 +137,7 @@ export const styles = StyleSheet.create({
     position: "relative",
   },
   formCol: {
-    flex: 1,
-    minWidth: 280,
+    ...LAYOUT.fieldItem,
   },
   fieldLabel: {
     ...TYPOGRAPHY.captionMedium,
@@ -221,6 +220,7 @@ export const styles = StyleSheet.create({
   submitRow: {
     flexDirection: "row",
     alignItems: "center",
+    flexWrap: "wrap",
     gap: 12,
     marginTop: 20,
     paddingTop: 16,

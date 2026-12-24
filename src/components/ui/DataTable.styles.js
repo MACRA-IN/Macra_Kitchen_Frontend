@@ -10,6 +10,12 @@ export const styles = StyleSheet.create({
     borderColor: COLORS.border,
     overflow: "hidden",
   },
+  tableScroller: {
+    width: "100%",
+  },
+  tableScrollContent: {
+    flexGrow: 1,
+  },
   tableHeaderRow: {
     flexDirection: "row",
     backgroundColor: COLORS.surfaceSubtle,
@@ -71,5 +77,47 @@ export const styles = StyleSheet.create({
   },
   mobileCardWrapper: {
     marginBottom: 6,
+  },
+  autoCard: {
+    backgroundColor: COLORS.surface,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    padding: 14,
+    gap: 10,
+  },
+  autoCardTitle: {
+    paddingBottom: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.borderSubtle,
+  },
+  autoCardRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+    gap: 12,
+  },
+  autoCardLabel: {
+    fontFamily: TYPOGRAPHY.fontFamily,
+    fontSize: 12,
+    fontWeight: "500",
+    color: COLORS.textSecondary,
+    flexShrink: 0,
+    maxWidth: "40%",
+    paddingTop: 2,
+  },
+  autoCardValue: {
+    flex: 1,
+    minWidth: 0,
+    alignItems: "flex-end",
+  },
+  autoCardActions: {
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.borderSubtle,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "flex-end",
+    gap: 8,
   },
 });

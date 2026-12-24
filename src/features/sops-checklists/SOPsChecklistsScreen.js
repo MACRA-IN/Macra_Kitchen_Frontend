@@ -15,6 +15,8 @@ import _Card from "../../components/ui/Card";
 import _Modal from "../../components/ui/Modal";
 import _EmptyState from "../../components/ui/EmptyState";
 import _LoadingState from "../../components/ui/LoadingState";
+import _DataTable from "../../components/ui/DataTable";
+import { useBreakpoint } from "../../theme/breakpoints";
 import { fetchSops } from "../../services/sops.service";
 import useSOPsChecklists from "./hooks/useSOPsChecklists";
 import { SOP_CATEGORIES, TASK_STATUSES } from "./constants";
@@ -78,6 +80,7 @@ export default function SOPsChecklistsScreen({
     inProgressTasks,
     complianceRate,
   } = useSOPsChecklists({ selectedStore });
+  const { isPhone } = useBreakpoint();
 
   const getCategoryBadge = (cat) => {
     switch (cat) {
@@ -110,6 +113,114 @@ export default function SOPsChecklistsScreen({
         return <_Badge variant="default" label={status || "Unknown"} />;
     }
   };
+
+  // One column list drives both the desktop table and the phone cards (shared DataTable).
+  const taskProgress = (task) => {
+    const totalItems = task.sopVersion?.checklistItems?.length || 0;
+    const completedResults = task.results?.length || 0;
+    const progressPct = totalItems > 0 ? Math.round((completedResults / totalItems) * 100) : 0;
+    return { totalItems, completedResults, progressPct };
+  };
+  const formatScheduled = (task) =>
+    task.scheduledAt
+      ? new Date(task.scheduledAt).toLocaleDateString("en-IN", {
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+      : "—";
+  const taskColumns = [
+    {
+      key: "id",
+      title: "Task ID",
+      flex: 1,
+      render: (task) => <_Text style={styles.taskCodeText}>Task #{task.id}</_Text>,
+    },
+    {
+      key: "sop",
+      title: "Standard Procedure (SOP)",
+      flex: 2.5,
+      render: (task) => (
+        <_View>
+          <_Text style={styles.sopTitleText} numberOfLines={1}>
+            {task.sop?.title || "SOP Checklist"}
+          </_Text>
+          <_View style={styles.sopBadgeRow}>
+            {getCategoryBadge(task.sop?.category)}
+            <_Text style={styles.versionBadge}>v{task.sopVersion?.versionNumber || 1}</_Text>
+          </_View>
+        </_View>
+      ),
+    },
+    {
+      key: "store",
+      title: "Kitchen / Store",
+      flex: 1.5,
+      render: (task) => (
+        <_Text style={styles.storeText} numberOfLines={1}>
+          {task.store?.storeName || `Store #${task.storeId}`}
+        </_Text>
+      ),
+    },
+    {
+      key: "staff",
+      title: "Assigned Staff",
+      flex: 1.5,
+      render: (task) => (
+        <_View>
+          <_Text style={styles.reporterNameText} numberOfLines={1}>
+            {task.assignedStaff?.name || `Staff #${task.assignedStaffId}`}
+          </_Text>
+          <_Text style={styles.reporterRoleText}>{task.assignedStaff?.role || "STAFF"}</_Text>
+        </_View>
+      ),
+    },
+    {
+      key: "scheduled",
+      title: "Scheduled At",
+      flex: 1.5,
+      render: (task) => <_Text style={styles.dateTimeText}>{formatScheduled(task)}</_Text>,
+    },
+    {
+      key: "progress",
+      title: "Progress",
+      flex: 1.5,
+      render: (task) => {
+        const { totalItems, completedResults, progressPct } = taskProgress(task);
+        return (
+          <_View style={styles.progressCell}>
+            <_View style={styles.progressBarWrap}>
+              <_View style={[styles.progressBarFill, { width: `${progressPct}%` }]} />
+            </_View>
+            <_Text style={styles.progressText}>
+              {completedResults}/{totalItems} items ({progressPct}%)
+            </_Text>
+          </_View>
+        );
+      },
+    },
+    {
+      key: "status",
+      title: "Status",
+      flex: 1.2,
+      render: (task) => getTaskStatusBadge(task.taskStatus),
+    },
+    {
+      key: "actions",
+      title: "Actions",
+      flex: 1.2,
+      alignEnd: true,
+      render: (task) => (
+        <_Button
+          title={task.taskStatus === "COMPLETED" ? "View Audit" : "Execute"}
+          variant={task.taskStatus === "COMPLETED" ? "outline" : "primary"}
+          size="small"
+          onPress={() => handleOpenExecution(task)}
+        />
+      ),
+    },
+  ];
 
   return (
     <_ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
@@ -191,7 +302,7 @@ export default function SOPsChecklistsScreen({
 
       {/* Metrics Row */}
       <_View style={styles.metricsGrid}>
-        <_Card style={styles.metricCard}>
+        <_Card style={[styles.metricCard, isPhone && styles.metricCardPhone]}>
           <_View style={styles.metricHeader}>
             <_Text style={styles.metricLabel}>Active Procedures</_Text>
             <_View style={[styles.metricIconWrap, { backgroundColor: COLORS.primaryLight }]}>
@@ -202,7 +313,7 @@ export default function SOPsChecklistsScreen({
           <_Text style={styles.metricSub}>SOP definitions in database</_Text>
         </_Card>
 
-        <_Card style={styles.metricCard}>
+        <_Card style={[styles.metricCard, isPhone && styles.metricCardPhone]}>
           <_View style={styles.metricHeader}>
             <_Text style={styles.metricLabel}>Checklists Scheduled</_Text>
             <_View style={[styles.metricIconWrap, { backgroundColor: COLORS.warningBg }]}>
@@ -213,7 +324,7 @@ export default function SOPsChecklistsScreen({
           <_Text style={styles.metricSub}>Execution instances logged</_Text>
         </_Card>
 
-        <_Card style={styles.metricCard}>
+        <_Card style={[styles.metricCard, isPhone && styles.metricCardPhone]}>
           <_View style={styles.metricHeader}>
             <_Text style={styles.metricLabel}>Completed Audits</_Text>
             <_View style={[styles.metricIconWrap, { backgroundColor: COLORS.successBg }]}>
@@ -224,7 +335,7 @@ export default function SOPsChecklistsScreen({
           <_Text style={styles.metricSub}>100% verified checklist passes</_Text>
         </_Card>
 
-        <_Card style={styles.metricCard}>
+        <_Card style={[styles.metricCard, isPhone && styles.metricCardPhone]}>
           <_View style={styles.metricHeader}>
             <_Text style={styles.metricLabel}>Store Compliance</_Text>
             <_View style={[styles.metricIconWrap, { backgroundColor: COLORS.primarySoft }]}>
@@ -296,101 +407,44 @@ export default function SOPsChecklistsScreen({
                 }}
               />
             </_Card>
+          ) : isPhone ? (
+            <_DataTable
+              columns={taskColumns}
+              data={tasks}
+              keyExtractor={(task) => String(task.id)}
+            />
           ) : (
             <_Card style={styles.tableCard}>
               <_View style={styles.tableHeaderRow}>
-                <_Text style={[styles.tableColHeader, { flex: 1 }]}>Task ID</_Text>
-                <_Text style={[styles.tableColHeader, { flex: 2.5 }]}>
-                  Standard Procedure (SOP)
-                </_Text>
-                <_Text style={[styles.tableColHeader, { flex: 1.5 }]}>Kitchen / Store</_Text>
-                <_Text style={[styles.tableColHeader, { flex: 1.5 }]}>Assigned Staff</_Text>
-                <_Text style={[styles.tableColHeader, { flex: 1.5 }]}>Scheduled At</_Text>
-                <_Text style={[styles.tableColHeader, { flex: 1.5 }]}>Progress</_Text>
-                <_Text style={[styles.tableColHeader, { flex: 1.2 }]}>Status</_Text>
-                <_Text style={[styles.tableColHeader, { flex: 1.2, textAlign: "right" }]}>
-                  Actions
-                </_Text>
+                {taskColumns.map((col) => (
+                  <_Text
+                    key={col.key}
+                    style={[
+                      styles.tableColHeader,
+                      { flex: col.flex },
+                      col.alignEnd && styles.textRight,
+                    ]}
+                  >
+                    {col.title}
+                  </_Text>
+                ))}
               </_View>
 
-              {tasks.map((task, idx) => {
-                const totalItems = task.sopVersion?.checklistItems?.length || 0;
-                const completedResults = task.results?.length || 0;
-                const progressPct =
-                  totalItems > 0 ? Math.round((completedResults / totalItems) * 100) : 0;
-                const schedTime = task.scheduledAt
-                  ? new Date(task.scheduledAt).toLocaleDateString("en-IN", {
-                      month: "short",
-                      day: "numeric",
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })
-                  : "—";
-
-                return (
-                  <_View
-                    key={String(task.id)}
-                    style={[styles.tableRow, idx % 2 === 1 && styles.tableRowEven]}
-                  >
-                    <_View style={[styles.tableCell, { flex: 1 }]}>
-                      <_Text style={styles.taskCodeText}>Task #{task.id}</_Text>
+              {tasks.map((task, idx) => (
+                <_View
+                  key={String(task.id)}
+                  style={[styles.tableRow, idx % 2 === 1 && styles.tableRowEven]}
+                >
+                  {taskColumns.map((col) => (
+                    <_View
+                      key={col.key}
+                      style={[styles.tableCell, { flex: col.flex }, col.alignEnd && styles.cellEnd]}
+                    >
+                      {col.render(task)}
                     </_View>
-
-                    <_View style={[styles.tableCell, { flex: 2.5 }]}>
-                      <_Text style={styles.sopTitleText} numberOfLines={1}>
-                        {task.sop?.title || "SOP Checklist"}
-                      </_Text>
-                      <_View style={{ flexDirection: "row", gap: 6, marginTop: 4 }}>
-                        {getCategoryBadge(task.sop?.category)}
-                        <_Text style={styles.versionBadge}>
-                          v{task.sopVersion?.versionNumber || 1}
-                        </_Text>
-                      </_View>
-                    </_View>
-
-                    <_View style={[styles.tableCell, { flex: 1.5 }]}>
-                      <_Text style={styles.storeText} numberOfLines={1}>
-                        {task.store?.storeName || `Store #${task.storeId}`}
-                      </_Text>
-                    </_View>
-
-                    <_View style={[styles.tableCell, { flex: 1.5 }]}>
-                      <_Text style={styles.reporterNameText} numberOfLines={1}>
-                        {task.assignedStaff?.name || `Staff #${task.assignedStaffId}`}
-                      </_Text>
-                      <_Text style={styles.reporterRoleText}>
-                        {task.assignedStaff?.role || "STAFF"}
-                      </_Text>
-                    </_View>
-
-                    <_View style={[styles.tableCell, { flex: 1.5 }]}>
-                      <_Text style={styles.dateTimeText}>{schedTime}</_Text>
-                    </_View>
-
-                    <_View style={[styles.tableCell, { flex: 1.5 }]}>
-                      <_View style={styles.progressBarWrap}>
-                        <_View style={[styles.progressBarFill, { width: `${progressPct}%` }]} />
-                      </_View>
-                      <_Text style={styles.progressText}>
-                        {completedResults}/{totalItems} items ({progressPct}%)
-                      </_Text>
-                    </_View>
-
-                    <_View style={[styles.tableCell, { flex: 1.2 }]}>
-                      {getTaskStatusBadge(task.taskStatus)}
-                    </_View>
-
-                    <_View style={[styles.tableCell, { flex: 1.2, alignItems: "flex-end" }]}>
-                      <_Button
-                        title={task.taskStatus === "COMPLETED" ? "View Audit" : "Execute"}
-                        variant={task.taskStatus === "COMPLETED" ? "outline" : "primary"}
-                        size="small"
-                        onPress={() => handleOpenExecution(task)}
-                      />
-                    </_View>
-                  </_View>
-                );
-              })}
+                  ))}
+                </_View>
+              ))}
             </_Card>
           )}
         </>
@@ -546,6 +600,9 @@ export default function SOPsChecklistsScreen({
         visible={scheduleModalOpen}
         onClose={() => setScheduleModalOpen(false)}
         title="Schedule Checklist Run for Kitchen"
+        primaryActionTitle={scheduleSubmitting ? "Scheduling..." : "Confirm & Schedule"}
+        onPrimaryAction={handleScheduleSubmit}
+        primaryActionDisabled={scheduleSubmitting}
       >
         <_ScrollView style={styles.modalScroll}>
           {scheduleError && (
@@ -623,21 +680,6 @@ export default function SOPsChecklistsScreen({
               </_Pressable>
             ))}
           </_View>
-
-          <_View style={styles.modalFooter}>
-            <_Button
-              title="Cancel"
-              variant="outline"
-              onPress={() => setScheduleModalOpen(false)}
-              disabled={scheduleSubmitting}
-            />
-            <_Button
-              title={scheduleSubmitting ? "Scheduling..." : "Confirm & Schedule"}
-              variant="primary"
-              onPress={handleScheduleSubmit}
-              disabled={scheduleSubmitting}
-            />
-          </_View>
         </_ScrollView>
       </_Modal>
 
@@ -650,6 +692,12 @@ export default function SOPsChecklistsScreen({
             ? `Checklist Execution: ${executingTask.sop?.title || `Task #${executingTask.id}`}`
             : "Checklist Execution"
         }
+        secondaryActionTitle={null}
+        primaryActionTitle={executingTask ? "Done / Close" : undefined}
+        onPrimaryAction={() => {
+          setExecModalOpen(false);
+          loadTasks();
+        }}
       >
         {executingTask && (
           <_ScrollView style={styles.modalScroll}>
@@ -776,17 +824,6 @@ export default function SOPsChecklistsScreen({
                 </_View>
               );
             })}
-
-            <_View style={styles.modalFooter}>
-              <_Button
-                title="Done / Close"
-                variant="primary"
-                onPress={() => {
-                  setExecModalOpen(false);
-                  loadTasks();
-                }}
-              />
-            </_View>
           </_ScrollView>
         )}
       </_Modal>
@@ -796,6 +833,9 @@ export default function SOPsChecklistsScreen({
         visible={createSopModalOpen}
         onClose={() => setCreateSopModalOpen(false)}
         title="Formulate New Standard Operating Procedure (SOP)"
+        primaryActionTitle={sopSubmitting ? "Creating..." : "Save & Publish SOP"}
+        onPrimaryAction={handleCreateSopSubmit}
+        primaryActionDisabled={sopSubmitting}
       >
         <_ScrollView style={styles.modalScroll}>
           {sopFormError && (
@@ -930,21 +970,6 @@ export default function SOPsChecklistsScreen({
               )}
             </_View>
           ))}
-
-          <_View style={styles.modalFooter}>
-            <_Button
-              title="Cancel"
-              variant="outline"
-              onPress={() => setCreateSopModalOpen(false)}
-              disabled={sopSubmitting}
-            />
-            <_Button
-              title={sopSubmitting ? "Creating..." : "Save & Publish SOP"}
-              variant="primary"
-              onPress={handleCreateSopSubmit}
-              disabled={sopSubmitting}
-            />
-          </_View>
         </_ScrollView>
       </_Modal>
     </_ScrollView>

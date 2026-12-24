@@ -1,6 +1,7 @@
 import { StyleSheet } from "react-native";
 import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
+import { LAYOUT } from "../../theme/layout";
 
 const styles = StyleSheet.create({
   container: {
@@ -20,9 +21,12 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   titleRow: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     alignItems: "center",
     gap: 12,
+  },
+  pageHeaderText: {
+    ...LAYOUT.shrinkText,
   },
   pageTitle: {
     ...TYPOGRAPHY.pageTitle,
@@ -56,7 +60,7 @@ const styles = StyleSheet.create({
     color: COLORS.primary,
   },
   headerActions: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     alignItems: "center",
     gap: 10,
   },
@@ -67,11 +71,10 @@ const styles = StyleSheet.create({
     marginBottom: 22,
   },
   kpiCard: {
-    flex: 1,
-    minWidth: 180,
+    ...LAYOUT.kpiItem,
   },
   tabsContainer: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.border,
     marginBottom: 20,
@@ -133,13 +136,11 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   roleFilterRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    ...LAYOUT.wrapRow,
     gap: 6,
   },
   storeFilterChips: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    ...LAYOUT.wrapRow,
     gap: 6,
   },
   filterPill: {
@@ -282,8 +283,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   roleCardBox: {
-    flex: 1,
-    minWidth: 280,
+    ...LAYOUT.gridItem,
     backgroundColor: COLORS.surfaceSubtle,
     borderRadius: 8,
     borderWidth: 1,

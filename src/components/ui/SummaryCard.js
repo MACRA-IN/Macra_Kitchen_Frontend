@@ -1,5 +1,6 @@
 import React from "react";
 import { View, Text, Pressable } from "react-native";
+import { useBreakpoint } from "../../theme/breakpoints";
 import Icon from "./Icon";
 import Badge from "./Badge";
 import { styles, summaryCardSemanticStatus, SHADOWS } from "./SummaryCard.styles";
@@ -28,6 +29,7 @@ export default function SummaryCard({
   const cardBadge = badgeText || badge || null;
   const effectiveStatus = (status || urgency || "default").toLowerCase();
 
+  const { isPhone } = useBreakpoint();
   const config = summaryCardSemanticStatus[effectiveStatus] || summaryCardSemanticStatus.default;
 
   return (
@@ -35,6 +37,7 @@ export default function SummaryCard({
       onPress={onPress}
       style={({ hovered, pressed }) => [
         styles.card,
+        isPhone && styles.cardPhone,
         SHADOWS.sm,
         hovered && styles.cardHovered,
         pressed && styles.cardPressed,
@@ -54,7 +57,7 @@ export default function SummaryCard({
       </View>
 
       <View style={styles.valueRow}>
-        <Text style={[styles.value, { color: config.valueColor }]}>
+        <Text style={[styles.value, isPhone && styles.valuePhone, { color: config.valueColor }]}>
           {value !== undefined && value !== null ? value : "—"}
         </Text>
         {cardBadge ? (

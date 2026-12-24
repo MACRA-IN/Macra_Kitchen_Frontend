@@ -2,6 +2,7 @@ import { StyleSheet } from "react-native";
 import { COLORS } from "../../theme/colors";
 import { SHADOWS } from "../../theme/shadows";
 import { TYPOGRAPHY } from "../../theme/typography";
+import { LAYOUT } from "../../theme/layout";
 
 export const styles = StyleSheet.create({
   container: {
@@ -26,8 +27,7 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
   },
   headerTextGroup: {
-    flex: 1,
-    minWidth: 260,
+    ...LAYOUT.shrinkText,
   },
   tagRow: {
     flexDirection: "row",
@@ -64,7 +64,7 @@ export const styles = StyleSheet.create({
     maxWidth: 620,
   },
   headerActionRow: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     alignItems: "center",
     gap: 10,
   },
@@ -94,8 +94,7 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
   },
   searchBox: {
-    flex: 1,
-    minWidth: 260,
+    ...LAYOUT.fieldItem,
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: COLORS.surface,
@@ -164,8 +163,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 0,
   },
   storeCard: {
-    flex: 1,
-    minWidth: 0,
+    ...LAYOUT.gridItem,
     maxWidth: "100%",
     backgroundColor: COLORS.surface,
   },

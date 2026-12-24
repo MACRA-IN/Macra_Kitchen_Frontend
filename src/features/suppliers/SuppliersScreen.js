@@ -182,7 +182,7 @@ export default function SuppliersScreen({ onNavigateModule: _onNavigateModule })
     >
       {/* Header */}
       <_View style={styles.pageHeader}>
-        <_View>
+        <_View style={styles.pageHeaderText}>
           <_Text style={styles.pageTitle}>Suppliers Directory</_Text>
           <_Text style={styles.pageSubtitle}>
             Verified vendor network, procurement contracts, and supplier contacts from PostgreSQL.

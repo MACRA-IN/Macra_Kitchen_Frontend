@@ -41,6 +41,13 @@ export const styles = StyleSheet.create({
   content: {
     padding: 20,
   },
+  // Phones: less inset so card content keeps its width.
+  headerPhone: {
+    paddingHorizontal: 14,
+  },
+  contentPhone: {
+    padding: 14,
+  },
 });
 
 export { SHADOWS };

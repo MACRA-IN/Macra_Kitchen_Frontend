@@ -1,6 +1,7 @@
 import { StyleSheet } from "react-native";
 import { COLORS, SHADOWS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
+import { LAYOUT } from "../../theme/layout";
 
 export const styles = StyleSheet.create({
   card: {
@@ -9,10 +10,12 @@ export const styles = StyleSheet.create({
     padding: 20,
     borderWidth: 1,
     borderColor: COLORS.border,
-    flex: 1,
-    minWidth: 200,
+    ...LAYOUT.kpiItem,
     justifyContent: "space-between",
     cursor: "pointer",
+  },
+  cardPhone: {
+    padding: 14,
   },
   cardHovered: {
     borderColor: COLORS.primaryBorder,
@@ -49,6 +52,8 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "baseline",
     justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: 6,
     marginVertical: 4,
   },
   value: {
@@ -58,6 +63,9 @@ export const styles = StyleSheet.create({
     color: COLORS.textPrimary,
     letterSpacing: -0.2,
     fontVariant: ["tabular-nums"],
+  },
+  valuePhone: {
+    fontSize: 22,
   },
   detail: {
     fontFamily: TYPOGRAPHY.fontFamily,

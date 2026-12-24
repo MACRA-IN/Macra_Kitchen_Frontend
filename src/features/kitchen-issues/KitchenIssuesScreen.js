@@ -14,6 +14,8 @@ import _Card from "../../components/ui/Card";
 import _Modal from "../../components/ui/Modal";
 import _EmptyState from "../../components/ui/EmptyState";
 import _LoadingState from "../../components/ui/LoadingState";
+import _DataTable from "../../components/ui/DataTable";
+import { useBreakpoint } from "../../theme/breakpoints";
 import useKitchenIssues from "./hooks/useKitchenIssues";
 import { ISSUE_TYPES, STATUS_OPTIONS } from "./constants";
 import styles from "./KitchenIssuesScreen.styles";
@@ -61,6 +63,7 @@ export default function KitchenIssuesScreen({
     handleOpenDetails,
     handleResolutionSubmit,
   } = useKitchenIssues({ selectedStore });
+  const { isPhone } = useBreakpoint();
 
   const getStatusBadge = (status) => {
     switch (status) {
@@ -90,6 +93,102 @@ export default function KitchenIssuesScreen({
     }
   };
 
+  // One column list drives both the desktop table and the phone cards (shared DataTable).
+  const formatReportedDate = (issue) =>
+    issue.reportedAt
+      ? new Date(issue.reportedAt).toLocaleDateString("en-IN", {
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+      : "—";
+  const issueColumns = [
+    {
+      key: "code",
+      title: "Issue Code",
+      flex: 1.2,
+      render: (issue) => (
+        <_View>
+          <_Text style={styles.issueCodeText}>{issue.issueCode || `KI#${issue.id}`}</_Text>
+          <_Text style={styles.reportedDateSub}>{formatReportedDate(issue)}</_Text>
+        </_View>
+      ),
+    },
+    { key: "type", title: "Type", flex: 1.2, render: (issue) => getTypeBadge(issue.issueType) },
+    {
+      key: "store",
+      title: "Kitchen / Store",
+      flex: 1.5,
+      render: (issue) => (
+        <_Text style={styles.storeText} numberOfLines={1}>
+          {issue.store?.storeName || `Store #${issue.storeId}`}
+        </_Text>
+      ),
+    },
+    {
+      key: "description",
+      title: "Description",
+      flex: 3,
+      render: (issue) => (
+        <_Text style={styles.descriptionText} numberOfLines={2}>
+          {issue.description}
+        </_Text>
+      ),
+    },
+    {
+      key: "item",
+      title: "Item / Resource",
+      flex: 1.8,
+      render: (issue) =>
+        issue.item ? (
+          <_View>
+            <_Text style={styles.itemNameText} numberOfLines={1}>
+              {issue.item.itemName}
+            </_Text>
+            <_Text style={styles.itemCodeText}>{issue.item.itemCode}</_Text>
+          </_View>
+        ) : (
+          <_Text style={styles.mutedText}>General / None</_Text>
+        ),
+    },
+    {
+      key: "reporter",
+      title: "Reported By",
+      flex: 1.5,
+      render: (issue) => (
+        <_View>
+          <_Text style={styles.reporterNameText} numberOfLines={1}>
+            {issue.reportedBy?.name || `Staff #${issue.reportedByStaffId}`}
+          </_Text>
+          {issue.reportedBy?.role && (
+            <_Text style={styles.reporterRoleText}>{issue.reportedBy.role}</_Text>
+          )}
+        </_View>
+      ),
+    },
+    {
+      key: "status",
+      title: "Status",
+      flex: 1.2,
+      render: (issue) => getStatusBadge(issue.resolutionStatus),
+    },
+    {
+      key: "actions",
+      title: "Actions",
+      flex: 1.2,
+      alignEnd: true,
+      render: (issue) => (
+        <_Button
+          title={issue.resolutionStatus === "RESOLVED" ? "View" : "Resolve"}
+          variant={issue.resolutionStatus === "RESOLVED" ? "outline" : "primary"}
+          size="small"
+          onPress={() => handleOpenDetails(issue)}
+        />
+      ),
+    },
+  ];
+
   return (
     <_ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
       {/* Top Header */}
@@ -116,7 +215,7 @@ export default function KitchenIssuesScreen({
 
       {/* Metrics Row */}
       <_View style={styles.metricsGrid}>
-        <_Card style={styles.metricCard}>
+        <_Card style={[styles.metricCard, isPhone && styles.metricCardPhone]}>
           <_View style={styles.metricHeader}>
             <_Text style={styles.metricLabel}>Total Issues</_Text>
             <_View style={[styles.metricIconWrap, { backgroundColor: COLORS.primaryLight }]}>
@@ -127,7 +226,7 @@ export default function KitchenIssuesScreen({
           <_Text style={styles.metricSub}>Recorded incident logs</_Text>
         </_Card>
 
-        <_Card style={styles.metricCard}>
+        <_Card style={[styles.metricCard, isPhone && styles.metricCardPhone]}>
           <_View style={styles.metricHeader}>
             <_Text style={styles.metricLabel}>Open Bottlenecks</_Text>
             <_View style={[styles.metricIconWrap, { backgroundColor: COLORS.warningBg }]}>
@@ -138,7 +237,7 @@ export default function KitchenIssuesScreen({
           <_Text style={styles.metricSub}>Awaiting kitchen supervisor action</_Text>
         </_Card>
 
-        <_Card style={styles.metricCard}>
+        <_Card style={[styles.metricCard, isPhone && styles.metricCardPhone]}>
           <_View style={styles.metricHeader}>
             <_Text style={styles.metricLabel}>In Progress</_Text>
             <_View style={[styles.metricIconWrap, { backgroundColor: COLORS.primarySoft }]}>
@@ -151,7 +250,7 @@ export default function KitchenIssuesScreen({
           <_Text style={styles.metricSub}>Currently being addressed</_Text>
         </_Card>
 
-        <_Card style={styles.metricCard}>
+        <_Card style={[styles.metricCard, isPhone && styles.metricCardPhone]}>
           <_View style={styles.metricHeader}>
             <_Text style={styles.metricLabel}>Resolved</_Text>
             <_View style={[styles.metricIconWrap, { backgroundColor: COLORS.successBg }]}>
@@ -265,96 +364,46 @@ export default function KitchenIssuesScreen({
             }
           />
         </_Card>
+      ) : isPhone ? (
+        <_DataTable
+          columns={issueColumns}
+          data={filteredIssues}
+          keyExtractor={(issue) => String(issue.id)}
+        />
       ) : (
         <_Card style={styles.tableCard}>
           {/* Table Header */}
           <_View style={styles.tableHeaderRow}>
-            <_Text style={[styles.tableColHeader, { flex: 1.2 }]}>Issue Code</_Text>
-            <_Text style={[styles.tableColHeader, { flex: 1.2 }]}>Type</_Text>
-            <_Text style={[styles.tableColHeader, { flex: 1.5 }]}>Kitchen / Store</_Text>
-            <_Text style={[styles.tableColHeader, { flex: 3 }]}>Description</_Text>
-            <_Text style={[styles.tableColHeader, { flex: 1.8 }]}>Item / Resource</_Text>
-            <_Text style={[styles.tableColHeader, { flex: 1.5 }]}>Reported By</_Text>
-            <_Text style={[styles.tableColHeader, { flex: 1.2 }]}>Status</_Text>
-            <_Text style={[styles.tableColHeader, { flex: 1.2, textAlign: "right" }]}>
-              Actions
-            </_Text>
+            {issueColumns.map((col) => (
+              <_Text
+                key={col.key}
+                style={[
+                  styles.tableColHeader,
+                  { flex: col.flex },
+                  col.alignEnd && styles.textRight,
+                ]}
+              >
+                {col.title}
+              </_Text>
+            ))}
           </_View>
 
           {/* Table Rows */}
-          {filteredIssues.map((issue, idx) => {
-            const reportedDate = issue.reportedAt
-              ? new Date(issue.reportedAt).toLocaleDateString("en-IN", {
-                  month: "short",
-                  day: "numeric",
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })
-              : "—";
-
-            return (
-              <_View
-                key={String(issue.id)}
-                style={[styles.tableRow, idx % 2 === 1 && styles.tableRowEven]}
-              >
-                <_View style={[styles.tableCell, { flex: 1.2 }]}>
-                  <_Text style={styles.issueCodeText}>{issue.issueCode || `KI#${issue.id}`}</_Text>
-                  <_Text style={styles.reportedDateSub}>{reportedDate}</_Text>
+          {filteredIssues.map((issue, idx) => (
+            <_View
+              key={String(issue.id)}
+              style={[styles.tableRow, idx % 2 === 1 && styles.tableRowEven]}
+            >
+              {issueColumns.map((col) => (
+                <_View
+                  key={col.key}
+                  style={[styles.tableCell, { flex: col.flex }, col.alignEnd && styles.cellEnd]}
+                >
+                  {col.render(issue)}
                 </_View>
-
-                <_View style={[styles.tableCell, { flex: 1.2 }]}>
-                  {getTypeBadge(issue.issueType)}
-                </_View>
-
-                <_View style={[styles.tableCell, { flex: 1.5 }]}>
-                  <_Text style={styles.storeText} numberOfLines={1}>
-                    {issue.store?.storeName || `Store #${issue.storeId}`}
-                  </_Text>
-                </_View>
-
-                <_View style={[styles.tableCell, { flex: 3 }]}>
-                  <_Text style={styles.descriptionText} numberOfLines={2}>
-                    {issue.description}
-                  </_Text>
-                </_View>
-
-                <_View style={[styles.tableCell, { flex: 1.8 }]}>
-                  {issue.item ? (
-                    <_View>
-                      <_Text style={styles.itemNameText} numberOfLines={1}>
-                        {issue.item.itemName}
-                      </_Text>
-                      <_Text style={styles.itemCodeText}>{issue.item.itemCode}</_Text>
-                    </_View>
-                  ) : (
-                    <_Text style={styles.mutedText}>General / None</_Text>
-                  )}
-                </_View>
-
-                <_View style={[styles.tableCell, { flex: 1.5 }]}>
-                  <_Text style={styles.reporterNameText} numberOfLines={1}>
-                    {issue.reportedBy?.name || `Staff #${issue.reportedByStaffId}`}
-                  </_Text>
-                  {issue.reportedBy?.role && (
-                    <_Text style={styles.reporterRoleText}>{issue.reportedBy.role}</_Text>
-                  )}
-                </_View>
-
-                <_View style={[styles.tableCell, { flex: 1.2 }]}>
-                  {getStatusBadge(issue.resolutionStatus)}
-                </_View>
-
-                <_View style={[styles.tableCell, { flex: 1.2, alignItems: "flex-end" }]}>
-                  <_Button
-                    title={issue.resolutionStatus === "RESOLVED" ? "View" : "Resolve"}
-                    variant={issue.resolutionStatus === "RESOLVED" ? "outline" : "primary"}
-                    size="small"
-                    onPress={() => handleOpenDetails(issue)}
-                  />
-                </_View>
-              </_View>
-            );
-          })}
+              ))}
+            </_View>
+          ))}
         </_Card>
       )}
 
@@ -363,7 +412,9 @@ export default function KitchenIssuesScreen({
         visible={reportModalOpen}
         onClose={() => setReportModalOpen(false)}
         title="Report Kitchen Issue or Bottleneck"
-        secondaryActionTitle={null}
+        primaryActionTitle={submitting ? "Submitting..." : "Submit Incident Report"}
+        onPrimaryAction={handleReportSubmit}
+        primaryActionDisabled={submitting}
       >
         <_ScrollView style={styles.modalScroll}>
           {formError && (
@@ -457,21 +508,6 @@ export default function KitchenIssuesScreen({
             value={reportForm.description}
             onChangeText={(txt) => setReportForm((p) => ({ ...p, description: txt }))}
           />
-
-          <_View style={styles.modalFooter}>
-            <_Button
-              title="Cancel"
-              variant="outline"
-              onPress={() => setReportModalOpen(false)}
-              disabled={submitting}
-            />
-            <_Button
-              title={submitting ? "Submitting..." : "Submit Incident Report"}
-              variant="primary"
-              onPress={handleReportSubmit}
-              disabled={submitting}
-            />
-          </_View>
         </_ScrollView>
       </_Modal>
 
@@ -484,6 +520,12 @@ export default function KitchenIssuesScreen({
             ? `Incident Audit: ${selectedIssue.issueCode || `KI#${selectedIssue.id}`}`
             : "Issue Details"
         }
+        secondaryActionTitle="Close"
+        primaryActionTitle={
+          selectedIssue ? (resolving ? "Saving..." : "Save Status & Notes") : undefined
+        }
+        onPrimaryAction={handleResolutionSubmit}
+        primaryActionDisabled={resolving}
       >
         {selectedIssue && (
           <_ScrollView style={styles.modalScroll}>
@@ -576,21 +618,6 @@ export default function KitchenIssuesScreen({
                 {selectedIssue.resolvedBy?.name ? ` by ${selectedIssue.resolvedBy.name}` : ""}.
               </_Text>
             )}
-
-            <_View style={styles.modalFooter}>
-              <_Button
-                title="Close"
-                variant="outline"
-                onPress={() => setDetailsModalOpen(false)}
-                disabled={resolving}
-              />
-              <_Button
-                title={resolving ? "Saving..." : "Save Status & Notes"}
-                variant="primary"
-                onPress={handleResolutionSubmit}
-                disabled={resolving}
-              />
-            </_View>
           </_ScrollView>
         )}
       </_Modal>

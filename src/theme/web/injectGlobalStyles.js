@@ -42,10 +42,36 @@ export function injectGlobalWebStyles() {
       width: 100% !important;
       height: 100% !important;
       min-height: 100vh !important;
+      min-height: 100dvh !important;
       margin: 0 !important;
       padding: 0 !important;
       overflow-x: hidden;
       background-color: #FFFBFC;
+    }
+
+    /* === PHONES & TABLETS (desktop is unchanged) === */
+    @media (max-width: 1023px), (pointer: coarse) {
+      /* 16px stops iOS Safari zooming into a field on focus. */
+      input, textarea, select {
+        font-size: 16px !important;
+      }
+      /* 44px fields: a bare input grows itself; a search box (icon + input) grows its wrapper. */
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]) {
+        min-height: 44px;
+      }
+      div:has(> input):has(> svg, > div) {
+        min-height: 44px;
+      }
+      div:has(> input):has(> svg, > div) > input {
+        min-height: 0;
+      }
+      /* Minimum 44px touch targets for buttons, tabs, chips and pressable rows. */
+      /* RN-Web renders a Pressable without an accessibilityRole as a focusable div (tabindex=0). */
+      button, [role="button"], [role="tab"], [role="checkbox"], [role="switch"], [role="link"], a[href],
+      div[tabindex="0"] {
+        min-height: 44px;
+        min-width: 44px;
+      }
     }
 
     /* === ROOT LANDING & SMOOTH ENTRANCES === */

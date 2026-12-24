@@ -1,4 +1,5 @@
 import { StyleSheet, Platform } from "react-native";
+import { LAYOUT } from "../../theme/layout";
 import { COLORS } from "../../theme/colors";
 
 const styles = StyleSheet.create({
@@ -20,8 +21,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   headerLeft: {
-    flex: 1,
-    minWidth: 280,
+    ...LAYOUT.shrinkText,
   },
   title: {
     fontSize: 22,
@@ -69,13 +69,22 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   metricCard: {
-    flex: 1,
-    minWidth: 220,
+    ...LAYOUT.kpiItem,
     padding: 18,
     backgroundColor: COLORS.surface,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: COLORS.border,
+  },
+  metricCardPhone: {
+    padding: 0,
+    marginBottom: 0,
+  },
+  metricContentPhone: {
+    padding: 14,
+  },
+  metricValuePhone: {
+    fontSize: 22,
   },
   metricHeader: {
     flexDirection: "row",
@@ -137,8 +146,7 @@ const styles = StyleSheet.create({
     paddingTop: 2,
   },
   statusTabsList: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    ...LAYOUT.wrapRow,
     alignItems: "center",
     gap: 8,
   },
@@ -161,8 +169,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   searchInputWrap: {
-    flex: 1,
-    minWidth: 240,
+    ...LAYOUT.fieldItem,
     height: 40,
     flexDirection: "row",
     alignItems: "center",
@@ -406,6 +413,7 @@ const styles = StyleSheet.create({
   orderCardTopRight: {
     flexDirection: "row",
     alignItems: "center",
+    flexWrap: "wrap",
     gap: 12,
   },
   orderTimeText: {
@@ -442,8 +450,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryLight,
   },
   customerBlock: {
-    flex: 1,
-    minWidth: 180,
+    ...LAYOUT.fieldItem,
     gap: 3,
   },
   customerNameText: {
@@ -460,8 +467,7 @@ const styles = StyleSheet.create({
     color: COLORS.textMuted,
   },
   itemsBlock: {
-    flex: 1.5,
-    minWidth: 220,
+    ...LAYOUT.fieldItem,
     gap: 4,
   },
   dishItemRow: {
@@ -491,6 +497,18 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
     gap: 16,
     marginLeft: "auto",
+  },
+  orderCardRightSectionPhone: {
+    flexBasis: "100%",
+    flexWrap: "wrap",
+    marginLeft: 0,
+    justifyContent: "space-between",
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.borderSubtle,
+  },
+  priceBlockPhone: {
+    alignItems: "flex-start",
   },
   priceBlock: {
     alignItems: "flex-end",

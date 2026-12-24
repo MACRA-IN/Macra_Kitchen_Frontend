@@ -63,7 +63,9 @@ export default function Header({
                 <Text style={styles.breadcrumbCurrent}>{activeTitle}</Text>
               </View>
             ) : null}
-            <Text style={styles.screenHeading} numberOfLines={1}>{activeTitle}</Text>
+            <Text style={styles.screenHeading} numberOfLines={1}>
+              {activeTitle}
+            </Text>
           </View>
         </View>
 
@@ -84,12 +86,13 @@ export default function Header({
           {/* Quick Action Button */}
           {onOpenQuickAction ? (
             <Button
-              title={isMobile ? "Action" : "Quick Action"}
+              title={isMobile ? undefined : "Quick Action"}
+              accessibilityLabel="Quick Action"
               variant="primary"
               size="sm"
               iconLeft="plus"
               onPress={onOpenQuickAction}
-              style={styles.quickActionBtn}
+              style={[styles.quickActionBtn, isMobile && styles.quickActionBtnIcon]}
             />
           ) : null}
 
@@ -249,6 +252,10 @@ const styles = StyleSheet.create({
   quickActionBtn: {
     minHeight: 44,
     paddingHorizontal: 12,
+  },
+  quickActionBtnIcon: {
+    width: 44,
+    paddingHorizontal: 0,
   },
   iconBtn: {
     width: 44,

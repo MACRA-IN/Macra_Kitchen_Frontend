@@ -15,6 +15,7 @@ export default function Button({
   loading = false,
   style,
   textStyle,
+  accessibilityLabel,
 }) {
   const v = buttonVariants[variant] || buttonVariants.primary;
 
@@ -51,6 +52,7 @@ export default function Button({
       onPress={disabled || loading ? null : onPress}
       style={getButtonStyles}
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel || (typeof title === "string" ? title : undefined)}
       accessibilityState={{ disabled: disabled || loading }}
     >
       {loading ? (
@@ -58,7 +60,12 @@ export default function Button({
       ) : (
         <View style={styles.contentRow}>
           {iconLeft ? (
-            <Icon name={iconLeft} size={iconSize} color={textColor} style={styles.iconLeft} />
+            <Icon
+              name={iconLeft}
+              size={iconSize}
+              color={textColor}
+              style={title ? styles.iconLeft : null}
+            />
           ) : null}
           {title ? (
             <Text

@@ -304,7 +304,7 @@ export default function StaffScreen(props) {
     >
       {/* Page Header */}
       <_View style={styles.pageHeader}>
-        <_View>
+        <_View style={styles.pageHeaderText}>
           <_View style={styles.titleRow}>
             <_Text style={styles.pageTitle}>Staff & Kitchen Assignments</_Text>
             {currentUser ? (

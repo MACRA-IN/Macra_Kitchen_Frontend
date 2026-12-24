@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { LAYOUT } from "../../theme/layout";
 import { COLORS } from "../../theme/colors";
 
 const styles = StyleSheet.create({
@@ -18,8 +19,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   headerLeft: {
-    flex: 1,
-    minWidth: 280,
+    ...LAYOUT.shrinkText,
   },
   title: {
     fontSize: 22,
@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   tabBar: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     backgroundColor: COLORS.surface,
     borderRadius: 10,
     borderWidth: 1,
@@ -70,13 +70,15 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   metricCard: {
-    flex: 1,
-    minWidth: 200,
+    ...LAYOUT.kpiItem,
     padding: 18,
     backgroundColor: COLORS.surface,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: COLORS.border,
+  },
+  metricCardPhone: {
+    padding: 0,
   },
   metricHeader: {
     flexDirection: "row",
@@ -122,8 +124,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   searchInputWrap: {
-    flex: 1,
-    minWidth: 260,
+    ...LAYOUT.fieldItem,
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: COLORS.background,
@@ -145,6 +146,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
+    // Shrinks inside the filter row so its chips wrap instead of running off-screen.
+    flexShrink: 1,
+    minWidth: 0,
+    maxWidth: "100%",
   },
   filterLabel: {
     fontSize: 11,
@@ -152,8 +157,7 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   chipRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    ...LAYOUT.wrapRow,
     gap: 6,
   },
   filterChip: {
@@ -212,6 +216,21 @@ const styles = StyleSheet.create({
   },
   tableCell: {
     justifyContent: "center",
+  },
+  cellEnd: {
+    alignItems: "flex-end",
+  },
+  textRight: {
+    textAlign: "right",
+  },
+  sopBadgeRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 6,
+    marginTop: 4,
+  },
+  progressCell: {
+    alignSelf: "stretch",
   },
   taskCodeText: {
     fontSize: 13,

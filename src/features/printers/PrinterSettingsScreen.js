@@ -5,6 +5,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { View, Text, ScrollView, Pressable, TextInput, Switch, StyleSheet } from "react-native";
 import { COLORS } from "../../theme/colors";
+import { LAYOUT } from "../../theme/layout";
 import Card from "../../components/ui/Card";
 import Button from "../../components/ui/Button";
 import {
@@ -161,7 +162,7 @@ export default function PrinterSettingsScreen() {
   return (
     <ScrollView style={s.page} contentContainerStyle={s.content}>
       <View style={s.headerRow}>
-        <View>
+        <View style={s.itemText}>
           <Text style={s.title}>Printer Settings</Text>
           <Text style={s.subtitle}>
             Configure thermal KOT printers, paper sizes, auto-printing, and Macra Local Print
@@ -308,7 +309,7 @@ export default function PrinterSettingsScreen() {
         ) : (
           printers.map((p) => (
             <View key={p.id} style={s.itemRow}>
-              <View style={{ flex: 1 }}>
+              <View style={s.itemText}>
                 <Text style={s.itemName}>
                   {p.name} {p.isDefault ? "• DEFAULT" : ""}
                 </Text>
@@ -359,7 +360,7 @@ export default function PrinterSettingsScreen() {
         )}
         {agents.map((a) => (
           <View key={a.id} style={s.itemRow}>
-            <View style={{ flex: 1 }}>
+            <View style={s.itemText}>
               <Text style={s.itemName}>{a.deviceName}</Text>
               <Text style={s.muted}>
                 Status: {a.connectionStatus} · Version: {a.agentVersion || "1.0.0"} · Last
@@ -400,8 +401,7 @@ const s = StyleSheet.create({
   muted: { fontSize: 12, color: COLORS.textSecondary, marginTop: 2 },
   row2: { flexDirection: "row", flexWrap: "wrap", gap: 8, alignItems: "center" },
   input: {
-    flex: 1,
-    minWidth: 180,
+    ...LAYOUT.fieldItem,
     height: 40,
     borderWidth: 1,
     borderColor: COLORS.border,
@@ -438,8 +438,9 @@ const s = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: "#F1F5F9",
   },
+  itemText: { ...LAYOUT.shrinkText },
   itemName: { fontSize: 14, fontWeight: "700", color: COLORS.textPrimary },
-  actionsRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  actionsRow: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8 },
   tokenBox: {
     padding: 10,
     borderRadius: 8,

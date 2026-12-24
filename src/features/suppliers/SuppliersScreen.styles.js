@@ -1,6 +1,7 @@
 import { StyleSheet } from "react-native";
 import { COLORS } from "../../theme/colors";
 import { TYPOGRAPHY } from "../../theme/typography";
+import { LAYOUT } from "../../theme/layout";
 
 export const styles = StyleSheet.create({
   container: {
@@ -19,6 +20,9 @@ export const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 16,
   },
+  pageHeaderText: {
+    ...LAYOUT.shrinkText,
+  },
   pageTitle: {
     ...TYPOGRAPHY.pageTitle,
     color: COLORS.text,
@@ -29,7 +33,7 @@ export const styles = StyleSheet.create({
     marginTop: 4,
   },
   headerActions: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     alignItems: "center",
     gap: 10,
   },
@@ -40,8 +44,7 @@ export const styles = StyleSheet.create({
     marginBottom: 22,
   },
   kpiCard: {
-    flex: 1,
-    minWidth: 180,
+    ...LAYOUT.kpiItem,
   },
   tableCard: {
     padding: 0,
@@ -72,8 +75,7 @@ export const styles = StyleSheet.create({
     outlineStyle: "none",
   },
   statusFilterRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    ...LAYOUT.wrapRow,
     gap: 6,
   },
   filterPill: {

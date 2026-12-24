@@ -11,9 +11,11 @@ import {
   isDeliveryFailed,
 } from "../../../services/orders.service";
 import styles from "../OrdersScreen.styles";
+import { useBreakpoint } from "../../../theme/breakpoints";
 
 export default function OrderCard({ order, isSelected, onSelect, onOpenKot }) {
   const [imageError, setImageError] = useState(false);
+  const { isPhone } = useBreakpoint();
 
   const statusConfig = ORDER_STATUS_CONFIG[order.status] || ORDER_STATUS_CONFIG.NEW;
   const statusBadgeStyle = styles[`statusBadge_${order.status}`] || styles.statusBadge_NEW;
@@ -106,8 +108,8 @@ export default function OrderCard({ order, isSelected, onSelect, onOpenKot }) {
         </View>
 
         {/* Right Action Section: Price & View Details Button */}
-        <View style={styles.orderCardRightSection}>
-          <View style={styles.priceBlock}>
+        <View style={[styles.orderCardRightSection, isPhone && styles.orderCardRightSectionPhone]}>
+          <View style={[styles.priceBlock, isPhone && styles.priceBlockPhone]}>
             <Text style={styles.priceTotalText}>{formatINR(order.pricing.total)}</Text>
             <Text style={styles.paymentStatusBadge}>
               {paymentText(order)}

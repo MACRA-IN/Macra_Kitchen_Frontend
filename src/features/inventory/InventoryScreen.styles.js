@@ -1,6 +1,7 @@
 import { StyleSheet } from "react-native";
 import { COLORS } from "../../theme/colors";
 import { SHADOWS } from "../../theme/shadows";
+import { LAYOUT } from "../../theme/layout";
 import { TYPOGRAPHY } from "../../theme/typography";
 
 export const styles = StyleSheet.create({
@@ -26,8 +27,7 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
   },
   headerTextGroup: {
-    flex: 1,
-    minWidth: 260,
+    ...LAYOUT.shrinkText,
   },
   tagRow: {
     flexDirection: "row",
@@ -64,10 +64,9 @@ export const styles = StyleSheet.create({
     maxWidth: 620,
   },
   headerActionRow: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     alignItems: "center",
     gap: 10,
-    flexWrap: "wrap",
   },
   iconBtn: {
     width: 36,
@@ -95,8 +94,7 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
   },
   searchBox: {
-    flex: 1,
-    minWidth: 260,
+    ...LAYOUT.fieldItem,
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: COLORS.surface,
@@ -114,9 +112,8 @@ export const styles = StyleSheet.create({
     outlineWidth: 0,
   },
   typeChips: {
-    flexDirection: "row",
+    ...LAYOUT.wrapRow,
     gap: 6,
-    flexWrap: "wrap",
   },
   chip: {
     paddingHorizontal: 12,

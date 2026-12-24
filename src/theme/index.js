@@ -10,6 +10,7 @@ export * from "./radius";
 export * from "./typography";
 export * from "./zIndex";
 export * from "./breakpoints";
+export * from "./layout";
 export * from "./webCursor";
 export { injectGlobalWebStyles } from "./web/injectGlobalStyles";
 export * from "./authTokens";
